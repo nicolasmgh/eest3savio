@@ -6,6 +6,8 @@
     --negroTexto: #252525;
     --violeta: #505CFD;
     --azulOscuro: #070E27;
+
+    --box-shadow: 0 4px 10px #00000080;
 }
 
 body {
@@ -23,12 +25,25 @@ body {
     padding: 0 20px;
 }
 
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    margin: 0
+}
+
 p {
     margin: 0;
 }
 
 button {
     font-family: 'Red Hat Display', sans-serif;
+}
+
+section.padding {
+    padding: 80px 20px;
 }
 
 /* fin generales */
@@ -197,3 +212,224 @@ header button {
     max-width: 80px;
     filter: brightness(0);
 }
+
+/* fin hero */
+
+/* comienzo videoPresentacion */
+
+#videoPresentacion {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#videoPresentacion .texto {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 60px;
+}
+
+#videoPresentacion h2 {
+    font-weight: 800;
+    text-align: center;
+    font-size: 60px;
+
+}
+
+#videoPresentacion p {
+    margin-top: 15px;
+    font-size: 25px;
+    width: 60%;
+    text-align: center;
+}
+
+#videoPresentacion .video {
+    overflow: hidden;
+    border-radius: 20px;
+    box-shadow: var(--box-shadow);
+}
+
+
+.fondoNegro {
+    height: 600px;
+    width: 1150px;
+    background: #000;
+}
+
+/* fin videoPresentacion */
+
+/* comienzo sobreNosotros */
+
+#sobreNosotros {}
+
+#sobreNosotros>div {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 60px 0;
+}
+
+#sobreNosotros>div>div {
+    width: 40%;
+
+}
+
+#sobreNosotros .texto h3 {
+    font-size: 50px;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+#sobreNosotros .texto p {
+    font-size: 20px;
+    margin-top: 10px;
+
+}
+
+#sobreNosotros .img {
+    height: 500px;
+    width: 45%;
+    filter: brightness(0.8);
+    box-shadow: var(--box-shadow);
+}
+
+#sobreNosotros .top .img {
+    border-radius: 300px 0 0 300px;
+}
+
+#sobreNosotros .bottom .img {
+    border-radius: 0 300px 300px 0;
+}
+
+
+#sobreNosotros .top .img {
+    background-position: center;
+    background-size: cover;
+    background-image: url('https://i0.wp.com/www.nuevodigitaldeescobar.com.ar/wp-content/uploads/2022/03/escuela-tenica-savio-e1646417563352.jpg?fit=800%2C446');
+}
+
+#sobreNosotros .bottom .img {
+    background-position: center;
+    background-size: cover;
+    background-image: url('https://www.norteenlinea.com/media/k2/items/cache/a212b4dea29bcdd29dfe614eb7947b75_XL.jpg');
+}
+
+/* fin sobreNosotros */
+
+/* comienzo stats */
+
+section.separador {
+    background: var(--azulOscuro);
+    color: var(--blanco);
+    padding: 60px 20px;
+}
+
+#stats {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* #stats>div {
+    width: 50%;
+} */
+
+#stats .left {
+    font-size: 30px;
+    font-weight: 800;
+    padding-right: 10px;
+    width: 35%;
+}
+
+#stats .right {
+    display: flex;
+    justify-content: space-between;
+    padding-left: 10px;
+    width: 55%;
+}
+
+#stats .stat {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+#stats .stat .icono {
+    padding: 10px 20px 0 20px;
+}
+
+#stats .stat .numero {
+    font-size: 25px;
+    font-weight: 800;
+}
+
+#stats .stat .logro {
+    font-size: 20px;
+    font-weight: 300;
+}
+
+/* fin stats */
+
+/* comienzo carreras */
+
+#espacios {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 1450px;
+    margin: auto;
+}
+
+#espacios .texto {
+    font-size: 40px;
+    margin-bottom: 80px;
+}
+
+#espacios .carreras {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-gap: 20px;
+    grid-auto-rows: minmax(100px, auto);
+}
+
+#espacios .cardCarrera {
+    padding: 5px 25px;
+    box-shadow: var(--box-shadow);
+    border-radius: 8px;
+}
+
+#espacios .cardCarrera>div {
+    padding: 20px 0;
+}
+
+#espacios .cardCarrera .top {
+    display: flex;
+    align-items: center;
+}
+
+#espacios .cardCarrera .nombreCarrera {
+    color: var(--negroTexto);
+    margin-left: 20px;
+    font-weight: 800;
+    line-height: 25px;
+    font-size: 25px;
+}
+
+#espacios .cardCarrera .bottom {
+    display: flex;
+    justify-content: flex-end;
+}
+
+#espacios .bottom button {
+    color: var(--blanco);
+    background: var(--violeta);
+    font-weight: 800;
+    padding: 8px 30px;
+    border: none;
+    border-radius: 20px;
+}
+
+/* fin carreras */

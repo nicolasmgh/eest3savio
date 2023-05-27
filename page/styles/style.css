@@ -1,0 +1,199 @@
+/* comienzo generales */
+:root {
+    --blanco: #FFFFFF;
+    --negroFondo: #0E0D0D;
+    --negroFondo2: #1E1E1E;
+    --negroTexto: #252525;
+    --violeta: #505CFD;
+    --azulOscuro: #070E27;
+}
+
+body {
+    margin: 0;
+    width: 100vw;
+    max-width: 100%;
+    height: 100%;
+    font-family: 'Red Hat Display', sans-serif;
+    background: var(--blanco);
+}
+
+.max-width {
+    max-width: 1680px;
+    margin: auto;
+    padding: 0 20px;
+}
+
+p {
+    margin: 0;
+}
+
+button {
+    font-family: 'Red Hat Display', sans-serif;
+}
+
+/* fin generales */
+
+/* comienzo header */
+header {
+    background: transparent;
+    height: 90px;
+    font-size: 18px;
+    font-weight: 800;
+    position: fixed;
+    left: 0;
+    top: 0;
+    right: 0;
+    z-index: 1000;
+}
+
+header .max-width {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+}
+
+header .left {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    width: 100%;
+}
+
+header .logo img {
+    height: 60px;
+}
+
+header nav {
+    width: 80%;
+}
+
+header nav ul {
+    display: flex;
+    margin: 0 20px 0 150px;
+    padding: 0;
+    list-style-type: none;
+}
+
+header nav ul li {
+    padding: 20px;
+}
+
+header nav ul li a {
+    color: var(--blanco);
+    text-decoration: none;
+}
+
+header .right {
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+}
+
+header button {
+    font-size: 14px;
+    font-weight: 800;
+    padding: 10px 25px;
+    border-radius: 20px;
+    cursor: pointer;
+    background: var(--azulOscuro);
+    color: var(--blanco);
+    border: none;
+}
+
+/* fin header */
+
+/* comienzo hero */
+#hero {
+    /* padding-top: 90px; */
+    height: 100vh;
+    max-height: 100vh;
+    position: relative;
+    background: var(--blanco);
+    display: flex;
+    flex-direction: column;
+}
+
+#hero #square {
+    background-color: var(--azulOscuro);
+    width: 65vw;
+    height: 85vh;
+}
+
+#hero .container {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    width: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    margin: auto;
+    justify-content: space-between;
+}
+
+#hero .container .texto {
+    color: var(--blanco);
+    /* color: var(--negroTexto); */
+    display: flex;
+    height: 100%;
+    letter-spacing: 1px;
+    max-width: 650px;
+    align-items: flex-start;
+    flex-direction: column;
+    justify-content: center;
+}
+
+#hero .container .texto .titulo {
+    font-size: 85px;
+    font-weight: 800;
+    line-height: 100px;
+}
+
+#hero .container .texto p {
+    margin: 20px 0;
+    font-size: 24px;
+    font-weight: 300;
+    line-height: 30px;
+}
+
+#hero .container button {
+    background: var(--violeta);
+    border: none;
+    color: var(--blanco);
+    padding: 10px 30px;
+    font-size: 18px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+#hero img {
+    width: 900px;
+}
+
+#hero .empresas {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    justify-content: space-between;
+}
+
+#hero .empresas .texto {
+    color: var(--negroTexto);
+    font-weight: 800;
+    font-size: 26px;
+}
+
+#hero .empresas .logos {
+    display: flex;
+    align-items: center;
+}
+
+#hero .empresas .logos img {
+    padding: 0 30px;
+    max-width: 80px;
+    filter: brightness(0);
+}

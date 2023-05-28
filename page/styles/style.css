@@ -46,6 +46,16 @@ section.padding {
     padding: 80px 20px;
 }
 
+@media (max-width: 1760px) {
+    .max-width {
+        max-width: 1150px;
+    }
+
+    section.padding {
+        padding: 60px 20px;
+    }
+}
+
 /* fin generales */
 
 /* comienzo header */
@@ -115,6 +125,29 @@ header button {
     background: var(--azulOscuro);
     color: var(--blanco);
     border: none;
+}
+
+@media (max-width: 1760px) {
+    header {
+        font-size: 15px;
+        height: 70px;
+    }
+
+    header .logo img {
+        height: 45px;
+    }
+
+    header nav ul {
+        margin: 0 20px 0 80px;
+    }
+
+    header nav ul li {
+        padding: 15px;
+    }
+
+    header button {
+        font-size: 12px;
+    }
 }
 
 /* fin header */
@@ -213,6 +246,45 @@ header button {
     filter: brightness(0);
 }
 
+/* responsive netbook */
+
+@media (max-width: 1760px) {
+    #hero .container .texto {
+        max-width: 500px;
+    }
+
+    #hero .container .texto .titulo {
+        font-size: 65px;
+        line-height: 65px;
+    }
+
+    #hero .container .texto p {
+        font-size: 18px;
+        line-height: 25px;
+        margin: 15px 0;
+    }
+
+    #hero .container button {
+        padding: 10px 25px;
+        margin-top: 0px;
+        font-size: 12px;
+        font-weight: 800;
+    }
+
+    #hero img {
+        width: 600px;
+    }
+
+    #hero .empresas .texto {
+        font-size: 20px;
+    }
+
+    #hero .empresas .logos img {
+        padding: 0 20px;
+        max-width: 50px;
+    }
+}
+
 /* fin hero */
 
 /* comienzo videoPresentacion */
@@ -257,11 +329,37 @@ header button {
     background: #000;
 }
 
+@media (max-width: 1760px) {
+    #videoPresentacion .texto {
+        margin-bottom: 30px;
+    }
+
+    #videoPresentacion h2 {
+        font-size: 40px;
+    }
+
+    #videoPresentacion p {
+        margin-top: 10px;
+        font-size: 17px;
+        width: 60%;
+        text-align: center;
+    }
+
+    #videoPresentacion .video {
+        overflow: hidden;
+        border-radius: 20px;
+        box-shadow: var(--box-shadow);
+    }
+
+    .fondoNegro {
+        height: 450px;
+        width: 750px;
+    }
+}
+
 /* fin videoPresentacion */
 
 /* comienzo sobreNosotros */
-
-#sobreNosotros {}
 
 #sobreNosotros>div {
     display: flex;
@@ -316,6 +414,54 @@ header button {
     background-image: url('https://www.norteenlinea.com/media/k2/items/cache/a212b4dea29bcdd29dfe614eb7947b75_XL.jpg');
 }
 
+@media (max-width: 1760px) {
+    #sobreNosotros>div {
+        padding: 40px 0;
+    }
+
+    #sobreNosotros>div>div {
+        width: 40%;
+    }
+
+    #sobreNosotros .texto h3 {
+        font-size: 35px;
+        margin-bottom: 10px;
+    }
+
+    #sobreNosotros .texto p {
+        font-size: 16px;
+        margin-top: 10px;
+    }
+
+    #sobreNosotros .img {
+        height: 350px;
+        width: 45%;
+        filter: brightness(0.8);
+        box-shadow: var(--box-shadow);
+    }
+
+    #sobreNosotros .top .img {
+        border-radius: 300px 0 0 300px;
+    }
+
+    #sobreNosotros .bottom .img {
+        border-radius: 0 300px 300px 0;
+    }
+
+
+    #sobreNosotros .top .img {
+        background-position: center;
+        background-size: cover;
+        background-image: url('https://i0.wp.com/www.nuevodigitaldeescobar.com.ar/wp-content/uploads/2022/03/escuela-tenica-savio-e1646417563352.jpg?fit=800%2C446');
+    }
+
+    #sobreNosotros .bottom .img {
+        background-position: center;
+        background-size: cover;
+        background-image: url('https://www.norteenlinea.com/media/k2/items/cache/a212b4dea29bcdd29dfe614eb7947b75_XL.jpg');
+    }
+}
+
 /* fin sobreNosotros */
 
 /* comienzo stats */
@@ -331,10 +477,6 @@ section.separador {
     justify-content: space-between;
     align-items: center;
 }
-
-/* #stats>div {
-    width: 50%;
-} */
 
 #stats .left {
     font-size: 30px;
@@ -368,6 +510,42 @@ section.separador {
 #stats .stat .logro {
     font-size: 20px;
     font-weight: 300;
+}
+
+@media (max-width: 1760px) {
+    section.separador {
+        padding: 40px 20px;
+    }
+
+    #stats .left {
+        font-size: 25px;
+        font-weight: 800;
+        padding-right: 10px;
+        width: 40%;
+    }
+
+    #stats .right {
+        padding-left: 10px;
+        width: 50%;
+    }
+
+    #stats .stat .icono {
+        padding: 10px 10px 0 10px;
+    }
+
+    #stats .stat .numero {
+        font-size: 18px;
+        font-weight: 800;
+    }
+
+    #stats .stat .logro {
+        font-size: 16px;
+    }
+
+    #stats svg {
+        height: 30px;
+        width: 30px;
+    }
 }
 
 /* fin stats */
@@ -430,6 +608,45 @@ section.separador {
     padding: 8px 30px;
     border: none;
     border-radius: 20px;
+    cursor: pointer;
+}
+
+@media (max-width: 1760px) {
+    #espacios {
+        max-width: 1150px;
+    }
+
+    #espacios h2 {
+        font-size: 40px;
+    }
+
+    #espacios .texto {
+        margin-bottom: 50px;
+    }
+
+    #espacios .cardCarrera {
+        padding: 0px 25px;
+        box-shadow: var(--box-shadow);
+        border-radius: 8px;
+    }
+
+    #espacios svg {
+        height: 30px;
+        width: 30px;
+    }
+
+    #espacios .cardCarrera .nombreCarrera {
+        margin-left: 15px;
+        line-height: 20px;
+        font-size: 20px;
+    }
+
+    #espacios .bottom button {
+        padding: 6px 20px;
+        border: none;
+        border-radius: 20px;
+        font-size: 12px;
+    }
 }
 
 /* fin carreras */

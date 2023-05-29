@@ -46,6 +46,11 @@ section.padding {
     padding: 80px 20px;
 }
 
+svg {
+    width: 40px;
+    height: 40px;
+}
+
 @media (max-width: 1760px) {
     .max-width {
         max-width: 1150px;
@@ -54,6 +59,20 @@ section.padding {
     section.padding {
         padding: 60px 20px;
     }
+}
+
+.verMas {
+    margin-top: 60px;
+}
+
+.verMas button {
+    padding: 8px 32px;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 800;
+    background: var(--violeta);
+    color: var(--blanco);
 }
 
 /* fin generales */
@@ -120,7 +139,7 @@ header button {
     font-size: 14px;
     font-weight: 800;
     padding: 10px 25px;
-    border-radius: 20px;
+    border-radius: 10px;
     cursor: pointer;
     background: var(--azulOscuro);
     color: var(--blanco);
@@ -147,6 +166,7 @@ header button {
 
     header button {
         font-size: 12px;
+        padding: 8px 20px;
     }
 }
 
@@ -212,10 +232,13 @@ header button {
     background: var(--violeta);
     border: none;
     color: var(--blanco);
-    padding: 10px 30px;
-    font-size: 18px;
-    border-radius: 20px;
+    padding: 12px 30px;
+    font-size: 16px;
+    border-radius: 10px;
     cursor: pointer;
+    font-weight: 600;
+    margin-top: 20px;
+
 }
 
 #hero img {
@@ -246,8 +269,6 @@ header button {
     filter: brightness(0);
 }
 
-/* responsive netbook */
-
 @media (max-width: 1760px) {
     #hero .container .texto {
         max-width: 500px;
@@ -261,14 +282,13 @@ header button {
     #hero .container .texto p {
         font-size: 18px;
         line-height: 25px;
-        margin: 15px 0;
+        margin: 10px 0 20px 0;
     }
 
     #hero .container button {
-        padding: 10px 25px;
-        margin-top: 0px;
+        padding: 8px 20px;
         font-size: 12px;
-        font-weight: 800;
+        margin: 0;
     }
 
     #hero img {
@@ -318,7 +338,7 @@ header button {
 
 #videoPresentacion .video {
     overflow: hidden;
-    border-radius: 20px;
+    border-radius: 10px;
     box-shadow: var(--box-shadow);
 }
 
@@ -347,7 +367,6 @@ header button {
 
     #videoPresentacion .video {
         overflow: hidden;
-        border-radius: 20px;
         box-shadow: var(--box-shadow);
     }
 
@@ -394,11 +413,11 @@ header button {
 }
 
 #sobreNosotros .top .img {
-    border-radius: 300px 0 0 300px;
+    border-radius: 300px 20px 20px 300px;
 }
 
 #sobreNosotros .bottom .img {
-    border-radius: 0 300px 300px 0;
+    border-radius: 20px 300px 300px 20px;
 }
 
 
@@ -568,7 +587,7 @@ section.separador {
 #espacios .carreras {
     width: 100%;
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-columns: repeat(3, 1fr);
     grid-gap: 20px;
     grid-auto-rows: minmax(100px, auto);
 }
@@ -607,7 +626,7 @@ section.separador {
     font-weight: 800;
     padding: 8px 30px;
     border: none;
-    border-radius: 20px;
+    border-radius: 10px;
     cursor: pointer;
 }
 
@@ -644,9 +663,163 @@ section.separador {
     #espacios .bottom button {
         padding: 6px 20px;
         border: none;
-        border-radius: 20px;
         font-size: 12px;
     }
 }
 
 /* fin carreras */
+
+#noticias {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 1450px;
+    margin: auto;
+}
+
+#noticias>.texto {
+    font-size: 40px;
+    margin-bottom: 80px;
+}
+
+#noticias #cardsNoticias {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(250px, 1fr));
+    grid-gap: 30px;
+    grid-auto-rows: minmax(200px, 550px);
+    grid-auto-flow: dense;
+}
+
+#cardsNoticias .cardNoticia.grande {
+    grid-column: 1/4;
+}
+
+#cardsNoticias .cardNoticia {
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+#cardsNoticias .cardNoticia img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(.4);
+}
+
+#cardsNoticias .noticia {
+    height: 100%;
+    overflow: hidden;
+    position: relative;
+}
+
+#cardsNoticias .texto {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    width: 100%;
+}
+
+#cardsNoticias .texto>div {
+    background: var(--violeta);
+    color: var(--blanco);
+    border-radius: 8px;
+}
+
+#cardsNoticias .texto .top {
+    font-size: 14px;
+    padding: 6px 18px;
+    margin: 40px;
+}
+
+#cardsNoticias .cardNoticia.grande .top {
+    font-size: 16px;
+    padding: 8px 24px;
+}
+
+#cardsNoticias .texto .bottom {
+    padding: 15px 25px;
+    margin: 40px;
+}
+
+#cardsNoticias .cardNoticia.grande .bottom {
+    width: 50%;
+}
+
+#cardsNoticias .texto .bottom .fecha {
+    font-weight: 300;
+    font-size: 14px;
+    margin-bottom: 5px;
+    width: 100%;
+}
+
+#cardsNoticias .cardNoticia.grande .fecha {
+    font-size: 16px;
+}
+
+#cardsNoticias .texto .bottom .titulo {
+    font-weight: 800;
+    font-size: 20px;
+    width: 100%;
+}
+
+#cardsNoticias .cardNoticia.grande .titulo {
+    font-size: 25px;
+}
+
+@media (max-width: 1760px) {
+    #noticias {
+        max-width: 1150px;
+    }
+
+    #noticias>.texto {
+        margin-bottom: 50px;
+    }
+
+    #noticias h2 {
+        font-size: 40px;
+    }
+
+    #noticias #cardsNoticias {
+        grid-auto-rows: minmax(200px, 400px);
+    }
+
+    #cardsNoticias .texto .top {
+        font-size: 12px;
+        padding: 6px 18px;
+        margin: 30px;
+    }
+
+    #cardsNoticias .cardNoticia.grande .top {
+        font-size: 14px;
+        padding: 7px 20px;
+        margin: 30px;
+    }
+
+    #cardsNoticias .texto .bottom {
+        padding: 15px 25px;
+        margin: 30px;
+    }
+
+    #cardsNoticias .texto .bottom .fecha {
+        font-size: 12px;
+        margin-bottom: 3px;
+    }
+
+    #cardsNoticias .cardNoticia.grande .fecha {
+        font-size: 14px;
+    }
+
+    #cardsNoticias .texto .bottom .titulo {
+        font-size: 17px;
+    }
+
+    #cardsNoticias .cardNoticia.grande .titulo {
+        font-size: 23px;
+    }
+}

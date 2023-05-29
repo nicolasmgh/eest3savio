@@ -52,7 +52,7 @@ svg {
 }
 
 /*! actualizar  */
-@media (max-width: 1760px) {
+/* @media (max-width: 1760px) {
     .max-width {
         max-width: 1150px;
     }
@@ -61,7 +61,7 @@ svg {
         padding: 60px 20px;
     }
 }
-
+ */
 /*! actualizar  */
 
 .verMas {
@@ -150,7 +150,7 @@ header button {
 }
 
 /*! actualizar */
-@media (max-width: 1760px) {
+/* @media (max-width: 1760px) {
     header {
         font-size: 15px;
         height: 70px;
@@ -173,7 +173,7 @@ header button {
         padding: 8px 20px;
     }
 }
-
+ */
 /*! actualizar */
 
 /* fin header */
@@ -275,7 +275,7 @@ header button {
 }
 
 /*! actualizar */
-@media (max-width: 1760px) {
+/* @media (max-width: 1760px) {
     #hero .container .texto {
         max-width: 500px;
     }
@@ -309,7 +309,7 @@ header button {
         padding: 0 20px;
         max-width: 50px;
     }
-}
+} */
 
 /*! actualizar */
 
@@ -356,7 +356,7 @@ header button {
 }
 
 /*! actualizar */
-@media (max-width: 1760px) {
+/* @media (max-width: 1760px) {
     #videoPresentacion .texto {
         margin-bottom: 30px;
     }
@@ -381,7 +381,7 @@ header button {
         height: 450px;
         width: 750px;
     }
-}
+} */
 
 /*! actualizar */
 
@@ -448,7 +448,7 @@ header button {
 }
 
 /*! actualizar */
-@media (max-width: 1760px) {
+/* @media (max-width: 1760px) {
     #sobreNosotros>div {
         padding: 40px 0;
     }
@@ -494,7 +494,7 @@ header button {
         background-size: cover;
         background-image: url('https://www.norteenlinea.com/media/k2/items/cache/a212b4dea29bcdd29dfe614eb7947b75_XL.jpg');
     }
-}
+} */
 
 /*! actualizar */
 
@@ -550,7 +550,7 @@ section.separador {
 }
 
 /*! actualizar */
-@media (max-width: 1760px) {
+/* @media (max-width: 1760px) {
     section.separador {
         padding: 40px 20px;
     }
@@ -584,7 +584,7 @@ section.separador {
         height: 30px;
         width: 30px;
     }
-}
+} */
 
 /* fin stats */
 
@@ -654,7 +654,7 @@ section.separador {
 }
 
 /*! actualizar  */
-@media (max-width: 1760px) {
+/* @media (max-width: 1760px) {
     #espacios {
         max-width: 1150px;
     }
@@ -689,7 +689,7 @@ section.separador {
         border: none;
         font-size: 12px;
     }
-}
+} */
 
 /*! actualizar  */
 
@@ -803,7 +803,7 @@ section.separador {
 }
 
 /*! actualizar  */
-@media (max-width: 1760px) {
+/* @media (max-width: 1760px) {
     #noticias {
         max-width: 1150px;
     }
@@ -853,7 +853,7 @@ section.separador {
     #cardsNoticias .cardNoticia.grande .titulo {
         font-size: 23px;
     }
-}
+} */
 
 /*! actualizar  */
 

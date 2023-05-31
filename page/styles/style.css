@@ -22,7 +22,7 @@ body {
 .max-width {
     max-width: 1150px;
     margin: auto;
-    padding: 0 20px;
+    padding: 0 40px;
 }
 
 h1,
@@ -51,18 +51,25 @@ svg {
     height: 35px;
 }
 
-/*! actualizar  */
-/* @media (max-width: 1760px) {
+@media (max-width: 1366px) {
     .max-width {
-        max-width: 1150px;
+        max-width: 980px;
     }
 
     section.padding {
-        padding: 60px 20px;
+        padding: 40px 20px;
     }
 }
- */
-/*! actualizar  */
+
+@media (max-width: 950px) {
+    .max-width {
+        max-width: 700px;
+    }
+
+    section.padding {
+        padding: 40px 20px;
+    }
+}
 
 .verMas {
     margin-top: 40px;
@@ -149,23 +156,21 @@ header button {
     border: none;
 }
 
-/*! actualizar */
-/* @media (max-width: 1760px) {
-    header {
-        font-size: 15px;
-        height: 70px;
+@media (max-width: 1366px) {
+    header .logo img {
+        height: 40px;
     }
 
-    header .logo img {
-        height: 45px;
+    header nav {
+        font-size: 14px;
     }
 
     header nav ul {
-        margin: 0 20px 0 80px;
+        margin: 0 20px 0 50px;
     }
 
     header nav ul li {
-        padding: 15px;
+        padding: 12px;
     }
 
     header button {
@@ -173,8 +178,29 @@ header button {
         padding: 8px 20px;
     }
 }
- */
-/*! actualizar */
+
+@media (max-width: 950px) {
+    header .logo img {
+        height: 40px;
+    }
+
+    header nav {
+        font-size: 13px;
+    }
+
+    header nav ul {
+        margin: 0 20px 0 40px;
+    }
+
+    header nav ul li {
+        padding: 12px;
+    }
+
+    header button {
+        font-size: 12px;
+        padding: 8px 20px;
+    }
+}
 
 /* fin header */
 
@@ -244,6 +270,10 @@ header button {
     margin-top: 10px;
 }
 
+#hero .imagen {
+    padding-left: 5%;
+}
+
 #hero .imagen img {
     width: 400px;
     filter: drop-shadow(4px 4px 4px #00000080);
@@ -253,41 +283,45 @@ header button {
 #hero .empresas {
     display: flex;
     align-items: center;
-    width: 100%;
-    justify-content: space-between;
+    justify-content: center;
+    width: calc(100% - 80px);
 }
 
 #hero .empresas .texto {
     color: var(--negroTexto);
     font-weight: 800;
     font-size: 21px;
+    width: 30%;
 }
 
 #hero .empresas .logos {
+    width: 100%;
     display: flex;
     align-items: center;
+    justify-content: space-between;
 }
 
 #hero .empresas .logos img {
-    padding: 0 20px;
+    /* padding: 0 20px; */
     max-width: 60px;
     filter: brightness(0);
 }
 
-/*! actualizar */
-/* @media (max-width: 1760px) {
-    #hero .container .texto {
-        max-width: 500px;
+@media (max-width: 1366px) {
+    #hero #square {
+        width: 70vw;
     }
 
     #hero .container .texto .titulo {
-        font-size: 65px;
-        line-height: 65px;
+        font-size: 60px;
+        max-width: 450px;
+        line-height: 60px;
     }
 
     #hero .container .texto p {
         font-size: 18px;
-        line-height: 25px;
+        max-width: 450px;
+        line-height: 20px;
         margin: 10px 0 20px 0;
     }
 
@@ -297,19 +331,61 @@ header button {
         margin: 0;
     }
 
-    #hero img {
-        width: 600px;
+    #hero .container img {
+        width: 300px;
     }
 
     #hero .empresas .texto {
-        font-size: 20px;
+        font-size: 15px;
+    }
+
+    #hero .empresas .logos {
+        width: calc(100vw - 40px);
     }
 
     #hero .empresas .logos img {
-        padding: 0 20px;
+        /* padding: 0 20px; */
+        max-width: 55px;
+    }
+}
+
+@media (max-width: 950px) {
+    #hero #square {
+        /* width: 70vw; */
+        height: 88vh;
+    }
+
+    #hero .container .texto .titulo {
+        font-size: 45px;
+        max-width: 350px;
+        line-height: 50px;
+    }
+
+    #hero .container .texto p {
+        font-size: 15px;
+        max-width: 400px;
+        margin: 10px 0 15px 0;
+    }
+
+    #hero .container button {
+        padding: 6px 18px;
+        font-size: 12px;
+        margin: 0;
+    }
+
+    #hero .container img {
+        width: 250px;
+    }
+
+    #hero .empresas .logos {
+        width: calc(100vw - 40px);
+    }
+
+    #hero .empresas .logos img {
+        /* padding: 0 20px; */
         max-width: 50px;
     }
-} */
+}
 
 /*! actualizar */
 

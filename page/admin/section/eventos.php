@@ -7,6 +7,11 @@ require('../config/fechaEspanol.php');
 
 date_default_timezone_set('America/Argentina/Buenos_Aires');
 
+// fecha
+date_default_timezone_set('America/Argentina/Buenos_Aires');
+$fecha = new DateTime();
+$nuevaFecha = $fecha->format('Y-m-d');
+
 // recuperando datos
 $id = (isset($_POST['id'])) ? $_POST['id'] : "";
 $fechaForm = (isset($_POST['fecha'])) ? $_POST['fecha'] : "";
@@ -21,7 +26,7 @@ include("../config/db.php");
 switch ($accion) {
     case 'agregar':
 
-        if ($fechaEspanol && $titulo && $portada && $contenido && $accion) {
+        if ($fechaForm && $titulo && $portada && $contenido && $accion) {
             $sentencia = $conexion->prepare("INSERT INTO eventos(titulo, fecha, portada, contenido) VALUES (:titulo, :fecha, :portada, :contenido)");
             $sentencia->bindParam(':titulo', $titulo);
             $sentencia->bindParam(':fecha', $fechaForm);
@@ -127,13 +132,13 @@ $listaEventos = $sentencia->fetchAll(PDO::FETCH_ASSOC);
 
         id <input readonly type="number" name="id" id="id" value="<?php echo $id ?>"><br><br>
         titulo <input type="text" name="titulo" id="" value="<?php echo $titulo ?>" required><br><br>
-        fecha <input type="date" name="fecha" id="" value="<?php echo $fechaForm ?>" <?php echo $accion != 'seleccionar' ? "required" : ""; ?>><br><br>
+        fecha <input type="date" name="fecha" id="" value="<?php echo $fechaForm ?>" <?php echo $accion != 'seleccionar' ? "required" : ""; ?> min="<?php echo $nuevaFecha ?>"><br><br>
         portada <input type="file" name="portada" id="" value="<?php echo $portada ?>" <?php echo $accion != 'seleccionar' ? "required" : ""; ?>><br><br>
         contenido <input type="text" name="contenido" id="" value="<?php echo $contenido ?>" required><br><br>
 
         <input type="submit" value="agregar" name="accion" id="agregar" <?php echo $accion == 'seleccionar' ? "disabled" : ""; ?>>
         <input type="submit" value="modificar" name="accion" id="modificar" <?php echo $accion != 'seleccionar' ? "disabled" : ""; ?>>
-        <input type="submit" value="cancelar" name="accion" id="cancelar" <?php echo $accion != 'seleccionar' ? "disabled" : ""; ?>>
+        <input type="submit" value="cancelar" name="accion" id="cancelar">
     </form>
 
 </div>

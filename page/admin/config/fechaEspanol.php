@@ -3,7 +3,7 @@
 function fechaEspanol($fecha)
 {
     $fecha = substr($fecha, 0, 10);
-    $numeroDia = date('d', strtotime($fecha));
+    $numeroDia = date('j', strtotime($fecha));
     $dia = date('l', strtotime($fecha));
     $mes = date('F', strtotime($fecha));
     $anio = date('Y', strtotime($fecha));

@@ -2,18 +2,15 @@
 
 <?php
 
+include('../template/header.php');
 require('../config/fechaEspanol.php');
 
-// fecha
 date_default_timezone_set('America/Argentina/Buenos_Aires');
-$fecha = new DateTime();
-$nuevaFecha = $fecha->format('d-m-Y');
-$hora = $fecha->format('H:i:s');
-$fechaEspanol = fechaEspanol($nuevaFecha);
 
 // recuperando datos
+$id = (isset($_POST['id'])) ? $_POST['id'] : "";
+$fechaForm = (isset($_POST['fecha'])) ? $_POST['fecha'] : "";
 $titulo = (isset($_POST['titulo'])) ? $_POST['titulo'] : "";
-$categoria = (isset($_POST['categoria'])) ? $_POST['categoria'] : "";
 $portada = (isset($_FILES['portada']['name'])) ? $_FILES['portada']['name'] : "";
 $contenido = (isset($_POST['contenido'])) ? $_POST['contenido'] : "";
 $accion = (isset($_POST['accion'])) ? $_POST['accion'] : "";
@@ -21,81 +18,157 @@ $accion = (isset($_POST['accion'])) ? $_POST['accion'] : "";
 include("../config/db.php");
 
 // validando datos
-if ($categoria && $titulo && $portada && $contenido && $accion) {
-    switch ($accion) {
-        case 'agregar noticia':
+switch ($accion) {
+    case 'agregar':
 
-            $sentencia = $conexion->prepare("INSERT INTO noticias(titulo, categoria, portada, contenido, fecha, hora) VALUES (:titulo, :categoria, :portada, :contenido, :fecha, :hora)");
+        if ($fechaEspanol && $titulo && $portada && $contenido && $accion) {
+            $sentencia = $conexion->prepare("INSERT INTO eventos(titulo, fecha, portada, contenido) VALUES (:titulo, :fecha, :portada, :contenido)");
             $sentencia->bindParam(':titulo', $titulo);
-            $sentencia->bindParam(':categoria', $categoria);
+            $sentencia->bindParam(':fecha', $fechaForm);
+
+            $fechaObj = new DateTime();
+            $nombreArchivo = $fechaObj->getTimestamp() . "_" . $portada;
+
+            $tmpImagen = $_FILES['portada']['tmp_name'];
+
+            move_uploaded_file($tmpImagen, "../../img/eventos/" . $nombreArchivo);
+
+            $sentencia->bindParam(':portada', $nombreArchivo);
+            $sentencia->bindParam(':contenido', $contenido);
+            $sentencia->execute();
+
+            header('Location: eventos.php');
+        }
+
+        break;
+
+    case 'modificar':
+        $sentencia = $conexion->prepare("UPDATE eventos SET titulo=:titulo, fecha=:fecha, contenido=:contenido  WHERE id = :id");
+        $sentencia->bindParam(":id", $id);
+        $sentencia->bindParam(":titulo", $titulo);
+        $sentencia->bindParam(':fecha', $fechaForm);
+        $sentencia->bindParam(':contenido', $contenido);
+        $sentencia->execute();
+
+        if ($portada != "") {
 
             $fecha = new DateTime();
             $nombreArchivo = $fecha->getTimestamp() . "_" . $portada;
 
             $tmpImagen = $_FILES['portada']['tmp_name'];
 
-            move_uploaded_file($tmpImagen, "../../img/noticias/" . $nombreArchivo);
+            move_uploaded_file($tmpImagen, "../../img/eventos/" . $nombreArchivo);
 
-            $sentencia->bindParam(':portada', $nombreArchivo);
-            $sentencia->bindParam(':contenido', $contenido);
-            $sentencia->bindParam(':fecha', $fechaEspanol);
-            $sentencia->bindParam(':hora', $hora);
+            $sentencia = $conexion->prepare("SELECT portada FROM eventos WHERE id = :id");
+            $sentencia->bindParam(":id", $id);
             $sentencia->execute();
 
-            header('Location: noticias.php');
+            $evento = $sentencia->fetch(PDO::FETCH_LAZY);
 
-            break;
-    }
+            unlink("../../img/eventos/" . $evento['portada']);
+
+            $sentencia = $conexion->prepare("UPDATE eventos SET portada=:portada  WHERE id = :id");
+            $sentencia->bindParam(":id", $id);
+            $sentencia->bindParam(":portada", $nombreArchivo);
+            $sentencia->execute();
+        }
+
+        header('Location: eventos.php');
+
+        break;
+    case 'cancelar':
+        header('Location: eventos.php');
+        break;
+
+    case 'seleccionar':
+        $sentencia = $conexion->prepare("SELECT * FROM eventos WHERE id = :id");
+        $sentencia->bindParam(":id", $id);
+        $sentencia->execute();
+
+        $evento = $sentencia->fetch(PDO::FETCH_LAZY);
+
+        $titulo = $evento['titulo'];
+        $fechaForm = $evento['fecha'];
+        $portada = $evento['portada'];
+        $contenido = $evento['contenido'];
+
+        break;
+
+    case 'borrar':
+        $sentencia = $conexion->prepare("SELECT portada FROM eventos WHERE id = :id");
+        $sentencia->bindParam(":id", $id);
+        $sentencia->execute();
+
+        $evento = $sentencia->fetch(PDO::FETCH_LAZY);
+
+        unlink("../../img/eventos/" . $evento['portada']);
+
+
+        $sentencia = $conexion->prepare("DELETE FROM eventos WHERE id = :id");
+        $sentencia->bindParam(":id", $id);
+        $sentencia->execute();
+
+        $listaEventos = $sentencia->fetchAll(PDO::FETCH_ASSOC);
+        header('Location: eventos.php');
+
+        break;
 }
 
-$sentencia = $conexion->prepare("SELECT * FROM noticias");
+$sentencia = $conexion->prepare("SELECT * FROM eventos");
 $sentencia->execute();
 
-$listaNoticias = $sentencia->fetchAll(PDO::FETCH_ASSOC);
+$listaEventos = $sentencia->fetchAll(PDO::FETCH_ASSOC);
 
 ?>
 
 <div class="left">
     <form method="post" enctype="multipart/form-data">
-        <h2>agregar noticia</h2>
+        <h2>agregar evento</h2>
 
-        titulo <input type="text" name="titulo" id="" required><br><br>
-        categoria <input type="text" name="categoria" id="" required><br><br>
-        portada <input type="file" name="portada" id="" required><br><br>
-        contenido <input type="text" name="contenido" id="" required><br><br>
+        id <input readonly type="number" name="id" id="id" value="<?php echo $id ?>"><br><br>
+        titulo <input type="text" name="titulo" id="" value="<?php echo $titulo ?>" required><br><br>
+        fecha <input type="date" name="fecha" id="" value="<?php echo $fechaForm ?>" <?php echo $accion != 'seleccionar' ? "required" : ""; ?>><br><br>
+        portada <input type="file" name="portada" id="" value="<?php echo $portada ?>" <?php echo $accion != 'seleccionar' ? "required" : ""; ?>><br><br>
+        contenido <input type="text" name="contenido" id="" value="<?php echo $contenido ?>" required><br><br>
 
-        <input type="submit" value="agregar noticia" name="accion" id="agregarNoticia">
+        <input type="submit" value="agregar" name="accion" id="agregar" <?php echo $accion == 'seleccionar' ? "disabled" : ""; ?>>
+        <input type="submit" value="modificar" name="accion" id="modificar" <?php echo $accion != 'seleccionar' ? "disabled" : ""; ?>>
+        <input type="submit" value="cancelar" name="accion" id="cancelar" <?php echo $accion != 'seleccionar' ? "disabled" : ""; ?>>
     </form>
 
 </div>
 <div class="right">
-    <h2>gestionar noticias existentes</h2>
+    <h2>gestionar eventos existentes</h2>
 
     <table border="1">
         <thead>
             <tr>
                 <th>ID</th>
-                <th>Titulo</th>
-                <th>categoria</th>
+                <th>titulo</th>
+                <th>fecha</th>
                 <th>portada</th>
                 <th>contenido</th>
-                <th>fecha</th>
-                <th>hora</th>
+                <th>acciones</th>
             </tr>
         </thead>
         <tbody>
-            <?php foreach ($listaNoticias as $noticia) { ?>
+            <?php foreach ($listaEventos as $evento) { ?>
                 <tr>
-                    <td><?php echo $noticia['id']; ?></td>
-                    <td><?php echo $noticia['titulo']; ?></td>
-                    <td><?php echo $noticia['categoria']; ?></td>
+                    <td><?php echo $evento['id']; ?></td>
+                    <td><?php echo $evento['titulo']; ?></td>
+                    <td><?php echo $evento['fecha']; ?></td>
                     <td>
-                        <img src="../../img/noticias/<?php echo $noticia['portada'] ?>" alt="" height="150">
+                        <img src="../../img/eventos/<?php echo $evento['portada'] ?>" alt="" height="150">
 
                     </td>
-                    <td><?php echo $noticia['contenido']; ?></td>
-                    <td><?php echo $noticia['fecha']; ?></td>
-                    <td><?php echo $noticia['hora']; ?></td>
+                    <td><?php echo $evento['contenido']; ?></td>
+
+                    <td>
+                        <form method="post">
+                            <input type="hidden" name="id" value="<?php echo $evento['id'] ?>">
+                            <input type="submit" name="accion" value="seleccionar"> <input type="submit" name="accion" value="borrar">
+                        </form>
+                    </td>
                 </tr>
             <?php } ?>
         </tbody>

@@ -1,28 +1,24 @@
-<?
+<?php
+session_start();
 
 if ($_POST) {
-    header('Location: panel.php');
-}
+    if ($_POST['usuario'] == 'admin' && $_POST['password'] == 'admin') {
+        $_SESSION['usuario'] = 'ok';
+        // $_SESSION['nombreUsuario'] = 'admin';
 
+        header('Location: panel.php');
+    } else {
+        $mensaje = "ERROR: el usuario y/o contraseña es/son incorrecto/s";
+    }
+}
 ?>
 
-<!DOCTYPE html>
-<html lang="en">
 
-<head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-
-<body>
-
-    <form action="panel.php" method="post">
-        <input type="text" name="usuario" id="usuario">
-        <input type="submit" value="Iniciar sesión">
-    </form>
-
-</body>
-
-</html>
+<form method="post" enctype="multipart/form-data">
+    <input type="text" name="usuario" id="usuario">
+    <input type="text" name="password" id="password">
+    <input type="submit" name="iniciarSesion" value="Iniciar sesión">
+</form>
+<?php if (isset($mensaje)) {
+    echo $mensaje;
+} ?>

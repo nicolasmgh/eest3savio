@@ -2,16 +2,17 @@
 
 <?php
 
+include('../template/header.php');
 require('../config/fechaEspanol.php');
 
 // fecha
 date_default_timezone_set('America/Argentina/Buenos_Aires');
 $fecha = new DateTime();
-$nuevaFecha = $fecha->format('d-m-Y');
+$nuevaFecha = $fecha->format('Y-m-d');
 $hora = $fecha->format('H:i:s');
-$fechaEspanol = fechaEspanol($nuevaFecha);
 
 // recuperando datos
+$id = (isset($_POST['id'])) ? $_POST['id'] : "";
 $titulo = (isset($_POST['titulo'])) ? $_POST['titulo'] : "";
 $categoria = (isset($_POST['categoria'])) ? $_POST['categoria'] : "";
 $portada = (isset($_FILES['portada']['name'])) ? $_FILES['portada']['name'] : "";
@@ -21,10 +22,10 @@ $accion = (isset($_POST['accion'])) ? $_POST['accion'] : "";
 include("../config/db.php");
 
 // validando datos
-if ($categoria && $titulo && $portada && $contenido && $accion) {
-    switch ($accion) {
-        case 'agregar noticia':
+switch ($accion) {
+    case 'agregar':
 
+        if ($categoria && $titulo && $portada && $contenido && $accion) {
             $sentencia = $conexion->prepare("INSERT INTO noticias(titulo, categoria, portada, contenido, fecha, hora) VALUES (:titulo, :categoria, :portada, :contenido, :fecha, :hora)");
             $sentencia->bindParam(':titulo', $titulo);
             $sentencia->bindParam(':categoria', $categoria);
@@ -38,14 +39,86 @@ if ($categoria && $titulo && $portada && $contenido && $accion) {
 
             $sentencia->bindParam(':portada', $nombreArchivo);
             $sentencia->bindParam(':contenido', $contenido);
-            $sentencia->bindParam(':fecha', $fechaEspanol);
+            $sentencia->bindParam(':fecha', $nuevaFecha);
             $sentencia->bindParam(':hora', $hora);
             $sentencia->execute();
 
             header('Location: noticias.php');
+        }
 
-            break;
-    }
+        break;
+
+    case 'modificar':
+        $sentencia = $conexion->prepare("UPDATE noticias SET titulo=:titulo, categoria=:categoria, contenido=:contenido  WHERE id = :id");
+        $sentencia->bindParam(":id", $id);
+        $sentencia->bindParam(":titulo", $titulo);
+
+        $sentencia->bindParam(':categoria', $categoria);
+        $sentencia->bindParam(':contenido', $contenido);
+        $sentencia->execute();
+
+        if ($portada != "") {
+
+            $fecha = new DateTime();
+            $nombreArchivo = $fecha->getTimestamp() . "_" . $portada;
+
+            $tmpImagen = $_FILES['portada']['tmp_name'];
+
+            move_uploaded_file($tmpImagen, "../../img/noticias/" . $nombreArchivo);
+
+            $sentencia = $conexion->prepare("SELECT portada FROM noticias WHERE id = :id");
+            $sentencia->bindParam(":id", $id);
+            $sentencia->execute();
+
+            $noticia = $sentencia->fetch(PDO::FETCH_LAZY);
+
+            unlink("../../img/noticias/" . $noticia['portada']);
+
+            $sentencia = $conexion->prepare("UPDATE noticias SET portada=:portada  WHERE id = :id");
+            $sentencia->bindParam(":id", $id);
+            $sentencia->bindParam(":portada", $nombreArchivo);
+            $sentencia->execute();
+        }
+
+        header('Location: noticias.php');
+
+        break;
+    case 'cancelar':
+        header('Location: noticias.php');
+        break;
+
+    case 'seleccionar':
+        $sentencia = $conexion->prepare("SELECT * FROM noticias WHERE id = :id");
+        $sentencia->bindParam(":id", $id);
+        $sentencia->execute();
+
+        $noticia = $sentencia->fetch(PDO::FETCH_LAZY);
+
+        $titulo = $noticia['titulo'];
+        $categoria = $noticia['categoria'];
+        $portada = $noticia['portada'];
+        $contenido = $noticia['contenido'];
+
+        break;
+
+    case 'borrar':
+        $sentencia = $conexion->prepare("SELECT portada FROM noticias WHERE id = :id");
+        $sentencia->bindParam(":id", $id);
+        $sentencia->execute();
+
+        $noticia = $sentencia->fetch(PDO::FETCH_LAZY);
+
+        unlink("../../img/noticias/" . $noticia['portada']);
+
+
+        $sentencia = $conexion->prepare("DELETE FROM noticias WHERE id = :id");
+        $sentencia->bindParam(":id", $id);
+        $sentencia->execute();
+
+        $listaNoticias = $sentencia->fetchAll(PDO::FETCH_ASSOC);
+        header('Location: noticias.php');
+
+        break;
 }
 
 $sentencia = $conexion->prepare("SELECT * FROM noticias");
@@ -59,12 +132,15 @@ $listaNoticias = $sentencia->fetchAll(PDO::FETCH_ASSOC);
     <form method="post" enctype="multipart/form-data">
         <h2>agregar noticia</h2>
 
-        titulo <input type="text" name="titulo" id="" required><br><br>
-        categoria <input type="text" name="categoria" id="" required><br><br>
-        portada <input type="file" name="portada" id="" required><br><br>
-        contenido <input type="text" name="contenido" id="" required><br><br>
+        id <input readonly type="number" name="id" id="id" value="<?php echo $id ?>"><br><br>
+        titulo <input type="text" name="titulo" id="" value="<?php echo $titulo ?>" required><br><br>
+        categoria <input type="text" name="categoria" id="" value="<?php echo $categoria ?>" required><br><br>
+        portada <input type="file" name="portada" id="" value="<?php echo $portada ?> <?php echo $accion != 'seleccionar' ? "required" : ""; ?>"><br><br>
+        contenido <input type="text" name="contenido" id="" value="<?php echo $contenido ?>" required><br><br>
 
-        <input type="submit" value="agregar noticia" name="accion" id="agregarNoticia">
+        <input type="submit" value="agregar" name="accion" id="agregar" <?php echo $accion == 'seleccionar' ? "disabled" : ""; ?>>
+        <input type="submit" value="modificar" name="accion" id="modificar" <?php echo $accion != 'seleccionar' ? "disabled" : ""; ?>>
+        <input type="submit" value="cancelar" name="accion" id="cancelar" <?php echo $accion != 'seleccionar' ? "disabled" : ""; ?>>
     </form>
 
 </div>
@@ -81,6 +157,7 @@ $listaNoticias = $sentencia->fetchAll(PDO::FETCH_ASSOC);
                 <th>contenido</th>
                 <th>fecha</th>
                 <th>hora</th>
+                <th>acciones</th>
             </tr>
         </thead>
         <tbody>
@@ -96,6 +173,12 @@ $listaNoticias = $sentencia->fetchAll(PDO::FETCH_ASSOC);
                     <td><?php echo $noticia['contenido']; ?></td>
                     <td><?php echo $noticia['fecha']; ?></td>
                     <td><?php echo $noticia['hora']; ?></td>
+                    <td>
+                        <form method="post">
+                            <input type="hidden" name="id" value="<?php echo $noticia['id'] ?>">
+                            <input type="submit" name="accion" value="seleccionar"> <input type="submit" name="accion" value="borrar">
+                        </form>
+                    </td>
                 </tr>
             <?php } ?>
         </tbody>

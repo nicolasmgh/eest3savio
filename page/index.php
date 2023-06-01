@@ -2,11 +2,17 @@
 
         include("template/header.php");
         include("admin/config/db.php");
+        include("admin/config/fechaEspanol.php");
 
         $sentencia = $conexion->prepare("SELECT * FROM noticias ORDER BY id DESC LIMIT 4");
         $sentencia->execute();
 
         $listaNoticias = $sentencia->fetchAll(PDO::FETCH_ASSOC);
+
+        $sentencia2 = $conexion->prepare("SELECT * FROM eventos ORDER BY id DESC LIMIT 3");
+        $sentencia2->execute();
+
+        $listaEventos = $sentencia2->fetchAll(PDO::FETCH_ASSOC);
 
         ?>
 
@@ -265,7 +271,7 @@
 
                                         <div class="bottom">
                                             <div class="fecha">
-                                                <?php echo $noticia['fecha'] ?>
+                                                <?php echo fechaEspanol($noticia['fecha']) ?>
                                             </div>
                                             <div class="titulo">
                                                 <?php echo $noticia['titulo'] ?>
@@ -289,56 +295,24 @@
                     </div>
 
                     <div id="cardsEventos">
-                        <div class="cardEvento grande">
-                            <div class="evento">
-                                <img src="https://expoescobar.com/wp-content/uploads/2023/05/IndustriaConocimiento.jpg" alt="" />
-                                <div class="container">
-                                    <div class="texto">
-                                        <div class="fecha">
-                                            8, 9 y 10 de Junio de 2023
-                                        </div>
+                        <?php foreach ($listaEventos as $key => $evento) { ?>
+                            <div class="cardEvento <?php echo $key == 0 ? 'grande' : 'chica'; ?>">
+                                <div class="evento">
+                                    <img src="img/eventos/<?php echo $evento['portada'] ?>" alt="" />
+                                    <div class="container">
+                                        <div class="texto">
+                                            <div class="fecha">
+                                                <?php echo fechaEspanol($evento['fecha']) ?>
+                                            </div>
 
-                                        <div class="titulo">
-                                            Expo Escobar 2023
+                                            <div class="titulo">
+                                                <?php echo $evento['titulo'] ?>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                        </div>
-                        <div class="cardEvento">
-                            <div class="evento">
-                                <img src="https://www.argentina.gob.ar/sites/default/files/olimpiada_informatica_2019_1.jpg" alt="" />
-                                <div class="container">
-                                    <div class="texto">
-                                        <div class="fecha">
-                                            5 de Junio de 2023
-                                        </div>
-
-                                        <div class="titulo">
-                                            Olimpiadas de programación Edición
-                                            2023
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="cardEvento">
-                            <div class="evento">
-                                <img src="https://escobaradiario.com.ar/wp-content/uploads/2022/06/286418413_556858695807457_8871513657795874614_n-780x405.jpg" alt="" />
-                                <div class="container">
-                                    <div class="texto">
-                                        <div class="fecha">
-                                            4 de Junio de 2023
-                                        </div>
-
-                                        <div class="titulo">
-                                            Desfile por el 49° aniversario de
-                                            Maquinista Savio
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                        <?php } ?>
                     </div>
                     <div class="verMas">
                         <button>Ver más</button>

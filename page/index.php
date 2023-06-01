@@ -1,4 +1,14 @@
-        <?php include("template/header.php"); ?>
+        <?php
+
+        include("template/header.php");
+        include("admin/config/db.php");
+
+        $sentencia = $conexion->prepare("SELECT * FROM noticias ORDER BY id DESC LIMIT 4");
+        $sentencia->execute();
+
+        $listaNoticias = $sentencia->fetchAll(PDO::FETCH_ASSOC);
+
+        ?>
 
         <section>
             <div id="hero">
@@ -241,97 +251,30 @@
                     </div>
 
                     <div id="cardsNoticias">
-                        <div class="cardNoticia grande">
-                            <div class="noticia">
-                                <img src="https://eldiadeescobar.com.ar/wp-content/uploads/2023/05/autozanja.jpg" alt="" />
-                                <div class="texto">
-                                    <div class="top">
-                                        <div class="categoria">
-                                            Interés general
-                                        </div>
-                                    </div>
 
-                                    <div class="bottom">
-                                        <div class="fecha">
-                                            26 de Mayo de 2023
+                        <?php foreach ($listaNoticias as $key => $noticia) { ?>
+                            <div class="cardNoticia <?php echo  $key == 0 ? 'grande' : 'chica' ?>">
+                                <div class="noticia">
+                                    <img src="img/noticias/<?php echo $noticia['portada'] ?>" alt="" />
+                                    <div class="texto">
+                                        <div class="top">
+                                            <div class="categoria">
+                                                <?php echo $noticia['categoria'] ?>
+                                            </div>
                                         </div>
 
-                                        <div class="titulo">
-                                            Auto cayó a un zanjón en Garín y su
-                                            conductor tuvo que salir nadando
+                                        <div class="bottom">
+                                            <div class="fecha">
+                                                <?php echo $noticia['fecha'] ?>
+                                            </div>
+                                            <div class="titulo">
+                                                <?php echo $noticia['titulo'] ?>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                        </div>
-                        <div class="cardNoticia chica">
-                            <div class="noticia">
-                                <img src="https://eldiadeescobar.com.ar/wp-content/uploads/2023/05/bomberos-maschwitz1.jpg" alt="" />
-                                <div class="texto">
-                                    <div class="top">
-                                        <div class="categoria">
-                                            Interés general
-                                        </div>
-                                    </div>
-
-                                    <div class="bottom">
-                                        <div class="fecha">
-                                            23 de Mayo de 2023
-                                        </div>
-                                        <div class="titulo">
-                                            El cuartel de bomberos de Ingeniero
-                                            Maschwitz celebró su 50º aniversario
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="cardNoticia chica">
-                            <div class="noticia">
-                                <img src="https://eldiadeescobar.com.ar/wp-content/uploads/2023/04/hotel-howard-johnson-escobar.jpg" alt="" />
-                                <div class="texto">
-                                    <div class="top">
-                                        <div class="categoria">
-                                            Interés general
-                                        </div>
-                                    </div>
-
-                                    <div class="bottom">
-                                        <div class="fecha">
-                                            20 de Mayo de 2023
-                                        </div>
-                                        <div class="titulo">
-                                            Howard Johnson Escobar festejó el
-                                            premio al mejor hotel de
-                                            Latinoamérica
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="cardNoticia chica">
-                            <div class="noticia">
-                                <img src="https://eldiadeescobar.com.ar/wp-content/uploads/2023/05/accidente2.jpg" alt="" />
-                                <div class="texto">
-                                    <div class="top">
-                                        <div class="categoria">
-                                            Interés general
-                                        </div>
-                                    </div>
-
-                                    <div class="bottom">
-                                        <div class="fecha">
-                                            16 de Mayo de 2023
-                                        </div>
-                                        <div class="titulo">
-                                            Una joven murió aplastada por un
-                                            poste cuando cruzaba la calle en
-                                            Garín
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                        <?php } ?>
                     </div>
                     <div class="verMas">
                         <button>Ver más</button>

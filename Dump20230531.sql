@@ -48,16 +48,16 @@ UNLOCK TABLES;
 DROP TABLE IF EXISTS `noticias`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;
-CREATE TABLE `noticias` (
-  `id` int NOT NULL AUTO_INCREMENT,
-  `titulo` varchar(80) NOT NULL,
-  `categoria` varchar(20) NOT NULL,
-  `portada` varchar(100) NOT NULL,
-  `contenido` varchar(4000) NOT NULL,
-  `fecha` varchar(30) NOT NULL,
-  `hora` varchar(15) NOT NULL,
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=40 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+  CREATE TABLE `noticias` (
+    `id` int NOT NULL AUTO_INCREMENT,
+    `titulo` varchar(80) NOT NULL,
+    `categoria` varchar(20) NOT NULL,
+    `portada` varchar(100) NOT NULL,
+    `contenido` varchar(4000) NOT NULL,
+    `fecha` varchar(30) NOT NULL,
+    `hora` varchar(15) NOT NULL,
+    PRIMARY KEY (`id`)
+  ) ENGINE=InnoDB AUTO_INCREMENT=40 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --

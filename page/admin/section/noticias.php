@@ -141,6 +141,7 @@ $listaNoticias = $sentencia->fetchAll(PDO::FETCH_ASSOC);
         <input type="submit" value="agregar" name="accion" id="agregar" <?php echo $accion == 'seleccionar' ? "disabled" : ""; ?>>
         <input type="submit" value="modificar" name="accion" id="modificar" <?php echo $accion != 'seleccionar' ? "disabled" : ""; ?>>
         <input type="submit" value="cancelar" name="accion" id="cancelar" <?php echo $accion != 'seleccionar' ? "disabled" : ""; ?>>
+        <input type="reset" value="reiniciar formulario" <?php echo $accion == 'seleccionar' ? "disabled" : ""; ?>>
     </form>
 
 </div>

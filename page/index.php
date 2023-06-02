@@ -259,7 +259,7 @@
                     <div id="cardsNoticias">
 
                         <?php foreach ($listaNoticias as $key => $noticia) { ?>
-                            <a href="./posts/<?php echo $noticia['titulo'] ?>">
+                            <a href="noticias.php?id=<?php echo $noticia['id'] ?>">
                                 <div class="cardNoticia <?php echo  $key == 0 ? 'grande' : 'chica' ?>">
                                     <div class="noticia">
                                         <img src="img/noticias/<?php echo $noticia['portada'] ?>" alt="" />
@@ -299,22 +299,24 @@
 
                     <div id="cardsEventos">
                         <?php foreach ($listaEventos as $key => $evento) { ?>
-                            <div class="cardEvento <?php echo $key == 0 ? 'grande' : 'chica'; ?>">
-                                <div class="evento">
-                                    <img src="img/eventos/<?php echo $evento['portada'] ?>" alt="" />
-                                    <div class="container">
-                                        <div class="texto">
-                                            <div class="fecha">
-                                                <?php echo fechaEspanol($evento['fecha']) ?>
-                                            </div>
+                            <a href="eventos.php?id=<?php echo $evento['id'] ?>">
+                                <div class="cardEvento <?php echo $key == 0 ? 'grande' : 'chica'; ?>">
+                                    <div class="evento">
+                                        <img src="img/eventos/<?php echo $evento['portada'] ?>" alt="" />
+                                        <div class="container">
+                                            <div class="texto">
+                                                <div class="fecha">
+                                                    <?php echo fechaEspanol($evento['fecha']) ?>
+                                                </div>
 
-                                            <div class="titulo">
-                                                <?php echo $evento['titulo'] ?>
+                                                <div class="titulo">
+                                                    <?php echo $evento['titulo'] ?>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-                            </div>
+                            </a>
                         <?php } ?>
                     </div>
                     <div class="verMas">

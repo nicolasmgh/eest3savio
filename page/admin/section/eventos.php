@@ -27,7 +27,7 @@ switch ($accion) {
     case 'agregar':
 
         if ($fechaForm && $titulo && $portada && $contenido && $accion) {
-            $sentencia = $conexion->prepare("INSERT INTO eventos(titulo, fecha, portada, contenido) VALUES (:titulo, :fecha, :portada, :contenido)");
+            $sentencia = $conexion->prepare("INSERT INTO eventos(titulo, fecha, portada, contenido, link) VALUES (:titulo, :fecha, :portada, :contenido, :link)");
             $sentencia->bindParam(':titulo', $titulo);
             $sentencia->bindParam(':fecha', $fechaForm);
 
@@ -40,6 +40,9 @@ switch ($accion) {
 
             $sentencia->bindParam(':portada', $nombreArchivo);
             $sentencia->bindParam(':contenido', $contenido);
+
+            $link = strtolower(str_replace(' ', '-', $titulo));
+            $sentencia->bindParam(':link', $link);
             $sentencia->execute();
 
             header('Location: eventos.php');
@@ -143,7 +146,7 @@ $listaEventos = $sentencia->fetchAll(PDO::FETCH_ASSOC);
 
         <script>
             $('#summernote').summernote({
-                placeholder: 'Hello stand alone ui',
+                placeholder: '',
                 tabsize: 2,
                 height: 120,
                 toolbar: [
@@ -181,6 +184,7 @@ $listaEventos = $sentencia->fetchAll(PDO::FETCH_ASSOC);
                 <th>fecha</th>
                 <th>portada</th>
                 <th>contenido</th>
+                <th>link</th>
                 <th>acciones</th>
             </tr>
         </thead>
@@ -196,6 +200,7 @@ $listaEventos = $sentencia->fetchAll(PDO::FETCH_ASSOC);
                     </td>
                     <td><?php echo $evento['contenido']; ?></td>
 
+                    <td><a href="../../noticias/<?php echo $evento['link'] ?>" target="_blank"><?php echo $evento['link'] ?></a></td>
                     <td>
                         <form method="post">
                             <input type="hidden" name="id" value="<?php echo $evento['id'] ?>">
@@ -207,40 +212,3 @@ $listaEventos = $sentencia->fetchAll(PDO::FETCH_ASSOC);
         </tbody>
     </table>
 </div>
-
-<!-- <script>
-    emailjs.init('WuGhMPQL0EHIkXqlC')
-    const btn = document.querySelector("#agregarNoticia");
-
-
-    document.querySelector("form").addEventListener("submit", function(event) {
-        debugger;
-        event.preventDefault();
-        btn.value = "Sending...";
-
-        const serviceID = "default_service";
-        const templateID = "template_dan6j9o";
-
-        emailjs.sendForm(serviceID, templateID, this).then(
-            () => {
-
-                console.log(this)
-                // alert("miguel" + this);
-                // btn.value = "Send Email";
-                // alert("Sent!");
-
-                // window.location.href = "noticias.php";
-
-            },
-            (err) => {
-                btn.value = "Send Email";
-                alert(JSON.stringify(err));
-            }
-        );
-    });
-
-    function pepe(img) {
-        const src = document.querySelector('#src');
-        return "../../img/noticias/" + img;
-    }
-</script> -->

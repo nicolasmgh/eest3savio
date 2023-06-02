@@ -259,27 +259,30 @@
                     <div id="cardsNoticias">
 
                         <?php foreach ($listaNoticias as $key => $noticia) { ?>
-                            <div class="cardNoticia <?php echo  $key == 0 ? 'grande' : 'chica' ?>">
-                                <div class="noticia">
-                                    <img src="img/noticias/<?php echo $noticia['portada'] ?>" alt="" />
-                                    <div class="texto">
-                                        <div class="top">
-                                            <div class="categoria">
-                                                <?php echo $noticia['categoria'] ?>
+                            <a href="./posts/<?php echo $noticia['titulo'] ?>">
+                                <div class="cardNoticia <?php echo  $key == 0 ? 'grande' : 'chica' ?>">
+                                    <div class="noticia">
+                                        <img src="img/noticias/<?php echo $noticia['portada'] ?>" alt="" />
+                                        <div class="texto">
+                                            <div class="top">
+                                                <div class="categoria">
+                                                    <?php echo $noticia['categoria'] ?>
+                                                </div>
                                             </div>
-                                        </div>
 
-                                        <div class="bottom">
-                                            <div class="fecha">
-                                                <?php echo fechaEspanol($noticia['fecha']) ?>
-                                            </div>
-                                            <div class="titulo">
-                                                <?php echo $noticia['titulo'] ?>
+                                            <div class="bottom">
+                                                <div class="fecha">
+                                                    <?php echo fechaEspanol($noticia['fecha']) ?>
+                                                </div>
+                                                <div class="titulo">
+                                                    <?php echo $noticia['titulo'] ?>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-                            </div>
+                            </a>
+
                         <?php } ?>
                     </div>
                     <div class="verMas">

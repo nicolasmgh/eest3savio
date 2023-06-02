@@ -21,7 +21,7 @@ include("../config/db.php");
 switch ($accion) {
     case 'agregar':
 
-        if ($fechaEspanol && $titulo && $portada && $contenido && $accion) {
+        if ($fechaForm && $titulo && $portada && $contenido && $accion) {
             $sentencia = $conexion->prepare("INSERT INTO eventos(titulo, fecha, portada, contenido) VALUES (:titulo, :fecha, :portada, :contenido)");
             $sentencia->bindParam(':titulo', $titulo);
             $sentencia->bindParam(':fecha', $fechaForm);
@@ -121,6 +121,10 @@ $listaEventos = $sentencia->fetchAll(PDO::FETCH_ASSOC);
 
 ?>
 
+<script src="https://code.jquery.com/jquery-3.4.1.slim.min.js" integrity="sha384-J6qa4849blE2+poT4WnyKhv5vZF5SrPo0iEjwBvKU7imGFAV0wwj1yYfoRSJoZ+n" crossorigin="anonymous"></script>
+<link href="./summernote/summernote-lite.min.css" rel="stylesheet">
+<script src="./summernote/summernote-lite.min.js"></script>
+
 <div class="left">
     <form method="post" enctype="multipart/form-data">
         <h2>agregar evento</h2>
@@ -129,13 +133,37 @@ $listaEventos = $sentencia->fetchAll(PDO::FETCH_ASSOC);
         titulo <input type="text" name="titulo" id="" value="<?php echo $titulo ?>" required><br><br>
         fecha <input type="date" name="fecha" id="" value="<?php echo $fechaForm ?>" <?php echo $accion != 'seleccionar' ? "required" : ""; ?>><br><br>
         portada <input type="file" name="portada" id="" value="<?php echo $portada ?>" <?php echo $accion != 'seleccionar' ? "required" : ""; ?>><br><br>
-        contenido <input type="text" name="contenido" id="" value="<?php echo $contenido ?>" required><br><br>
+        contenido <textarea readonly name="contenido" id="summernote" cols="30" rows="10" required><?php echo $contenido ?></textarea>
+
+
+        <script>
+            $('#summernote').summernote({
+                placeholder: 'Hello stand alone ui',
+                tabsize: 2,
+                height: 120,
+                toolbar: [
+                    ['style', ['style']],
+                    ['font', ['bold', 'underline', 'clear']],
+                    ['color', ['color']],
+                    ['para', ['ul', 'ol', 'paragraph']],
+                    ['table', ['table']],
+                    ['insert', ['link', 'picture', 'video']],
+                    ['view', ['fullscreen', 'codeview', 'help']]
+                ]
+            });
+        </script>
+        <br><br>
+        <div id="inputs"></div>
+        <input type="button" value="agregar subtitulo" id="agregarSubtitulo">
+        <input type="button" value="agregar párrafo" id="agregarParrafo">
+        <br><br>
+
+        <input type="text" name="" id="pepe">
 
         <input type="submit" value="agregar" name="accion" id="agregar" <?php echo $accion == 'seleccionar' ? "disabled" : ""; ?>>
         <input type="submit" value="modificar" name="accion" id="modificar" <?php echo $accion != 'seleccionar' ? "disabled" : ""; ?>>
         <input type="submit" value="cancelar" name="accion" id="cancelar" <?php echo $accion != 'seleccionar' ? "disabled" : ""; ?>>
     </form>
-
 </div>
 <div class="right">
     <h2>gestionar eventos existentes</h2>

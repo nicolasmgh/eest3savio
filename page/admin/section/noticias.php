@@ -128,6 +128,10 @@ $listaNoticias = $sentencia->fetchAll(PDO::FETCH_ASSOC);
 
 ?>
 
+<script src="https://code.jquery.com/jquery-3.4.1.slim.min.js" integrity="sha384-J6qa4849blE2+poT4WnyKhv5vZF5SrPo0iEjwBvKU7imGFAV0wwj1yYfoRSJoZ+n" crossorigin="anonymous"></script>
+<link href="./summernote/summernote-lite.min.css" rel="stylesheet">
+<script src="./summernote/summernote-lite.min.js"></script>
+
 <div class="left">
     <form method="post" enctype="multipart/form-data">
         <h2>agregar noticia</h2>
@@ -136,8 +140,26 @@ $listaNoticias = $sentencia->fetchAll(PDO::FETCH_ASSOC);
         titulo <input type="text" name="titulo" id="" value="<?php echo $titulo ?>" required><br><br>
         categoria <input type="text" name="categoria" id="" value="<?php echo $categoria ?>" required><br><br>
         portada <input type="file" name="portada" id="" value="<?php echo $portada ?> <?php echo $accion != 'seleccionar' ? "required" : ""; ?>"><br><br>
-        contenido <input type="text" name="contenido" id="" value="<?php echo $contenido ?>" required><br><br>
+        contenido <textarea readonly name="contenido" id="summernote" cols="30" rows="10" required><?php echo $contenido ?></textarea>
 
+
+        <script>
+            $('#summernote').summernote({
+                placeholder: '',
+                tabsize: 2,
+                height: 120,
+                toolbar: [
+                    ['style', ['style']],
+                    ['font', ['bold', 'underline', 'clear']],
+                    ['color', ['color']],
+                    ['para', ['ul', 'ol', 'paragraph']],
+                    ['table', ['table']],
+                    ['insert', ['link', 'picture', 'video']],
+                    ['view', ['fullscreen', 'codeview', 'help']]
+                ]
+            });
+        </script>
+        <br><br>
         <input type="submit" value="agregar" name="accion" id="agregar" <?php echo $accion == 'seleccionar' ? "disabled" : ""; ?>>
         <input type="submit" value="modificar" name="accion" id="modificar" <?php echo $accion != 'seleccionar' ? "disabled" : ""; ?>>
         <input type="submit" value="cancelar" name="accion" id="cancelar" <?php echo $accion != 'seleccionar' ? "disabled" : ""; ?>>
@@ -151,8 +173,8 @@ $listaNoticias = $sentencia->fetchAll(PDO::FETCH_ASSOC);
     <table border="1">
         <thead>
             <tr>
-                <th>ID</th>
-                <th>Titulo</th>
+                <th>id</th>
+                <th>titulo</th>
                 <th>categoria</th>
                 <th>portada</th>
                 <th>contenido</th>

@@ -1,24 +1,51 @@
 <?php
 session_start();
+include("./config/db.php");
+// include('./template/header.php');
 
-if ($_POST) {
-    if ($_POST['usuario'] == 'admin' && $_POST['password'] == 'admin') {
-        $_SESSION['usuario'] = 'ok';
-        // $_SESSION['nombreUsuario'] = 'admin';
-
-        header('Location: panel.php');
-    } else {
-        $mensaje = "ERROR: el usuario y/o contraseña es/son incorrecto/s";
-    }
-}
 ?>
 
+<?php
 
-<form method="post" enctype="multipart/form-data">
-    <input type="text" name="usuario" id="usuario">
-    <input type="text" name="password" id="password">
-    <input type="submit" name="iniciarSesion" value="Iniciar sesión">
-</form>
-<?php if (isset($mensaje)) {
-    echo $mensaje;
+$correo = (isset($_POST['correo'])) ? $_POST['correo'] : "";
+$password = (isset($_POST['password'])) ? $_POST['password'] : "";
+
+$sentencia = $conexion->prepare("SELECT correo, password FROM usuarios WHERE correo=:correo AND password=:password");
+$sentencia->bindParam(":correo", $correo);
+$sentencia->bindParam(":password", $password);
+$sentencia->execute();
+
+$usuario = $sentencia->fetchAll();
+
+if (count($usuario) !== 0) {
+    $usuario = $usuario[0];
+    if ($_POST) {
+        if ($_POST['correo'] == $usuario['correo'] && $_POST['password'] == $usuario['password']) {
+            $_SESSION['usuario'] = 'ok';
+
+            header('Location: panel.php');
+        }
+    }
+} else {
+?>
+
+    <form method="post" enctype="multipart/form-data">
+        <input type="text" name="correo" id="correo">
+        <input type="password" name="password" id="password">
+        <input type="submit" name="iniciarSesion" value="Iniciar sesión">
+        <input type="hidden" name="error" value="si">
+        
+    <?php
+    $mensaje = "ERROR: el usuario y/o contraseña es/son incorrecto/s";
+
+    if (isset($_POST['error'])) {
+        echo $mensaje;
+    }
 } ?>
+
+    </form>
+
+    <?php
+/* if (isset($mensaje)) {
+    echo $mensaje;
+} ?> */

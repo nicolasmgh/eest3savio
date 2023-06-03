@@ -107,11 +107,17 @@ header .max-width {
     height: 100%;
 }
 
-header .left {
+header .max-width>.left {
     display: flex;
     flex-direction: row;
+    height: 100%;
+    align-items: stretch;
+}
+
+header .logo {
+    height: 100%;
+    display: flex;
     align-items: center;
-    width: 100%;
 }
 
 header .logo img {
@@ -119,27 +125,37 @@ header .logo img {
 }
 
 header nav {
-    width: 80%;
     font-size: 15px;
+
 }
 
-header nav ul {
+header nav>ul {
     display: flex;
+    align-items: center;
     margin: 0 20px 0 80px;
     padding: 0;
     list-style-type: none;
+    height: 100%;
 }
 
-header nav ul li {
-    padding: 15px;
+header nav>ul>li {
+    margin: 0 15px;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    float: left;
 }
 
-header nav ul li a {
+header nav>ul>li>a {
     color: var(--blanco);
     text-decoration: none;
+    display: flex;
+    height: 100%;
+    align-items: center;
+
 }
 
-header .right {
+header .max-width>.right {
     width: 100%;
     display: flex;
     justify-content: flex-end;
@@ -156,6 +172,78 @@ header button {
     border: none;
 }
 
+header nav>ul>li:hover>.megamenu {
+    display: block;
+}
+
+header .megamenu {
+    padding-top: 10px;
+    display: none;
+    position: absolute;
+    min-width: 100%;
+    min-height: 100%;
+}
+
+header .megamenu .containerDouble {
+    box-shadow: var(--box-shadow);
+    display: flex;
+    flex-direction: row;
+    border-radius: 4px;
+    background-color: var(--blanco);
+    padding: 30px 30px;
+}
+
+header .megamenu .containerDouble div {
+    margin-right: 20px;
+}
+
+header .megamenu .containerDouble .left,
+header .megamenu .containerDouble .right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+header .megamenu .container .alone {
+    box-shadow: var(--box-shadow);
+    display: flex;
+    flex-direction: row;
+    border-radius: 4px;
+    background-color: var(--blanco);
+    padding: 15px 20px;
+}
+
+header .megamenu .container .alone li {
+    padding: 3px 0;
+    min-width: 100px;
+}
+
+header .megamenu h6 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+header .megamenu .containerDouble ul {
+    padding: 0 10px;
+    list-style: none;
+}
+
+header .megamenu .container .alone ul {
+    padding: 0;
+    list-style: none;
+}
+
+header .megamenu .containerDouble li {
+    padding: 3px 0;
+    min-width: 175px;
+}
+
+header .megamenu a {
+    color: var(--negroTexto);
+    text-decoration: none;
+    font-weight: 500;
+}
+
 @media (max-width: 1366px) {
     header .logo img {
         height: 40px;
@@ -165,12 +253,12 @@ header button {
         font-size: 14px;
     }
 
-    header nav ul {
+    header nav>ul {
         margin: 0 20px 0 50px;
     }
 
-    header nav ul li {
-        padding: 12px;
+    header nav>ul>li {
+        margin: 0 12px;
     }
 
     header button {
@@ -188,11 +276,11 @@ header button {
         font-size: 13px;
     }
 
-    header nav ul {
+    header nav>ul {
         margin: 0 20px 0 40px;
     }
 
-    header nav ul li {
+    header nav>ul>li {
         padding: 12px;
     }
 
@@ -795,12 +883,13 @@ section.separador {
     grid-auto-flow: dense;
 }
 
-#cardsNoticias .cardNoticia.grande {
+#cardsNoticias a:first-child {
     grid-column: 1/4;
 }
 
 #cardsNoticias .cardNoticia {
     border-radius: 10px;
+    height: 100%;
     overflow: hidden;
 }
 
@@ -960,13 +1049,15 @@ section.separador {
     grid-auto-flow: dense;
 }
 
-#cardsEventos .cardEvento.grande {
+#cardsEventos a:first-child {
     grid-area: 1 / 1 / 3 / 2;
+
 }
 
 #cardsEventos .cardEvento {
     border-radius: 10px;
     overflow: hidden;
+    height: 100%;
 }
 
 #cardsEventos .evento img {

@@ -30,6 +30,7 @@ if (!isset($_SESSION['usuario'])) {
         <nav>
             <li><a href="<?php echo $url; ?>/admin/section/noticias.php">noticias</a></li>
             <li><a href="<?php echo $url; ?>/admin/section/eventos.php">eventos</a></li>
+            <li><a href="<?php echo $url; ?>/admin/section/usuarios.php">usuarios</a></li>
             <li><a href="<?php echo $url; ?>/admin/section/logout.php">cerrar sesion</a></li>
             <li><a href="<?php echo $url; ?>" target="_blank">abrir sitio web</a></li>
         </nav>

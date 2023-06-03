@@ -27,7 +27,7 @@ switch ($accion) {
     case 'agregar':
 
         if ($fechaForm && $titulo && $portada && $contenido && $accion) {
-            $sentencia = $conexion->prepare("INSERT INTO eventos(titulo, fecha, portada, contenido, link) VALUES (:titulo, :fecha, :portada, :contenido, :link)");
+            $sentencia = $conexion->prepare("INSERT INTO eventos(titulo, fecha, portada, contenido) VALUES (:titulo, :fecha, :portada, :contenido)");
             $sentencia->bindParam(':titulo', $titulo);
             $sentencia->bindParam(':fecha', $fechaForm);
 
@@ -41,8 +41,6 @@ switch ($accion) {
             $sentencia->bindParam(':portada', $nombreArchivo);
             $sentencia->bindParam(':contenido', $contenido);
 
-            $link = strtolower(str_replace(' ', '-', $titulo));
-            $sentencia->bindParam(':link', $link);
             $sentencia->execute();
 
             header('Location: eventos.php');
@@ -161,16 +159,11 @@ $listaEventos = $sentencia->fetchAll(PDO::FETCH_ASSOC);
             });
         </script>
         <br><br>
-        <div id="inputs"></div>
-        <input type="button" value="agregar subtitulo" id="agregarSubtitulo">
-        <input type="button" value="agregar párrafo" id="agregarParrafo">
-        <br><br>
-
-        <input type="text" name="" id="pepe">
 
         <input type="submit" value="agregar" name="accion" id="agregar" <?php echo $accion == 'seleccionar' ? "disabled" : ""; ?>>
         <input type="submit" value="modificar" name="accion" id="modificar" <?php echo $accion != 'seleccionar' ? "disabled" : ""; ?>>
-        <input type="submit" value="cancelar" name="accion" id="cancelar">
+        <input type="submit" value="cancelar" name="accion" id="cancelar" <?php echo $accion != 'seleccionar' ? "disabled" : ""; ?>>
+        <input type="reset" value="reiniciar formulario" <?php echo $accion == 'seleccionar' ? "disabled" : ""; ?>>
     </form>
 </div>
 <div class="right">
@@ -179,12 +172,11 @@ $listaEventos = $sentencia->fetchAll(PDO::FETCH_ASSOC);
     <table border="1">
         <thead>
             <tr>
-                <th>ID</th>
+                <th>id</th>
                 <th>titulo</th>
                 <th>fecha</th>
                 <th>portada</th>
                 <th>contenido</th>
-                <th>link</th>
                 <th>acciones</th>
             </tr>
         </thead>
@@ -199,8 +191,6 @@ $listaEventos = $sentencia->fetchAll(PDO::FETCH_ASSOC);
 
                     </td>
                     <td><?php echo $evento['contenido']; ?></td>
-
-                    <td><a href="../../noticias/<?php echo $evento['link'] ?>" target="_blank"><?php echo $evento['link'] ?></a></td>
                     <td>
                         <form method="post">
                             <input type="hidden" name="id" value="<?php echo $evento['id'] ?>">

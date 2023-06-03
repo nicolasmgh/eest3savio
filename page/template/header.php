@@ -25,9 +25,9 @@
                 <nav>
                     <ul>
                         <li><a href="#">Administración</a></li>
-                        <li><a href="#">ExpoTécnica</a></li>
                         <li><a href="#">Escuela</a></li>
-                        <li><a href="#">Nosotros</a></li>
+                        <li><a href="#">Noticias</a></li>
+                        <li><a href="#">Eventos</a></li>
                         <li><a href="#">Más</a></li>
                     </ul>
                 </nav>

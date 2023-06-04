@@ -1,12 +1,12 @@
 <?php
 session_start();
 
-if (!isset($_SESSION['usuario'])) {
+if (!isset($_SESSION['usuarioAdmin'])) {
     header('Location: ../index.php');
 } else {
 
-    if ($_SESSION['usuario'] == "ok") {
-        // $nombreUsuario = $_SESSION['nombreUsuario'];
+    if ($_SESSION['usuarioAdmin'] == "ok") {
+        $nombreUsuario = $_SESSION['correo'];
     }
 }
 

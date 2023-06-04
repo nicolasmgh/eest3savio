@@ -1,7 +1,10 @@
 <?php
 session_start();
 include("./config/db.php");
-// include('./template/header.php');
+
+if (isset($_SESSION['usuarioAdmin'])) {
+    header('Location: panel.php');
+}
 
 ?>
 
@@ -10,7 +13,7 @@ include("./config/db.php");
 $correo = (isset($_POST['correo'])) ? $_POST['correo'] : "";
 $password = (isset($_POST['password'])) ? $_POST['password'] : "";
 
-$sentencia = $conexion->prepare("SELECT correo, password FROM usuarios WHERE correo=:correo AND password=:password");
+$sentencia = $conexion->prepare("SELECT correo, password FROM usuarios WHERE correo=:correo AND password=:password AND tipoCuenta <> 'Estandar'");
 $sentencia->bindParam(":correo", $correo);
 $sentencia->bindParam(":password", $password);
 $sentencia->execute();
@@ -21,7 +24,9 @@ if (count($usuario) !== 0) {
     $usuario = $usuario[0];
     if ($_POST) {
         if ($_POST['correo'] == $usuario['correo'] && $_POST['password'] == $usuario['password']) {
-            $_SESSION['usuario'] = 'ok';
+            $_SESSION['usuarioAdmin'] = 'ok';
+            $_SESSION['correo'] = $_POST['correo'];
+
 
             header('Location: panel.php');
         }
@@ -34,7 +39,7 @@ if (count($usuario) !== 0) {
         <input type="password" name="password" id="password">
         <input type="submit" name="iniciarSesion" value="Iniciar sesión">
         <input type="hidden" name="error" value="si">
-        
+
     <?php
     $mensaje = "ERROR: el usuario y/o contraseña es/son incorrecto/s";
 
@@ -44,8 +49,3 @@ if (count($usuario) !== 0) {
 } ?>
 
     </form>
-
-    <?php
-/* if (isset($mensaje)) {
-    echo $mensaje;
-} ?> */

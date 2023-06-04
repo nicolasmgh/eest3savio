@@ -1,0 +1,306 @@
+<?php
+
+if (!isset($_SESSION['usuarioEstandar']) && !isset($_SESSION['usuarioAdmin'])) {
+    session_start();
+}
+
+if (isset($_SESSION['usuarioEstandar'])) {
+    if ($_SESSION['usuarioEstandar'] == "ok") {
+        $nombreUsuario = $_SESSION['correoUsuarioEstandar'];
+    }
+}
+
+if (isset($_SESSION['usuarioAdmin'])) {
+    if ($_SESSION['usuarioAdmin'] == "ok") {
+        $nombreUsuario = $_SESSION['correo'];
+    }
+}
+
+include('./admin/config/db.php');
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <script src="//code.iconify.design/1/1.0.6/iconify.min.js"></script>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+
+    <link rel="stylesheet" href="styles/style.css" />
+    <link rel="stylesheet" href="styles/main.css" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@300;400;800&display=swap" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header class="headerTransparente">
+        <div class="max-width">
+            <div class="left">
+                <div class="logo">
+                    <a href="./index.php"><img src="img/dibujo2.png" alt="" srcset="" /></a>
+                </div>
+                <nav>
+                    <ul>
+                        <li>
+                            <a href="#">Administración</a>
+                            <div class="megamenu">
+                                <div class="containerDouble">
+                                    <div class="left">
+                                        <h6>Inscripciones</h6>
+                                        <ul>
+                                            <li>
+                                                <a href="http://">A la escuela</a>
+                                            </li>
+                                            <li>
+                                                <a href="http://">A previas</a>
+                                            </li>
+                                            <li>
+                                                <a href="http://">A exámenes regulares</a>
+                                            </li>
+                                            <li>
+                                                <a href="http://">Para rendir
+                                                    equivalencias</a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                    <div class="right">
+                                        <h6>Más</h6>
+                                        <ul>
+                                            <li>
+                                                <a href="http://">Cooperadora</a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li>
+                            <a href="#">Escuela</a>
+                            <div class="megamenu">
+                                <div class="containerDouble">
+                                    <div class="left">
+                                        <h6>Información</h6>
+                                        <ul>
+                                            <li>
+                                                <a href="http://">Ciclo básico</a>
+                                            </li>
+                                            <li>
+                                                <a href="http://">Educación física</a>
+                                            </li>
+                                            <li>
+                                                <a href="http://">Contraturnos</a>
+                                            </li>
+                                            <li>
+                                                <a href="http://">Diseño curricular</a>
+                                            </li>
+                                            <li>
+                                                <a href="http://">Código de
+                                                    convivencia</a>
+                                            </li>
+                                            <li>
+                                                <a href="http://">Infraestructura</a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                    <div class="right">
+                                        <h6>Carreras</h6>
+                                        <ul>
+                                            <li>
+                                                <a href="http://">Maestro Mayor de
+                                                    Obras</a>
+                                            </li>
+                                            <li>
+                                                <a href="http://">Técnico en Industria de
+                                                    los Alimentos</a>
+                                            </li>
+                                            <li>
+                                                <a href="http://">Técnico en
+                                                    Informática</a>
+                                            </li>
+                                            <li>
+                                                <a href="http://">Técnico en
+                                                    programación</a>
+                                            </li>
+                                            <li>
+                                                <a href="http://">Técnico
+                                                    electromecánico</a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li><a href="#">Noticias</a></li>
+                        <li><a href="#">Eventos</a></li>
+                        <li>
+                            <a href="#">Más</a>
+                            <div class="megamenu">
+                                <div class="container">
+                                    <div class="alone">
+                                        <ul>
+                                            <li>
+                                                <a href="http://">Preguntas frecuentes</a>
+                                            </li>
+                                            <li>
+                                                <a href="http://">¿Quiénes somos?</a>
+                                            </li>
+                                            <li>
+                                                <a href="http://">¿Quién fue Eva
+                                                    Perón?</a>
+                                            </li>
+                                            <li>
+                                                <a href="http://">Donaciones</a>
+                                            </li>
+                                            <li>
+                                                <a href="http://">Contacto</a>
+                                            </li>
+                                            <li>
+                                                <a href="http://">Quejas y sugerencias</a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+            <div class="right">
+                <?php
+
+                if (isset($_SESSION['usuarioEstandar']) || isset($_SESSION['usuarioAdmin'])) {
+                    $sentencia = $conexion->prepare("SELECT id FROM usuarios WHERE correo=:correo");
+                    $sentencia->bindParam(':correo', $nombreUsuario);
+                    $sentencia->execute();
+
+                    $idUsuario = $sentencia->fetchAll(PDO::FETCH_ASSOC);
+                ?>
+                    <ul>
+                        <li id="cuenta"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                <title>account-circle-outline</title>
+                                <path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M7.07,18.28C7.5,17.38 10.12,16.5 12,16.5C13.88,16.5 16.5,17.38 16.93,18.28C15.57,19.36 13.86,20 12,20C10.14,20 8.43,19.36 7.07,18.28M18.36,16.83C16.93,15.09 13.46,14.5 12,14.5C10.54,14.5 7.07,15.09 5.64,16.83C4.62,15.5 4,13.82 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,13.82 19.38,15.5 18.36,16.83M12,6C10.06,6 8.5,7.56 8.5,9.5C8.5,11.44 10.06,13 12,13C13.94,13 15.5,11.44 15.5,9.5C15.5,7.56 13.94,6 12,6M12,11A1.5,1.5 0 0,1 10.5,9.5A1.5,1.5 0 0,1 12,8A1.5,1.5 0 0,1 13.5,9.5A1.5,1.5 0 0,1 12,11Z" />
+                            </svg>
+                            <div class="megamenu">
+                                <div class="container">
+                                    <div class="alone">
+                                        <ul>
+                                            <li>
+                                                <a href="./usuario.php?id=<?php echo $idUsuario[0]['id'] ?>">Mi cuenta</a>
+                                            </li>
+                                            <li>
+                                                <a href="http://">Mis horarios</a>
+                                            </li>
+                                            <li>
+                                                <a href="logout.php">Cerrar sesión</a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                <?php
+                } else {
+                ?>
+                    <a href="login.php"><button>Iniciar sesión</button></a>
+                <?php
+                }
+
+
+                ?>
+
+            </div>
+        </div>
+
+        <script>
+            const li = document.querySelectorAll('nav>ul>li');
+
+            li.forEach(m => {
+                m.addEventListener('mouseenter', () => {
+                    m.classList.add('sub-menu-open');
+                    if (m.children[1]) {
+                        const megamenu = m.children[1];
+                        setTimeout(() => {
+                            megamenu.style.filter = 'opacity(1)';
+
+                        }, 0)
+                        megamenu.style.display = 'block';
+
+
+                    }
+
+                });
+
+                m.addEventListener('mouseleave', () => {
+                    if (m.children[1]) {
+                        m.classList.remove('sub-menu-open');
+                        const megamenu = m.children[1];
+                        megamenu.style.filter = 'opacity(0)';
+                        setTimeout(() => {
+                            megamenu.style.display = 'none';
+
+                        }, 300)
+
+                    }
+                })
+
+            })
+        </script>
+
+        <?php
+        if (isset($_SESSION['usuarioEstandar']) || isset($_SESSION['usuarioAdmin'])) { ?>
+            <script>
+                const liCuenta = document.querySelector('#cuenta');
+
+                liCuenta.addEventListener('mouseenter', () => {
+                    liCuenta.classList.add('sub-menu-open');
+                    const megamenu = liCuenta.children[1];
+                    setTimeout(() => {
+                        megamenu.style.filter = 'opacity(1)';
+
+                    }, 0)
+                    megamenu.style.display = 'block';
+                });
+
+                liCuenta.addEventListener('mouseleave', () => {
+                    liCuenta.classList.remove('sub-menu-open');
+                    const megamenu = liCuenta.children[1];
+                    megamenu.style.filter = 'opacity(0)';
+                    setTimeout(() => {
+                        megamenu.style.display = 'none';
+
+                    }, 300)
+
+                })
+            </script>
+        <?php } ?>
+    </header>
+
+    <script>
+        const header = document.querySelector("header");
+
+        document.addEventListener("DOMContentLoaded", () => {
+            document.addEventListener("scroll", () => {
+                const scrollY = window.scrollY;
+
+                if (scrollY > 5) {
+                    header.classList.remove("headerTransparente");
+                    header.classList.add("headerClaro");
+                } else {
+                    header.classList.remove("headerClaro");
+                    header.classList.add("headerTransparente");
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

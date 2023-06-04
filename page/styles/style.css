@@ -46,6 +46,11 @@ section.padding {
     padding: 60px 20px;
 }
 
+a,
+button {
+    cursor: pointer;
+}
+
 svg {
     width: 35px;
     height: 35px;
@@ -89,7 +94,6 @@ svg {
 
 /* comienzo header */
 header {
-    background: transparent;
     height: 70px;
     font-weight: 800;
     position: fixed;
@@ -97,6 +101,25 @@ header {
     top: 0;
     right: 0;
     z-index: 1000;
+}
+
+header.headerTransparente {
+    background: transparent;
+    transition: .3s all;
+}
+
+header.headerClaro {
+    background: var(--blanco);
+    transition: .3s all;
+    box-shadow: 0 4px 10px #0000003f;
+}
+
+header.headerTransparente {
+    color: var(--blanco)
+}
+
+header.headerClaro a {
+    color: var(--negroTexto);
 }
 
 header .max-width {
@@ -120,7 +143,12 @@ header .logo {
     align-items: center;
 }
 
-header .logo img {
+header .logo a {
+    display: flex;
+    align-items: center;
+}
+
+header .logo a img {
     height: 45px;
 }
 
@@ -143,8 +171,50 @@ header nav>ul>li {
     width: 100%;
     height: 100%;
     position: relative;
-    float: left;
 }
+
+header.headerTransparente nav>ul>li>a::after {
+    position: absolute;
+    background: var(--blanco);
+    display: block;
+    height: 1px;
+    width: 20px;
+    bottom: 0px;
+    left: 50%;
+    margin-left: -10px;
+    content: "";
+    transition: all 0.3s ease-out;
+}
+
+
+header.headerTransparente nav>ul>li>a:hover::after {
+    background-color: var(--blanco);
+    margin-left: 0;
+    width: 100%;
+    left: 0;
+}
+
+header.headerClaro nav>ul>li>a::after {
+    position: absolute;
+    background: var(--negroFondo);
+    display: block;
+    height: 1px;
+    width: 20px;
+    bottom: 0px;
+    left: 50%;
+    margin-left: -10px;
+    content: "";
+    transition: all 0.3s ease-out;
+}
+
+header.headerClaro nav>ul>li>a:hover::after {
+    background-color: var(--negroFondo);
+    margin-left: 0;
+    width: 100%;
+    left: 0;
+}
+
+
 
 header nav>ul>li>a {
     color: var(--blanco);
@@ -152,8 +222,8 @@ header nav>ul>li>a {
     display: flex;
     height: 100%;
     align-items: center;
-
 }
+
 
 header .max-width>.right {
     width: 100%;
@@ -172,16 +242,36 @@ header button {
     border: none;
 }
 
-header nav>ul>li:hover>.megamenu {
+header .right ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+header #cuenta {
+    margin: 0px;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    float: left;
+    cursor: pointer;
+}
+
+header nav>ul>li:hover>.megamenu,
+header #cuenta:hover>.megamenu {
     display: block;
+    transition: .3s all;
 }
 
 header .megamenu {
-    padding-top: 10px;
     display: none;
+    padding-top: 10px;
+    filter: opacity(0);
+    transition: .3s all;
     position: absolute;
     min-width: 100%;
     min-height: 100%;
+    color: var(--negroTexto)
 }
 
 header .megamenu .containerDouble {
@@ -218,9 +308,13 @@ header .megamenu .container .alone li {
     min-width: 100px;
 }
 
+header .right .megamenu .container .alone li {
+    min-width: 85px;
+}
+
 header .megamenu h6 {
-    font-size: 18px;
-    margin-bottom: 10px;
+    font-size: 15px;
+    margin-bottom: 5px;
 }
 
 header .megamenu .containerDouble ul {
@@ -234,14 +328,15 @@ header .megamenu .container .alone ul {
 }
 
 header .megamenu .containerDouble li {
-    padding: 3px 0;
-    min-width: 175px;
+    padding: 2px 0;
+    min-width: 160px;
 }
 
 header .megamenu a {
     color: var(--negroTexto);
     text-decoration: none;
     font-weight: 500;
+    font-size: 14px;
 }
 
 @media (max-width: 1366px) {
@@ -679,17 +774,17 @@ section.separador {
 }
 
 #stats .left {
-    font-size: 25px;
+    font-size: 20px;
     font-weight: 800;
     padding-right: 10px;
-    width: 40%;
+    width: 30%;
 }
 
 #stats .right {
     display: flex;
     justify-content: space-between;
     padding-left: 10px;
-    width: 55%;
+    width: 60%;
 }
 
 #stats .stat {
@@ -700,11 +795,12 @@ section.separador {
 }
 
 #stats .stat .icono {
-    padding: 10px 20px 0 20px;
+    padding: 10px 15px 0 15px;
+    font-size: 20px;
 }
 
 #stats .stat .numero {
-    font-size: 20px;
+    font-size: 18px;
     font-weight: 800;
 }
 

@@ -3,6 +3,7 @@
 <?php
 
 include('../template/header.php');
+include("../config/db.php");
 require('../config/fechaEspanol.php');
 
 // fecha
@@ -18,15 +19,22 @@ $categoria = (isset($_POST['categoria'])) ? $_POST['categoria'] : "";
 $portada = (isset($_FILES['portada']['name'])) ? $_FILES['portada']['name'] : "";
 $contenido = (isset($_POST['contenido'])) ? $_POST['contenido'] : "";
 $accion = (isset($_POST['accion'])) ? $_POST['accion'] : "";
+$autor = $_SESSION['correo'];
 
-include("../config/db.php");
+$sentencia = $conexion->prepare("SELECT id FROM usuarios WHERE correo=:correo");
+$sentencia->bindParam(':correo', $autor);
+$sentencia->execute();
+
+$autor = $sentencia->fetchAll(PDO::FETCH_ASSOC);
+$autor = $autor[0]['id'];
+
 
 // validando datos
 switch ($accion) {
     case 'agregar':
 
         if ($categoria && $titulo && $portada && $contenido && $accion) {
-            $sentencia = $conexion->prepare("INSERT INTO noticias(titulo, categoria, portada, contenido, fecha, hora) VALUES (:titulo, :categoria, :portada, :contenido, :fecha, :hora)");
+            $sentencia = $conexion->prepare("INSERT INTO noticias(titulo, categoria, portada, contenido, fecha, hora, autor) VALUES (:titulo, :categoria, :portada, :contenido, :fecha, :hora, :autor)");
             $sentencia->bindParam(':titulo', $titulo);
             $sentencia->bindParam(':categoria', $categoria);
 
@@ -41,6 +49,7 @@ switch ($accion) {
             $sentencia->bindParam(':contenido', $contenido);
             $sentencia->bindParam(':fecha', $nuevaFecha);
             $sentencia->bindParam(':hora', $hora);
+            $sentencia->bindParam(':autor', $autor);
             $sentencia->execute();
 
             header('Location: noticias.php');
@@ -177,25 +186,26 @@ $listaNoticias = $sentencia->fetchAll(PDO::FETCH_ASSOC);
                 <th>titulo</th>
                 <th>categoria</th>
                 <th>portada</th>
-                <th>contenido</th>
                 <th>fecha</th>
                 <th>hora</th>
+                <th>id autor</th>
                 <th>acciones</th>
             </tr>
         </thead>
         <tbody>
             <?php foreach ($listaNoticias as $noticia) { ?>
                 <tr>
-                    <td><?php echo $noticia['id']; ?></td>
+                    <td><a href="../../noticia.php?id=<?php echo $noticia['id']; ?>"><?php echo $noticia['id']; ?></a></td>
                     <td><?php echo $noticia['titulo']; ?></td>
                     <td><?php echo $noticia['categoria']; ?></td>
                     <td>
                         <img src="../../img/noticias/<?php echo $noticia['portada'] ?>" alt="" height="150">
 
                     </td>
-                    <td><?php echo $noticia['contenido']; ?></td>
+                    <td style="display: none"><?php echo $noticia['contenido']; ?></td>
                     <td><?php echo $noticia['fecha']; ?></td>
                     <td><?php echo $noticia['hora']; ?></td>
+                    <td><a href="../../usuario.php?id=<?php echo $noticia['autor']; ?>"><?php echo $noticia['autor']; ?></a></td>
                     <td>
                         <form method="post">
                             <input type="hidden" name="id" value="<?php echo $noticia['id'] ?>">

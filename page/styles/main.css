@@ -1,0 +1,95 @@
+#noticia,
+#evento {
+    margin-top: 70px;
+    font-family: 'Poppins' !important;
+}
+
+#noticia section,
+#evento section {
+    padding: 40px 20px;
+}
+
+#noticia section.top>div,
+#evento section.top>div {
+    margin: 20px 0;
+}
+
+#noticia h1,
+#evento h1 {
+    font-size: 40px;
+}
+
+#noticia .img,
+#evento .img {
+    padding: 20px;
+    padding-top: 0;
+}
+
+#noticia .img img,
+#evento .img img {
+    max-width: 100%;
+    width: 100%;
+    border-radius: 10px;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* p {
+    line-height: 40px !important;
+} */
+
+#noticia h1,
+#evento h1,
+#noticia h2,
+#evento h2,
+#noticia h3,
+#evento h3,
+#noticia h4,
+#evento h4,
+#noticia h5,
+#evento h5,
+#noticia h6,
+#evento h6,
+span {
+    font-family: 'Poppins' !important;
+    font-weight: 700 !important;
+}
+
+#noticia a,
+#evento a {
+    color: #505CFD !important;
+}
+
+
+#noticia h2,
+#evento h2 {
+    margin: 80px 0 40px 0 !important;
+}
+
+#noticia .contenido p {
+    font-family: 'Poppins' !important;
+
+}
+
+#noticia .contenido img,
+#evento .contenido img {
+    width: 100% !important;
+    object-fit: cover;
+
+}
+
+#noticia button {
+    cursor: pointer;
+    padding: 4px 16px;
+    border-radius: 10px;
+    background-color: var(--azulOscuro);
+    color: var(--blanco);
+    max-width: fit-content;
+    font-size: 13px;
+    border: 1px;
+}
+
+#noticia p,
+#evento p {
+    word-break: break-word;
+}

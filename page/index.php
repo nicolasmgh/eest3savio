@@ -286,7 +286,7 @@
                         <?php } ?>
                     </div>
                     <div class="verMas">
-                        <button>Ver más</button>
+                        <a href="noticias.php"><button>Ver más</button></a>
                     </div>
                 </div>
             </section>
@@ -320,7 +320,7 @@
                         <?php } ?>
                     </div>
                     <div class="verMas">
-                        <button>Ver más</button>
+                        <a href="eventos.php"><button>Ver más</button></a>
                     </div>
                 </div>
             </section>

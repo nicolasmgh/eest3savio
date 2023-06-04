@@ -1,12 +1,10 @@
 <?php
 
 include("./admin/config/db.php");
-// include('./template/header.php');
+include('./template/header.php');
+include("./admin/config/fechaEspanol.php")
 
 ?>
-
-<h1>el chose</h1>
-
 <?php
 $post_id = $_GET['id'];
 $sentencia = $conexion->prepare("SELECT * FROM noticias WHERE id = $post_id");
@@ -15,8 +13,32 @@ $sentencia->execute();
 $noticia = $sentencia->fetch(PDO::FETCH_ASSOC);
 ?>
 
-<div>
-    <img src="./img/noticias/<?php echo $noticia['portada'] ?>" alt="">
-    <h1><?php echo $noticia['titulo'] ?></h1>
-    <div><?php echo $noticia['contenido'] ?></div>
-</div>
+<?php
+
+
+$autorId = $noticia['autor'];
+
+
+$sentencia = $conexion->prepare("SELECT id, nombre, apellido FROM usuarios WHERE id=:id");
+$sentencia->bindParam(':id', $autorId);
+$sentencia->execute();
+
+$autor = $sentencia->fetch(PDO::FETCH_ASSOC);
+
+?>
+
+<main class="max-width" id="noticia">
+    <section class="top">
+        <div class="categoria"><button><?php echo $noticia['categoria'] ?></button></div>
+        <div>
+            <h1><?php echo $noticia['titulo'] ?></h1>
+        </div>
+        <div class="fecha">Por <a href="./usuario.php?id=<?php echo $autor['id'] ?>"><?php echo $autor['nombre'] . " " . $autor['apellido'] ?>.</a> <?php echo fechaEspanol($noticia['fecha']) . " - " . $noticia['hora'] ?></div>
+    </section>
+    <section class="img">
+        <img src="./img/noticias/<?php echo $noticia['portada'] ?>" alt="" srcset="">
+    </section>
+    <section class="contenido">
+        <?php echo $noticia['contenido'] ?>
+    </section>
+</main>

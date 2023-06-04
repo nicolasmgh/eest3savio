@@ -18,10 +18,8 @@ if (count($usuario) !== 0) {
     if ($_POST) {
         if ($_POST['correo'] == $usuario['correo'] && $_POST['password'] == $usuario['password']) {
             session_start();
-
             $_SESSION['usuario'] = 'ok';
-
-
+            $nombreUsuario = $_SESSION['correo'];
             header('Location: panel.php');
         }
     }

@@ -3,6 +3,7 @@
 <?php
 
 include('../template/header.php');
+include("../config/db.php");
 require('../config/fechaEspanol.php');
 
 date_default_timezone_set('America/Argentina/Buenos_Aires');
@@ -20,14 +21,20 @@ $portada = (isset($_FILES['portada']['name'])) ? $_FILES['portada']['name'] : ""
 $contenido = (isset($_POST['contenido'])) ? $_POST['contenido'] : "";
 $accion = (isset($_POST['accion'])) ? $_POST['accion'] : "";
 
-include("../config/db.php");
+$autor = $_SESSION['correo'];
+$sentencia = $conexion->prepare("SELECT id FROM usuarios WHERE correo=:correo");
+$sentencia->bindParam(':correo', $autor);
+$sentencia->execute();
+
+$autor = $sentencia->fetchAll(PDO::FETCH_ASSOC);
+$autor = $autor[0]['id'];
 
 // validando datos
 switch ($accion) {
     case 'agregar':
 
         if ($fechaForm && $titulo && $portada && $contenido && $accion) {
-            $sentencia = $conexion->prepare("INSERT INTO eventos(titulo, fecha, portada, contenido) VALUES (:titulo, :fecha, :portada, :contenido)");
+            $sentencia = $conexion->prepare("INSERT INTO eventos(titulo, fecha, portada, contenido, autor) VALUES (:titulo, :fecha, :portada, :contenido, :autor)");
             $sentencia->bindParam(':titulo', $titulo);
             $sentencia->bindParam(':fecha', $fechaForm);
 
@@ -39,6 +46,7 @@ switch ($accion) {
             move_uploaded_file($tmpImagen, "../../img/eventos/" . $nombreArchivo);
 
             $sentencia->bindParam(':portada', $nombreArchivo);
+            $sentencia->bindParam(':autor', $autor);
             $sentencia->bindParam(':contenido', $contenido);
 
             $sentencia->execute();
@@ -125,6 +133,8 @@ $sentencia->execute();
 
 $listaEventos = $sentencia->fetchAll(PDO::FETCH_ASSOC);
 
+
+
 ?>
 
 <script src="https://code.jquery.com/jquery-3.4.1.slim.min.js" integrity="sha384-J6qa4849blE2+poT4WnyKhv5vZF5SrPo0iEjwBvKU7imGFAV0wwj1yYfoRSJoZ+n" crossorigin="anonymous"></script>
@@ -176,21 +186,22 @@ $listaEventos = $sentencia->fetchAll(PDO::FETCH_ASSOC);
                 <th>titulo</th>
                 <th>fecha</th>
                 <th>portada</th>
-                <th>contenido</th>
+                <th>autor</th>
                 <th>acciones</th>
             </tr>
         </thead>
         <tbody>
             <?php foreach ($listaEventos as $evento) { ?>
                 <tr>
-                    <td><?php echo $evento['id']; ?></td>
+                    <td><a href="../../evento.php?id=<?php echo $evento['id']; ?>"><?php echo $evento['id']; ?></a></td>
                     <td><?php echo $evento['titulo']; ?></td>
                     <td><?php echo $evento['fecha']; ?></td>
                     <td>
                         <img src="../../img/eventos/<?php echo $evento['portada'] ?>" alt="" height="150">
 
                     </td>
-                    <td><?php echo $evento['contenido']; ?></td>
+                    <td><?php echo $evento['autor']; ?></td>
+                    <td style="display: none"><?php echo $evento['contenido']; ?></td>
                     <td>
                         <form method="post">
                             <input type="hidden" name="id" value="<?php echo $evento['id'] ?>">

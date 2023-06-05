@@ -12,6 +12,7 @@ include("./admin/config/fechaEspanol.php");
     document.addEventListener("DOMContentLoaded", () => {
         header.classList.remove("headerTransparente");
         header.classList.add("headerClaro");
+        logo.src = "img/dibujo2Negro.png"
 
     });
 </script>
@@ -36,7 +37,7 @@ $autor = $sentencia->fetch(PDO::FETCH_ASSOC);
 ?>
 
 <main class="max-width" id="evento">
-    <section class="top" style="padding-top: 80px">
+    <section class="top" style="padding-top: 40px">
         <div>
             <h1><?php echo $evento['titulo'] ?></h1>
         </div>

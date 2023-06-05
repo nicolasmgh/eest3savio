@@ -21,6 +21,18 @@ include("./admin/config/fechaEspanol.php");
     p {
         margin: 20px 0;
     }
+
+    .img {
+        height: 300px;
+        width: 100%;
+        filter: brightness(.8);
+    }
+
+    .img img {
+        height: 100px;
+        object-fit: cover;
+
+    }
 </style>
 
 <?php
@@ -33,7 +45,7 @@ include("./admin/config/fechaEspanol.php");
         </div>
     </section>
     <section class="img">
-        <img src="./img/img monito.jpg" alt="" srcset="">
+        <img src="https://www.norteenlinea.com/media/k2/items/cache/a212b4dea29bcdd29dfe614eb7947b75_XL.jpg" alt="" srcset="">
     </section>
     <section class="contenido">
         <p>

@@ -34,7 +34,7 @@
                     <div>
                         Se el primero en enterarse de todas las noticias y eventos de la institución.
                     </div>
-                    <input type="button" value="Suscribirme" />
+                    <a href="404.php"><input type="button" value="Suscribirme" /></a>
                 </section>
             </section>
         </div>

@@ -119,9 +119,15 @@ if (count($usuario) !== 0) {
             border-radius: 8px;
             margin: 20px 0;
         }
+
+        h2 {
+            font-family: "Poppins";
+            text-align: center;
+        }
     </style>
 
     <form method="post" enctype="multipart/form-data">
+        <h2>Iniciar Sesión</h2>
         <input placeholder="Correo electrónico" type="text" name="correo" id="correo">
         <input placeholder="Contraseña" type="password" name="password" id="password">
 

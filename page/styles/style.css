@@ -920,13 +920,17 @@ section.separador {
     font-weight: 800;
     margin-left: 15px;
     line-height: 20px;
-    font-size: 20px;
+    font-size: 18px;
 }
 
 #espacios .cardCarrera .bottom {
     display: flex;
     justify-content: flex-end;
 }
+
+/* .icono svg path {
+    color: var(--violeta)
+} */
 
 #espacios .bottom button {
     color: var(--blanco);

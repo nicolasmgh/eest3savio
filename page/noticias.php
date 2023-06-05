@@ -10,6 +10,7 @@ include("admin/config/fechaEspanol.php");
     document.addEventListener("DOMContentLoaded", () => {
         header.classList.remove("headerTransparente");
         header.classList.add("headerClaro");
+        logo.src = "img/dibujo2Negro.png"
 
     });
 </script>

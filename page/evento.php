@@ -49,3 +49,7 @@ $autor = $sentencia->fetch(PDO::FETCH_ASSOC);
         <?php echo $evento['contenido'] ?>
     </section>
 </main>
+
+<?php
+include('./template/footer.php');
+?>

@@ -4,6 +4,14 @@
         include("admin/config/db.php");
         include("admin/config/fechaEspanol.php");
 
+        ?>
+
+        <script>
+            document.addEventListener("scroll", animacionHeader);
+        </script>
+
+        <?php
+
         $sentencia = $conexion->prepare("SELECT * FROM noticias ORDER BY id DESC LIMIT 4");
         $sentencia->execute();
 
@@ -61,7 +69,7 @@
                         </p>
                     </div>
                     <div class="video">
-                        <div class="fondoNegro"></div>
+                        <video class="fondoNegro" src="videos/presentacion.mp4" controls autoplay muted loop></video>
                     </div>
                 </div>
             </section>
@@ -318,6 +326,52 @@
                                 </div>
                             </a>
                         <?php } ?>
+                    </div>
+                    <div class="verMas">
+                        <a href="eventos.php"><button>Ver más</button></a>
+                    </div>
+                </div>
+            </section>
+
+            <section class="padding">
+                <div id="videoPresentacion" class="max-width">
+                    <div class="texto">
+                        <h2>Galería</h2>
+                    </div>
+                    <div id="galeriaImg">
+
+                        <div class="elemGaleria">
+                            <img src="https://eest3savio.netlify.app/img/8.jpg" alt="" class="imgGaleria">
+                        </div>
+                        <div class="elemGaleria">
+                            <img src="https://eest3savio.netlify.app/img/6.jpg" alt="" class="imgGaleria">
+                        </div>
+                        <div class="elemGaleria">
+                            <img src="https://eest3savio.netlify.app/img/5.jpg" alt="" class="imgGaleria">
+                        </div>
+
+
+                        <div class="elemGaleria">
+                            <img src="https://eest3savio.netlify.app/img/2.jpg" alt="" class="imgGaleria">
+                        </div>
+                        <div class="elemGaleria">
+                            <img src="https://eest3savio.netlify.app/img/3.jpg" alt="" class="imgGaleria">
+                        </div>
+                        <div class="elemGaleria">
+                            <img src="https://eest3savio.netlify.app/img/1.jpg" alt="" class="imgGaleria">
+                        </div>
+
+
+                        <div class="elemGaleria">
+                            <img src="https://eest3savio.netlify.app/img/4.jpg" alt="" class="imgGaleria">
+                        </div>
+                        <div class="elemGaleria">
+                            <img src="https://eest3savio.netlify.app/img/7.jpg" alt="" class="imgGaleria">
+                        </div>
+                        <div class="elemGaleria">
+                            <img src="https://eest3savio.netlify.app/img/9.jpg" alt="" class="imgGaleria">
+                        </div>
+
                     </div>
                     <div class="verMas">
                         <a href="eventos.php"><button>Ver más</button></a>

@@ -10,6 +10,11 @@
     --box-shadow: 0 4px 10px #00000080;
 }
 
+html {
+    min-height: 100%;
+    position: relative;
+}
+
 body {
     margin: 0;
     width: 100vw;
@@ -17,6 +22,10 @@ body {
     height: 100%;
     font-family: 'Red Hat Display', sans-serif;
     background: var(--blanco);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 100vh;
 }
 
 .max-width {
@@ -105,12 +114,12 @@ header {
 
 header.headerTransparente {
     background: transparent;
-    transition: .3s all;
+    transition: .45s all;
 }
 
 header.headerClaro {
     background: var(--blanco);
-    transition: .3s all;
+    transition: .45s all;
     box-shadow: 0 4px 10px #0000003f;
 }
 
@@ -253,7 +262,7 @@ header #cuenta {
     width: 100%;
     height: 100%;
     position: relative;
-    float: left;
+    bottom: 0;
     cursor: pointer;
 }
 
@@ -603,13 +612,15 @@ header .megamenu a {
 }
 
 #videoPresentacion .video {
+    height: 476px;
     overflow: hidden;
     border-radius: 10px;
     box-shadow: var(--box-shadow);
 }
 
 .fondoNegro {
-    height: 500px;
+    filter: brightness(0.7);
+    height: 100%;
     width: 850px;
     background: #000;
 }
@@ -1000,6 +1011,7 @@ section.separador {
     height: 100%;
     overflow: hidden;
     position: relative;
+    font-family: "Red Hat Display", sans-serif;
 }
 
 #cardsNoticias .texto {
@@ -1143,6 +1155,7 @@ section.separador {
     grid-gap: 20px;
     grid-auto-rows: minmax(200px, 250px);
     grid-auto-flow: dense;
+    font-family: "Red Hat Display", sans-serif;
 }
 
 #cardsEventos a:first-child {
@@ -1212,3 +1225,254 @@ section.separador {
 }
 
 /* fin eventos */
+
+/* comienzo galeria */
+/* fin galeria*/
+
+/* comienzo footer */
+
+footer {
+    background-color: var(--negroFondo);
+    color: var(--blanco);
+    padding: 60px 0;
+    margin-top: 40px;
+    /*     position: absolute;
+    bottom: 0;
+ */
+}
+
+
+#footer {
+    max-width: 1150px;
+    margin: 0 auto;
+}
+
+footer .top {
+    display: flex;
+    padding-bottom: 40px;
+}
+
+
+footer .top>section {
+    margin: 0 10px;
+    padding: 0;
+}
+
+footer .top>section.menu {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 180px;
+    margin: 0 20px;
+}
+
+footer .top #containerNewsletter {
+    display: flex;
+    justify-content: flex-end;
+}
+
+footer .top #containerNewsletter #newsletter {
+    padding: 0;
+    margin: 0;
+    width: 80%;
+    height: 100%;
+}
+
+footer .top>section h5 {
+    font-weight: 800;
+    margin: 0;
+    margin-bottom: 10px;
+    font-size: 20px;
+}
+
+footer .top>section div {
+    margin: 2px 0;
+    font-size: 14px;
+}
+
+footer a {
+    text-decoration: none;
+    color: var(--blanco);
+}
+
+footer .top #newsletter input {
+    font-size: 12px;
+    font-weight: 800;
+    padding: 8px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    background: var(--negroFondo2);
+    color: var(--blanco);
+    border: none;
+    transition: .35s all;
+
+    display: flex;
+    text-align: center;
+
+    margin-top: 15px;
+    font-family: 'Red Hat Display';
+}
+
+footer .top #newsletter input:hover {
+    transition: .35s all;
+    background-color: var(--blanco);
+    color: var(--celesteLogo);
+}
+
+footer .top {
+    border-bottom: 1px solid #ffffff93;
+}
+
+footer .bottom {
+    padding-top: 30px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+footer .bottom #redes {
+    display: flex;
+    flex-direction: row;
+}
+
+footer .bottom #redes .icono {
+    margin: 0 10px;
+}
+
+/* fin footer */
+
+.page-loader {
+    background: #fff;
+    position: fixed;
+    height: 100%;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+    opacity: 1;
+    transition: .6s all;
+}
+
+.page-loader-inner {
+    position: absolute;
+    width: 100%;
+    top: 50%;
+    left: 0;
+    padding: 20px;
+    transform: translateY(-50%);
+}
+
+.spinner {
+    position: relative;
+    height: 30px;
+    width: 30px;
+    margin: 100px auto;
+}
+
+.double-bounce1,
+.double-bounce2 {
+    position: absolute;
+    background-color: #505CFD;
+    border-radius: 50%;
+    opacity: 0.5;
+    height: 100%;
+    width: 100%;
+    left: 0;
+    top: 0;
+    -webkit-animation: bounce 2s infinite ease-in-out;
+    animation: bounce 2s infinite ease-in-out;
+}
+
+.double-bounce2 {
+    -webkit-animation-delay: -1s;
+    animation-delay: -1s;
+}
+
+@-webkit-keyframes bounce {
+
+    0%,
+    100% {
+        -webkit-transform: scale(0);
+    }
+
+    50% {
+        -webkit-transform: scale(1);
+    }
+}
+
+@keyframes bounce {
+
+    0%,
+    100% {
+        transform: scale(0);
+    }
+
+    50% {
+        transform: scale(1);
+    }
+}
+
+#galeriaImg {
+    max-width: 1245px;
+    margin: auto;
+    display: grid;
+    grid-gap: 10px;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    grid-auto-rows: 200px 200px;
+    grid-auto-flow: dense;
+}
+
+#galeriaImg .elemGaleria img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+    border-radius: 8px;
+}
+
+@media (min-width: 480px) {
+    #galeriaImg .elemGaleria:first-child {
+        grid-area: 2 / 1 / span 2 / span 2;
+    }
+
+    #galeriaImg .elemGaleria:nth-child(3n) {
+        grid-column: span 2;
+        grid-template-columns: repeat(auto-fill, minmax(10px, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+
+    #galeriaImg .elemGaleria:nth-child(7),
+    #galeriaImg .elemGaleria:nth-child(8),
+    #galeriaImg .elemGaleria:nth-child(9) {
+        display: none;
+    }
+}
+
+@media (max-width: 993px) {
+    #galeriaCarreras {
+        grid-template-columns: repeat(auto-fill, minmax(40%, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    #galeriaCarreras {
+        grid-template-columns: repeat(auto-fill, minmax(100%, 1fr));
+    }
+
+    .containerCarreras {
+        padding: 10px;
+        margin: auto 0;
+    }
+
+    .containerGaleria {
+        padding: 10px;
+    }
+
+    .containerEventos {
+        padding: 10px;
+    }
+}

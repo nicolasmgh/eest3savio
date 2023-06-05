@@ -24,7 +24,7 @@ $listaEventos = $sentencia->fetchAll(PDO::FETCH_ASSOC);
 ?>
 
 <section class="padding" style="background: #ffffff">
-    <div id="eventos" class="max-width" style="padding-top: 40px">
+    <div id="eventos" class="max-width" style="padding-top: 80px">
         <div class="texto">
             <h2>Eventos</h2>
         </div>

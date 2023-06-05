@@ -5,6 +5,16 @@ include('./template/header.php');
 include("./admin/config/fechaEspanol.php")
 
 ?>
+
+<script>
+    document.removeEventListener("scroll", animacionHeader);
+
+    document.addEventListener("DOMContentLoaded", () => {
+        header.classList.remove("headerTransparente");
+        header.classList.add("headerClaro");
+
+    });
+</script>
 <?php
 $post_id = $_GET['id'];
 $sentencia = $conexion->prepare("SELECT * FROM noticias WHERE id = $post_id");

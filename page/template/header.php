@@ -288,19 +288,18 @@ include('./admin/config/db.php');
         const header = document.querySelector("header");
 
         document.addEventListener("DOMContentLoaded", () => {
-            document.addEventListener("scroll", () => {
-                const scrollY = window.scrollY;
-
-                if (scrollY > 5) {
-                    header.classList.remove("headerTransparente");
-                    header.classList.add("headerClaro");
-                } else {
-                    header.classList.remove("headerClaro");
-                    header.classList.add("headerTransparente");
-                }
-            });
+            document.addEventListener("scroll", animacionHeader());
         });
-    </script>
-</body>
 
-</html>
+        function animacionHeader() {
+            const scrollY = window.scrollY;
+
+            if (scrollY > 5) {
+                header.classList.remove("headerTransparente");
+                header.classList.add("headerClaro");
+            } else {
+                header.classList.remove("headerClaro");
+                header.classList.add("headerTransparente");
+            }
+        }
+    </script>

@@ -36,7 +36,7 @@ $autor = $sentencia->fetch(PDO::FETCH_ASSOC);
 ?>
 
 <main class="max-width" id="evento">
-    <section class="top">
+    <section class="top" style="padding-top: 80px">
         <div>
             <h1><?php echo $evento['titulo'] ?></h1>
         </div>

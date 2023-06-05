@@ -159,8 +159,8 @@
             </section>
 
             <section class="padding">
-                <div id="espacios">
-                    <div class="texto">
+                <div id="espacios" class="max-width">
+                    <div class=" texto">
                         <h2>Nuestros espacios</h2>
                     </div>
                     <div class="carreras">
@@ -374,10 +374,117 @@
 
                     </div>
                     <div class="verMas">
-                        <a href="eventos.php"><button>Ver más</button></a>
+                        <a href=""><button>Ver más</button></a>
                     </div>
                 </div>
             </section>
         </main>
+
+
+        <style>
+            .countdown-container {
+                padding: 20px;
+                background-color: #222222;
+                margin-bottom: 20px;
+                -webkit-border-radius: 6px;
+                -moz-border-radius: 6px;
+                border-radius: 6px;
+            }
+
+            .countdown-container .number {
+                font-size: 32px;
+                text-align: center;
+                padding-top: 20px;
+                color: #FFFFFF;
+                background-color: #000000;
+                height: 90px;
+            }
+
+            .countdown-container .concept {
+                font-size: 28px;
+                text-align: center;
+                color: #000000;
+            }
+        </style>
+        <!--         <div id="countdown1"></div>
+
+        <script>
+            const getTime = dateTo => {
+                let now = new Date(),
+                    time = (new Date(dateTo) - now + 1000) / 1000,
+                    seconds = ('0' + Math.floor(time % 60)).slice(-2),
+                    minutes = ('0' + Math.floor(time / 60 % 60)).slice(-2),
+                    hours = ('0' + Math.floor(time / 3600 % 24)).slice(-2),
+                    days = Math.floor(time / (3600 * 24));
+
+                return {
+                    seconds,
+                    minutes,
+                    hours,
+                    days,
+                    time
+                }
+            };
+
+            const countdown = (dateTo, element) => {
+                const item = document.getElementById(element);
+
+                const timerUpdate = setInterval(() => {
+                    let currenTime = getTime(dateTo);
+                    item.innerHTML = `
+            <div class="row">
+                <div class="col-lg-2">
+                    <div class="countdown-container">
+                        <div class="number">
+                            ${currenTime.days}
+                        </div>
+                        <div class="concept">
+                            Días
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-2">
+                    <div class="countdown-container">
+                        <div class="number">
+                            ${currenTime.hours}
+                        </div>
+                        <div class="concept">
+                            Horas
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-2">
+                    <div class="countdown-container">
+                        <div class="number">
+                            ${currenTime.minutes}
+                        </div>
+                        <div class="concept">
+                            Minutos
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-2">
+                    <div class="countdown-container">
+                        <div class="number">
+                            ${currenTime.seconds}
+                        </div>
+                        <div class="concept">
+                            Segundos
+                        </div>
+                    </div>
+                </div>
+            </div>`;
+
+                    if (currenTime.time <= 1) {
+                        clearInterval(timerUpdate);
+                        alert('Fin de la cuenta ' + element);
+                    }
+
+                }, 1000);
+            };
+
+            const div = document.querySelector('#countdown1')
+            countdown("20-11-2023", div);
+        </script> -->
 
         <?php include("template/footer.php"); ?>

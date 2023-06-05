@@ -299,6 +299,7 @@ include('./admin/config/db.php');
 
     <script>
         const header = document.querySelector("header");
+        const logo = document.querySelector(".logo a img");
 
         document.addEventListener("DOMContentLoaded", () => {
             document.addEventListener("scroll", animacionHeader());
@@ -310,9 +311,11 @@ include('./admin/config/db.php');
             if (scrollY > 5) {
                 header.classList.remove("headerTransparente");
                 header.classList.add("headerClaro");
+                logo.src = "img/dibujo2Negro.png"
             } else {
                 header.classList.remove("headerClaro");
                 header.classList.add("headerTransparente");
+                logo.src = "img/dibujo2.png"
             }
         }
     </script>

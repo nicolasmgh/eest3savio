@@ -38,13 +38,13 @@ $listaEventos = $sentencia2->fetchAll(PDO::FETCH_ASSOC);
 if (isset($_SESSION['usuarioAdmin']) || $usuario['tipoCuenta'] == "Administrador" || $usuario['tipoCuenta'] == "Admin Supremo" || $usuario['id'] == $post_id) {
 ?>
     <main class="max-width" id="noticia">
-        <h1 style="margin-top: 120px"><?php echo $usuario['nombre'] . " " . $usuario['apellido'] ?></h1>
+        <h1 style="margin-top: 80px"><?php echo $usuario['nombre'] . " " . $usuario['apellido'] ?></h1>
 
     <?php
 } else {
     ?>
         <main class="max-width" id="noticia">
-            <h1 style="margin-top: 120px">No tenés permisos para ver este perfil.</h1>
+            <h1 style="margin-top: 80px">No tenés permisos para ver este perfil.</h1>
 
         <?php
     }

@@ -38,12 +38,12 @@ $autor = $sentencia->fetch(PDO::FETCH_ASSOC);
 ?>
 
 <main class="max-width" id="noticia">
-    <section class="top" style="padding-top: 80px">
+    <section class="top" style="padding-top: 40px">
         <div class="categoria"><button><?php echo $noticia['categoria'] ?></button></div>
         <div>
             <h1><?php echo $noticia['titulo'] ?></h1>
         </div>
-        <div class="fecha">Por <a href="./usuario.php?id=<?php echo $autor['id'] ?>"><?php echo $autor['nombre'] . " " . $autor['apellido'] ?>.</a> <?php echo fechaEspanol($noticia['fecha']) . " - " . $noticia['hora'] ?></div>
+        <div class="fecha">Por <a href="./usuario.php?id=<?php echo $autor['id'] ?>"><?php echo $autor['nombre'] . " " . $autor['apellido'] ?></a>.     <?php echo fechaEspanol($noticia['fecha']) . " - " . $noticia['hora'] ?></div>
     </section>
     <section class="img">
         <img src="./img/noticias/<?php echo $noticia['portada'] ?>" alt="" srcset="">

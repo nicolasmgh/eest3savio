@@ -22,7 +22,7 @@ $listaNoticias = $sentencia->fetchAll(PDO::FETCH_ASSOC);
 ?>
 
 <section class="padding" style="background: #ffffff">
-    <div id="noticias" class="max-width" style="padding-top: 40px">
+    <div id="noticias" class="max-width" style="padding-top: 80px">
         <div class="texto">
             <h2>Noticias</h2>
         </div>

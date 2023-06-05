@@ -1,8 +1,6 @@
 <?php
 
-if (!isset($_SESSION['usuarioEstandar']) && !isset($_SESSION['usuarioAdmin'])) {
-    session_start();
-}
+session_start();
 
 if (isset($_SESSION['usuarioEstandar'])) {
     if ($_SESSION['usuarioEstandar'] == "ok") {
@@ -23,11 +21,19 @@ include('./admin/config/db.php');
 <html lang="en">
 
 <head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="">
+    <title>Técnica 3</title>
+    <!-- Favicons-->
+    <link rel="shortcut icon" href="https://eest3savio.netlify.app/img/logo.png">
+
     <script src="//code.iconify.design/1/1.0.6/iconify.min.js"></script>
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <title>Técnica 3</title>
 
     <link rel="stylesheet" href="styles/style.css" />
     <link rel="stylesheet" href="styles/main.css" />
@@ -35,8 +41,6 @@ include('./admin/config/db.php');
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@300;400;800&display=swap" rel="stylesheet" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;400;500;600;700;800;900&display=swap" rel="stylesheet">
 </head>
 
@@ -57,16 +61,16 @@ include('./admin/config/db.php');
                                         <h6>Inscripciones</h6>
                                         <ul>
                                             <li>
-                                                <a href="http://">A la escuela</a>
+                                                <a href="informativa.php">A la escuela</a>
                                             </li>
                                             <li>
-                                                <a href="http://">A previas</a>
+                                                <a href="informativa.php">A previas</a>
                                             </li>
                                             <li>
-                                                <a href="http://">A exámenes regulares</a>
+                                                <a href="informativa.php">A exámenes regulares</a>
                                             </li>
                                             <li>
-                                                <a href="http://">Para rendir
+                                                <a href="informativa.php">Para rendir
                                                     equivalencias</a>
                                             </li>
                                         </ul>
@@ -75,7 +79,10 @@ include('./admin/config/db.php');
                                         <h6>Más</h6>
                                         <ul>
                                             <li>
-                                                <a href="http://">Cooperadora</a>
+                                                <a href="informativa.php">Cooperadora</a>
+                                            </li>
+                                            <li>
+                                                <a href="informativa.php">Descarga de autorizaciones</a>
                                             </li>
                                         </ul>
                                     </div>
@@ -90,23 +97,23 @@ include('./admin/config/db.php');
                                         <h6>Información</h6>
                                         <ul>
                                             <li>
-                                                <a href="http://">Ciclo básico</a>
+                                                <a href="informativa.php">Ciclo básico</a>
                                             </li>
                                             <li>
-                                                <a href="http://">Educación física</a>
+                                                <a href="informativa.php">Educación física</a>
                                             </li>
                                             <li>
-                                                <a href="http://">Contraturnos</a>
+                                                <a href="informativa.php">Contraturnos</a>
                                             </li>
                                             <li>
-                                                <a href="http://">Diseño curricular</a>
+                                                <a href="informativa.php">Diseño curricular</a>
                                             </li>
                                             <li>
-                                                <a href="http://">Código de
+                                                <a href="informativa.php">Código de
                                                     convivencia</a>
                                             </li>
                                             <li>
-                                                <a href="http://">Infraestructura</a>
+                                                <a href="informativa.php">Infraestructura</a>
                                             </li>
                                         </ul>
                                     </div>
@@ -114,23 +121,23 @@ include('./admin/config/db.php');
                                         <h6>Carreras</h6>
                                         <ul>
                                             <li>
-                                                <a href="http://">Maestro Mayor de
+                                                <a href="informativa.php">Maestro Mayor de
                                                     Obras</a>
                                             </li>
                                             <li>
-                                                <a href="http://">Técnico en Industria de
+                                                <a href="informativa.php">Técnico en Industria de
                                                     los Alimentos</a>
                                             </li>
                                             <li>
-                                                <a href="http://">Técnico en
+                                                <a href="informativa.php">Técnico en
                                                     Informática</a>
                                             </li>
                                             <li>
-                                                <a href="http://">Técnico en
+                                                <a href="informativa.php">Técnico en
                                                     programación</a>
                                             </li>
                                             <li>
-                                                <a href="http://">Técnico
+                                                <a href="informativa.php">Técnico
                                                     electromecánico</a>
                                             </li>
                                         </ul>
@@ -138,8 +145,8 @@ include('./admin/config/db.php');
                                 </div>
                             </div>
                         </li>
-                        <li><a href="#">Noticias</a></li>
-                        <li><a href="#">Eventos</a></li>
+                        <li><a href="noticias.php">Noticias</a></li>
+                        <li><a href="eventos.php">Eventos</a></li>
                         <li>
                             <a href="#">Más</a>
                             <div class="megamenu">
@@ -147,23 +154,23 @@ include('./admin/config/db.php');
                                     <div class="alone">
                                         <ul>
                                             <li>
-                                                <a href="http://">Preguntas frecuentes</a>
+                                                <a href="informativa.php">Preguntas frecuentes</a>
                                             </li>
                                             <li>
-                                                <a href="http://">¿Quiénes somos?</a>
+                                                <a href="informativa.php">¿Quiénes somos?</a>
                                             </li>
                                             <li>
-                                                <a href="http://">¿Quién fue Eva
+                                                <a href="informativa.php">¿Quién fue Eva
                                                     Perón?</a>
                                             </li>
                                             <li>
-                                                <a href="http://">Donaciones</a>
+                                                <a href="informativa.php">Donaciones</a>
                                             </li>
                                             <li>
-                                                <a href="http://">Contacto</a>
+                                                <a href="informativa.php">Contacto</a>
                                             </li>
                                             <li>
-                                                <a href="http://">Quejas y sugerencias</a>
+                                                <a href="informativa.php">Quejas y sugerencias</a>
                                             </li>
                                         </ul>
                                     </div>
@@ -231,7 +238,7 @@ include('./admin/config/db.php');
                         setTimeout(() => {
                             megamenu.style.filter = 'opacity(1)';
 
-                        }, 0)
+                        }, 100)
                         megamenu.style.display = 'block';
 
 
@@ -302,4 +309,29 @@ include('./admin/config/db.php');
                 header.classList.add("headerTransparente");
             }
         }
+    </script>
+
+    <div class="page-loader">
+        <div class="page-loader-inner">
+            <div class="spinner">
+                <div class="double-bounce1"></div>
+                <div class="double-bounce2"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            const div = document.querySelector('.page-loader');
+            setTimeout(() => {
+                div.style.opacity = 0;
+            }, 450)
+
+            setTimeout(() => {
+                div.remove();
+
+            }, 1000)
+
+        });
     </script>

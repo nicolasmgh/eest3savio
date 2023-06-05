@@ -2,6 +2,19 @@
 include("template/header.php");
 include("admin/config/db.php");
 include("admin/config/fechaEspanol.php");
+?>
+
+<script>
+    document.removeEventListener("scroll", animacionHeader);
+
+    document.addEventListener("DOMContentLoaded", () => {
+        header.classList.remove("headerTransparente");
+        header.classList.add("headerClaro");
+
+    });
+</script>
+
+<?php
 $sentencia = $conexion->prepare("SELECT * FROM noticias ORDER BY id DESC");
 $sentencia->execute();
 $listaNoticias = $sentencia->fetchAll(PDO::FETCH_ASSOC);
@@ -47,5 +60,5 @@ $listaNoticias = $sentencia->fetchAll(PDO::FETCH_ASSOC);
 </section>
 
 <?php
-include("template/header.php");
+include("template/footer.php");
 ?>

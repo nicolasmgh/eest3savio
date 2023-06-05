@@ -18,7 +18,6 @@ if (count($usuario) !== 0) {
             session_start();
             $_SESSION['usuarioEstandar'] = 'ok';
             $nombreUsuario = $_SESSION['correoUsuarioEstandar'];
-            session_start();
 
             header('Location: index.php');
         }
@@ -39,8 +38,6 @@ if (count($usuario) !== 0) {
 
                 $_SESSION['usuarioAdmin'] = 'ok';
                 $_SESSION['correo'] = $_POST['correo'];
-
-                session_start();
 
                 header('Location: index.php');
             }

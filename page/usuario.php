@@ -93,7 +93,7 @@ if (isset($_SESSION['usuarioAdmin']) || $usuario['tipoCuenta'] == "Administrador
                 </section>
 
                 <section class="padding" style="background: #ffffff">
-                    <div id="eventos" class="max-width" style="align-items: flex-start">
+                    <div id="eventos" class="max-width" style="align-items: flex-start; padding-top: 80px">
                         <div class="texto" style="text-align: left">
                             <h3>Eventos publicados</h3>
                         </div>

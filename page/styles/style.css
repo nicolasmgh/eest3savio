@@ -99,6 +99,21 @@ svg {
     color: var(--blanco);
 }
 
+.verMas button:hover {
+    background: var(--azulOscuro);
+}
+
+.elemGaleria {
+    cursor: pointer;
+    transition: .35s all;
+    filter: brightness(.8)
+}
+
+.elemGaleria:hover {
+    filter: brightness(1);
+    transition: .35s all;
+}
+
 /* fin generales */
 
 /* comienzo header */
@@ -788,7 +803,7 @@ section.separador {
     font-size: 20px;
     font-weight: 800;
     padding-right: 10px;
-    width: 30%;
+    width: 25%;
 }
 
 #stats .right {
@@ -807,16 +822,16 @@ section.separador {
 
 #stats .stat .icono {
     padding: 10px 15px 0 15px;
-    font-size: 20px;
+    font-size: 17px;
 }
 
 #stats .stat .numero {
-    font-size: 18px;
+    font-size: 17px;
     font-weight: 800;
 }
 
 #stats .stat .logro {
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 300;
 }
 
@@ -865,7 +880,7 @@ section.separador {
     display: flex;
     flex-direction: column;
     align-items: center;
-    max-width: 1150px;
+    /* max-width: 1150px; */
     margin: auto;
 }
 
@@ -1243,7 +1258,7 @@ footer {
 
 
 #footer {
-    max-width: 1150px;
+    /* max-width: 1150px; */
     margin: 0 auto;
 }
 
@@ -1282,12 +1297,12 @@ footer .top>section h5 {
     font-weight: 800;
     margin: 0;
     margin-bottom: 10px;
-    font-size: 20px;
+    font-size: 18px;
 }
 
 footer .top>section div {
     margin: 2px 0;
-    font-size: 14px;
+    font-size: 12px;
 }
 
 footer a {
@@ -1316,7 +1331,7 @@ footer .top #newsletter input {
 footer .top #newsletter input:hover {
     transition: .35s all;
     background-color: var(--blanco);
-    color: var(--celesteLogo);
+    color: var(--negroTexto);
 }
 
 footer .top {
@@ -1475,4 +1490,22 @@ footer .bottom #redes .icono {
     .containerEventos {
         padding: 10px;
     }
+}
+
+button {
+    transition: .3s all;
+}
+
+button:hover {
+    transition: .3s all;
+}
+
+header .megamenu a:hover {
+    filter: brightness(4.5);
+    transition: .35s all;
+}
+
+header .megamenu a {
+    filter: brightness(1);
+    transition: .35s all;
 }

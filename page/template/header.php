@@ -217,7 +217,13 @@ include('./admin/config/db.php');
                 <?php
                 } else {
                 ?>
-                    <a href="login.php"><button>Iniciar sesión</button></a>
+                    <a href="login.php"><button id="iniciarSesion">Iniciar sesión</button></a>
+                    <style>
+                        #iniciarSesion:hover {
+                            transition: .3s all;
+                            background: #1d2f6f;
+                        }
+                    </style>
                 <?php
                 }
 

@@ -339,7 +339,7 @@
             </section>
 
             <section class="padding">
-                <div id="videoPresentacion" class="max-width">
+                <div id="galeria" class="max-width">
                     <div class="texto">
                         <h2>Galería</h2>
                     </div>

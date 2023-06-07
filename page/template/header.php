@@ -341,6 +341,5 @@ include('./admin/config/db.php');
                 div.remove();
 
             }, 1000)
-
         });
     </script>

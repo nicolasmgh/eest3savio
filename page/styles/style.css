@@ -563,12 +563,14 @@ header .megamenu a {
     #hero .container {
         display: flex;
         flex-direction: column;
+        align-items: flex-start;
         height: 100%;
     }
 
     #hero .container .texto {
+        padding-left: 60px;
         display: flex;
-        align-items: center;
+        align-items: flex-start;
         flex-direction: column;
         justify-content: center;
         /*         display: flex;
@@ -578,17 +580,17 @@ header .megamenu a {
     }
 
     #hero .container .texto .titulo {
-        text-align: center;
-        font-size: 65px;
+        font-size: 60px;
         font-weight: 800;
-        line-height: 80px;
+        line-height: 60px;
+        margin-bottom: 10px;
     }
 
     #hero .container .texto p {
         font-size: 18px;
         font-weight: 300;
         line-height: 25px;
-        margin: 0;
+        margin-top: 10px;
     }
 
     #hero .container button {
@@ -600,6 +602,9 @@ header .megamenu a {
         border-radius: 10px;
         cursor: pointer;
         font-weight: 600;
+        width: 100%;
+        margin: 20px 0;
+        padding: 15px 0;
     }
 
     #hero .imagen {
@@ -625,7 +630,8 @@ header .megamenu a {
         color: var(--negroTexto);
         font-weight: 800;
         font-size: 18px;
-        width: 30%;
+        width: 100%;
+        text-align: center;
     }
 
     #hero .empresas .logos {

@@ -491,5 +491,10 @@
             const div = document.querySelector('#countdown1')
             countdown("20-11-2023", div);
         </script> -->
+        <!-- 
+        <script>
+            const content = document.querySelector('main');
+            document.addEventListener('DOMContentLoaded', () => content.remove());
+        </script> -->
 
         <?php include("template/footer.php"); ?>

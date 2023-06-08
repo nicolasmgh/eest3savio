@@ -394,15 +394,15 @@ header .megamenu a {
 @media (max-width: 1024px) {
 
     header {
-        /*         margin: 10px auto auto auto;
+                margin: 10px auto auto auto;
         width: calc(100vw - 80px);
         left: 0;
         right: 0;
-        border-radius: 20px 20px 20px 20px; */
+        border-radius: 20px 20px 20px 20px;
 
-        left: 0;
+/*         left: 0;
         right: 0;
-        border-radius: 0 0 20px 20px;
+        border-radius: 0 0 20px 20px; */
     }
 
     header nav {
@@ -429,7 +429,7 @@ header .megamenu a {
 
 #hero #square {
     background-color: var(--azulOscuro);
-    width: 65vw;
+    width: 70vw;
     height: 88vh;
 }
 
@@ -496,14 +496,16 @@ header .megamenu a {
 #hero .empresas {
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: space-between;
+
     width: calc(100% - 80px);
 }
 
 #hero .empresas .texto {
     color: var(--negroTexto);
     font-weight: 800;
-    font-size: 21px;
+    font-size: 17px;
+    line-height: 20px;
     width: 30%;
 }
 
@@ -526,13 +528,13 @@ header .megamenu a {
     }
 
     #hero .container .texto .titulo {
-        font-size: 66px;
+        font-size: 60px;
         max-width: 450px;
         line-height: 70px;
     }
 
     #hero .container .texto p {
-        font-size: 18px;
+        font-size: 17px;
         max-width: 450px;
         line-height: 25px;
         margin: 10px 0 20px 0;
@@ -549,11 +551,12 @@ header .megamenu a {
     }
 
     #hero .empresas .texto {
-        font-size: 15px;
+        font-size: 14px;
+        width: 20%;
     }
 
     #hero .empresas .logos {
-        width: calc(100vw - 40px);
+        width: 70%;
     }
 
     #hero .empresas .logos img {
@@ -652,8 +655,9 @@ header .megamenu a {
     font-size: 40px;
 }
 
-* {
-    transition: .35s all;
+#hero *,
+header * {
+    transition: .5s all;
 }
 
 #videoPresentacion p {

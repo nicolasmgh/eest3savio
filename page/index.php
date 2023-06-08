@@ -29,12 +29,12 @@
                 <div id="square"></div>
                 <div class="container max-width">
                     <div class="texto">
-                        <div class="titulo">Esto es un título hermoso</div>
+                        <div class="titulo">E.E.S.T. N°3<br>"Eva Perón"</div>
                         <p>
-                            Lorem ipsum dolor sit amet, consectetur adipiscing
-                            elit, sed do eiusmod tempor incididunt ut labore.
+                            Escuela de Educación Secundaria Técnica N°3.<br>
+                            Formación técnica de calidad desde 1987.
                         </p>
-                        <button>Lorem ipsum</button>
+                        <button>Saber más</button>
                     </div>
                     <div class="imagen">
                         <img src="img/Sin título-12.png" alt="" />

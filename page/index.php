@@ -50,12 +50,87 @@
                         <img src="img/logos/microsoft.png" alt="" srcset="" />
                         <img src="img/logos/spe.png" alt="" srcset="" />
                         <img src="img/logos/tecnicaSilers.png" alt="" srcset="" />
-                        <img src="img/logos/enel.png" alt="" srcset="" />
+                        <img src="https://cdn.shopify.com/s/files/1/0252/7490/8726/files/messi-logo-word.png?v=1657033891" alt="" srcset="" />
                         <img src="img/logos/nestle.png" alt="" srcset="" />
                     </div>
                 </div>
             </div>
         </section>
+
+        <!-- <script>
+                const imagenes = [
+                    'img/logos/acs.png',
+                    'img/logos/enel.png',
+                    'img/logos/m.png',
+                    'img/logos/foodtech.png',
+                    'img/logos/microsoft.png',
+                    'img/logos/spe.png',
+                    'img/logos/tecnicaSilers.png',
+                    'https://cdn.shopify.com/s/files/1/0252/7490/8726/files/messi-logo-word.png?v=1657033891',
+                    'img/logos/nestle.png'
+                ]
+
+                const logos = document.querySelector('.logos');
+                let contador = 0;
+
+                function pepe() {
+                    despepe();
+                    switch (contador) {
+                        case 0:
+                            const img1 = crearImg(0)
+                            logos.appendChild(img1);
+
+                            const img2 = crearImg(1)
+                            logos.appendChild(img2);
+
+                            const img3 = crearImg(2)
+                            logos.appendChild(img3);
+
+                            contador++;
+                            break;
+                        case 1:
+                            const img4 = crearImg(3)
+                            logos.appendChild(img4);
+
+                            const img5 = crearImg(4)
+                            logos.appendChild(img5);
+
+                            const img6 = crearImg(5)
+                            logos.appendChild(img6);
+
+                            contador++;
+                            break;
+                        case 2:
+                            const img7 = crearImg(6)
+                            logos.appendChild(img7);
+
+                            const img8 = crearImg(7)
+                            logos.appendChild(img8);
+
+                            const img9 = crearImg(8)
+                            logos.appendChild(img9);
+
+                            contador = 0;
+                            break;
+
+                    }
+
+                    setTimeout(pepe, 2000)
+                }
+
+                function despepe() {
+                    logos.innerHTML = '';
+                }
+
+                function crearImg(posicion) {
+                    const img = document.createElement('img');
+                    img.src = imagenes[posicion];
+
+                    return img;
+                }
+
+                pepe();
+            </script> -->
 
         <main>
             <section class="padding">
@@ -492,9 +567,10 @@
             countdown("20-11-2023", div);
         </script> -->
 
-        <!-- <script>
+        <!--         <script>
             const content = document.querySelector('main');
             document.addEventListener('DOMContentLoaded', () => content.remove());
         </script> -->
 
-        <?php include('template/footer.php') ?>
+        <?php include('template/footer.php')
+        ?>

@@ -73,6 +73,7 @@ span {
 
 #noticia .contenido img,
 #evento .contenido img {
+    margin: 30px 0;
     width: 100% !important;
     object-fit: cover;
 

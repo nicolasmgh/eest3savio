@@ -338,7 +338,7 @@
                 </div>
             </section>
 
-            <section class="padding">
+            <section class="padding" style="background-color: #f6f7f9">
                 <div id="galeria" class="max-width">
                     <div class="texto">
                         <h2>Galería</h2>
@@ -492,7 +492,9 @@
             countdown("20-11-2023", div);
         </script> -->
 
-        <script>
+        <!-- <script>
             const content = document.querySelector('main');
             document.addEventListener('DOMContentLoaded', () => content.remove());
-        </script>
+        </script> -->
+
+        <?php include('template/footer.php') ?>

@@ -29,7 +29,7 @@
                 <div id="square"></div>
                 <div class="container max-width">
                     <div class="texto">
-                        <div class="titulo">Lorem ipsum dolor sit amet</div>
+                        <div class="titulo">Esto es un título hermoso</div>
                         <p>
                             Lorem ipsum dolor sit amet, consectetur adipiscing
                             elit, sed do eiusmod tempor incididunt ut labore.
@@ -41,7 +41,7 @@
                     </div>
                 </div>
                 <div class="empresas max-width">
-                    <div class="texto">Con egresados en...</div>
+                    <div class="texto">Nuestros egresados se encuentran en</div>
                     <div class="logos">
                         <img src="img/logos/acs.png" alt="" srcset="" />
                         <img src="img/logos/enel.png" alt="" srcset="" />
@@ -339,7 +339,7 @@
             </section>
 
             <section class="padding">
-                <div id="videoPresentacion" class="max-width">
+                <div id="galeria" class="max-width">
                     <div class="texto">
                         <h2>Galería</h2>
                     </div>
@@ -492,4 +492,7 @@
             countdown("20-11-2023", div);
         </script> -->
 
-        <?php include("template/footer.php"); ?>
+        <script>
+            const content = document.querySelector('main');
+            document.addEventListener('DOMContentLoaded', () => content.remove());
+        </script>

@@ -181,7 +181,14 @@ include('./admin/config/db.php');
                 </nav>
             </div>
             <div class="right">
+
+                <svg class="menu" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <title>menu</title>
+                    <path fill="505cfd" d="M3,6H21V8H3V6M3,11H21V13H3V11M3,16H21V18H3V16Z" />
+                </svg>
+
                 <?php
+
 
                 if (isset($_SESSION['usuarioEstandar']) || isset($_SESSION['usuarioAdmin'])) {
                     $sentencia = $conexion->prepare("SELECT id FROM usuarios WHERE correo=:correo");
@@ -190,6 +197,7 @@ include('./admin/config/db.php');
 
                     $idUsuario = $sentencia->fetchAll(PDO::FETCH_ASSOC);
                 ?>
+
                     <ul>
                         <li id="cuenta"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                                 <title>account-circle-outline</title>
@@ -226,8 +234,6 @@ include('./admin/config/db.php');
                     </style>
                 <?php
                 }
-
-
                 ?>
 
             </div>
@@ -300,6 +306,7 @@ include('./admin/config/db.php');
     <script>
         const header = document.querySelector("header");
         const logo = document.querySelector(".logo a img");
+        const menu = document.querySelector('.menu path');
 
         document.addEventListener("DOMContentLoaded", () => {
             document.addEventListener("scroll", animacionHeader());
@@ -312,10 +319,12 @@ include('./admin/config/db.php');
                 header.classList.remove("headerTransparente");
                 header.classList.add("headerClaro");
                 logo.src = "img/dibujo2Negro.png"
+                menu.style.fill = '#252525'
             } else {
                 header.classList.remove("headerClaro");
                 header.classList.add("headerTransparente");
                 logo.src = "img/dibujo2.png"
+                menu.style.fill = '#FFFFFF'
             }
         }
     </script>

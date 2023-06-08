@@ -85,6 +85,13 @@ svg {
     }
 }
 
+@media (max-width: 768px) {
+    .max-width {
+        padding: 0 20px;
+    }
+
+}
+
 .verMas {
     margin-top: 40px;
 }
@@ -131,6 +138,10 @@ header {
     top: 0;
     right: 0;
     z-index: 1000;
+}
+
+.menu {
+    display: none;
 }
 
 header.headerTransparente {
@@ -393,14 +404,23 @@ header .megamenu a {
 
 @media (max-width: 1024px) {
 
+    .menu {
+        display: flex;
+    }
+
+    #cuenta,
+    #iniciarSesion {
+        display: none;
+    }
+
     header {
-                margin: 10px auto auto auto;
+        margin: 10px auto auto auto;
         width: calc(100vw - 80px);
         left: 0;
         right: 0;
         border-radius: 20px 20px 20px 20px;
 
-/*         left: 0;
+        /*         left: 0;
         right: 0;
         border-radius: 0 0 20px 20px; */
     }
@@ -412,7 +432,6 @@ header .megamenu a {
     /* header button {
         display: none;
     } */
-
 }
 
 /* fin header */
@@ -582,17 +601,79 @@ header .megamenu a {
     }
 
     #hero .container .texto .titulo {
+        margin: 0 auto;
         font-size: 60px;
         line-height: 60px;
         margin-bottom: 10px;
+        text-align: center;
     }
 
     #hero .container .texto p {
         margin-top: 20px;
+        text-align: center;
     }
 
     #hero .container button {
         font-size: 16px;
+        width: 100%;
+        margin: 20px 0;
+        padding: 15px 0;
+    }
+
+    #hero .imagen {
+        display: none;
+    }
+
+    #hero .empresas {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        filter: invert(1);
+    }
+
+    #hero .empresas .texto {
+        width: 100%;
+        text-align: center;
+    }
+
+    #hero .empresas .logos {
+        width: 100%;
+        margin: 10px 0 20px 0;
+        height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    #hero .empresas .logos img {
+        /* padding: 0 20px; */
+        max-width: 50px;
+        filter: brightness(0);
+    }
+}
+
+@media (max-width: 768px) {
+    #hero .container .texto .titulo {
+        margin: 0 auto;
+        font-size: 50px;
+        line-height: 50px;
+        margin-bottom: 0px;
+        text-align: center;
+    }
+
+    #hero .container .texto p {
+        font-size: 16px;
+        line-height: 20px;
+        margin-top: 20px;
+        text-align: center;
+        margin-bottom: 0;
+    }
+
+    #hero .container button {
+        font-size: 14px;
         width: 100%;
         margin: 20px 0;
         padding: 15px 0;
@@ -1235,7 +1316,7 @@ section.separador {
     }
 
     #noticias #cardsNoticias {
-        grid-auto-rows: minmax(200px, 300px);
+        grid-auto-rows: minmax(200px, 250px);
     }
 
     #cardsNoticias .texto .top {
@@ -1284,12 +1365,16 @@ section.separador {
     }
 
     #noticias #cardsNoticias {
-        grid-template-columns: repeat(3, minmax(100px, 1fr));
-        grid-auto-rows: minmax(200px, 300px);
+        grid-template-columns: repeat(2, minmax(100px, 1fr));
+        grid-auto-rows: 250px;
     }
 
     #cardsNoticias a:first-child {
-        grid-column: 1/4;
+        grid-column: 1/3;
+    }
+
+    #cardsNoticias a:last-child {
+        grid-column: 1/3;
     }
 
     #cardsNoticias .texto .top {
@@ -1854,9 +1939,6 @@ footer .bottom #redes .icono {
     }
 }
 
-
-
-
 button {
     transition: .3s all;
 }
@@ -1874,3 +1956,30 @@ header .megamenu a {
     filter: brightness(1);
     transition: .35s all;
 }
+
+
+.empresas {
+    overflow: hidden;
+}
+
+.logos {
+    overflow: hidden;
+}
+
+/*
+
+.logos {
+    animation: carousel 8s linear infinite;
+}
+
+.logos img {
+    display: block;
+    width: 60px;
+    object-fit: cover;
+}
+
+@keyframes carousel {
+    100% {
+        transform: translateX(100%);
+    }
+} */

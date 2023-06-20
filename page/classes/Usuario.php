@@ -1,5 +1,7 @@
 <?php
 
+require_once('Curso.php');
+
 class Usuario
 {
     private int $id;
@@ -8,6 +10,110 @@ class Usuario
     private string $correo;
     private string $password;
     private string $legajo;
-    private string $curso;
+    private Curso $curso;
     private int $tipoCuenta;
+    private DateTime $fechaAlta;
+
+    public function __construct(int $id, string $nombre, string $apellido, string $correo, string $password, string $legajo, Curso $curso, int $tipoCuenta, DateTime $fechaAlta)
+    {
+        $this->id = $id;
+        $this->nombre = $nombre;
+        $this->apellido = $apellido;
+        $this->correo = $correo;
+        $this->password = $password;
+        $this->legajo = $legajo;
+        $this->curso = $curso;
+        $this->tipoCuenta = $tipoCuenta;
+        $this->fechaAlta = $fechaAlta;
+    }
+
+    public function getId(): int
+    {
+        return $this->id;
+    }
+
+    public function setId(int $id): void
+    {
+        $this->id = $id;
+    }
+
+    public function getNombre(): string
+    {
+        return $this->nombre;
+    }
+
+    public function setNombre(string $nombre): void
+    {
+        $this->nombre = $nombre;
+    }
+
+    public function getApellido(): string
+    {
+        return $this->apellido;
+    }
+
+    public function setApellido(string $apellido): void
+    {
+        $this->apellido = $apellido;
+    }
+
+    public function getCorreo(): string
+    {
+        return $this->correo;
+    }
+
+    public function setCorreo(string $correo): void
+    {
+        $this->correo = $correo;
+    }
+
+    public function getPassword(): string
+    {
+        return $this->password;
+    }
+
+    public function setPassword(string $password): void
+    {
+        $this->password = $password;
+    }
+
+    public function getLegajo(): string
+    {
+        return $this->legajo;
+    }
+
+    public function setLegajo(string $legajo): void
+    {
+        $this->legajo = $legajo;
+    }
+
+    public function getCurso(): Curso
+    {
+        return $this->curso;
+    }
+
+    public function setCurso(Curso $curso): void
+    {
+        $this->curso = $curso;
+    }
+
+    public function getTipoCuenta(): int
+    {
+        return $this->tipoCuenta;
+    }
+
+    public function setTipoCuenta(int $tipoCuenta): void
+    {
+        $this->tipoCuenta = $tipoCuenta;
+    }
+
+    public function getFechaAlta(): DateTime
+    {
+        return $this->fechaAlta;
+    }
+
+    public function setFechaAlta(DateTime $fechaAlta): void
+    {
+        $this->fechaAlta = $fechaAlta;
+    }
 }

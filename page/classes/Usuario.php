@@ -11,10 +11,10 @@ class Usuario
     private string $password;
     private string $legajo;
     private Curso $curso;
-    private int $tipoCuenta;
+    private TipoCuenta $tipoCuenta;
     private DateTime $fechaAlta;
 
-    public function __construct(int $id, string $nombre, string $apellido, string $correo, string $password, string $legajo, Curso $curso, int $tipoCuenta, DateTime $fechaAlta)
+    public function __construct(string $nombre, string $apellido, string $correo, string $password, string $legajo, Curso $curso, TipoCuenta $tipoCuenta, int $id = 0, DateTime $fechaAlta = new Datetime())
     {
         $this->id = $id;
         $this->nombre = $nombre;
@@ -97,12 +97,12 @@ class Usuario
         $this->curso = $curso;
     }
 
-    public function getTipoCuenta(): int
+    public function getTipoCuenta(): TipoCuenta
     {
         return $this->tipoCuenta;
     }
 
-    public function setTipoCuenta(int $tipoCuenta): void
+    public function setTipoCuenta(TipoCuenta $tipoCuenta): void
     {
         $this->tipoCuenta = $tipoCuenta;
     }

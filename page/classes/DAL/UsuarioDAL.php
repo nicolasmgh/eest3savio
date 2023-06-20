@@ -5,22 +5,26 @@ require_once("DAL.php");
 
 class Usuario extends DAL
 {
-    public function insertCliente($cliente)
+    public function insertUsuario($usuario)
     {
-        $conexion = parent::conectar();
+        $conexion = $this->conectar();
 
         $query = (sprintf(
-            "INSERT INTO clientes VALUES ('%s','%s','%s')",
-            $cliente->getCuil(),
-            $cliente->getNombre(),
-            $cliente->getApellido()
+            "INSERT INTO usuarios(nombre, apellido, correo, password, legajo, idCurso, tipoCuenta) VALUES ('%s','%s','%s','%s','%s','%s','%s')",
+            $usuario->getNombre(),
+            $usuario->getApellido(),
+            $usuario->getCorreo(),
+            $usuario->getPassword(),
+            $usuario->getLegajo(),
+            $usuario->getCurso()->getId(),
+            $usuario->getTipoCuenta()
         ));
 
         mysqli_query($conexion, $query);
         mysqli_close($conexion);
     }
 
-    public function getClientesArray()
+    /* public function getClientesArray()
     {
         $conexion = parent::conectar();
 
@@ -52,5 +56,5 @@ class Usuario extends DAL
         $cliente = mysqli_fetch_array($cliente);
 
         return $cliente;
-    }
+    } */
 }

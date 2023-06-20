@@ -18,7 +18,7 @@ class DAL
 
     public function conectar(): mysqli
     {
-        $conexion = mysqli_connect($this->host, $this->user, $this->password, $this->db) or
+        $conexion = mysqli_connect($this->host, $this->user, $this->pass, $this->db) or
             die("ERROR: no se pudo conectar a la base de datos.");
 
         return $conexion;

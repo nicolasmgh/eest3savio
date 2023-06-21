@@ -19,13 +19,18 @@ class UsuarioDAL extends DAL
             $usuario->getCurso()->getDivision()
         ));
 
+        $cursoObj = new Curso();
+
         $curso = mysqli_query($conexion, $query);
         $curso = mysqli_fetch_array($curso);
 
-        $cursoObj = new Curso($curso['anio'], $curso['division'], $curso['id']);
+        $cursoObj->setAnio($curso['anio']);
+        $cursoObj->setDivision($curso['division']);
+        $cursoObj->setId($curso['id']);
+
 
         $tipoCuentaDAL = new TipoCuentaDAL();
-        $tipoCuenta = $tipoCuentaDAL->getTipoCuenta($usuario->getTipoCuenta());
+        $tipoCuenta = $tipoCuentaDAL->getTipoCuenta($usuario->getTipoCuenta()->getTipoCuenta());
 
         $query = (sprintf(
             "INSERT INTO usuarios(nombre, apellido, correo, password, legajo, idCurso, idTipoCuenta) VALUES ('%s','%s','%s','%s','%s','%s','%s')",
@@ -40,8 +45,6 @@ class UsuarioDAL extends DAL
 
         mysqli_query($conexion, $query);
         mysqli_close($conexion);
-
-        return 0;
     }
 
     public function getUsuariosArray()
@@ -62,9 +65,9 @@ class UsuarioDAL extends DAL
                 if ($curso->getId() == $columna['idCurso']) {
 
                     $tipoCuentaDAL = new TipoCuentaDAL();
-                    $tipoCuenta = $tipoCuentaDAL->getTipoCuenta($columna['idTipoCuenta']);
+                    $tipoCuenta = $tipoCuentaDAL->getTipoCuenta(intval($columna['idTipoCuenta']));
 
-                    $usuario = new Usuario($columna['nombre'], $columna['apellido'], $columna['correo'], $columna['password'], $columna['legajo'], $curso, $tipoCuenta, $columna['id'], new DateTime($columna['fechaAlta']));
+                    $usuario = new Usuario($columna['nombre'], $columna['apellido'], $columna['correo'], $tipoCuenta, $columna['legajo'], $curso, $columna['id'], new DateTime($columna['fechaAlta']));
                     $usuarios[] = $usuario;
                 }
             }
@@ -89,13 +92,68 @@ class UsuarioDAL extends DAL
         $cursoDAL = new CursoDAL();
         $curso = $cursoDAL->getCurso($resultado['idCurso']);
 
-        $usuario = new Usuario($resultado['nombre'], $resultado['apellido'], $resultado['correo'], $resultado['password'], $resultado['legajo'], $curso, $resultado['idTipoCuenta'], $resultado['id'], new DateTime($resultado['fechaAlta']));
+        $tipoCuentaDAL = new TipoCuentaDAL();
+        $tipoCuenta = $tipoCuentaDAL->getTipoCuenta(intval($resultado['idTipoCuenta']));
 
+        $usuario = new Usuario($resultado['nombre'], $resultado['apellido'], $resultado['correo'], $tipoCuenta, $resultado['legajo'], $curso, $resultado['id'], new DateTime($resultado['fechaAlta']));
 
+        mysqli_close($conexion);
         return $usuario;
     }
 
     public function eliminarUsuario($id)
     {
+        $conexion = $this->conectar();
+
+        $query = sprintf(
+            "DELETE FROM usuarios WHERE id = '%s'",
+            $id
+        );
+
+        mysqli_query($conexion, $query);
+        mysqli_close($conexion);
+    }
+
+    public function updateUsuario($usuario)
+    {
+        $conexion = $this->conectar();
+
+        print_r($usuario->getTipoCuenta()->getTipoCuenta());
+
+        if ($usuario->getTipoCuenta()->getTipoCuenta() == 'Estandar') {
+
+            $query = (sprintf(
+                "SELECT * FROM cursos WHERE anio = '%s' AND division = '%s'",
+                $usuario->getCurso()->getAnio(),
+                $usuario->getCurso()->getDivision()
+            ));
+
+            $curso = mysqli_query($conexion, $query);
+            $curso = mysqli_fetch_array($curso);
+
+            $query = (sprintf(
+                "UPDATE usuarios SET nombre = '%s', apellido = '%s', correo = '%s', legajo = '%s', idCurso = '%s' WHERE id = '%s'",
+                $usuario->getNombre(),
+                $usuario->getApellido(),
+                $usuario->getCorreo(),
+                $usuario->getLegajo(),
+                $curso['id'],
+                $usuario->getId()
+            ));
+
+            mysqli_query($conexion, $query);
+        } else {
+            $query = (sprintf(
+                "UPDATE usuarios SET nombre = '%s', apellido = '%s', correo = '%s' WHERE id = '%s'",
+                $usuario->getNombre(),
+                $usuario->getApellido(),
+                $usuario->getCorreo(),
+                $usuario->getId()
+            ));
+
+            mysqli_query($conexion, $query);
+        }
+
+        mysqli_close($conexion);
     }
 }

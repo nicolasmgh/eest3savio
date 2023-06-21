@@ -14,17 +14,17 @@ class Usuario
     private TipoCuenta $tipoCuenta;
     private DateTime $fechaAlta;
 
-    public function __construct(string $nombre, string $apellido, string $correo, string $password, string $legajo, Curso $curso, TipoCuenta $tipoCuenta, int $id = 0, DateTime $fechaAlta = new Datetime())
+    public function __construct(string $nombre, string $apellido, string $correo, TipoCuenta $tipoCuenta = new TipoCuenta(), string $legajo = "", Curso $curso = new Curso(), int $id = 0, DateTime $fechaAlta = new Datetime(), string $password = "")
     {
-        $this->id = $id;
         $this->nombre = $nombre;
         $this->apellido = $apellido;
         $this->correo = $correo;
-        $this->password = $password;
+        $this->tipoCuenta = $tipoCuenta;
         $this->legajo = $legajo;
         $this->curso = $curso;
-        $this->tipoCuenta = $tipoCuenta;
+        $this->id = $id;
         $this->fechaAlta = $fechaAlta;
+        $this->password = $password;
     }
 
     public function getId(): int

@@ -5,7 +5,7 @@ class TipoCuenta
     private int $id;
     private string $tipoCuenta;
 
-    public function __construct(int $id, string $tipoCuenta)
+    public function __construct(string $tipoCuenta = "", int $id = 0)
     {
         $this->id = $id;
         $this->tipoCuenta = $tipoCuenta;

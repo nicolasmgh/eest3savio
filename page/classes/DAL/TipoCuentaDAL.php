@@ -13,32 +13,36 @@ class TipoCuentaDAL extends DAL
         $tiposCuenta = [];
 
         while ($columna = mysqli_fetch_array($resultado)) {
-
-            foreach ($tiposCuenta as $tipoCuenta) {
-                $tipoCuentaObj = new TipoCuenta($columna['id'], $columna['tipoCuenta']);
-                $tiposCuenta[] = $tipoCuentaObj;
-            }
+            $tipoCuentaObj = new TipoCuenta($columna['id'], $columna['tipoCuenta']);
+            $tiposCuenta[] = $tipoCuentaObj;
         }
 
         mysqli_close($conexion);
         return $tiposCuenta;
     }
 
-    public function getTipoCuenta($id)
+    public function getTipoCuenta($tipoCuenta)
     {
         $conexion = parent::conectar();
 
-        $query = sprintf(
-            "SELECT * FROM tiposCuenta WHERE id = '%s'",
-            $id
-        );
+        if (is_int($tipoCuenta)) {
+            $query = sprintf(
+                "SELECT * FROM tiposCuenta WHERE id = '%s'",
+                $tipoCuenta
+            );
+        } else {
+            $query = sprintf(
+                "SELECT * FROM tiposCuenta WHERE tipoCuenta = '%s'",
+                $tipoCuenta
+            );
+        }
 
         $resultado = mysqli_query($conexion, $query);
         $resultado = mysqli_fetch_array($resultado);
 
         mysqli_close($conexion);
 
-        $tipoCuenta = new TipoCuenta($resultado['id'], $resultado['tipoCuenta']);
+        $tipoCuenta = new TipoCuenta($resultado['tipoCuenta'], $resultado['id']);
         return $tipoCuenta;
     }
 }

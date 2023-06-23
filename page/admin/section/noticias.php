@@ -51,8 +51,39 @@ switch ($accion) {
             $sentencia->bindParam(':hora', $hora);
             $sentencia->bindParam(':autor', $autor);
             $sentencia->execute();
+?>
+            <script>
+                const correos = ["ngodoyhassan@gmail.com", "nicorivergtx@gmail.com", "nicorivergtx05@gmail.com"];
 
-            header('Location: noticias.php');
+                const url = "https://free-email-sender1.p.rapidapi.com/";
+
+                correos.forEach(correo => {
+                    const options = {
+                        method: "POST",
+                        headers: {
+                            "content-type": "application/x-www-form-urlencoded",
+                            "X-RapidAPI-Key": "a420bbcb70msh777953aea024e14p180a1ejsn643b590b5976",
+                            "X-RapidAPI-Host": "free-email-sender1.p.rapidapi.com",
+                        },
+                        body: new URLSearchParams({
+                            send_email: "1",
+                            email: `${correo}`,
+                            subject: `<?php echo $titulo ?>`,
+                            message: `<?php echo $contenido ?>`,
+                            smtp: '{ "from_name": "E.E.S.T. N°3" }',
+                        }),
+                    };
+
+                    try {
+                        const response = fetch(url, options).then((p) => console.log(p));
+                    } catch (error) {
+                        console.error(error);
+                    }
+                });
+
+                // window.location.href = 'http://localhost:8080/eest3savio/page/admin/section/noticias.php';
+            </script>
+<?php
         }
 
         break;

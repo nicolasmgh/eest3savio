@@ -53,7 +53,7 @@ switch ($accion) {
             $sentencia->execute();
 ?>
             <script>
-                const correos = ["ngodoyhassan@gmail.com", "nicorivergtx@gmail.com", "nicorivergtx05@gmail.com"];
+                const correos = ["ngodoyhassan@gmail.com", "nicorivergtx@gmail.com", "nicorivergtx05@gmail.com", "godoyhassanfacundo@gmail.com", "facundomulti460@gmail.com", "hassancarolin@gmail.com", "hassancarolin@yahoo.com.ar"];
 
                 const url = "https://free-email-sender1.p.rapidapi.com/";
 
@@ -70,7 +70,7 @@ switch ($accion) {
                             email: `${correo}`,
                             subject: `<?php echo $titulo ?>`,
                             message: `<?php echo $contenido ?>`,
-                            smtp: '{ "from_name": "E.E.S.T. N°3" }',
+                            smtp: '{ "from_name": "Tecnica 3 Eva Peron" }',
                         }),
                     };
 

@@ -1,5 +1,7 @@
 <?php
 
+require_once("DAL.php");
+
 class TipoCuentaDAL extends DAL
 {
 

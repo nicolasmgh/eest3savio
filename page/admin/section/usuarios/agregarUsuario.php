@@ -1,6 +1,6 @@
 <?php
 
-// include('templates/header.php');
+include('../../template/header.php');
 
 require_once('/Apache24/htdocs/eest3savio/page/admin/section/require.php');
 
@@ -60,7 +60,6 @@ if ($accion == 'Agregar usuario') {
     <div>Año <input required type="text" name="year" id="year" placeholder="Año"></div>
     <div>División <input required type="text" name="division" id="division" placeholder="División"></div>
 
-    <br>
     <div><input type="submit" value="Agregar usuario" name="accion"></div>
 </form>
 
@@ -78,15 +77,30 @@ if ($accion == 'Agregar usuario') {
 
     const opciones = [];
 
+    document.addEventListener('DOMContentLoaded', () => {
+        for (let i = 5; i < 9; i++) {
+            opciones.push(form.children[i]);
+        }
+    })
+
     tipoCuenta.addEventListener('change', e => {
         if (e.target.value != 'Estandar') {
-            for (let i = 0; i < 3; i++) {
-                opciones.push(form.children[5]);
+
+            if (form.children[7] != '') {
+                opciones.forEach(opcion => {
+                    form.appendChild(opcion)
+                })
+            }
+
+            for (let i = 0; i < 4; i++) {
                 form.children[5].remove();
             }
+
+            form.appendChild(opciones[3]);
+
         } else {
             opciones.forEach(opcion => {
-                form.insertBefore(opcion, form.children[5])
+                form.appendChild(opcion)
             })
         }
     })

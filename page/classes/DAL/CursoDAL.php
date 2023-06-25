@@ -1,5 +1,7 @@
 <?php
 
+require_once("DAL.php");
+
 class CursoDAL extends DAL
 {
     public function insertCurso($curso)

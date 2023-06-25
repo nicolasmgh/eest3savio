@@ -77,17 +77,38 @@ class UsuarioDAL extends DAL
         return $usuarios;
     }
 
-    public function getUsuario($id)
+    public function getUsuario($data)
     {
         $conexion = $this->conectar();
 
-        $query = sprintf(
-            "SELECT * FROM usuarios WHERE id = '%s'",
-            $id
-        );
+        if (is_int($data)) {
+            $query = sprintf(
+                "SELECT * FROM usuarios WHERE id = '%s'",
+                $data
+            );
+        } else {
+            if ($data['tipoUsuario'] == 'todos') {
+                $query = sprintf(
+                    "SELECT * FROM USUARIOS WHERE correo = '%s' AND password = '%s'",
+                    $data['correo'],
+                    $data['password'],
+                );
+            } else {
+                $query = sprintf(
+                    "SELECT * FROM USUARIOS WHERE correo = '%s' AND password = '%s' AND idTipoCuenta <> 1",
+                    $data['correo'],
+                    $data['password'],
+                );
+            }
+        }
 
         $resultado = mysqli_query($conexion, $query);
         $resultado = mysqli_fetch_array($resultado);
+
+        if (empty($resultado)) {
+            $mensaje = "ERROR: el usuario o la contraseña son incorrectos.";
+            return $mensaje;
+        };
 
         $cursoDAL = new CursoDAL();
         $curso = $cursoDAL->getCurso($resultado['idCurso']);
@@ -117,8 +138,6 @@ class UsuarioDAL extends DAL
     public function updateUsuario($usuario)
     {
         $conexion = $this->conectar();
-
-        print_r($usuario->getTipoCuenta()->getTipoCuenta());
 
         if ($usuario->getTipoCuenta()->getTipoCuenta() == 'Estandar') {
 

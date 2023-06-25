@@ -1,51 +1,43 @@
 <?php
 session_start();
-include("./config/db.php");
+
+require_once('/Apache24/htdocs/eest3savio/page/admin/section/require.php');
 
 if (isset($_SESSION['usuarioAdmin'])) {
     header('Location: panel.php');
 }
 
-?>
-
-<?php
-
 $correo = (isset($_POST['correo'])) ? $_POST['correo'] : "";
 $password = (isset($_POST['password'])) ? $_POST['password'] : "";
+$accion = (isset($_POST['accion'])) ? $_POST['accion'] : "";
 
-$sentencia = $conexion->prepare("SELECT correo, password FROM usuarios WHERE correo=:correo AND password=:password AND tipoCuenta <> 'Estandar'");
-$sentencia->bindParam(":correo", $correo);
-$sentencia->bindParam(":password", $password);
-$sentencia->execute();
+if ($accion == 'Iniciar sesión') {
+    $dal = new DAL();
+    $conexion = $dal->conectar();
 
-$usuario = $sentencia->fetchAll();
+    $dal = new UsuarioDAL();
+    $usuario = $dal->getUsuario(['correo' => $correo, 'password' => $password, 'tipoUsuario' => 'admin']);
 
-if (count($usuario) !== 0) {
-    $usuario = $usuario[0];
-    if ($_POST) {
-        if ($_POST['correo'] == $usuario['correo'] && $_POST['password'] == $usuario['password']) {
-            $_SESSION['usuarioAdmin'] = 'ok';
-            $_SESSION['correo'] = $_POST['correo'];
+    if (is_object($usuario)) {
+        $_SESSION['usuarioAdmin'] = 'ok';
+        $_SESSION['id'] = $usuario->getId();
 
-
-            header('Location: panel.php');
-        }
+        header('Location: panel.php');
     }
-} else {
+}
 ?>
 
-    <form method="post" enctype="multipart/form-data">
-        <input type="text" name="correo" id="correo">
-        <input type="password" name="password" id="password">
-        <input type="submit" name="iniciarSesion" value="Iniciar sesión">
-        <input type="hidden" name="error" value="si">
+<form method="post" enctype="multipart/form-data">
+    <input type="text" name="correo" id="correo">
+    <input type="password" name="password" id="password">
+    <input type="submit" name="accion" value="Iniciar sesión">
+    <input type="hidden" name="error" value="si">
 
     <?php
-    $mensaje = "ERROR: el usuario y/o contraseña es/son incorrecto/s";
 
-    if (isset($_POST['error'])) {
-        echo $mensaje;
+    if (isset($usuario) && !is_object($usuario)) {
+        echo $usuario;
     }
-} ?>
+    ?>
 
-    </form>
+</form>

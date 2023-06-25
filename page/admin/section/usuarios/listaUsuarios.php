@@ -1,7 +1,6 @@
 <?php
 
-// include('../template/header.php');
-
+include('../../template/header.php');
 require_once('/Apache24/htdocs/eest3savio/page/admin/section/require.php');
 
 $accion = (isset($_POST['accion'])) ? $_POST['accion'] : "";
@@ -58,7 +57,7 @@ $usuarios = $usuarioDAL->getUsuariosArray();
             <td>
                 <form method="post" action="editarUsuario.php">
                     <input type="hidden" name="id" value="<?php echo $usuario->getId() ?>">
-                    <input type="submit" name="accion" value="editar">
+                    <a href="editarUsuario.php?id=<?= $usuario->getId() ?>">Editar usuario</a>
                 </form>
 
                 <form method="post">

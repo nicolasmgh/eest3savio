@@ -1,13 +1,12 @@
 <?php
 session_start();
 
-if (!isset($_SESSION['usuarioAdmin'])) {
-    header('Location: ../index.php');
-} else {
+$url = "http://" . $_SERVER['HTTP_HOST'] . "/eest3savio/page";
 
-    if ($_SESSION['usuarioAdmin'] == "ok") {
-        $nombreUsuario = $_SESSION['correo'];
-    }
+if (!isset($_SESSION['usuarioAdmin'])) {
+    header('Location: ' . $url . '/admin/index.php');
+} else {
+    $idUsuario = $_SESSION['id'];
 }
 
 ?>
@@ -23,14 +22,11 @@ if (!isset($_SESSION['usuarioAdmin'])) {
 </head>
 
 <body>
-
-    <?php $url = "http://" . $_SERVER['HTTP_HOST'] . "/eest3savio/page"; ?>
-
     <header>
         <nav>
             <li><a href="<?php echo $url; ?>/admin/section/noticias.php">noticias</a></li>
-            <li><a href="<?php echo $url; ?>/admin/section/eventos.php">eventos</a></li>
-            <li><a href="<?php echo $url; ?>/admin/section/usuarios.php">usuarios</a></li>
+            <li><a href="<?php echo $url; ?>/admin/section/eventos">eventos</a></li>
+            <li><a href="<?php echo $url; ?>/admin/section/usuarios">usuarios</a></li>
             <li><a href="<?php echo $url; ?>/admin/section/logout.php">cerrar sesion</a></li>
             <li><a href="<?php echo $url; ?>" target="_blank">abrir sitio web</a></li>
         </nav>

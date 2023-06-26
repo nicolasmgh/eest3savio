@@ -508,7 +508,7 @@ header .megamenu a {
 }
 
 #hero .imagen img {
-    width: 400px;
+    width: 380px;
     filter: drop-shadow(4px 4px 4px #00000080);
     /* border-radius: 10px; */
 }
@@ -564,6 +564,10 @@ header .megamenu a {
         padding: 8px 24px;
         font-size: 14px;
         margin: 0;
+    }
+
+    #hero .imagen img {
+        width: 350px;
     }
 
     #hero .container img {

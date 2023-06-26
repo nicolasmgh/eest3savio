@@ -3,6 +3,77 @@
 ini_set('session.name', 'estandar');
 session_start();
 
+if (!isset($_COOKIE['cookies'])) {
+?>
+
+    <div id="cartelCookies">
+        <div class="max-width">
+            <div class="info">
+                Nuestro sitio web utiliza cookies. Al navegarlo desde cualquier dispositivo, aceptás la aplicación de la normativa sobre el uso de cookies. Podés encontrar más información en Términos y condiciones.
+            </div>
+            <div class="btn">
+                <button id="cookies">Aceptar cookies</button>
+            </div>
+        </div>
+
+
+
+    </div>
+
+    <style>
+        #cartelCookies {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            width: 100vw;
+            height: 120px;
+            z-index: 3000;
+            background: #fff;
+            visibility: hidden;
+            transition: 1s all;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 -4px 10px #0000003f;
+        }
+
+        #cartelCookies>div {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #cartelCookies .info {
+            /* width: 50%; */
+            margin-right: 20px;
+        }
+
+        #cartelCookies .btn {
+            width: 40%;
+            display: flex;
+            justify-content: flex-end;
+
+        }
+    </style>
+
+    <script>
+        const input = document.querySelector('button#cookies');
+
+        document.addEventListener('DOMContentLoaded', () => input.parentElement.parentElement.parentElement.style.visibility = "visible")
+
+        input.addEventListener("click", () => {
+            document.cookie = "cookies=aceptadas";
+            input.parentElement.parentElement.parentElement.style.filter = "opacity(0)";
+
+            setTimeout(() => {
+                input.parentElement.parentElement.parentElement.remove()
+            }, 1000);
+        });
+    </script>
+
+<?php
+}
+
 require_once('C:/Apache24/htdocs/eest3savio/page/admin/section/require.php');
 
 if (isset($_SESSION['usuario'])) {

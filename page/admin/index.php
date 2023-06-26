@@ -1,9 +1,8 @@
 <?php
-session_start();
 
 require_once('/Apache24/htdocs/eest3savio/page/admin/section/require.php');
 
-if (isset($_SESSION['usuario']) && $_SESSION['usuario'] == 'admin') {
+if (isset($_SESSION['admin'])) {
     header('Location: panel.php');
 }
 
@@ -17,8 +16,12 @@ if ($accion == 'Iniciar sesión') {
     $usuario = $dal->getUsuario(['correo' => $correo, 'password' => $password]);
 
     if (is_object($usuario)) {
-        $_SESSION['usuario'] = 'admin';
-        $_SESSION['id'] = $usuario->getId();
+
+        ini_set('session.name', 'admin');
+        session_start();
+
+        $_SESSION['admin'] = 'admin';
+        $_SESSION['idAdmin'] = $usuario->getId();
 
         header('Location: panel.php');
     }

@@ -28,6 +28,7 @@ if ($accion == 'Iniciar sesión') {
     $usuario = $dal->getUsuario(['correo' => $correo, 'password' => $password, 'tipoUsuario' => 'estandar']);
 
     if (is_object($usuario)) {
+        ini_set('session.save_path', './');
         ini_set('session.name', 'estandar');
         session_start();
 

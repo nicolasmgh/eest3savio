@@ -1,5 +1,6 @@
 <?php
 
+ini_set('session.name', 'estandar');
 session_start();
 
 require_once('C:/Apache24/htdocs/eest3savio/page/admin/section/require.php');

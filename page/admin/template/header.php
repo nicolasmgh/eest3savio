@@ -1,15 +1,16 @@
 <?php
+
+ini_set('session.name', 'admin');
 session_start();
+
 date_default_timezone_set('America/Argentina/Buenos_Aires');
 
 $url = "http://" . $_SERVER['HTTP_HOST'] . "/eest3savio/page";
 
-if (!isset($_SESSION['usuario']) || $_SESSION['usuario'] != 'admin') {
+if (!isset($_SESSION['admin'])) {
     header('Location: ' . $url . '/admin/index.php');
 } else {
-    if ($_SESSION['usuario'] == 'admin') {
-        $idUsuario = $_SESSION['id'];
-    }
+    $idUsuario = $_SESSION['idAdmin'];
 }
 
 ?>
@@ -31,7 +32,7 @@ if (!isset($_SESSION['usuario']) || $_SESSION['usuario'] != 'admin') {
             <li><a href="<?php echo $url; ?>/admin/section/categorias">categorias</a></li>
             <li><a href="<?php echo $url; ?>/admin/section/eventos">eventos</a></li>
             <li><a href="<?php echo $url; ?>/admin/section/usuarios">usuarios</a></li>
-            <li><a href="<?php echo $url; ?>/admin/section/logout.php">cerrar sesion</a></li>
+            <li><a href="<?php echo $url; ?>/admin/logout.php">cerrar sesion</a></li>
             <li><a href="<?php echo $url; ?>" target="_blank">abrir sitio web</a></li>
         </nav>
     </header>

@@ -2,8 +2,6 @@
 
 require_once('../../classes/DAL/UsuarioDAL.php');
 
-// session_start();
-
 if (isset($_SESSION['usuario'])) {
     header('Location: ../../index.php');
 }
@@ -30,6 +28,7 @@ if ($accion == 'Iniciar sesión') {
     $usuario = $dal->getUsuario(['correo' => $correo, 'password' => $password, 'tipoUsuario' => 'estandar']);
 
     if (is_object($usuario)) {
+        ini_set('session.name', 'estandar');
         session_start();
 
         $_SESSION['usuario'] = 'estandar';

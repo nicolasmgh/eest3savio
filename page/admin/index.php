@@ -17,7 +17,7 @@ if ($accion == 'Iniciar sesión') {
 
     if (is_object($usuario)) {
 
-        ini_set('session.save_path', './');
+        // ini_set('session.save_path', './');
         ini_set('session.name', 'admin');
         session_start();
 

@@ -1,6 +1,6 @@
 <?php
 
-ini_set('session.save_path', './');
+// ini_set('session.save_path', './');
 ini_set('session.name', 'estandar');
 session_start();
 

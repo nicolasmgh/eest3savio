@@ -32,7 +32,7 @@
                         <button>Saber más</button>
                     </div>
                     <div class="imagen">
-                        <img src="img/logos/spe.png" alt="" />
+                        <img src="img/Sin título-12.png" alt="" />
                     </div>
                 </div>
                 <div class="empresas max-width">

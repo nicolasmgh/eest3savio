@@ -51,7 +51,12 @@ class CursoDAL extends DAL
 
         mysqli_close($conexion);
 
-        $curso = new Curso($resultado['anio'], $resultado['division'], $resultado['id']);
+        if (isset($resultado['id'])) {
+            $curso = new Curso($resultado['anio'], $resultado['division'], $resultado['id']);
+        } else {
+            $curso = new Curso();
+        }
+
         return $curso;
     }
 

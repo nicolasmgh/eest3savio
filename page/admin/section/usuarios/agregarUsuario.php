@@ -40,6 +40,11 @@ if ($accion == 'Agregar usuario') {
 
     header('Location: agregarUsuario.php');
 }
+
+$cursoDAL = new CursoDAL();
+$anios = $cursoDAL->getAniosArray();
+$divisiones = $cursoDAL->getDivisionesArray();
+
 ?>
 
 <h1>Agregar Usuario</h1>
@@ -57,8 +62,25 @@ if ($accion == 'Agregar usuario') {
         </select></div>
 
     <div>Legajo <input required type="text" name="legajo" id="legajo" placeholder="Legajo"></div>
-    <div>Año <input required type="text" name="year" id="year" placeholder="Año"></div>
-    <div>División <input required type="text" name="division" id="division" placeholder="División"></div>
+
+    <div>Año <select required name="year" id="year">
+            <option value="" disabled selected>Seleccione una opción</option>
+
+            <?php foreach ($anios as $anio) : ?>
+                <option value="<?= $anio ?>"><?= $anio ?></option>
+            <?php endforeach; ?>
+        </select></div>
+
+    <div>División <select required name="division" id="division">
+            <option value="" disabled selected>Seleccione una opción</option>
+
+            <?php foreach ($divisiones as $division) : ?>
+                <option value="<?= $division ?>"><?= $division ?></option>
+            <?php
+
+            endforeach;
+            ?>
+        </select></div>
 
     <div><input type="submit" value="Agregar usuario" name="accion"></div>
 </form>

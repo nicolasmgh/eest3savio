@@ -24,7 +24,7 @@ switch ($accion) {
 
         $usuario = new Usuario($nombre, $apellido, $correo, new TipoCuenta($tipoCuenta), $legajo, new Curso($year, $division), $id);
 
-        echo $dal->updateUsuario($usuario);
+        $dal->updateUsuario($usuario);
         header('Location: listaUsuarios.php');
         break;
 
@@ -45,6 +45,10 @@ if (!is_object($usuario)) {
     exit;
 };
 
+$cursoDAL = new CursoDAL();
+$anios = $cursoDAL->getAniosArray();
+$divisiones = $cursoDAL->getDivisionesArray();
+
 ?>
 
 <h1>Editar Usuario</h1>
@@ -62,8 +66,38 @@ if (!is_object($usuario)) {
     <?php if ($usuario->getTipoCuenta()->getTipoCuenta() == "Estandar") {
     ?>
         <div>Legajo <input required type="text" name="legajo" id="legajo" placeholder="Legajo" value="<?= $usuario->getLegajo() ?>"></div>
-        <div>Año <input required type="text" name="year" id="year" placeholder="Año" value="<?= $usuario->getCurso()->getAnio() ?>"></div>
-        <div>División <input required type="text" name="division" id="division" placeholder="División" value="<?= $usuario->getCurso()->getDivision() ?>"></div>
+
+        <div>Año <select name="year" id="year">
+                <option value="<?= $usuario->getCurso()->getAnio() ?>" selected><?= $usuario->getCurso()->getAnio() ?></option>
+
+                <?php foreach ($anios as $anio) :
+
+                    if ($anio != $usuario->getCurso()->getAnio()) {
+
+                ?>
+                        <option value="<?= $anio ?>"><?= $anio ?></option>
+                <?php
+                    }
+
+                endforeach;
+                ?>
+            </select></div>
+
+        <div>División <select name="division" id="division">
+                <option value="<?= $usuario->getCurso()->getDivision() ?>" selected><?= $usuario->getCurso()->getDivision() ?></option>
+
+                <?php foreach ($divisiones as $division) :
+
+                    if ($division != $usuario->getCurso()->getDivision()) {
+
+                ?>
+                        <option value="<?= $division ?>"><?= $division ?></option>
+                <?php
+                    }
+
+                endforeach;
+                ?>
+            </select></div>
     <?php
     } ?>
 

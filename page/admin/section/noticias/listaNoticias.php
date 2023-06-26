@@ -84,7 +84,7 @@ $noticias = $noticiaDAL->getNoticiasArray();
     }
 
     img {
-        max-height: 40px;
+        height: 100px;
         object-fit: cover;
     }
 </style>

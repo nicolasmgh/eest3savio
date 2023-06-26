@@ -1,6 +1,7 @@
 <?php
 
 require_once('Curso.php');
+require_once('TipoCuenta.php');
 
 class Usuario
 {

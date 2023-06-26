@@ -63,11 +63,14 @@ class UsuarioDAL extends DAL
 
             foreach ($cursos as $curso) {
                 if ($curso->getId() == $columna['idCurso']) {
-
                     $tipoCuentaDAL = new TipoCuentaDAL();
                     $tipoCuenta = $tipoCuentaDAL->getTipoCuenta(intval($columna['idTipoCuenta']));
 
-                    $usuario = new Usuario($columna['nombre'], $columna['apellido'], $columna['correo'], $tipoCuenta, $columna['legajo'], $curso, $columna['id'], new DateTime($columna['fechaAlta']));
+                    $usuario = new Usuario($columna['nombre'], $columna['apellido'], $columna['correo'], $tipoCuenta, "", $curso, $columna['id'], new DateTime($columna['fechaAlta']));
+
+                    if (isset($columna['legajo'])) {
+                        $usuario->setLegajo($columna['legajo']);
+                    }
                     $usuarios[] = $usuario;
                 }
             }
@@ -116,8 +119,11 @@ class UsuarioDAL extends DAL
         $tipoCuentaDAL = new TipoCuentaDAL();
         $tipoCuenta = $tipoCuentaDAL->getTipoCuenta(intval($resultado['idTipoCuenta']));
 
-        $usuario = new Usuario($resultado['nombre'], $resultado['apellido'], $resultado['correo'], $tipoCuenta, $resultado['legajo'], $curso, $resultado['id'], new DateTime($resultado['fechaAlta']));
+        $usuario = new Usuario($resultado['nombre'], $resultado['apellido'], $resultado['correo'], $tipoCuenta, "", $curso, $resultado['id'], new DateTime($resultado['fechaAlta']));
 
+        if (isset($resultado['legajo'])) {
+            $usuario->setLegajo($resultado['legajo']);
+        }
         mysqli_close($conexion);
         return $usuario;
     }

@@ -96,8 +96,6 @@ span {
 }
 
 #hero .imagen img {
-
-
     animation: float 3s ease-in-out infinite;
     backface-visibility: visible;
     perspective: 300px;
@@ -117,4 +115,25 @@ span {
     100% {
         transform: translatey(0px);
     }
+}
+
+#cartelCookies>div {
+    font-family: 'Red Hat Display';
+    justify-content: space-between;
+}
+
+#cartelCookies button {
+    font-size: 12px;
+    font-weight: 800;
+    padding: 8px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    background: var(--azulOscuro);
+    color: var(--blanco);
+    border: none;
+}
+
+#cartelCookies button:hover {
+    transition: .3s all;
+    background: #1d2f6f;
 }

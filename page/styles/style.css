@@ -503,7 +503,7 @@ header .megamenu a {
 }
 
 #hero .imagen {
-    padding-left: 5%;
+    margin-left: 5%;
     transition: .6s all;
 }
 

@@ -63,4 +63,36 @@ class CursoDAL extends DAL
     public function eliminarCurso($id)
     {
     }
+
+    public function getAniosArray()
+    {
+        $conexion = parent::conectar();
+
+        $query = "SELECT DISTINCT anio FROM cursos";
+        $resultado = mysqli_query($conexion, $query);
+
+        $anios = [];
+
+        while ($columna = mysqli_fetch_array($resultado)) {
+            $anios[] = $columna['anio'];
+        }
+
+        return $anios;
+    }
+
+    public function getDivisionesArray()
+    {
+        $conexion = parent::conectar();
+
+        $query = "SELECT DISTINCT division FROM cursos";
+        $resultado = mysqli_query($conexion, $query);
+
+        $divisiones = [];
+
+        while ($columna = mysqli_fetch_array($resultado)) {
+            $divisiones[] = $columna['division'];
+        }
+
+        return $divisiones;
+    }
 }

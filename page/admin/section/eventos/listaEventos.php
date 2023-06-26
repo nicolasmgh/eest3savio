@@ -38,7 +38,9 @@ $eventos = $eventoDAL->getEventosArray();
             <td><?= $evento->getId(); ?></td>
             <td><?= $evento->getTitulo(); ?></td>
             <td><?= date_format($evento->getFecha(), 'd/m/Y'); ?></td>
-            <td><?= $evento->getPortada(); ?></td>
+            <td>
+                <img src="../../../img/eventos/<?= $evento->getPortada(); ?>" alt="">
+            </td>
             <td><?= $evento->getContenido(); ?></td>
             <?php
             $usuario = $usuarioDAL->getUsuario(intval($evento->getIdAutor()));
@@ -78,8 +80,12 @@ $eventos = $eventoDAL->getEventosArray();
     td form {
         margin: 5px;
     }
-</style>
 
+    img {
+        height: 100px;
+        object-fit: cover;
+    }
+</style>
 <?php
 // include('templates/footer.php');
 ?>

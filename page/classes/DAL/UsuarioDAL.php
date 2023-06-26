@@ -55,26 +55,28 @@ class UsuarioDAL extends DAL
         $resultado = mysqli_query($conexion, $query);
 
         $cursoDAL = new CursoDAL();
-        $cursos = $cursoDAL->getCursosArray();
-
         $usuarios = [];
 
         while ($columna = mysqli_fetch_array($resultado)) {
 
-            foreach ($cursos as $curso) {
-                if ($curso->getId() == $columna['idCurso']) {
-                    $tipoCuentaDAL = new TipoCuentaDAL();
-                    $tipoCuenta = $tipoCuentaDAL->getTipoCuenta(intval($columna['idTipoCuenta']));
+            $tipoCuentaDAL = new TipoCuentaDAL();
+            $tipoCuenta = $tipoCuentaDAL->getTipoCuenta(intval($columna['idTipoCuenta']));
 
-                    $usuario = new Usuario($columna['nombre'], $columna['apellido'], $columna['correo'], $tipoCuenta, "", $curso, $columna['id'], new DateTime($columna['fechaAlta']));
+            $curso = new Curso();
+            $usuario = new Usuario($columna['nombre'], $columna['apellido'], $columna['correo'], $tipoCuenta, "", $curso, $columna['id'], new DateTime($columna['fechaAlta']));
 
-                    if (isset($columna['legajo'])) {
-                        $usuario->setLegajo($columna['legajo']);
-                    }
-                    $usuarios[] = $usuario;
-                }
+            if (isset($columna['legajo'])) {
+                $usuario->setLegajo($columna['legajo']);
             }
+
+            if (isset($columna['idCurso'])) {
+                $curso = $cursoDAL->getCurso($columna['idCurso']);
+                $usuario->setCurso($curso);
+            }
+
+            $usuarios[] = $usuario;
         }
+
 
         mysqli_close($conexion);
         return $usuarios;

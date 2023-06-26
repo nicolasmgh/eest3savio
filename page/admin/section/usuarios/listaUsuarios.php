@@ -47,7 +47,7 @@ $usuarios = $usuarioDAL->getUsuariosArray();
                 <?php
 
                 echo $usuario->getCurso()->getAnio() != 0
-                    ? $usuario->getCurso()->getAnio() . "°" . $usuario->getCurso()->getDivision() . " ( " . $usuario->getCurso()->getId() . ")"
+                    ? $usuario->getCurso()->getAnio() . "°" . $usuario->getCurso()->getDivision() . " (" . $usuario->getCurso()->getId() . ")"
                     : "No corresponde";
 
                 ?>
@@ -56,12 +56,12 @@ $usuarios = $usuarioDAL->getUsuariosArray();
             <td><?= date_format($usuario->getFechaAlta(), "d/m/Y") ?></td>
             <td>
                 <form method="post" action="editarUsuario.php">
-                    <input type="hidden" name="id" value="<?php echo $usuario->getId() ?>">
+                    <input type="hidden" name="id" value="<?= $usuario->getId() ?>">
                     <a href="editarUsuario.php?id=<?= $usuario->getId() ?>">Editar usuario</a>
                 </form>
 
                 <form method="post">
-                    <input type="hidden" name="id" value="<?php echo $usuario->getId() ?>">
+                    <input type="hidden" name="id" value="<?= $usuario->getId() ?>">
                     <input type="submit" name="accion" value="borrar">
                 </form>
             </td>

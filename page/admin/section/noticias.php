@@ -16,6 +16,7 @@ $hora = $fecha->format('H:i:s');
 $id = (isset($_POST['id'])) ? $_POST['id'] : "";
 $titulo = (isset($_POST['titulo'])) ? $_POST['titulo'] : "";
 $categoria = (isset($_POST['categoria'])) ? $_POST['categoria'] : "";
+
 $portada = (isset($_FILES['portada']['name'])) ? $_FILES['portada']['name'] : "";
 $contenido = (isset($_POST['contenido'])) ? $_POST['contenido'] : "";
 $accion = (isset($_POST['accion'])) ? $_POST['accion'] : "";

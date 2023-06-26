@@ -1,6 +1,6 @@
         <?php
 
-        include("admin/config/db.php");
+        // include("admin/config/db.php");
         include("admin/config/fechaEspanol.php");
         include("template/header.php");
 
@@ -12,16 +12,11 @@
 
         <?php
 
-        $sentencia = $conexion->prepare("SELECT * FROM noticias ORDER BY id DESC LIMIT 4");
-        $sentencia->execute();
+        $noticiaDAL = new NoticiaDAL();
+        $noticias = $noticiaDAL->getNoticiasArray(4);
 
-        $listaNoticias = $sentencia->fetchAll(PDO::FETCH_ASSOC);
-
-        $sentencia2 = $conexion->prepare("SELECT * FROM eventos ORDER BY id DESC LIMIT 3");
-        $sentencia2->execute();
-
-        $listaEventos = $sentencia2->fetchAll(PDO::FETCH_ASSOC);
-
+        $eventoDAL = new EventoDAL();
+        $eventos = $eventoDAL->getEventosArray(4);
         ?>
 
         <section>
@@ -232,6 +227,10 @@
                     </div>
                 </div>
             </section>
+            <svg style="transform:rotate(180deg);" viewBox="0 0 1440 100" version="1.1" xmlns="http://www.w3.org/2000/svg" class="wave">
+
+                <path style="transform:translate(0, 1px); opacity:1" fill="rgba(7, 14, 39, 1)" d="M0,90L10,90C20,90,40,90,60,80C80,70,100,50,120,46.7C140,43,160,57,180,55C200,53,220,37,240,33.3C260,30,280,40,300,46.7C320,53,340,57,360,48.3C380,40,400,20,420,18.3C440,17,460,33,480,41.7C500,50,520,50,540,56.7C560,63,580,77,600,70C620,63,640,37,660,36.7C680,37,700,63,720,73.3C740,83,760,77,780,76.7C800,77,820,83,840,75C860,67,880,43,900,28.3C920,13,940,7,960,3.3C980,0,1000,0,1020,13.3C1040,27,1060,53,1080,60C1100,67,1120,53,1140,45C1160,37,1180,33,1200,36.7C1220,40,1240,50,1260,58.3C1280,67,1300,73,1320,63.3C1340,53,1360,27,1380,25C1400,23,1420,47,1430,58.3L1440,70L1440,100L1430,100C1420,100,1400,100,1380,100C1360,100,1340,100,1320,100C1300,100,1280,100,1260,100C1240,100,1220,100,1200,100C1180,100,1160,100,1140,100C1120,100,1100,100,1080,100C1060,100,1040,100,1020,100C1000,100,980,100,960,100C940,100,920,100,900,100C880,100,860,100,840,100C820,100,800,100,780,100C760,100,740,100,720,100C700,100,680,100,660,100C640,100,620,100,600,100C580,100,560,100,540,100C520,100,500,100,480,100C460,100,440,100,420,100C400,100,380,100,360,100C340,100,320,100,300,100C280,100,260,100,240,100C220,100,200,100,180,100C160,100,140,100,120,100C100,100,80,100,60,100C40,100,20,100,10,100L0,100Z"></path>
+            </svg>
 
             <section class="padding">
                 <div id="espacios" class="max-width">
@@ -346,24 +345,24 @@
 
                     <div id="cardsNoticias">
 
-                        <?php foreach ($listaNoticias as $key => $noticia) { ?>
-                            <a href="noticia.php?id=<?php echo $noticia['id'] ?>">
-                                <div class="cardNoticia <?php echo  $key == 0 ? 'grande' : 'chica' ?>">
+                        <?php foreach ($noticias as $noticia) : ?>
+                            <a href="noticia.php?id=<?= $noticia->getId() ?>">
+                                <div class="cardNoticia">
                                     <div class="noticia">
-                                        <img src="img/noticias/<?php echo $noticia['portada'] ?>" alt="" />
+                                        <img src="img/noticias/<?= $noticia->getPortada() ?>" alt="" />
                                         <div class="texto">
                                             <div class="top">
                                                 <div class="categoria">
-                                                    <?php echo $noticia['categoria'] ?>
+                                                    <?= $noticia->getCategoria()->getCategoria() ?>
                                                 </div>
                                             </div>
 
                                             <div class="bottom">
                                                 <div class="fecha">
-                                                    <?php echo fechaEspanol($noticia['fecha']) ?>
+                                                    <?= fechaEspanol(date_format($noticia->getFecha(), 'd/m/Y')) ?>
                                                 </div>
                                                 <div class="titulo">
-                                                    <?php echo $noticia['titulo'] ?>
+                                                    <?= $noticia->getTitulo() ?>
                                                 </div>
                                             </div>
                                         </div>
@@ -371,7 +370,7 @@
                                 </div>
                             </a>
 
-                        <?php } ?>
+                        <?php endforeach ?>
                     </div>
                     <div class="verMas">
                         <a href="noticias.php"><button>Ver más</button></a>
@@ -386,26 +385,26 @@
                     </div>
 
                     <div id="cardsEventos">
-                        <?php foreach ($listaEventos as $key => $evento) { ?>
-                            <a href="evento.php?id=<?php echo $evento['id'] ?>">
-                                <div class="cardEvento <?php echo $key == 0 ? 'grande' : 'chica'; ?>">
+                        <?php foreach ($eventos as $evento) : ?>
+                            <a href="evento.php?id=<?= $evento->getId() ?>">
+                                <div class="cardEvento">
                                     <div class="evento">
-                                        <img src="img/eventos/<?php echo $evento['portada'] ?>" alt="" />
+                                        <img src="img/eventos/<?= $evento->getPortada() ?>" alt="" />
                                         <div class="container">
                                             <div class="texto">
                                                 <div class="fecha">
-                                                    <?php echo fechaEspanol($evento['fecha']) ?>
+                                                    <?= fechaEspanol(date_format($evento->getFecha(), 'd/m/Y')) ?>
                                                 </div>
 
                                                 <div class="titulo">
-                                                    <?php echo $evento['titulo'] ?>
+                                                    <?= $evento->getTitulo() ?>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
                             </a>
-                        <?php } ?>
+                        <?php endforeach ?>
                     </div>
                     <div class="verMas">
                         <a href="eventos.php"><button>Ver más</button></a>
@@ -571,6 +570,33 @@
             const content = document.querySelector('main');
             document.addEventListener('DOMContentLoaded', () => content.remove());
         </script> -->
+
+        <script>
+            const el = document.querySelector('#hero .imagen');
+
+            const alto = el.clientHeight;
+            const ancho = el.clientWidth;
+
+            el.addEventListener('mousemove', e => {
+                const {
+                    layerX,
+                    layerY
+                } = e;
+
+                const yRotacion = ((layerX - ancho / 2) / ancho * 3) * 20;
+                const xRotacion = ((layerY - alto / 2) / alto * 3) * 20;
+
+                const string = `perspective(500px) scale(1.15) rotateY(${yRotacion}deg) rotateX(${xRotacion}deg)`;
+
+                el.style.transition = ".3s all";
+                el.style.transform = string;
+            })
+
+            el.addEventListener('mouseout', e => {
+                el.style.transition = ".6s all";
+                el.style.transform = `perspective(500px) scale(1) rotateY(0) rotateX(0)`;
+            })
+        </script>
 
         <?php include('template/footer.php')
         ?>

@@ -3,7 +3,7 @@ session_start();
 
 require_once('/Apache24/htdocs/eest3savio/page/admin/section/require.php');
 
-if (isset($_SESSION['usuarioAdmin'])) {
+if (isset($_SESSION['usuario']) && $_SESSION['usuario'] == 'admin') {
     header('Location: panel.php');
 }
 
@@ -12,14 +12,12 @@ $password = (isset($_POST['password'])) ? $_POST['password'] : "";
 $accion = (isset($_POST['accion'])) ? $_POST['accion'] : "";
 
 if ($accion == 'Iniciar sesión') {
-    $dal = new DAL();
-    $conexion = $dal->conectar();
-
     $dal = new UsuarioDAL();
-    $usuario = $dal->getUsuario(['correo' => $correo, 'password' => $password, 'tipoUsuario' => 'admin']);
+    $conexion = $dal->conectar();
+    $usuario = $dal->getUsuario(['correo' => $correo, 'password' => $password]);
 
     if (is_object($usuario)) {
-        $_SESSION['usuarioAdmin'] = 'ok';
+        $_SESSION['usuario'] = 'admin';
         $_SESSION['id'] = $usuario->getId();
 
         header('Location: panel.php');

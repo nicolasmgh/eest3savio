@@ -504,6 +504,7 @@ header .megamenu a {
 
 #hero .imagen {
     padding-left: 5%;
+    transition: .6s all;
 }
 
 #hero .imagen img {
@@ -1983,3 +1984,8 @@ header .megamenu a {
         transform: translateX(100%);
     }
 } */
+
+svg.wave {
+    width: auto;
+    height: auto;
+}

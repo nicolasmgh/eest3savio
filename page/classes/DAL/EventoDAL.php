@@ -21,11 +21,14 @@ class EventoDAL extends DAL
         mysqli_close($conexion);
     }
 
-    public function getEventosArray()
+    public function getEventosArray(int $limite = 20)
     {
         $conexion = $this->conectar();
 
-        $query = sprintf("SELECT * FROM eventos");
+        $query = sprintf(
+            "SELECT * FROM eventos LIMIT %s",
+            $limite
+        );
         $resultado = mysqli_query($conexion, $query);
 
         $eventos = [];

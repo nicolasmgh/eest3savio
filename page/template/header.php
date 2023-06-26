@@ -2,19 +2,11 @@
 
 session_start();
 
-if (isset($_SESSION['usuarioEstandar'])) {
-    if ($_SESSION['usuarioEstandar'] == "ok") {
-        $nombreUsuario = $_SESSION['correoUsuarioEstandar'];
-    }
-}
+require_once('C:/Apache24/htdocs/eest3savio/page/admin/section/require.php');
 
-if (isset($_SESSION['usuarioAdmin'])) {
-    if ($_SESSION['usuarioAdmin'] == "ok") {
-        $nombreUsuario = $_SESSION['correo'];
-    }
+if (isset($_SESSION['usuario'])) {
+    $idUsuario = $_SESSION['id'];
 }
-
-include('./admin/config/db.php');
 ?>
 
 <!DOCTYPE html>
@@ -190,12 +182,9 @@ include('./admin/config/db.php');
                 <?php
 
 
-                if (isset($_SESSION['usuarioEstandar']) || isset($_SESSION['usuarioAdmin'])) {
-                    $sentencia = $conexion->prepare("SELECT id FROM usuarios WHERE correo=:correo");
-                    $sentencia->bindParam(':correo', $nombreUsuario);
-                    $sentencia->execute();
-
-                    $idUsuario = $sentencia->fetchAll(PDO::FETCH_ASSOC);
+                if (isset($_SESSION['usuario']) && $_SESSION['usuario'] == 'estandar') {
+                    $usuarioDAL = new UsuarioDAL();
+                    $usuario = $usuarioDAL->getUsuario($idUsuario);
                 ?>
 
                     <ul>
@@ -208,7 +197,7 @@ include('./admin/config/db.php');
                                     <div class="alone">
                                         <ul>
                                             <li>
-                                                <a href="./usuario.php?id=<?php echo $idUsuario[0]['id'] ?>">Mi cuenta</a>
+                                                <a href="./usuario.php?id=<?= $idUsuario ?>">Mi cuenta</a>
                                             </li>
                                             <li>
                                                 <a href="http://">Mis horarios</a>
@@ -225,7 +214,7 @@ include('./admin/config/db.php');
                 <?php
                 } else {
                 ?>
-                    <a href="login.php"><button id="iniciarSesion">Iniciar sesión</button></a>
+                    <a href="public/login/index.php"><button id="iniciarSesion">Iniciar sesión</button></a>
                     <style>
                         #iniciarSesion:hover {
                             transition: .3s all;
@@ -275,7 +264,7 @@ include('./admin/config/db.php');
         </script>
 
         <?php
-        if (isset($_SESSION['usuarioEstandar']) || isset($_SESSION['usuarioAdmin'])) { ?>
+        if (isset($_SESSION['usuario']) && $_SESSION['usuario'] == 'estandar') { ?>
             <script>
                 const liCuenta = document.querySelector('#cuenta');
 

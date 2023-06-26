@@ -87,9 +87,9 @@ class UsuarioDAL extends DAL
                 $data
             );
         } else {
-            if ($data['tipoUsuario'] == 'todos') {
+            if (isset($data['tipoUsuario'])) {
                 $query = sprintf(
-                    "SELECT * FROM USUARIOS WHERE correo = '%s' AND password = '%s'",
+                    "SELECT * FROM USUARIOS WHERE correo = '%s' AND password = '%s' AND idTipoCuenta = 1",
                     $data['correo'],
                     $data['password'],
                 );

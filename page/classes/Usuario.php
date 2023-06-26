@@ -15,8 +15,17 @@ class Usuario
     private TipoCuenta $tipoCuenta;
     private DateTime $fechaAlta;
 
-    public function __construct(string $nombre, string $apellido, string $correo, TipoCuenta $tipoCuenta = new TipoCuenta(), string $legajo = "", Curso $curso = new Curso(), int $id = 0, DateTime $fechaAlta = new Datetime(), string $password = "")
-    {
+    public function __construct(
+        string $nombre,
+        string $apellido,
+        string $correo,
+        TipoCuenta $tipoCuenta = new TipoCuenta(),
+        string $legajo = "",
+        Curso $curso = new Curso(),
+        int $id = 0,
+        DateTime $fechaAlta = new Datetime(),
+        string $password = ""
+    ) {
         $this->nombre = $nombre;
         $this->apellido = $apellido;
         $this->correo = $correo;

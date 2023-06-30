@@ -24,9 +24,10 @@
                 <div id="square"></div>
                 <div class="container max-width">
                     <div class="texto">
-                        <div class="titulo">E.E.S.T. N°3<br>"Eva Perón"</div>
+                        <div class="titulo">Hola. Soy un título<br>bastante inspirador</div>
                         <p>
-                            Escuela de Educación Secundaria Técnica N°3.<br>
+                            No hace falta más para cambiar el mundo.
+                            <br>
                             Formación técnica de calidad desde 1987.
                         </p>
                         <button>Saber más</button>
@@ -231,6 +232,30 @@
 
                 <path style="transform:translate(0, 1px); opacity:1" fill="rgba(7, 14, 39, 1)" d="M0,90L10,90C20,90,40,90,60,80C80,70,100,50,120,46.7C140,43,160,57,180,55C200,53,220,37,240,33.3C260,30,280,40,300,46.7C320,53,340,57,360,48.3C380,40,400,20,420,18.3C440,17,460,33,480,41.7C500,50,520,50,540,56.7C560,63,580,77,600,70C620,63,640,37,660,36.7C680,37,700,63,720,73.3C740,83,760,77,780,76.7C800,77,820,83,840,75C860,67,880,43,900,28.3C920,13,940,7,960,3.3C980,0,1000,0,1020,13.3C1040,27,1060,53,1080,60C1100,67,1120,53,1140,45C1160,37,1180,33,1200,36.7C1220,40,1240,50,1260,58.3C1280,67,1300,73,1320,63.3C1340,53,1360,27,1380,25C1400,23,1420,47,1430,58.3L1440,70L1440,100L1430,100C1420,100,1400,100,1380,100C1360,100,1340,100,1320,100C1300,100,1280,100,1260,100C1240,100,1220,100,1200,100C1180,100,1160,100,1140,100C1120,100,1100,100,1080,100C1060,100,1040,100,1020,100C1000,100,980,100,960,100C940,100,920,100,900,100C880,100,860,100,840,100C820,100,800,100,780,100C760,100,740,100,720,100C700,100,680,100,660,100C640,100,620,100,600,100C580,100,560,100,540,100C520,100,500,100,480,100C460,100,440,100,420,100C400,100,380,100,360,100C340,100,320,100,300,100C280,100,260,100,240,100C220,100,200,100,180,100C160,100,140,100,120,100C100,100,80,100,60,100C40,100,20,100,10,100L0,100Z"></path>
             </svg>
+
+            <link rel="stylesheet" href="styles/carreras.css">
+
+            <section class="padding">
+                <div id="espacios" class="max-width">
+                    <div class=" texto">
+                        <h2>Nuestros espacios</h2>
+                    </div>
+                    <div class="miguel">
+                        <div class="miguelCarrera">
+                            <div class="imagen">
+                                <img src="http://www.tecnicarobertorocca.edu.ar/media/fzrefofd/electromecanica.jpg" alt="">
+                                <div class="descripcion">
+                                    <div class="icono">icono</div>
+                                    <div class="titulo">Carrera</div>
+                                    <div class="descripcion">Descripción de mediana longitud de la carrera</div>
+                                    <div class="btn">Ver más</div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </section>
 
             <section class="padding">
                 <div id="espacios" class="max-width">

@@ -241,18 +241,118 @@
                         <h2>Nuestros espacios</h2>
                     </div>
                     <div class="miguel">
-                        <div class="miguelCarrera">
+                        <div class="miguelCarrera right">
                             <div class="imagen">
-                                <img src="http://www.tecnicarobertorocca.edu.ar/media/fzrefofd/electromecanica.jpg" alt="">
-                                <div class="descripcion">
-                                    <div class="icono">icono</div>
-                                    <div class="titulo">Carrera</div>
-                                    <div class="descripcion">Descripción de mediana longitud de la carrera</div>
-                                    <div class="btn">Ver más</div>
+                                <img src="https://scontent.ffdo3-1.fna.fbcdn.net/v/t1.6435-9/34047777_1535325946589497_8209035297095155712_n.jpg?_nc_cat=106&ccb=1-7&_nc_sid=b9115d&_nc_ohc=2FslpU9iVB0AX_gsr4X&_nc_ht=scontent.ffdo3-1.fna&oh=00_AfCOoEwOcuep5GFd6IbTZTSFiCb2mAsJ9Agtbc4wN5qReA&oe=64C76729    " alt="">
+                                <div class="descripcion left" style="background-color:#cda9f8   ;">
+                                    <div class="icono">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24">
+                                            <path fill="#ffffff" d="M3 5v16h6v-1.5H7V18h2v-1.5H5V15h4v-1.5H7V12h2v-1.5H5V9h4V5h1.5v4H12V7h1.5v2H15V5h1.5v4H18V7h1.5v2H21V3H5a2 2 0 0 0-2 2m3 2a1 1 0 0 1-1-1a1 1 0 0 1 1-1a1 1 0 0 1 1 1a1 1 0 0 1-1 1Z" />
+                                        </svg>
+                                    </div>
+                                    <div class="titulo">Maestro Mayor de Obras</div>
+                                    <div class="descripcion">Técnico especializado en construcciones, que posee una formación integral y conocimientos específicos sobre los procesos constructivos y diseño de sistemas constructivos adecuados al proyecto ejecutado.
+                                    </div>
+                                    <div class="btn"><button>Ver más</button></div>
                                 </div>
                             </div>
 
                         </div>
+
+                        <div class="miguelCarrera left">
+                            <div class="imagen">
+                                <img src="https://www.norteenlinea.com/media/k2/items/cache/a212b4dea29bcdd29dfe614eb7947b75_XL.jpg" alt="">
+                                <div class="descripcion" style="background-color:#694aeb;">
+                                    <div class="icono">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                            <title>flash-outline</title>
+                                            <path fill="#ffffff" d="M7,2H17L13.5,9H17L10,22V14H7V2M9,4V12H12V14.66L14,11H10.24L13.76,4H9Z" />
+                                        </svg>
+                                    </div>
+                                    <div class="titulo">Técnico en Electromecánica</div>
+                                    <div class="descripcion">Técnico especializado en construcciones, que posee una formación integral y conocimientos específicos sobre los procesos constructivos y diseño de sistemas constructivos adecuados al proyecto ejecutado.
+                                    </div>
+                                    <div class="btn"><button>Ver más</button></div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="miguelCarrera right">
+                            <div class="imagen">
+                                <img src="https://scontent.ffdo3-1.fna.fbcdn.net/v/t1.6435-9/72375918_10218016293390921_2294066707104268288_n.jpg?_nc_cat=106&ccb=1-7&_nc_sid=b9115d&_nc_ohc=EsoI2Lkr-lEAX-weYPF&_nc_ht=scontent.ffdo3-1.fna&oh=00_AfASZQTT4hVumU_F_pCic8e5NzB7lhjsoYp35NqP8p6ZyA&oe=64C75ED7" alt="">
+                                <div class="descripcion" style="background-color:#371be4;">
+                                    <div class="icono">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                            <title>code-json</title>
+                                            <path fill="#ffffff" d="M5,3H7V5H5V10A2,2 0 0,1 3,12A2,2 0 0,1 5,14V19H7V21H5C3.93,20.73 3,20.1 3,19V15A2,2 0 0,0 1,13H0V11H1A2,2 0 0,0 3,9V5A2,2 0 0,1 5,3M19,3A2,2 0 0,1 21,5V9A2,2 0 0,0 23,11H24V13H23A2,2 0 0,0 21,15V19A2,2 0 0,1 19,21H17V19H19V14A2,2 0 0,1 21,12A2,2 0 0,1 19,10V5H17V3H19M12,15A1,1 0 0,1 13,16A1,1 0 0,1 12,17A1,1 0 0,1 11,16A1,1 0 0,1 12,15M8,15A1,1 0 0,1 9,16A1,1 0 0,1 8,17A1,1 0 0,1 7,16A1,1 0 0,1 8,15M16,15A1,1 0 0,1 17,16A1,1 0 0,1 16,17A1,1 0 0,1 15,16A1,1 0 0,1 16,15Z" />
+                                        </svg>
+                                    </div>
+                                    <div class="titulo">Técnico en Programación</div>
+                                    <div class="descripcion">Técnico especializado en construcciones, que posee una formación integral y conocimientos específicos sobre los procesos constructivos y diseño de sistemas constructivos adecuados al proyecto ejecutado.
+                                    </div>
+                                    <div class="btn"><button>Ver más</button></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="miguelCarrera left">
+                            <div class="imagen">
+                                <img src="https://usagif.com/wp-content/uploads/upgifsok/tumbleweed-acegif-4.gif" alt="">
+                                <div class="descripcion" style="background-color:#11099c;">
+                                    <div class="icono">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                            <title>desktop-classic</title>
+                                            <path fill="#ffffff" d="M6,2C4.89,2 4,2.89 4,4V12C4,13.11 4.89,14 6,14H18C19.11,14 20,13.11 20,12V4C20,2.89 19.11,2 18,2H6M6,4H18V12H6V4M4,15C2.89,15 2,15.89 2,17V20C2,21.11 2.89,22 4,22H20C21.11,22 22,21.11 22,20V17C22,15.89 21.11,15 20,15H4M8,17H20V20H8V17M9,17.75V19.25H13V17.75H9M15,17.75V19.25H19V17.75H15Z" />
+                                        </svg>
+                                    </div>
+                                    <div class="titulo">Técnico en Informática</div>
+                                    <div class="descripcion">Técnico responsable de gestionar, mantener y solucionar problemas en sistemas informáticos, garantizando su correcto funcionamiento, seguridad y brindando soporte técnico a los usuarios.
+                                    </div>
+                                    <div class="btn"><button>Ver más</button></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="miguelCarrera right">
+                            <div class="imagen">
+                                <img src="https://usagif.com/wp-content/uploads/upgifsok/tumbleweed-acegif-4.gif" alt="">
+                                <div class="descripcion" style="background-color:#00008a;">
+                                    <div class="icono">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                            <title>desktop-classic</title>
+                                            <path fill="#ffffff" d="M6,2C4.89,2 4,2.89 4,4V12C4,13.11 4.89,14 6,14H18C19.11,14 20,13.11 20,12V4C20,2.89 19.11,2 18,2H6M6,4H18V12H6V4M4,15C2.89,15 2,15.89 2,17V20C2,21.11 2.89,22 4,22H20C21.11,22 22,21.11 22,20V17C22,15.89 21.11,15 20,15H4M8,17H20V20H8V17M9,17.75V19.25H13V17.75H9M15,17.75V19.25H19V17.75H15Z" />
+                                        </svg>
+                                    </div>
+                                    <div class="titulo">Técnico en Informática</div>
+                                    <div class="descripcion">Técnico responsable de gestionar, mantener y solucionar problemas en sistemas informáticos, garantizando su correcto funcionamiento, seguridad y brindando soporte técnico a los usuarios.
+                                    </div>
+                                    <div class="btn"><button>Ver más</button></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="miguelCarrera left">
+                            <div class="imagen">
+                                <img src="https://usagif.com/wp-content/uploads/upgifsok/tumbleweed-acegif-4.gif" alt="">
+                                <div class="descripcion" style="background-color:#00003e;">
+                                    <div class="icono">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                            <title>desktop-classic</title>
+                                            <path fill="#ffffff" d="M6,2C4.89,2 4,2.89 4,4V12C4,13.11 4.89,14 6,14H18C19.11,14 20,13.11 20,12V4C20,2.89 19.11,2 18,2H6M6,4H18V12H6V4M4,15C2.89,15 2,15.89 2,17V20C2,21.11 2.89,22 4,22H20C21.11,22 22,21.11 22,20V17C22,15.89 21.11,15 20,15H4M8,17H20V20H8V17M9,17.75V19.25H13V17.75H9M15,17.75V19.25H19V17.75H15Z" />
+                                        </svg>
+                                    </div>
+                                    <div class="titulo">Técnico en Informática</div>
+                                    <div class="descripcion">Técnico responsable de gestionar, mantener y solucionar problemas en sistemas informáticos, garantizando su correcto funcionamiento, seguridad y brindando soporte técnico a los usuarios.
+                                    </div>
+                                    <div class="btn"><button>Ver más</button></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- #00008a -->
+                        <!-- #00003e -->
+
                     </div>
                 </div>
             </section>

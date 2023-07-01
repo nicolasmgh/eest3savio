@@ -244,7 +244,7 @@
                         <div class="miguelCarrera right">
                             <div class="imagen">
                                 <img src="https://scontent.ffdo3-1.fna.fbcdn.net/v/t1.6435-9/34047777_1535325946589497_8209035297095155712_n.jpg?_nc_cat=106&ccb=1-7&_nc_sid=b9115d&_nc_ohc=2FslpU9iVB0AX_gsr4X&_nc_ht=scontent.ffdo3-1.fna&oh=00_AfCOoEwOcuep5GFd6IbTZTSFiCb2mAsJ9Agtbc4wN5qReA&oe=64C76729    " alt="">
-                                <div class="descripcion left" style="background-color:#cda9f8   ;">
+                                <div class="descripcion left">
                                     <div class="icono">
                                         <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24">
                                             <path fill="#ffffff" d="M3 5v16h6v-1.5H7V18h2v-1.5H5V15h4v-1.5H7V12h2v-1.5H5V9h4V5h1.5v4H12V7h1.5v2H15V5h1.5v4H18V7h1.5v2H21V3H5a2 2 0 0 0-2 2m3 2a1 1 0 0 1-1-1a1 1 0 0 1 1-1a1 1 0 0 1 1 1a1 1 0 0 1-1 1Z" />
@@ -262,7 +262,7 @@
                         <div class="miguelCarrera left">
                             <div class="imagen">
                                 <img src="https://www.norteenlinea.com/media/k2/items/cache/a212b4dea29bcdd29dfe614eb7947b75_XL.jpg" alt="">
-                                <div class="descripcion" style="background-color:#694aeb;">
+                                <div class="descripcion">
                                     <div class="icono">
                                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                                             <title>flash-outline</title>
@@ -281,7 +281,7 @@
                         <div class="miguelCarrera right">
                             <div class="imagen">
                                 <img src="https://scontent.ffdo3-1.fna.fbcdn.net/v/t1.6435-9/72375918_10218016293390921_2294066707104268288_n.jpg?_nc_cat=106&ccb=1-7&_nc_sid=b9115d&_nc_ohc=EsoI2Lkr-lEAX-weYPF&_nc_ht=scontent.ffdo3-1.fna&oh=00_AfASZQTT4hVumU_F_pCic8e5NzB7lhjsoYp35NqP8p6ZyA&oe=64C75ED7" alt="">
-                                <div class="descripcion" style="background-color:#371be4;">
+                                <div class="descripcion">
                                     <div class="icono">
                                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                                             <title>code-json</title>
@@ -299,7 +299,7 @@
                         <div class="miguelCarrera left">
                             <div class="imagen">
                                 <img src="https://usagif.com/wp-content/uploads/upgifsok/tumbleweed-acegif-4.gif" alt="">
-                                <div class="descripcion" style="background-color:#11099c;">
+                                <div class="descripcion">
                                     <div class="icono">
                                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                                             <title>desktop-classic</title>
@@ -316,15 +316,15 @@
 
                         <div class="miguelCarrera right">
                             <div class="imagen">
-                                <img src="https://usagif.com/wp-content/uploads/upgifsok/tumbleweed-acegif-4.gif" alt="">
-                                <div class="descripcion" style="background-color:#00008a;">
+                                <img src="https://scontent.ffdo3-1.fna.fbcdn.net/v/t1.6435-9/36628933_1577776365677788_5952720360385282048_n.jpg?_nc_cat=107&ccb=1-7&_nc_sid=b9115d&_nc_ohc=FymwR7FPoNwAX89LiMf&_nc_ht=scontent.ffdo3-1.fna&oh=00_AfCjr9gru_IPIlrXP4JOCt4wFELmYKaDv0nfCrmz_120BQ&oe=64C749DD" alt="">
+                                <div class="descripcion">
                                     <div class="icono">
                                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-                                            <title>desktop-classic</title>
-                                            <path fill="#ffffff" d="M6,2C4.89,2 4,2.89 4,4V12C4,13.11 4.89,14 6,14H18C19.11,14 20,13.11 20,12V4C20,2.89 19.11,2 18,2H6M6,4H18V12H6V4M4,15C2.89,15 2,15.89 2,17V20C2,21.11 2.89,22 4,22H20C21.11,22 22,21.11 22,20V17C22,15.89 21.11,15 20,15H4M8,17H20V20H8V17M9,17.75V19.25H13V17.75H9M15,17.75V19.25H19V17.75H15Z" />
+                                            <title>test-tube</title>
+                                            <path fill="#ffffff" d="M7,2V4H8V18A4,4 0 0,0 12,22A4,4 0 0,0 16,18V4H17V2H7M11,16C10.4,16 10,15.6 10,15C10,14.4 10.4,14 11,14C11.6,14 12,14.4 12,15C12,15.6 11.6,16 11,16M13,12C12.4,12 12,11.6 12,11C12,10.4 12.4,10 13,10C13.6,10 14,10.4 14,11C14,11.6 13.6,12 13,12M14,7H10V4H14V7Z" />
                                         </svg>
                                     </div>
-                                    <div class="titulo">Técnico en Informática</div>
+                                    <div class="titulo">Técnico en Alimentos</div>
                                     <div class="descripcion">Técnico responsable de gestionar, mantener y solucionar problemas en sistemas informáticos, garantizando su correcto funcionamiento, seguridad y brindando soporte técnico a los usuarios.
                                     </div>
                                     <div class="btn"><button>Ver más</button></div>
@@ -334,24 +334,21 @@
 
                         <div class="miguelCarrera left">
                             <div class="imagen">
-                                <img src="https://usagif.com/wp-content/uploads/upgifsok/tumbleweed-acegif-4.gif" alt="">
-                                <div class="descripcion" style="background-color:#00003e;">
+                                <img src="https://scontent.ffdo3-1.fna.fbcdn.net/v/t31.18172-8/21082932_1177245229043385_4749623309083510189_o.jpg?_nc_cat=105&ccb=1-7&_nc_sid=b9115d&_nc_ohc=rfnZ8WYPKmAAX_D0CBB&_nc_ht=scontent.ffdo3-1.fna&oh=00_AfAe1hfHtC4tmMTVBOXWqMeHOC7dUNLi2RtGCVay7CBG3A&oe=64C7493E" alt="">
+                                <div class="descripcion">
                                     <div class="icono">
                                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-                                            <title>desktop-classic</title>
-                                            <path fill="#ffffff" d="M6,2C4.89,2 4,2.89 4,4V12C4,13.11 4.89,14 6,14H18C19.11,14 20,13.11 20,12V4C20,2.89 19.11,2 18,2H6M6,4H18V12H6V4M4,15C2.89,15 2,15.89 2,17V20C2,21.11 2.89,22 4,22H20C21.11,22 22,21.11 22,20V17C22,15.89 21.11,15 20,15H4M8,17H20V20H8V17M9,17.75V19.25H13V17.75H9M15,17.75V19.25H19V17.75H15Z" />
+                                            <title>book-outline</title>
+                                            <path fill="#ffffff" d="M18,2A2,2 0 0,1 20,4V20A2,2 0 0,1 18,22H6A2,2 0 0,1 4,20V4A2,2 0 0,1 6,2H18M18,4H13V12L10.5,9.75L8,12V4H6V20H18V4Z" />
                                         </svg>
                                     </div>
-                                    <div class="titulo">Técnico en Informática</div>
+                                    <div class="titulo">Ciclo Básico</div>
                                     <div class="descripcion">Técnico responsable de gestionar, mantener y solucionar problemas en sistemas informáticos, garantizando su correcto funcionamiento, seguridad y brindando soporte técnico a los usuarios.
                                     </div>
                                     <div class="btn"><button>Ver más</button></div>
                                 </div>
                             </div>
                         </div>
-
-                        <!-- #00008a -->
-                        <!-- #00003e -->
 
                     </div>
                 </div>

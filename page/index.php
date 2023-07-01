@@ -31,12 +31,21 @@
                             Formación técnica de calidad desde 1987.
                         </p>
                         <button>Saber más</button>
+                        <!-- <p style="position: relative; top: 0; bottom: 0;">Con egresados en +600.000 empresas.</p> -->
+
+
+                        <!--                         <div class="bottom">
+
+                            <p><strong>Con egresados en +600.000 empresas.</strong></p>
+                        </div> -->
                     </div>
                     <div class="imagen">
                         <img src="img/Sin título-12.png" alt="" />
                     </div>
                 </div>
                 <div class="empresas max-width">
+                    <div class="textoNuevo">Con egresados en +600.000 empresas.</div>
+
                     <div class="logos">
                         <ul>
                             <li>
@@ -68,17 +77,6 @@
                             </li>
                             <li><img src="https://www.cariverplate.com.ar/images/escudo-river-grande.png" alt=""></li>
                             <li><img src="https://1000marcas.net/wp-content/uploads/2020/11/MySQL-logo.png" alt=""></li>
-                            <!-- <li> -->
-                            <!-- <img src="img/logos/river.png" alt="" srcset="" /> -->
-                            <!-- </li> -->
-                            <!--                             <img src="img/logos/enel.png" alt="" srcset="" />
-                            <img src="img/logos/m.png" alt="" srcset="" />
-                            <img src="img/logos/foodtech.png" alt="" srcset="" />
-                            <img src="img/logos/microsoft.png" alt="" srcset="" />
-                            <img src="img/logos/spe.png" alt="" srcset="" />
-                            <img src="img/logos/tecnicaSilers.png" alt="" srcset="" />
-                            <img src="https://cdn.shopify.com/s/files/1/0252/7490/8726/files/messi-logo-word.png?v=1657033891" alt="" srcset="" />
-                            <img src="img/logos/nestle.png" alt="" srcset="" /> -->
                         </ul>
                     </div>
                 </div>
@@ -86,6 +84,20 @@
         </section>
 
         <style>
+            #hero .texto,
+            #hero .imagen {
+                margin-top: 100px;
+            }
+
+            .empresas .textoNuevo {
+                margin: 20px auto 0 auto;
+                font-weight: 400;
+                /* letter-spacing: .5px; */
+                /* font-size: 18px; */
+                font-family: 'Poppins';
+                /* margin-top: 20px; */
+            }
+
             .empresas {
                 padding: 0 !important;
 
@@ -105,7 +117,7 @@
             }
 
             li {
-                margin: auto 20px;
+                margin: auto 25px;
             }
 
             ul {
@@ -119,7 +131,19 @@
 
             .logos {
                 overflow: visible;
-                margin: 0 40px;
+                margin: 20px 40px;
+            }
+
+            #hero .bottom {
+                padding-left: 40px;
+                position: absolute;
+                margin-bottom: 15px;
+                bottom: 0;
+                left: 0;
+            }
+
+            p {
+                font-weight: 900;
             }
         </style>
 
@@ -185,7 +209,7 @@
                                 ")";
                             x++;
                         }
-                    }, 32);
+                    }, 30);
                 }
             }
         </script>

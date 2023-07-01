@@ -37,96 +37,158 @@
                     </div>
                 </div>
                 <div class="empresas max-width">
-                    <div class="texto">Nuestros egresados se encuentran en</div>
                     <div class="logos">
-                        <img src="img/logos/acs.png" alt="" srcset="" />
-                        <img src="img/logos/enel.png" alt="" srcset="" />
-                        <img src="img/logos/m.png" alt="" srcset="" />
-                        <img src="img/logos/foodtech.png" alt="" srcset="" />
-                        <img src="img/logos/microsoft.png" alt="" srcset="" />
-                        <img src="img/logos/spe.png" alt="" srcset="" />
-                        <img src="img/logos/tecnicaSilers.png" alt="" srcset="" />
-                        <img src="https://cdn.shopify.com/s/files/1/0252/7490/8726/files/messi-logo-word.png?v=1657033891" alt="" srcset="" />
-                        <img src="img/logos/nestle.png" alt="" srcset="" />
+                        <ul>
+                            <li>
+                                <img src="img/logos/acs.png" alt="" srcset="" />
+                            </li>
+                            <li>
+                                <img src="img/logos/enel.png" alt="" srcset="" />
+                            </li>
+                            <li>
+                                <img src="img/logos/m.png" alt="" srcset="" />
+                            </li>
+                            <li>
+                                <img src="img/logos/foodtech.png" alt="" srcset="" />
+                            </li>
+                            <li>
+                                <img src="img/logos/microsoft.png" alt="" srcset="" />
+                            </li>
+                            <li>
+                                <img src="img/logos/spe.png" alt="" srcset="" />
+                            </li>
+                            <li>
+                                <img src="img/logos/tecnicaSilers.png" alt="" srcset="" />
+                            </li>
+                            <li>
+                                <img src="https://cdn.shopify.com/s/files/1/0252/7490/8726/files/messi-logo-word.png?v=1657033891" alt="" srcset="" />
+                            </li>
+                            <li>
+                                <img src="img/logos/nestle.png" alt="" srcset="" />
+                            </li>
+                            <li><img src="https://www.cariverplate.com.ar/images/escudo-river-grande.png" alt=""></li>
+                            <li><img src="https://1000marcas.net/wp-content/uploads/2020/11/MySQL-logo.png" alt=""></li>
+                            <!-- <li> -->
+                            <!-- <img src="img/logos/river.png" alt="" srcset="" /> -->
+                            <!-- </li> -->
+                            <!--                             <img src="img/logos/enel.png" alt="" srcset="" />
+                            <img src="img/logos/m.png" alt="" srcset="" />
+                            <img src="img/logos/foodtech.png" alt="" srcset="" />
+                            <img src="img/logos/microsoft.png" alt="" srcset="" />
+                            <img src="img/logos/spe.png" alt="" srcset="" />
+                            <img src="img/logos/tecnicaSilers.png" alt="" srcset="" />
+                            <img src="https://cdn.shopify.com/s/files/1/0252/7490/8726/files/messi-logo-word.png?v=1657033891" alt="" srcset="" />
+                            <img src="img/logos/nestle.png" alt="" srcset="" /> -->
+                        </ul>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- <script>
-                const imagenes = [
-                    'img/logos/acs.png',
-                    'img/logos/enel.png',
-                    'img/logos/m.png',
-                    'img/logos/foodtech.png',
-                    'img/logos/microsoft.png',
-                    'img/logos/spe.png',
-                    'img/logos/tecnicaSilers.png',
-                    'https://cdn.shopify.com/s/files/1/0252/7490/8726/files/messi-logo-word.png?v=1657033891',
-                    'img/logos/nestle.png'
-                ]
+        <style>
+            .empresas {
+                padding: 0 !important;
 
-                const logos = document.querySelector('.logos');
-                let contador = 0;
+            }
 
-                function pepe() {
-                    despepe();
-                    switch (contador) {
-                        case 0:
-                            const img1 = crearImg(0)
-                            logos.appendChild(img1);
+            .logos,
+            ul,
+            li {
+                transition: none !important;
+            }
 
-                            const img2 = crearImg(1)
-                            logos.appendChild(img2);
+            ul,
+            li {
+                margin: 0;
+                padding: 0;
+                list-style-type: none;
+            }
 
-                            const img3 = crearImg(2)
-                            logos.appendChild(img3);
+            li {
+                margin: auto 20px;
+            }
 
-                            contador++;
-                            break;
-                        case 1:
-                            const img4 = crearImg(3)
-                            logos.appendChild(img4);
+            ul {
+                display: flex;
+            }
 
-                            const img5 = crearImg(4)
-                            logos.appendChild(img5);
+            .logos li img {
+                max-height: 60px !important;
+                max-width: 70px !important;
+            }
 
-                            const img6 = crearImg(5)
-                            logos.appendChild(img6);
+            .logos {
+                overflow: visible;
+                margin: 0 40px;
+            }
+        </style>
 
-                            contador++;
-                            break;
-                        case 2:
-                            const img7 = crearImg(6)
-                            logos.appendChild(img7);
+        <script>
+            document.addEventListener('DOMContentLoaded', animacion)
 
-                            const img8 = crearImg(7)
-                            logos.appendChild(img8);
+            function animacion() {
 
-                            const img9 = crearImg(8)
-                            logos.appendChild(img9);
+                function cloneList() {
+                    const targetList = document.querySelector('.empresas .logos ul')
+                    // Duplicate ul element for the first time
+                    const duplicateFirst = targetList.cloneNode(true);
+                    // Duplicate ul element for the second time
+                    const duplicateSecond = targetList.cloneNode(true);
 
-                            contador = 0;
-                            break;
-
-                    }
-
-                    setTimeout(pepe, 2000)
+                    // Paste first duplicated ul element into a parent div
+                    targetList.parentElement.appendChild(duplicateFirst);
+                    // Paste second duplicated ul element into a parent div
+                    targetList.parentElement.appendChild(duplicateSecond);
                 }
 
-                function despepe() {
-                    logos.innerHTML = '';
+                // ///////////////// //
+                // Trigger animation //
+                // ///////////////// //
+
+                // Get parent div of three ul elements
+                const listContainer = document.querySelector('.empresas .logos')
+                const targetList = listContainer.firstElementChild;
+
+                // Get width of the parent div
+                const listContainerWidth = targetList.clientWidth;
+
+                // Set translateX value to be minus the width of the parent div
+                const listContainerOffset = listContainerWidth * -1;
+                listContainer.style.transform =
+                    "translateX(" + listContainerOffset + "px" + ")";
+
+                cloneList();
+                imageSetMotion();
+
+                // Turn on translate animation of the image set. Starts from the left offscreen
+                function imageSetMotion() {
+                    var x = 0;
+
+                    setInterval(function() {
+                        listContainer.style.transform =
+                            "translateX(" +
+                            (listContainerOffset + x) +
+                            "px" +
+                            ")";
+                        x++;
+                        if (x > listContainerWidth) {
+                            listContainer.style.transform =
+                                "translateX(" +
+                                listContainerOffset +
+                                "px" +
+                                ")";
+                            x = 0;
+                            listContainer.style.transform =
+                                "translateX(" +
+                                (listContainerOffset + x) +
+                                "px" +
+                                ")";
+                            x++;
+                        }
+                    }, 32);
                 }
-
-                function crearImg(posicion) {
-                    const img = document.createElement('img');
-                    img.src = imagenes[posicion];
-
-                    return img;
-                }
-
-                pepe();
-            </script> -->
+            }
+        </script>
 
         <main>
             <section class="padding">

@@ -96,6 +96,15 @@
                 /* font-size: 18px; */
                 font-family: 'Poppins';
                 /* margin-top: 20px; */
+
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                color: white;
+                bottom: 0;
+                text-align: center;
+                margin-top: 82vh;
             }
 
             .empresas {

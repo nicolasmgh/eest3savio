@@ -638,14 +638,14 @@
 
                 $('.multiple-items#cardsNoticias').slick({
                     infinite: false,
-                    slidesToShow: 3,
-                    slidesToScroll: 3
+                    slidesToShow: 1,
+                    slidesToScroll: 1
                 });
 
                 $('.multiple-items#cardsEventos').slick({
                     infinite: false,
-                    slidesToShow: 2,
-                    slidesToScroll: 3
+                    slidesToShow: 1,
+                    slidesToScroll: 1
                 });
             </script>
 

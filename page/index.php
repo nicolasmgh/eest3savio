@@ -448,7 +448,7 @@
                     </div>
                 </div>
             </section>
-
+            <!-- 
             <section class="padding">
                 <div id="espacios" class="max-width">
                     <div class=" texto">
@@ -552,7 +552,7 @@
                         </div>
                     </div>
                 </div>
-            </section>
+            </section> -->
 
             <section class="padding" style="background-color: #f6f7f9">
                 <div id="noticias" class="max-width">

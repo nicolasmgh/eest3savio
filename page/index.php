@@ -105,6 +105,8 @@
                 bottom: 0;
                 text-align: center;
                 margin-top: 82vh;
+                font-weight: 600;
+
             }
 
             .empresas {
@@ -151,9 +153,7 @@
                 left: 0;
             }
 
-            p {
-                font-weight: 900;
-            }
+            p.textoNuevo {}
         </style>
 
         <script>

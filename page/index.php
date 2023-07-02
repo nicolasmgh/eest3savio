@@ -560,7 +560,7 @@
                         <h2>Noticias</h2>
                     </div>
 
-                    <div id="cardsNoticias">
+                    <div id="cardsNoticias" class="multiple-items">
 
                         <?php foreach ($noticias as $noticia) : ?>
                             <a href="noticia.php?id=<?= $noticia->getId() ?>">
@@ -601,7 +601,7 @@
                         <h2>Eventos</h2>
                     </div>
 
-                    <div id="cardsEventos">
+                    <div id="cardsEventos" class="multiple-items multiple-items2">
                         <?php foreach ($eventos as $evento) : ?>
                             <a href="evento.php?id=<?= $evento->getId() ?>">
                                 <div class="cardEvento">
@@ -628,6 +628,26 @@
                     </div>
                 </div>
             </section>
+
+            <script type="text/javascript" src="//code.jquery.com/jquery-1.11.0.min.js"></script>
+            <script type="text/javascript" src="//code.jquery.com/jquery-migrate-1.2.1.min.js"></script>
+            <script type="text/javascript" src="slick/slick.min.js"></script>
+
+            <script>
+                console.log($('.multiple-items#cardsNoticias'))
+
+                $('.multiple-items#cardsNoticias').slick({
+                    infinite: false,
+                    slidesToShow: 3,
+                    slidesToScroll: 3
+                });
+
+                $('.multiple-items#cardsEventos').slick({
+                    infinite: false,
+                    slidesToShow: 2,
+                    slidesToScroll: 3
+                });
+            </script>
 
             <section class="padding" style="background-color: #f6f7f9">
                 <div id="galeria" class="max-width">

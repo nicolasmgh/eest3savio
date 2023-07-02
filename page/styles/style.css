@@ -1218,26 +1218,23 @@ section.separador {
 
 #noticias #cardsNoticias {
     width: 100%;
-    display: grid;
+    /* display: grid; */
     grid-template-columns: repeat(3, minmax(250px, 1fr));
     grid-gap: 20px;
     grid-auto-rows: minmax(200px, 400px);
     grid-auto-flow: dense;
 }
 
-#cardsNoticias a:first-child {
-    grid-column: 1/4;
-}
-
 #cardsNoticias .cardNoticia {
     border-radius: 10px;
     height: 100%;
     overflow: hidden;
+    margin: 0 5px;
 }
 
 #cardsNoticias .cardNoticia img {
     width: 100%;
-    height: 100%;
+    height: 350px;
     object-fit: cover;
     filter: brightness(.4);
 }
@@ -1273,19 +1270,19 @@ section.separador {
     margin: 20px;
 }
 
-#cardsNoticias .cardNoticia.grande .top {
+/* #cardsNoticias .cardNoticia.grande .top {
     font-size: 14px;
     padding: 8px 20px;
-}
+} */
 
 #cardsNoticias .texto .bottom {
     padding: 15px 25px;
     margin: 20px;
 }
 
-#cardsNoticias .cardNoticia.grande .bottom {
+/* #cardsNoticias .cardNoticia.grande .bottom {
     width: 50%;
-}
+} */
 
 #cardsNoticias .texto .bottom .fecha {
     font-weight: 300;
@@ -1294,10 +1291,10 @@ section.separador {
     width: 100%;
 }
 
-#cardsNoticias .cardNoticia.grande .fecha {
+/* #cardsNoticias .cardNoticia.grande .fecha {
     font-size: 14px;
     margin-bottom: 5px;
-}
+} */
 
 #cardsNoticias .texto .bottom .titulo {
     font-weight: 800;
@@ -1305,10 +1302,10 @@ section.separador {
     width: 100%;
 }
 
-#cardsNoticias .cardNoticia.grande .titulo {
+/* #cardsNoticias .cardNoticia.grande .titulo {
     font-size: 24px;
     line-height: 28px;
-}
+} */
 
 /*! actualizar  */
 @media (max-width: 1366px) {
@@ -1441,7 +1438,7 @@ section.separador {
 
 #eventos #cardsEventos {
     width: 100%;
-    display: grid;
+    /* display: grid; */
     grid-template-columns: repeat(2, minmax(250px, 1fr));
     grid-gap: 20px;
     grid-auto-rows: minmax(200px, 250px);
@@ -1458,11 +1455,13 @@ section.separador {
     border-radius: 10px;
     overflow: hidden;
     height: 100%;
+    margin: 0 5px;
 }
 
 #cardsEventos .evento img {
     width: 100%;
-    height: 100%;
+    /* height: 100%; */
+    height: 350px;
     object-fit: cover;
     filter: brightness(.4);
 }

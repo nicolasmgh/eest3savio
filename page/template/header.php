@@ -308,15 +308,14 @@ if (isset($_SESSION['usuario'])) {
             const li = document.querySelectorAll('nav>ul>li');
 
             li.forEach(m => {
-                m.addEventListener('mouseenter', () => {
+                m.addEventListener('mouseover', () => {
                     m.classList.add('sub-menu-open');
                     if (m.children[1]) {
                         const megamenu = m.children[1];
+                        megamenu.style.display = 'block';
                         setTimeout(() => {
                             megamenu.style.filter = 'opacity(1)';
-
                         }, 100)
-                        megamenu.style.display = 'block';
 
 
                     }
@@ -328,41 +327,43 @@ if (isset($_SESSION['usuario'])) {
                         m.classList.remove('sub-menu-open');
                         const megamenu = m.children[1];
                         megamenu.style.filter = 'opacity(0)';
+
                         setTimeout(() => {
                             megamenu.style.display = 'none';
 
-                        }, 300)
+                        }, 100)
 
                     }
                 })
-
             })
         </script>
 
         <?php
         if (isset($_SESSION['usuario']) && $_SESSION['usuario'] == 'estandar') { ?>
             <script>
-                const liCuenta = document.querySelector('#cuenta');
+                const liCuenta = document.querySelector('li#cuenta');
 
-                liCuenta.addEventListener('mouseenter', () => {
+                liCuenta.addEventListener('mouseover', () => {
                     liCuenta.classList.add('sub-menu-open');
                     const megamenu = liCuenta.children[1];
+
+                    megamenu.style.display = 'block';
+
                     setTimeout(() => {
                         megamenu.style.filter = 'opacity(1)';
-
                     }, 0)
-                    megamenu.style.display = 'block';
+                    // debugger;
                 });
 
                 liCuenta.addEventListener('mouseleave', () => {
                     liCuenta.classList.remove('sub-menu-open');
                     const megamenu = liCuenta.children[1];
+
                     megamenu.style.filter = 'opacity(0)';
+
                     setTimeout(() => {
                         megamenu.style.display = 'none';
-
-                    }, 300)
-
+                    }, 100)
                 })
             </script>
         <?php } ?>

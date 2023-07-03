@@ -13,7 +13,7 @@
         <?php
 
         $noticiaDAL = new NoticiaDAL();
-        $noticias = $noticiaDAL->getNoticiasArray(4);
+        $noticias = $noticiaDAL->getNoticiasArray(6);
 
         $eventoDAL = new EventoDAL();
         $eventos = $eventoDAL->getEventosArray(4);
@@ -24,7 +24,7 @@
                 <div id="square"></div>
                 <div class="container max-width">
                     <div class="texto">
-                        <div class="titulo">Hola. Soy un título<br>bastante inspirador</div>
+                        <div class="titulo">Aunque no lo creas,<br>esto es un proyecto.</div>
                         <p>
                             No hace falta más para cambiar el mundo.
                             <br>
@@ -89,7 +89,7 @@
                 margin-top: 100px;
             }
 
-            .empresas .textoNuevo {
+            #hero .empresas .textoNuevo {
                 margin: 20px auto 0 auto;
                 font-weight: 400;
                 /* letter-spacing: .5px; */
@@ -109,38 +109,38 @@
 
             }
 
-            .empresas {
+            #hero .empresas {
                 padding: 0 !important;
 
             }
 
-            .logos,
-            ul,
-            li {
+            #hero .empresas .logos,
+            #hero .empresas ul,
+            #hero .empresas li {
                 transition: none !important;
             }
 
-            ul,
-            li {
+            #hero .empresas ul,
+            #hero .empresas li {
                 margin: 0;
                 padding: 0;
                 list-style-type: none;
             }
 
-            li {
+            #hero .empresas li {
                 margin: auto 25px;
             }
 
-            ul {
+            #hero .empresas ul {
                 display: flex;
             }
 
-            .logos li img {
+            #hero .empresas .logos li img {
                 max-height: 60px !important;
                 max-width: 70px !important;
             }
 
-            .logos {
+            #hero .empresas .logos {
                 overflow: visible;
                 margin: 20px 40px;
             }
@@ -152,8 +152,6 @@
                 bottom: 0;
                 left: 0;
             }
-
-            p.textoNuevo {}
         </style>
 
         <script>
@@ -173,10 +171,6 @@
                     // Paste second duplicated ul element into a parent div
                     targetList.parentElement.appendChild(duplicateSecond);
                 }
-
-                // ///////////////// //
-                // Trigger animation //
-                // ///////////////// //
 
                 // Get parent div of three ul elements
                 const listContainer = document.querySelector('.empresas .logos')
@@ -601,7 +595,7 @@
                         <h2>Eventos</h2>
                     </div>
 
-                    <div id="cardsEventos" class="multiple-items multiple-items2">
+                    <div id="cardsEventos" class="multiple-items">
                         <?php foreach ($eventos as $evento) : ?>
                             <a href="evento.php?id=<?= $evento->getId() ?>">
                                 <div class="cardEvento">
@@ -634,19 +628,110 @@
             <script type="text/javascript" src="slick/slick.min.js"></script>
 
             <script>
-                console.log($('.multiple-items#cardsNoticias'))
-
                 $('.multiple-items#cardsNoticias').slick({
                     infinite: false,
-                    slidesToShow: 1,
-                    slidesToScroll: 1
+                    slidesToShow: 3,
+                    slidesToScroll: 3,
+                    dots: true,
+                    speed: 300,
+                    accessibility: true,
+                    arrows: true,
+                    draggable: true,
+                    infinite: true,
+                    autoplay: true,
+                    autoPlaySpeed: 300,
+
+                    responsive: [{
+                            breakpoint: 1024,
+                            settings: {
+                                slidesToShow: 2,
+                                slidesToScroll: 2
+                            }
+                        },
+
+                        {
+                            breakpoint: 480,
+                            settings: {
+                                slidesToShow: 1,
+                                slidesToScroll: 1
+                            }
+                        }
+                        // You can unslick at a given breakpoint now by adding:
+                        // settings: "unslick"
+                        // instead of a settings object
+                    ]
+
                 });
 
                 $('.multiple-items#cardsEventos').slick({
                     infinite: false,
-                    slidesToShow: 1,
-                    slidesToScroll: 1
+                    slidesToShow: 2,
+                    slidesToScroll: 2,
+                    dots: true,
+                    speed: 300,
+                    accessibility: true,
+                    arrows: true,
+                    draggable: true,
+                    infinite: true,
+                    autoplay: true,
+                    autoPlaySpeed: 300,
+
+                    responsive: [{
+                            breakpoint: 1024,
+                            settings: {
+                                slidesToShow: 2,
+                                slidesToScroll: 2
+                            }
+                        },
+
+                        {
+                            breakpoint: 480,
+                            settings: {
+                                slidesToShow: 1,
+                                slidesToScroll: 1
+                            }
+                        }
+                        // You can unslick at a given breakpoint now by adding:
+                        // settings: "unslick"
+                        // instead of a settings object
+                    ]
+
                 });
+
+                /*                 $('.responsive#cardsNoticias').slick({
+                                    dots: true,
+                                    infinite: false,
+                                    speed: 300,
+                                    slidesToShow: 3,
+                                    slidesToScroll: 1,
+                                    responsive: [{
+                                            breakpoint: 1024,
+                                            settings: {
+                                                slidesToShow: 3,
+                                                slidesToScroll: 3,
+                                                infinite: true,
+                                                dots: true
+                                            }
+                                        },
+                                        {
+                                            breakpoint: 600,
+                                            settings: {
+                                                slidesToShow: 2,
+                                                slidesToScroll: 2
+                                            }
+                                        },
+                                        {
+                                            breakpoint: 480,
+                                            settings: {
+                                                slidesToShow: 1,
+                                                slidesToScroll: 1
+                                            }
+                                        }
+                                        // You can unslick at a given breakpoint now by adding:
+                                        // settings: "unslick"
+                                        // instead of a settings object
+                                    ]
+                                }); */
             </script>
 
             <section class="padding" style="background-color: #f6f7f9">

@@ -1,7 +1,6 @@
 <?php
 
 include("template/header.php");
-include("admin/config/db.php");
 include("admin/config/fechaEspanol.php");
 
 ?>
@@ -20,40 +19,39 @@ include("admin/config/fechaEspanol.php");
 <?php
 
 $post_id = $_GET['id'];
-$sentencia = $conexion->prepare("SELECT * FROM usuarios WHERE id = $post_id");
-$sentencia->execute();
 
-$usuario = $sentencia->fetch(PDO::FETCH_ASSOC);
+$usuarioDAL = new UsuarioDAL();
+$usuario = $usuarioDAL->getUsuario(intval($post_id));
 
-$sentencia = $conexion->prepare("SELECT * FROM noticias WHERE autor=:id ORDER BY id DESC");
-$sentencia->bindParam(':id', $post_id);
-$sentencia->execute();
-$listaNoticias = $sentencia->fetchAll(PDO::FETCH_ASSOC);
+$noticiaDAL = new NoticiaDAL();
+$noticias = $noticiaDAL->getNoticiasArray(20, intval($post_id));
 
-$sentencia2 = $conexion->prepare("SELECT * FROM eventos WHERE autor=:id ORDER BY id DESC");
-$sentencia2->bindParam(':id', $post_id);
-$sentencia2->execute();
+$eventoDAL = new EventoDAL();
+$eventos = $eventoDAL->getEventosArray(20, intval($post_id));
 
-$listaEventos = $sentencia2->fetchAll(PDO::FETCH_ASSOC);
-
-if (isset($_SESSION['usuarioAdmin']) || $usuario['tipoCuenta'] == "Administrador" || $usuario['tipoCuenta'] == "Admin Supremo" || $usuario['id'] == $post_id) {
+if (!is_object($usuario)) {
 ?>
     <main class="max-width" id="noticia">
-        <h1 style="margin-top: 80px"><?php echo $usuario['nombre'] . " " . $usuario['apellido'] ?></h1>
-
+        <h1 style="margin-top: 80px">Este usuario no existe.</h1>
+    </main>
     <?php
 } else {
+    if ($usuario->getTipoCuenta()->getTipoCuenta() == "Administrador" || $usuario->getTipoCuenta()->getTipoCuenta() == "Mago" || $usuario->getId() == $post_id && $idUsuario == $post_id) {
     ?>
         <main class="max-width" id="noticia">
-            <h1 style="margin-top: 80px">No tenés permisos para ver este perfil.</h1>
-
+            <h1 style="margin-top: 80px"><?php echo $usuario->getNombre() . " " . $usuario->getApellido() ?></h1>
+        <?php
+    } else {
+        ?>
+            <main class="max-width" id="noticia">
+                <h1 style="margin-top: 80px">No tenés permisos para ver este perfil.</h1>
+            </main>
         <?php
     }
 
 
-    if ($usuario['tipoCuenta'] == "Administrador" || $usuario['tipoCuenta'] == "Admin Supremo") {
+    if ($usuario->getTipoCuenta()->getTipoCuenta() == "Administrador" || $usuario->getTipoCuenta()->getTipoCuenta() == "Mago") {
         ?>
-
             <div>
                 <section class="padding" style="background: #ffffff">
                     <div id="noticias" class="max-width" style="align-items: flex-start">
@@ -63,24 +61,24 @@ if (isset($_SESSION['usuarioAdmin']) || $usuario['tipoCuenta'] == "Administrador
 
                         <div id="cardsNoticias">
 
-                            <?php foreach ($listaNoticias as $key => $noticia) { ?>
-                                <a href="noticia.php?id=<?php echo $noticia['id'] ?>">
-                                    <div class="cardNoticia <?php echo  $key == 0 ? 'grande' : 'chica' ?>">
+                            <?php foreach ($noticias as $key => $noticia) { ?>
+                                <a href="noticia.php?id=<?= $noticia->getId() ?>">
+                                    <div class="cardNoticia <?= $key == 0 ? 'grande' : 'chica' ?>">
                                         <div class="noticia">
-                                            <img src="img/noticias/<?php echo $noticia['portada'] ?>" alt="" />
+                                            <img src="img/noticias/<?= $noticia->getPortada() ?>" alt="" />
                                             <div class="texto">
                                                 <div class="top">
                                                     <div class="categoria">
-                                                        <?php echo $noticia['categoria'] ?>
+                                                        <?php echo $noticia->getCategoria()->getCategoria() ?>
                                                     </div>
                                                 </div>
 
                                                 <div class="bottom">
                                                     <div class="fecha">
-                                                        <?php echo fechaEspanol($noticia['fecha']) ?>
+                                                        <?= fechaEspanol(date_format($noticia->getFecha(), 'd/m/Y')) ?>
                                                     </div>
                                                     <div class="titulo">
-                                                        <?php echo $noticia['titulo'] ?>
+                                                        <?= $noticia->getTitulo() ?>
                                                     </div>
                                                 </div>
                                             </div>
@@ -100,19 +98,19 @@ if (isset($_SESSION['usuarioAdmin']) || $usuario['tipoCuenta'] == "Administrador
                         </div>
 
                         <div id="cardsEventos">
-                            <?php foreach ($listaEventos as $key => $evento) { ?>
-                                <a href="evento.php?id=<?php echo $evento['id'] ?>">
-                                    <div class="cardEvento <?php echo $key == 0 ? 'grande' : 'chica'; ?>">
+                            <?php foreach ($eventos as $key => $evento) { ?>
+                                <a href="evento.php?id=<?= $evento->getId() ?>">
+                                    <div class="cardEvento <?= $key == 0 ? 'grande' : 'chica'; ?>">
                                         <div class="evento">
-                                            <img src="img/eventos/<?php echo $evento['portada'] ?>" alt="" />
+                                            <img src="img/eventos/<?= $evento->getPortada() ?>" alt="" />
                                             <div class="container">
                                                 <div class="texto">
                                                     <div class="fecha">
-                                                        <?php echo fechaEspanol($evento['fecha']) ?>
+                                                        <?= fechaEspanol(date_format($evento->getFecha(), 'd/m/Y')) ?>
                                                     </div>
 
                                                     <div class="titulo">
-                                                        <?php echo $evento['titulo'] ?>
+                                                        <?= $evento->getTitulo() ?>
                                                     </div>
                                                 </div>
                                             </div>
@@ -123,11 +121,13 @@ if (isset($_SESSION['usuarioAdmin']) || $usuario['tipoCuenta'] == "Administrador
                         </div>
                     </div>
                 </section>
-            <?php
-        }
-            ?>
-
             </div>
         </main>
+<?php
+    }
+}
+?>
 
-        <?php include("template/footer.php"); ?>
+
+
+<?php include("template/footer.php"); ?>

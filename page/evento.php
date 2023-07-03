@@ -1,6 +1,5 @@
 <?php
 
-include("./admin/config/db.php");
 include('./template/header.php');
 include("./admin/config/fechaEspanol.php");
 
@@ -18,36 +17,26 @@ include("./admin/config/fechaEspanol.php");
 </script>
 
 <?php
-
 $post_id = $_GET['id'];
-$sentencia = $conexion->prepare("SELECT * FROM eventos WHERE id = $post_id");
-$sentencia->execute();
+$eventoDAL = new EventoDAL();
+$evento = $eventoDAL->getEvento(intval($post_id));
 
-$evento = $sentencia->fetch(PDO::FETCH_ASSOC);
-
-$autorId = $evento['autor'];
-
-
-$sentencia = $conexion->prepare("SELECT id, nombre, apellido FROM usuarios WHERE id=:id");
-$sentencia->bindParam(':id', $autorId);
-$sentencia->execute();
-
-$autor = $sentencia->fetch(PDO::FETCH_ASSOC);
-
+$usuarioDAL = new UsuarioDAL();
+$autor = $usuarioDAL->getUsuario($evento->getIdAutor());
 ?>
 
 <main class="max-width" id="evento">
     <section class="top" style="padding-top: 40px">
         <div>
-            <h1><?php echo $evento['titulo'] ?></h1>
+            <h1><?= $evento->getTitulo() ?></h1>
         </div>
-        <div class="fecha">Por <a href="./usuario.php?id=<?php echo $autor['id'] ?>"><?php echo $autor['nombre'] . " " . $autor['apellido'] ?></a>. <?php echo fechaEspanol($evento['fecha']) ?></div>
+        <div class="fecha">Por <a href="./usuario.php?id=<?= $autor->getId() ?>"><?= $autor->getNombre() . " " . $autor->getApellido() ?></a>. <?= fechaEspanol(date_format($evento->getFecha(), 'd/m/Y')) ?></div>
     </section>
     <section class="img">
-        <img src="./img/eventos/<?php echo $evento['portada'] ?>" alt="" srcset="">
+        <img src="./img/eventos/<?= $evento->getPortada() ?>" alt="" srcset="">
     </section>
     <section class="contenido">
-        <?php echo $evento['contenido'] ?>
+        <?= $evento->getContenido() ?>
     </section>
 </main>
 

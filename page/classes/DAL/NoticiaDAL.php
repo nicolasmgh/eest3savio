@@ -23,14 +23,22 @@ class NoticiaDAL extends DAL
         mysqli_close($conexion);
     }
 
-    public function getNoticiasArray(int $limite = 20)
+    public function getNoticiasArray(int $limite = 20, int $idAutor = 0)
     {
         $conexion = $this->conectar();
 
-        $query = sprintf(
-            "SELECT * FROM noticias LIMIT %s",
-            $limite
-        );
+        if ($idAutor != 0) {
+            $query = sprintf(
+                "SELECT * FROM noticias WHERE idAutor='%s' ORDER BY id DESC LIMIT %s",
+                $idAutor,
+                $limite
+            );
+        } else {
+            $query = sprintf(
+                "SELECT * FROM noticias ORDER BY id DESC LIMIT %s",
+                $limite
+            );
+        }
 
         $resultado = mysqli_query($conexion, $query);
 

@@ -1,7 +1,6 @@
 <?php
 
 include("template/header.php");
-include("admin/config/db.php");
 include("admin/config/fechaEspanol.php");
 ?>
 
@@ -17,11 +16,8 @@ include("admin/config/fechaEspanol.php");
 </script>
 
 <?php
-$sentencia = $conexion->prepare("SELECT * FROM eventos ORDER BY id DESC");
-$sentencia->execute();
-
-$listaEventos = $sentencia->fetchAll(PDO::FETCH_ASSOC);
-
+$eventoDAL = new EventoDAL();
+$eventos = $eventoDAL->getEventosArray();
 ?>
 
 <section class="padding" style="background: #ffffff">
@@ -31,19 +27,19 @@ $listaEventos = $sentencia->fetchAll(PDO::FETCH_ASSOC);
         </div>
 
         <div id="cardsEventos">
-            <?php foreach ($listaEventos as $key => $evento) { ?>
-                <a href="evento.php?id=<?php echo $evento['id'] ?>">
-                    <div class="cardEvento <?php echo $key == 0 ? 'grande' : 'chica'; ?>">
+            <?php foreach ($eventos as $key => $evento) { ?>
+                <a href="evento.php?id=<?= $evento->getId() ?>">
+                    <div class="cardEvento <?= $key == 0 ? 'grande' : 'chica'; ?>">
                         <div class="evento">
-                            <img src="img/eventos/<?php echo $evento['portada'] ?>" alt="" />
+                            <img src="img/eventos/<?= $evento->getPortada() ?>" alt="" />
                             <div class="container">
                                 <div class="texto">
                                     <div class="fecha">
-                                        <?php echo fechaEspanol($evento['fecha']) ?>
+                                        <?= fechaEspanol(date_format($evento->getFecha(), 'd/m/Y')) ?>
                                     </div>
 
                                     <div class="titulo">
-                                        <?php echo $evento['titulo'] ?>
+                                        <?= $evento->getTitulo() ?>
                                     </div>
                                 </div>
                             </div>

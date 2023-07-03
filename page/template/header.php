@@ -4,6 +4,8 @@
 ini_set('session.name', 'estandar');
 session_start();
 
+require_once('./admin/section/require.php');
+
 if (!isset($_COOKIE['cookies'])) {
 ?>
 
@@ -83,7 +85,7 @@ if (isset($_SESSION['usuario'])) {
 ?>
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
 
@@ -129,16 +131,16 @@ if (isset($_SESSION['usuario'])) {
                                         <h6>Inscripciones</h6>
                                         <ul>
                                             <li>
-                                                <a href="informativa.php">A la escuela</a>
+                                                <a href="formulario.php">A la escuela</a>
                                             </li>
                                             <li>
-                                                <a href="informativa.php">A previas</a>
+                                                <a href="formulario.php">A previas</a>
                                             </li>
                                             <li>
-                                                <a href="informativa.php">A exámenes regulares</a>
+                                                <a href="formulario.php">A exámenes regulares</a>
                                             </li>
                                             <li>
-                                                <a href="informativa.php">Para rendir
+                                                <a href="formulario.php">Para rendir
                                                     equivalencias</a>
                                             </li>
                                         </ul>
@@ -150,7 +152,7 @@ if (isset($_SESSION['usuario'])) {
                                                 <a href="informativa.php">Cooperadora</a>
                                             </li>
                                             <li>
-                                                <a href="informativa.php">Descarga de autorizaciones</a>
+                                                <a href="autorizaciones.php">Descarga de autorizaciones</a>
                                             </li>
                                         </ul>
                                     </div>

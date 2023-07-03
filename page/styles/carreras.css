@@ -45,8 +45,6 @@
 }
 
 .miguel .miguelCarrera .imagen>.descripcion {
-    background: #02024e;
-
     box-shadow: 0 4px 10px #00000025;
     position: absolute;
     /* top: 0; */

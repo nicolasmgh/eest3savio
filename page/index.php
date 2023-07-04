@@ -821,52 +821,61 @@
                 });
             </script>
 
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.1.0/jquery.min.js"></script>
+            <script src="https://cdn.jsdelivr.net/npm/nanogallery2/dist/jquery.nanogallery2.min.js"></script>
+
+            <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/nanogallery2/dist/css/nanogallery2.min.css" />
+
+            <script src="https://cpwebassets.codepen.io/assets/common/stopExecutionOnTimeout-2c7831bb44f98c1391d6a4ffda0e1fd302503391ca806e7fcc7b9b87197aec26.js"></script>
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.1.0/jquery.min.js"></script>
+            <script src="https://unpkg.com/nanogallery2/dist/jquery.nanogallery2.js"></script>
+            <!-- <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script> -->
+            <!-- <link href="css/nanogallery.min.css" rel="stylesheet" type="text/css"> -->
+            <!-- <script type="text/javascript" src="jquery.nanogallery.min.js"></script> -->
+
             <section class="padding" style="background-color: #f6f7f9">
-                <div id="galeria" class="max-width">
+                <div class="max-width">
                     <div class="texto">
                         <h2>Galería</h2>
                     </div>
-                    <div id="galeriaImg">
 
-                        <div class="elemGaleria">
-                            <img src="https://eest3savio.netlify.app/img/8.jpg" alt="" class="imgGaleria">
-                        </div>
-                        <div class="elemGaleria">
-                            <img src="https://eest3savio.netlify.app/img/6.jpg" alt="" class="imgGaleria">
-                        </div>
-                        <div class="elemGaleria">
-                            <img src="https://eest3savio.netlify.app/img/5.jpg" alt="" class="imgGaleria">
-                        </div>
+                    <div id="my_nanogallery2"></div>
 
+                    <script id="rendered-js">
+                        jQuery(document).ready(function() {
+                            jQuery("#my_nanogallery2").nanogallery2({
+                                items: [{
+                                    src: 'berlin1.jpg',
+                                    srct: 'berlin1t.jpg',
+                                    title: 'Title Image'
+                                }],
 
-                        <div class="elemGaleria">
-                            <img src="https://eest3savio.netlify.app/img/2.jpg" alt="" class="imgGaleria">
-                        </div>
-                        <div class="elemGaleria">
-                            <img src="https://eest3savio.netlify.app/img/3.jpg" alt="" class="imgGaleria">
-                        </div>
-                        <div class="elemGaleria">
-                            <img src="https://eest3savio.netlify.app/img/1.jpg" alt="" class="imgGaleria">
-                        </div>
+                                thumbnailWidth: 'auto',
+                                thumbnailHeight: 170,
+                                itemsBaseURL: 'https://nanogallery2.nanostudio.org/samples/',
+                                locationHash: false
+                            });
 
+                        });
+                        //# sourceURL=pen.js
+                    </script>
 
-                        <div class="elemGaleria">
-                            <img src="https://eest3savio.netlify.app/img/4.jpg" alt="" class="imgGaleria">
-                        </div>
-                        <div class="elemGaleria">
-                            <img src="https://eest3savio.netlify.app/img/7.jpg" alt="" class="imgGaleria">
-                        </div>
-                        <div class="elemGaleria">
-                            <img src="https://eest3savio.netlify.app/img/9.jpg" alt="" class="imgGaleria">
-                        </div>
-
-                    </div>
                     <div class="verMas">
                         <a href=""><button>Ver más</button></a>
                     </div>
                 </div>
             </section>
         </main>
+
+        <h3>
+            nanogallery2 - video and photo gallery (javascript method)
+            <a href="https://nanogallery2.nanostudio.org/" target="_blank">[more...]</a>
+        </h3>
+
+
+
+
+
 
 
         <style>
@@ -1006,6 +1015,73 @@
                 el.style.transform = `perspective(500px) scale(1) rotateY(0) rotateX(0)`;
             })
         </script>
+
+        <!--         <div id="galeriaImg" class="grid max-width" data-masonry='{ "itemSelector": ".grid-item", "columnWidth": 200 }'>
+
+            <div class="grid-item">
+                <img src="https://eest3savio.netlify.app/img/8.jpg" alt="" class="imgGaleria2">
+            </div>
+            <div class="grid-item">
+                <img src="https://eest3savio.netlify.app/img/6.jpg" alt="" class="imgGaleria2">
+            </div>
+            <div class="grid-item">
+                <img src="https://eest3savio.netlify.app/img/5.jpg" alt="" class="imgGaleria2">
+            </div>
+
+
+            <div class="grid-item">
+                <img src="https://eest3savio.netlify.app/img/2.jpg" alt="" class="imgGaleria2">
+            </div>
+            <div class="grid-item">
+                <img src="https://eest3savio.netlify.app/img/3.jpg" alt="" class="imgGaleria2">
+            </div>
+            <div class="grid-item">
+                <img src="https://eest3savio.netlify.app/img/1.jpg" alt="" class="imgGaleria2">
+            </div>
+
+
+            <div class="grid-item">
+                <img src="https://eest3savio.netlify.app/img/4.jpg" alt="" class="imgGaleria2">
+            </div>
+            <div class="grid-item">
+                <img src="https://eest3savio.netlify.app/img/7.jpg" alt="" class="imgGaleria2">
+            </div>
+            <div class="grid-item">
+                <img src="https://eest3savio.netlify.app/img/9.jpg" alt="" class="imgGaleria2">
+            </div>
+
+        </div> -->
+
+        <!-- <script src="masonry/masonry.pkgd.min.js"></script> -->
+        <!--         <script src="https://unpkg.com/masonry-layout@4/dist/masonry.pkgd.min.js"></script>
+        <script>
+            $('.grid').masonry({
+                // options
+                itemSelector: '.grid-item',
+                columnWidth: 100,
+                gutter: 20,
+                // fitWidth: true
+            });
+        </script>
+
+        <style>
+            .grid-item {
+                width: 200px;
+                height: 200px;
+                margin: 20px 0;
+            }
+
+            .grid-item--width2 {
+                width: 400px;
+                height: 400px
+            }
+
+            .imgGaleria2 {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+        </style> -->
 
         <?php include('template/footer.php')
         ?>

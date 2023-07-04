@@ -42,6 +42,21 @@ $autor = $usuarioDAL->getUsuario($noticia->getIdAutor());
     </section>
 </main>
 
+<style>
+    main {
+        width: 100%;
+        margin-bottom: 40px !important;
+    }
+
+    main img {
+        width: 100%;
+        height: auto;
+        max-height: 300px;
+        object-fit: cover;
+        box-shadow: 0 4px 10px #00000025;
+    }
+</style>
+
 <?php
 include('./template/footer.php');
 ?>

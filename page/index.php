@@ -833,32 +833,54 @@
             <!-- <link href="css/nanogallery.min.css" rel="stylesheet" type="text/css"> -->
             <!-- <script type="text/javascript" src="jquery.nanogallery.min.js"></script> -->
 
+            <!-- <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script> -->
+
+            <!-- nanogallery2 -->
+            <!--             <link href="https://unpkg.com/nanogallery2/dist/css/nanogallery2.min.css" rel="stylesheet" type="text/css">
+            <script type="text/javascript" src="https://unpkg.com/nanogallery2/dist/jquery.nanogallery2.min.js"></script>
+ -->
             <section class="padding" style="background-color: #f6f7f9">
-                <div class="max-width">
+                <div id="gallery" class="max-width">
                     <div class="texto">
                         <h2>Galería</h2>
                     </div>
 
-                    <div id="my_nanogallery2"></div>
+                    <div id="nanogallery2" data-nanogallery2='{ 
+                "thumbnailWidth": 300,
+                  "thumbnailHeight": 200,
+                  "galleryMosaic" :   [
+      { "c": 1, "r": 1, "w": 2, "h": 2 },
+      { "c": 3, "r": 1, "w": 2, "h": 1 },
+      { "c": 3, "r": 2, "w": 1, "h": 1 },
+      { "c": 4, "r": 2, "w": 1, "h": 1 },
+      { "c": 3, "r": 3, "w": 2, "h": 2 },
+      { "c": 2, "r": 3, "w": 1, "h": 2 },
+      { "c": 1, "r": 3, "w": 1, "h": 1 },
+      { "c": 1, "r": 4, "w": 1, "h": 1 },
+      { "c": 1, "r": 5, "w": 4, "h": 1 }
+  ],
+                "itemsBaseURL":     "https://eest3savio.netlify.app/img/",
+                "thumbnailBorderHorizontal": 0,
+                "thumbnailBorderVertical": 0,
+                "thumbnailGutterWidth": 10,
+                "thumbnailGutterHeight": 10,
+"thumbnailHoverEffect2": "image_scale_1.00_1.05_2000|image_brightness_90%_100%",
+                
+                "galleryTheme": {
+        "thumbnail" : { "borderRadius": "8px" } } }'>
+                        <!-- content of the gallery -->
+                        <a href="1.jpg" data-ngthumb="1.jpg"></a>
+                        <a href="2.jpg" data-ngthumb="2.jpg"></a>
+                        <a href="3.jpg" data-ngthumb="3.jpg"></a>
+                        <a href="4.jpg" data-ngthumb="4.jpg"></a>
+                        <a href="5.jpg" data-ngthumb="5.jpg"></a>
+                        <a href="6.jpg" data-ngthumb="6.jpg"></a>
+                        <a href="7.jpg" data-ngthumb="7.jpg"></a>
+                        <a href="8.jpg" data-ngthumb="8.jpg"></a>
+                        <a href="9.jpg" data-ngthumb="9.jpg"></a>
+                    </div>
 
-                    <script id="rendered-js">
-                        jQuery(document).ready(function() {
-                            jQuery("#my_nanogallery2").nanogallery2({
-                                items: [{
-                                    src: 'berlin1.jpg',
-                                    srct: 'berlin1t.jpg',
-                                    title: 'Title Image'
-                                }],
 
-                                thumbnailWidth: 'auto',
-                                thumbnailHeight: 170,
-                                itemsBaseURL: 'https://nanogallery2.nanostudio.org/samples/',
-                                locationHash: false
-                            });
-
-                        });
-                        //# sourceURL=pen.js
-                    </script>
 
                     <div class="verMas">
                         <a href=""><button>Ver más</button></a>
@@ -866,128 +888,6 @@
                 </div>
             </section>
         </main>
-
-        <h3>
-            nanogallery2 - video and photo gallery (javascript method)
-            <a href="https://nanogallery2.nanostudio.org/" target="_blank">[more...]</a>
-        </h3>
-
-
-
-
-
-
-
-        <style>
-            .countdown-container {
-                padding: 20px;
-                background-color: #222222;
-                margin-bottom: 20px;
-                -webkit-border-radius: 6px;
-                -moz-border-radius: 6px;
-                border-radius: 6px;
-            }
-
-            .countdown-container .number {
-                font-size: 32px;
-                text-align: center;
-                padding-top: 20px;
-                color: #FFFFFF;
-                background-color: #000000;
-                height: 90px;
-            }
-
-            .countdown-container .concept {
-                font-size: 28px;
-                text-align: center;
-                color: #000000;
-            }
-        </style>
-        <!--         <div id="countdown1"></div>
-
-        <script>
-            const getTime = dateTo => {
-                let now = new Date(),
-                    time = (new Date(dateTo) - now + 1000) / 1000,
-                    seconds = ('0' + Math.floor(time % 60)).slice(-2),
-                    minutes = ('0' + Math.floor(time / 60 % 60)).slice(-2),
-                    hours = ('0' + Math.floor(time / 3600 % 24)).slice(-2),
-                    days = Math.floor(time / (3600 * 24));
-
-                return {
-                    seconds,
-                    minutes,
-                    hours,
-                    days,
-                    time
-                }
-            };
-
-            const countdown = (dateTo, element) => {
-                const item = document.getElementById(element);
-
-                const timerUpdate = setInterval(() => {
-                    let currenTime = getTime(dateTo);
-                    item.innerHTML = `
-            <div class="row">
-                <div class="col-lg-2">
-                    <div class="countdown-container">
-                        <div class="number">
-                            ${currenTime.days}
-                        </div>
-                        <div class="concept">
-                            Días
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-2">
-                    <div class="countdown-container">
-                        <div class="number">
-                            ${currenTime.hours}
-                        </div>
-                        <div class="concept">
-                            Horas
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-2">
-                    <div class="countdown-container">
-                        <div class="number">
-                            ${currenTime.minutes}
-                        </div>
-                        <div class="concept">
-                            Minutos
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-2">
-                    <div class="countdown-container">
-                        <div class="number">
-                            ${currenTime.seconds}
-                        </div>
-                        <div class="concept">
-                            Segundos
-                        </div>
-                    </div>
-                </div>
-            </div>`;
-
-                    if (currenTime.time <= 1) {
-                        clearInterval(timerUpdate);
-                        alert('Fin de la cuenta ' + element);
-                    }
-
-                }, 1000);
-            };
-
-            const div = document.querySelector('#countdown1')
-            countdown("20-11-2023", div);
-        </script> -->
-
-        <!--         <script>
-            const content = document.querySelector('main');
-            document.addEventListener('DOMContentLoaded', () => content.remove());
-        </script> -->
 
         <script>
             const el = document.querySelector('#hero .imagen');
@@ -1015,73 +915,6 @@
                 el.style.transform = `perspective(500px) scale(1) rotateY(0) rotateX(0)`;
             })
         </script>
-
-        <!--         <div id="galeriaImg" class="grid max-width" data-masonry='{ "itemSelector": ".grid-item", "columnWidth": 200 }'>
-
-            <div class="grid-item">
-                <img src="https://eest3savio.netlify.app/img/8.jpg" alt="" class="imgGaleria2">
-            </div>
-            <div class="grid-item">
-                <img src="https://eest3savio.netlify.app/img/6.jpg" alt="" class="imgGaleria2">
-            </div>
-            <div class="grid-item">
-                <img src="https://eest3savio.netlify.app/img/5.jpg" alt="" class="imgGaleria2">
-            </div>
-
-
-            <div class="grid-item">
-                <img src="https://eest3savio.netlify.app/img/2.jpg" alt="" class="imgGaleria2">
-            </div>
-            <div class="grid-item">
-                <img src="https://eest3savio.netlify.app/img/3.jpg" alt="" class="imgGaleria2">
-            </div>
-            <div class="grid-item">
-                <img src="https://eest3savio.netlify.app/img/1.jpg" alt="" class="imgGaleria2">
-            </div>
-
-
-            <div class="grid-item">
-                <img src="https://eest3savio.netlify.app/img/4.jpg" alt="" class="imgGaleria2">
-            </div>
-            <div class="grid-item">
-                <img src="https://eest3savio.netlify.app/img/7.jpg" alt="" class="imgGaleria2">
-            </div>
-            <div class="grid-item">
-                <img src="https://eest3savio.netlify.app/img/9.jpg" alt="" class="imgGaleria2">
-            </div>
-
-        </div> -->
-
-        <!-- <script src="masonry/masonry.pkgd.min.js"></script> -->
-        <!--         <script src="https://unpkg.com/masonry-layout@4/dist/masonry.pkgd.min.js"></script>
-        <script>
-            $('.grid').masonry({
-                // options
-                itemSelector: '.grid-item',
-                columnWidth: 100,
-                gutter: 20,
-                // fitWidth: true
-            });
-        </script>
-
-        <style>
-            .grid-item {
-                width: 200px;
-                height: 200px;
-                margin: 20px 0;
-            }
-
-            .grid-item--width2 {
-                width: 400px;
-                height: 400px
-            }
-
-            .imgGaleria2 {
-                width: 100%;
-                height: 100%;
-                object-fit: cover;
-            }
-        </style> -->
 
         <?php include('template/footer.php')
         ?>

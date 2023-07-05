@@ -275,10 +275,7 @@ if (isset($_SESSION['usuario'])) {
                                     <div class="alone">
                                         <ul>
                                             <li>
-                                                <a href="./usuario.php?id=<?= $idUsuario ?>">Mi cuenta</a>
-                                            </li>
-                                            <li>
-                                                <a href="http://">Mis horarios</a>
+                                                <a href="./usuario.php?id=<?= $idUsuario ?>">Mi perfil</a>
                                             </li>
                                             <li>
                                                 <a href="logout.php">Cerrar sesión</a>

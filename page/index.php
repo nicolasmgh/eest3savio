@@ -216,6 +216,9 @@
             }
         </script>
 
+
+
+        <a href="<?= $url ?>" target="_blank">adsads</a>
         <main>
             <section class="padding">
                 <div id="videoPresentacion" class="max-width">

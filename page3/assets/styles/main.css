@@ -1,0 +1,139 @@
+#noticia,
+#evento {
+    margin-top: 70px;
+    font-family: 'Poppins' !important;
+}
+
+#noticia section,
+#evento section {
+    padding: 40px 20px;
+}
+
+#noticia section.top>div,
+#evento section.top>div {
+    margin: 20px 0;
+}
+
+#noticia h1,
+#evento h1 {
+    font-size: 40px;
+}
+
+#noticia .img,
+#evento .img {
+    padding: 20px;
+    padding-top: 0;
+}
+
+#noticia .img img,
+#evento .img img {
+    max-width: 100%;
+    width: 100%;
+    border-radius: 10px;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* p {
+    line-height: 40px !important;
+} */
+
+#noticia h1,
+#evento h1,
+#noticia h2,
+#evento h2,
+#noticia h3,
+#evento h3,
+#noticia h4,
+#evento h4,
+#noticia h5,
+#evento h5,
+#noticia h6,
+#evento h6,
+span {
+    font-family: 'Poppins' !important;
+    font-weight: 700 !important;
+}
+
+#noticia a,
+#evento a {
+    color: #505CFD !important;
+}
+
+
+#noticia h2,
+#evento h2 {
+    margin: 80px 0 40px 0 !important;
+}
+
+#noticia .contenido p {
+    font-family: 'Poppins' !important;
+
+}
+
+#noticia .contenido img,
+#evento .contenido img {
+    margin: 30px 0;
+    width: 100% !important;
+    object-fit: cover;
+
+}
+
+#noticia button {
+    cursor: pointer;
+    padding: 4px 16px;
+    border-radius: 10px;
+    background-color: var(--azulOscuro);
+    color: var(--blanco);
+    max-width: fit-content;
+    font-size: 13px;
+    border: 1px;
+}
+
+#noticia p,
+#evento p {
+    word-break: break-word;
+}
+
+#hero .imagen img {
+    animation: float 3s ease-in-out infinite;
+    backface-visibility: visible;
+    perspective: 300px;
+    transform-style: preserve-3d;
+}
+
+@keyframes float {
+    0% {
+        transform: translatey(0px);
+
+    }
+
+    50% {
+        transform: translatey(-15px);
+    }
+
+    100% {
+        transform: translatey(0px);
+    }
+}
+
+#cartelCookies>div {
+    font-family: 'Red Hat Display';
+    justify-content: space-between;
+}
+
+#cartelCookies button {
+    font-size: 12px;
+    font-weight: 800;
+    padding: 8px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    background: var(--azulOscuro);
+    color: var(--blanco);
+    border: none;
+}
+
+#cartelCookies button:hover {
+    transition: .3s all;
+    background: #1d2f6f;
+}

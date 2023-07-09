@@ -1,2 +1,3 @@
 <?php
-include('./template/header.php');
+include('templates/header.php');
+include('templates/footer.php');

@@ -1,3 +1,64 @@
-<?php
-include('templates/header.php');
-include('templates/footer.php');
+<?php include('templates/header.php');
+
+$usuarioDAL = new UsuarioDAL();
+$usuario = $usuarioDAL->getUsuario($idUsuario);
+?>
+
+<main>
+    <div id="cardBienvenida">
+        <div class="top">
+            <h1>¡Hola, <?= $usuario->getNombre() ?>!</h1>
+            <p>Estás en la página de administración del sitio.</p>
+        </div>
+
+        <div class="bottom">
+            <p>Que bueno estaría rellenar esta parte con más información.</p>
+            <p>Sólo encuentro en la oscuridad, lo que me une con la ciudad de la furia...</p>
+        </div>
+    </div>
+</main>
+
+<style>
+    h1 {
+        margin: 10px 0;
+        font-size: 35px;
+    }
+
+    p {
+        margin: 5px 0;
+    }
+
+    main {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        margin: auto;
+        height: calc(100vh - 20px);
+        max-height: 100vh;
+        width: 950px;
+    }
+
+    #cardBienvenida {
+        background-color: #252525;
+        color: #fff;
+        box-shadow: 0 4px 10px #00000030;
+        width: 100%;
+        padding: 20px 40px;
+        margin: 10px;
+        margin-top: 90px;
+        height: 300px;
+        border-radius: 10px;
+
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    #cardBienvenida .bottom {
+        width: 100%;
+        text-align: right;
+    }
+</style>
+
+<?php include('templates/footer.php');

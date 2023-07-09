@@ -1,6 +1,6 @@
 <?php
 
-include('../../templates/header.php');
+require_once($_SERVER['DOCUMENT_ROOT'] . "/eest3savio/page3/app/config/require.php");
 
 $post_id = $_GET['id'];
 isset($post_id) ?: header('Location: ' . $url . '/admin/panel.php');
@@ -17,13 +17,15 @@ switch ($accion) {
 
         $categoria = new Categoria($id, $categoria);
         $dal->updateCategoria($categoria);
-        header('Location: agregarCategoria.php');
+        header('Location: listaCategorias.php');
         break;
 
     case 'Cancelar':
-        header('Location: agregarCategoria.php');
+        header('Location: listaCategorias.php');
         break;
 }
+
+include('../../templates/header.php');
 
 $categoria = $dal->getCategoria(intval($post_id));
 

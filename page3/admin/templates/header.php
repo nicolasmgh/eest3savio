@@ -6,10 +6,11 @@ session_start();
 
 date_default_timezone_set('America/Argentina/Buenos_Aires');
 
-$url = "http://" . $_SERVER['HTTP_HOST'] . "/eest3savio/page";
+require_once($_SERVER['DOCUMENT_ROOT'] . "/eest3savio/page3/app/config/require.php");
+$url = "//" . $_SERVER['HTTP_HOST'] . "/eest3savio/page3";
 
 if (!isset($_SESSION['admin'])) {
-    header('Location: ' . $url . '/admin/index.php');
+    header('Location: ' . $url . '/admin');
 } else {
     $idUsuario = $_SESSION['idAdmin'];
 }
@@ -17,7 +18,7 @@ if (!isset($_SESSION['admin'])) {
 ?>
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
     <meta charset="UTF-8">
@@ -29,11 +30,12 @@ if (!isset($_SESSION['admin'])) {
 <body>
     <header>
         <nav>
-            <li><a href="<?php echo $url; ?>/admin/section/noticias">noticias</a></li>
-            <li><a href="<?php echo $url; ?>/admin/section/categorias">categorias</a></li>
-            <li><a href="<?php echo $url; ?>/admin/section/eventos">eventos</a></li>
-            <li><a href="<?php echo $url; ?>/admin/section/usuarios">usuarios</a></li>
-            <li><a href="<?php echo $url; ?>/admin/logout.php">cerrar sesion</a></li>
-            <li><a href="<?php echo $url; ?>" target="_blank">abrir sitio web</a></li>
+            <li><a href="<?= $url; ?>/admin/panel.php">panel</a></li>
+            <li><a href="<?= $url; ?>/admin/sections/noticias">noticias</a></li>
+            <li><a href="<?= $url; ?>/admin/sections/categorias">categorias</a></li>
+            <li><a href="<?= $url; ?>/admin/sections/eventos">eventos</a></li>
+            <li><a href="<?= $url; ?>/admin/sections/usuarios">usuarios</a></li>
+            <li><a href="<?= $url; ?>/admin/components/logout.php">cerrar sesión</a></li>
+            <li><a href="<?= $url; ?>/public" target="_blank">abrir sitio web</a></li>
         </nav>
     </header>

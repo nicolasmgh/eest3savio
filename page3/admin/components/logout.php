@@ -1,6 +1,6 @@
 <?php
-ini_set('session.name', 'admin');
-session_start();
+
+include('../templates/header.php');
 
 session_destroy();
-header('Location: index.php');
+header("Location: {$url}/admin");

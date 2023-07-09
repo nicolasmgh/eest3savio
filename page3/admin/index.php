@@ -1,5 +1,8 @@
 <?php
 
+ini_set('session.name', 'admin');
+session_start();
+
 require_once($_SERVER['DOCUMENT_ROOT'] . "/eest3savio/page3/app/config/require.php");
 $url = "//" . $_SERVER['HTTP_HOST'] . "/eest3savio/page3";
 
@@ -38,7 +41,8 @@ if ($accion == 'Iniciar sesión') {
         display: flex;
         align-items: center;
         flex-direction: row;
-        justify-content: center;
+        justify-content: center !important;
+        font-family: 'Poppins', sans-serif;
     }
 
     form {
@@ -47,19 +51,19 @@ if ($accion == 'Iniciar sesión') {
     }
 
     input {
-        font-family: 'Poppins';
         margin: 10px 0;
         width: 400px;
         padding: 10px 10px;
         border: 2px solid #f2f2f2;
         border-radius: 8px;
         /* height: ; */
+        font-family: 'Poppins', sans-serif !important;
         transition: .3s all;
         outline: none;
     }
 
     input:focus-visible {
-        border: 2px solid #070E27;
+        border: 2px solid black;
     }
 
     ::placeholder {
@@ -84,30 +88,37 @@ if ($accion == 'Iniciar sesión') {
         text-align: center;
         padding: 6px 8px;
         color: white;
-        background-color: #FF4558;
-        font-family: "Poppins";
+        background-color: red;
         font-size: 13px;
         border-radius: 8px;
         margin: 20px 0;
     }
 
     h2 {
-        font-family: "Poppins";
         text-align: center;
+        font-family: 'Red Hat Display', sans-serif !important;
+        font-weight: 800;
     }
 </style>
 
-<form method="post" enctype="multipart/form-data">
-    <h2>Iniciar Sesión</h2>
+<head>
+    <link rel="stylesheet" href="<?= $url ?>/assets/styles/style.css">
 
-    <input placeholder="Correo electrónico" type="text" name="correo" id="correo">
-    <input placeholder="Contraseña" type="password" name="password" id="password">
+</head>
+
+<body>
+    <form method="post" enctype="multipart/form-data">
+        <h2>Iniciar Sesión</h2>
+
+        <input placeholder="Correo electrónico" type="text" name="correo" id="correo">
+        <input placeholder="Contraseña" type="password" name="password" id="password">
 
 
-    <?= isset($error) ? "<div class='error'>" . $error . "</div>" : ''; ?>
+        <?= isset($error) ? "<div class='error'>" . $error . "</div>" : ''; ?>
 
-    <input type="submit" name="accion" value="Iniciar sesión">
-    <div style="width: 400px; margin-top: 20px; font-family: 'Poppins'; font-size: 14px">De haber olvidado tus credenciales, contacta al administrador del sitio.</div>
+        <input type="submit" name="accion" value="Iniciar sesión">
+        <div style="width: 400px; margin-top: 20px; font-family: 'Poppins'; font-size: 14px">De haber olvidado tus credenciales, contacta al administrador del sitio.</div>
 
 
-</form>
+    </form>
+</body>

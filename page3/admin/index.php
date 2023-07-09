@@ -81,7 +81,6 @@ if ($accion == 'Iniciar sesión') {
     input[type="submit"]:hover {
         background-color: #3c4073;
         transition: .3s all;
-
     }
 
     .error {

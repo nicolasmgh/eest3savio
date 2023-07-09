@@ -6,7 +6,7 @@ $nombre = (isset($_POST['nombre'])) ? $_POST['nombre'] : "";
 $accion = (isset($_POST['accion'])) ? $_POST['accion'] : "";
 
 switch ($accion) {
-    case 'agregar':
+    case 'Agregar':
         $categoria = new Categoria(0, $nombre);
 
         $dal = new CategoriaDAL();
@@ -15,85 +15,119 @@ switch ($accion) {
         header('Location: agregarCategoria.php');
         break;
 
-    case 'reiniciar':
+    case 'Reiniciar':
         header('Location: agregarCategoria.php');
         break;
 }
 ?>
 
-<form method="post" enctype="multipart/form-data">
-    <h2>agregar categoria</h2>
+<main>
+    <form method="post" enctype="multipart/form-data">
+        <h1>Agregar categoría</h1>
 
-    <div>nombre <input type="text" name="nombre" id="nombre" placeholder="Nombre" required></div>
+        <div>Nombre<input type="text" name="nombre" id="nombre" placeholder="Nombre" required></div>
 
-    <div>
-        <input type="submit" value="agregar" name="accion" id="agregar">
-        <a href="agregarCategoria.php">
-            <input type="button" value="reiniciar" name="accion" id="reiniciar">
-        </a>
-    </div>
-</form>
+        <div class="submit">
+            <input type="submit" value="Agregar" name="accion" id="agregar">
+            <input type="reset" value="Reiniciar" name="accion" id="reiniciar">
+        </div>
+    </form>
+</main>
 
-<?php
-$accion = (isset($_POST['accion'])) ? $_POST['accion'] : "";
-
-$dal = new CategoriaDAL();
-
-if ($accion == 'borrar') {
-    $id = (isset($_POST['id'])) ? $_POST['id'] : "";
-
-    $dal->eliminarCategoria($id);
-    header('Location: agregarCategoria.php');
-}
-
-$categorias = $dal->getCategoriasArray();
-?>
-
-<h1>Categorias</h1>
-
-<table>
-    <tr>
-        <th>ID</th>
-        <th>Categoria</th>
-        <th>Acción</th>
-    </tr>
-    <?php foreach ($categorias as $categoria) : ?>
-        <tr>
-            <td><?= $categoria->getId(); ?></td>
-            <td><?= $categoria->getCategoria(); ?></td>
-            <td>
-                <form method="post" action="editarCategoria.php">
-                    <a href="editarCategoria.php?id=<?= $categoria->getId() ?>">Editar categoria</a>
-                </form>
-
-                <form method="post">
-                    <input type="hidden" name="id" value="<?php echo $categoria->getId() ?>">
-                    <input type="submit" name="accion" value="borrar">
-                </form>
-            </td>
-        </tr>
-    <?php endforeach; ?>
-</table>
 
 <style>
-    table {
-        border: 1px solid #000;
-        border-collapse: collapse;
+    h1 {
+        font-size: 30px;
     }
 
-    table tr td:last-child {
+    main {
+        margin-top: 90px;
+        color: #252525;
+        /* min-height: calc(100vh - 90px); */
         display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
     }
 
-    td,
-    th {
-        padding: 5px 10px;
-        border: 1px solid #000;
+    form {
+        padding: 20px 40px;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px #00000080;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
     }
 
-    td form {
-        margin: 5px;
+    form>div {
+        display: flex;
+        flex-direction: column;
+        font-size: 15px
+    }
+
+    form>div.submit {
+        width: 100%;
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+    input {
+        margin: 10px 0;
+        width: 250px;
+        padding: 10px 10px;
+        border: 2px solid #f2f2f2;
+        border-radius: 8px;
+        /* height: ; */
+        font-family: 'Poppins', sans-serif !important;
+        transition: .3s all;
+        outline: none;
+    }
+
+    input:focus-visible {
+        border: 2px solid black;
+    }
+
+    ::placeholder {
+        color: #a1a1a1;
+    }
+
+    input[type="submit"] {
+        width: 190px;
+    }
+
+    input[type="submit"] {
+        border: none;
+        background-color: #252525;
+        color: white;
+        cursor: pointer;
+        transition: .3s all;
+    }
+
+    input[type="submit"]:hover {
+        background-color: #000;
+        transition: .3s all;
+    }
+
+    input[type="reset"] {
+        border: none;
+        background-color: #FD3519;
+        color: white;
+        cursor: pointer;
+        transition: .3s all;
+        width: 90px;
+    }
+
+    input[type="reset"]:hover {
+        background-color: red;
+        transition: .3s all;
+    }
+
+    .submit {
+        margin: 20px 0;
     }
 </style>
 
 <?php
+$accion = (isset($_POST['accion'])) ? $_POST['accion'] : "";

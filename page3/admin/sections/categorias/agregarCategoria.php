@@ -1,6 +1,10 @@
 <?php
 
-include('../../templates/header.php');
+$url = "//" . $_SERVER['HTTP_HOST'] . "/eest3savio/page3";
+$root = "{$_SERVER['DOCUMENT_ROOT']}/eest3savio/page3";
+
+require_once("{$root}/app/config/require.php");
+require_once("{$root}/admin/components/session.php");
 
 $nombre = (isset($_POST['nombre'])) ? $_POST['nombre'] : "";
 $accion = (isset($_POST['accion'])) ? $_POST['accion'] : "";
@@ -19,6 +23,9 @@ switch ($accion) {
         header('Location: agregarCategoria.php');
         break;
 }
+
+include('../../templates/header.php');
+
 ?>
 
 <main>
@@ -38,6 +45,12 @@ switch ($accion) {
 <style>
     h1 {
         font-size: 30px;
+        font-weight: 500;
+        margin: 20px 0 40px 0;
+    }
+
+    header nav>ul>li>a {
+        color: white !important;
     }
 
     main {
@@ -75,7 +88,7 @@ switch ($accion) {
 
     input {
         margin: 10px 0;
-        width: 250px;
+        width: 450px;
         padding: 10px 10px;
         border: 2px solid #f2f2f2;
         border-radius: 8px;

@@ -1,6 +1,9 @@
 <?php
 
-include('../../templates/header.php');
+require_once($_SERVER['DOCUMENT_ROOT'] . "/eest3savio/page3/app/config/require.php");
+
+$url = "//" . $_SERVER['HTTP_HOST'] . "/eest3savio/page3";
+require_once("../../../admin/components/session.php");
 
 $titulo = (isset($_POST['titulo'])) ? $_POST['titulo'] : "";
 $fecha = (isset($_POST['fecha'])) ? $_POST['fecha'] : "";
@@ -10,11 +13,11 @@ $contenido = (isset($_POST['contenido'])) ? $_POST['contenido'] : "";
 $accion = (isset($_POST['accion'])) ? $_POST['accion'] : "";
 
 switch ($accion) {
-    case 'agregar':
+    case 'Agregar':
         $fechaObj = new DateTime();
         $nombreArchivo = $fechaObj->getTimestamp() . "_" . $portada;
         $tmpImagen = $_FILES['portada']['tmp_name'];
-        move_uploaded_file($tmpImagen, "../../../img/eventos/" . $nombreArchivo);
+        move_uploaded_file($tmpImagen, "{$root}/assets/images/eventos/" . $nombreArchivo);
 
         $evento = new Evento(0, $titulo, new DateTime($fecha), $nombreArchivo, $contenido, $idUsuario);
 
@@ -23,27 +26,32 @@ switch ($accion) {
 
         header('Location: agregarEvento.php');
         break;
-
-    case 'reiniciar':
-        header('Location: agregarEvento.php');
-        break;
 }
+
+include('../../templates/header.php');
 
 ?>
 
 <script src="https://code.jquery.com/jquery-3.4.1.slim.min.js" integrity="sha384-J6qa4849blE2+poT4WnyKhv5vZF5SrPo0iEjwBvKU7imGFAV0wwj1yYfoRSJoZ+n" crossorigin="anonymous"></script>
-<link href="../summernote/summernote-lite.min.css" rel="stylesheet">
-<script src="../summernote/summernote-lite.min.js"></script>
+<link href="<?= $url ?>/app/lib/summernote/summernote-lite.min.css" rel="stylesheet">
+<script src="<?= $url ?>/app/lib/summernote/summernote-lite.min.js"></script>
 
-<div class="left">
+<link href="https://netdna.bootstrapcdn.com/bootstrap/3.3.5/css/bootstrap.css" rel="stylesheet">
+<!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.js"></script> -->
+<script src="https://netdna.bootstrapcdn.com/bootstrap/3.3.5/js/bootstrap.js"></script>
+<!-- <link href="https://cdnjs.cloudflare.com/ajax/libs/summernote/0.8.12/summernote.css" rel="stylesheet"> -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/summernote/0.8.12/summernote.js"></script>
+<script src="../../../app/lib/summernote-img-alt/lang/en-us.js"></script>
+<script src="../../../app/lib/summernote-img-alt/summernote-image-attributes.js"></script>
+
+<main>
     <form method="post" enctype="multipart/form-data">
-        <h2>agregar evento</h2>
+        <h1>Agregar evento</h1>
 
-        <div>id <input readonly type="number" name="id" id="id" value="<?php echo $id ?>"></div>
-        <div>titulo <input type="text" name="titulo" id="" value="<?php echo $titulo ?>" required></div>
-        <div>fecha <input type="date" name="fecha" id="" value="<?php echo $fechaForm ?>" <?php echo $accion != 'seleccionar' ? "required" : ""; ?> min="<?php echo $nuevaFecha ?>"></div>
-        <div>portada <input type="file" name="portada" id="" value="<?php echo $portada ?>" <?php echo $accion != 'seleccionar' ? "required" : ""; ?>></div>
-        <div>contenido <textarea readonly name="contenido" id="summernote" cols="30" rows="10" required><?php echo $contenido ?></textarea></div>
+        <div>Título <input type="text" name="titulo" id="" required></div>
+        <div>Fecha <input type="date" name="fecha" id="" required min="<?php echo $nuevaFecha ?>"></div>
+        <div>Portada <input type="file" name="portada" id="" required></div>
+        <div>Contenido <textarea readonly name="contenido" id="summernote" cols="30" rows="10" required></textarea></div>
 
 
         <script>
@@ -51,28 +59,169 @@ switch ($accion) {
                 placeholder: '',
                 tabsize: 2,
                 height: 500,
+                fontNames: ['Poppins'],
+                addDefaultFonts: false,
                 toolbar: [
                     ['style', ['style']],
                     ['font', ['bold', 'underline', 'clear']],
-                    ['fontname', ['fontname']],
+                    ['fontnames', ['fontname']],
                     ['color', ['color']],
                     ['para', ['ul', 'ol', 'paragraph']],
                     ['table', ['table']],
                     ['insert', ['link', 'picture', 'video']],
-                    ['view', ['fullscreen', 'codeview', 'help']],
+                    ['view', ['codeview']],
                 ],
+                imageAttributes: {
+                    icon: '<i class="note-icon-pencil"/>',
+                    figureClass: 'figureClass',
+                    figcaptionClass: 'captionClass',
+                    captionText: 'Caption Goes Here.',
+                },
+                lang: 'en-US',
+                popover: {
+                    image: [
+                        ['imagesize', ['imageSize100', 'imageSize50', 'imageSize25']],
+                        ['remove', ['removeMedia']],
+                        ['custom', ['imageAttributes']],
+                    ],
+                },
             });
         </script>
-        <br><br>
 
-        <style>
-            textarea {
-                font-family: 'Courier New', Courier, monospace
-            }
-        </style>
-
-        <div><input type="submit" value="agregar" name="accion" id="agregar">
-            <a href="agregarEvento.php"><input type="button" value="reiniciar" name="accion" id="reiniciar"></a>
+        <div class="submit">
+            <input type="submit" value="Agregar" name="accion" id="agregar">
+            <input type="reset" value="Reiniciar" name="accion" id="reiniciar">
         </div>
+
     </form>
-</div>
+</main>
+
+<style>
+    h1 {
+        /* font-family: 'Red Hat Display', sans-serif !important; */
+        font-size: 30px !important;
+    }
+
+    header ul {
+        margin: 0;
+    }
+
+    header nav>ul>li>a {
+        color: white !important;
+    }
+
+    body {
+        font-family: 'Poppins', sans-serif !important;
+    }
+
+    main {
+        margin-top: 100px;
+        color: #252525;
+        min-height: calc(100vh - 90px);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+    select,
+    option {
+        width: 100%;
+        padding: 10px 10px;
+        border-radius: 8px;
+        cursor: pointer;
+        margin: 10px 0;
+        font-family: 'Poppins', sans-serif !important;
+    }
+
+    textarea {
+        border-radius: 8px;
+    }
+
+    div.note-editor {
+        /* border-radius: 8px; */
+        margin: 10px 0;
+
+    }
+
+    form {
+        width: 950px;
+        padding: 20px 40px;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px #00000080;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+    form>div {
+        display: flex;
+        flex-direction: column;
+        font-size: 15px;
+        width: 100%;
+        margin: 10px 0;
+    }
+
+    form>div.submit {
+        width: 100%;
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+    input {
+        margin: 10px 0;
+        width: calc(100% - 24px);
+        padding: 10px 10px;
+        border: 2px solid #f2f2f2;
+        border-radius: 8px;
+        /* height: ; */
+        font-family: 'Poppins', sans-serif !important;
+        transition: .3s all;
+        outline: none;
+    }
+
+    input:focus-visible {
+        border: 2px solid black;
+    }
+
+    ::placeholder {
+        color: #a1a1a1;
+    }
+
+    input[type="submit"] {
+        width: 190px;
+    }
+
+    input[type="submit"] {
+        border: none;
+        background-color: #252525;
+        color: white;
+        cursor: pointer;
+        transition: .3s all;
+    }
+
+    input[type="submit"]:hover {
+        background-color: #000;
+        transition: .3s all;
+    }
+
+    input[type="reset"] {
+        border: none;
+        background-color: #FD3519;
+        color: white;
+        cursor: pointer;
+        transition: .3s all;
+        width: 90px;
+    }
+
+    input[type="reset"]:hover {
+        background-color: red;
+        transition: .3s all;
+    }
+
+    /*     .submit {
+        margin: 20px 0;
+    } */
+</style>

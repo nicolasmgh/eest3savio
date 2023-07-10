@@ -13,5 +13,3 @@ if (!isset($_SESSION['admin'])) {
 } else {
     $idUsuario = $_SESSION['idAdmin'];
 }
-
-echo $idUsuario;

@@ -183,4 +183,21 @@ class UsuarioDAL extends DAL
 
         mysqli_close($conexion);
     }
+
+    public function getCorreosArray()
+    {
+        $conexion = $this->conectar();
+
+        $query = sprintf("SELECT correo FROM usuarios");
+        $resultado = mysqli_query($conexion, $query);
+
+        $correos = [];
+
+        while ($columna = mysqli_fetch_array($resultado)) {
+            $correos[] = $columna['correo'];
+        }
+
+        mysqli_close($conexion);
+        return $correos;
+    }
 }

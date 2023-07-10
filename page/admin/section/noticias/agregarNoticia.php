@@ -30,7 +30,9 @@ switch ($accion) {
         $noticiaDAL = new NoticiaDAL();
         $noticiaDAL->insertNoticia($noticia);
 
-        header('Location: agregarNoticia.php');
+
+
+        // header('Location: agregarNoticia.php');
         break;
 
     case 'reiniciar':

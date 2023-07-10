@@ -116,6 +116,14 @@ if (!is_object($usuario)) {
 
         $ruta = 'horario' . $anio . '_' . $division . '.pdf'; ?>
 
+        <h2>Mi horario escolar</h2>
+
+        <style>
+            h2 {
+                margin-bottom: 20px;
+            }
+        </style>
+
         <embed src="<?= $url ?>/assets/pdf/horarios/<?= $ruta ?>" type="application/pdf" width="100%" height="550px" />
 
             </main>

@@ -43,7 +43,7 @@ $usuarios = $usuarioDAL->getUsuariosArray();
                 <td><?= $usuario->getId(); ?></td>
                 <td><?= $usuario->getNombre(); ?></td>
                 <td><?= $usuario->getApellido(); ?></td>
-                <td><?= $usuario->getCorreo(); ?></td>
+                <td class="contenido"><?= $usuario->getCorreo(); ?></td>
                 <td><?= $usuario->getLegajo() == NULL ? "No corresponde" : $usuario->getLegajo(); ?></td>
                 <td>
                     <?php

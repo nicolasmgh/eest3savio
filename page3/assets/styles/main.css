@@ -55,8 +55,8 @@ span {
     font-weight: 700 !important;
 }
 
-#noticia a,
-#evento a {
+.contenido #noticia a,
+.contenido #evento a {
     color: #505CFD !important;
 }
 

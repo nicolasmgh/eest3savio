@@ -194,6 +194,8 @@ if (isset($_SESSION['usuario'])) {
                         </li>
                         <li><a href="<?= $url ?>/public/noticias.php">Noticias</a></li>
                         <li><a href="<?= $url ?>/public/eventos.php">Eventos</a></li>
+                        <li><a href="<?= $url ?>/public/informativa.php">Contacto</a></li>
+
                         <li>
                             <a href="#">Más</a>
                             <div class="megamenu">

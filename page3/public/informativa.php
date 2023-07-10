@@ -1,8 +1,12 @@
 <?php include('templates/header.php') ?>
 
 <style>
-    p {
-        margin: 20px 0;
+    main#evento>.contenido>p {
+        margin: 20px 0 !important;
+    }
+
+    main#evento>.contenido>h2 {
+        margin: 40px 0 !important;
     }
 
     .img {

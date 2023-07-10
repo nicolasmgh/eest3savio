@@ -15,7 +15,7 @@ $autor = $usuarioDAL->getUsuario($noticia->getIdAutor());
     <section class="img">
         <img src="<?= $url ?>/assets/images/noticias/<?= $noticia->getPortada() ?>" alt="" srcset="">
         <div class="max-width">
-            <a href="#"><?= $noticia->getCategoria()->getCategoria() ?></a>
+            <a href="error.php"><?= $noticia->getCategoria()->getCategoria() ?></a>
             <h1><?= $noticia->getTitulo() ?></h1>
             Por <a href="<?= $url ?>/public/usuario.php?id=<?= $autor->getId() ?>"><?= $autor->getNombre() . " " . $autor->getApellido() ?></a>. <?= fechaEspanol(date_format($noticia->getFecha(), 'd/m/Y')) . " - " . date_format($noticia->getHora(), 'h:i:s') ?>.
         </div>
@@ -48,7 +48,6 @@ $autor = $usuarioDAL->getUsuario($noticia->getIdAutor());
         object-fit: cover !important;
         filter: brightness(.2);
         /* filter: brightness(.4); */
-
     }
 
     .img {
@@ -72,6 +71,10 @@ $autor = $usuarioDAL->getUsuario($noticia->getIdAutor());
         width: 100%;
         margin-bottom: 20px;
         border-radius: 0 !important;
+    }
+
+    main.max.width#noticia>a {
+        color: white !important;
     }
 
     .img>div h1 {

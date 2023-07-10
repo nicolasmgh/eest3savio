@@ -1,5 +1,5 @@
 <?php
-    
+
 class UsuarioDAL extends DAL
 {
     public function insertUsuario($usuario)
@@ -20,6 +20,9 @@ class UsuarioDAL extends DAL
         $cursoObj->setAnio($curso['anio']);
         $cursoObj->setDivision($curso['division']);
         $cursoObj->setId($curso['id']);
+
+
+
 
 
         $tipoCuentaDAL = new TipoCuentaDAL();

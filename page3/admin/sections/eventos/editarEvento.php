@@ -32,7 +32,7 @@ switch ($accion) {
             move_uploaded_file($tmpImagen, "{$root}/assets/images/eventos/" . $nombreArchivo);
 
             $evento = $dal->getEvento(intval($post_id));
-            unlink("../../../img/eventos/" . $evento->getPortada());
+            unlink("{$root}/assets/images/eventos/" . $evento->getPortada());
         }
 
         $eventoObj = new Evento($post_id, $titulo, new DateTime($fecha), $nombreArchivo, $contenido);

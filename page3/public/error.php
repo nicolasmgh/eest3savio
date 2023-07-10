@@ -1,0 +1,72 @@
+<?php $url = "//" . $_SERVER['HTTP_HOST'] . "/eest3savio/page3" ?>
+
+<head>
+    <link rel="stylesheet" href="<?= $url ?>/assets/styles/style.css" />
+    <link rel="stylesheet" href="<?= $url ?>/assets/styles/main.css" />
+</head>
+
+<main class="max-width">
+    <div class="top">
+        <h1>¿Hasta acá querías llegar?</h1>
+        <p>No hay mucho que ver. Deberías volver.</p>
+        <a href="<?= "$url/public" ?>">Volver</a>
+    </div>
+</main>
+
+<img id="vaca" src="<?= $url ?>/assets/images/vaca.png" alt="">
+
+
+<style>
+    a {
+        color: #fff;
+    }
+
+    p {
+        margin-bottom: 20px;
+    }
+
+    body {
+        background: #252525;
+        color: #fff;
+        overflow: hidden;
+    }
+
+    main {
+        margin: 150px auto 0 auto !important;
+        width: 100%;
+    }
+
+    .top {
+        width: 100%;
+        text-align: left;
+    }
+
+    #vaca {
+        position: absolute;
+        right: 0;
+        bottom: -15px;
+        margin-right: 150px;
+    }
+
+    img {
+        animation: float 4s ease-in-out infinite;
+        backface-visibility: visible;
+        perspective: 300px;
+        transform-style: preserve-3d;
+    }
+
+    @keyframes float {
+        0% {
+            transform: translatey(0px);
+
+        }
+
+        50% {
+            transform: translatey(-15px);
+        }
+
+        100% {
+            transform: translatey(0px);
+        }
+    }
+</style>

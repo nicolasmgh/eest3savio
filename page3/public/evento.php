@@ -102,6 +102,24 @@ $autor = $usuarioDAL->getUsuario($evento->getIdAutor());
     .contenido div {
         margin-top: 80px;
     }
+
+    @media (max-width: 1024px) {
+        .img>div h1 {
+            font-size: 40px !important;
+        }
+
+        .img>div {
+            margin: 0 20px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .img>div h1 {
+            font-size: 30px !important;
+        }
+
+
+    }
 </style>
 
 <style>

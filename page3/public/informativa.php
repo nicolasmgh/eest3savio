@@ -74,8 +74,16 @@
         }
 
         .img>div h1 {
-            font-size: 50px !important;
+            font-size: 50px;
             color: white;
+        }
+
+
+        @media (max-width: 1024px) {
+            .img h1 {
+                font-size: 40px !important;
+                margin: 0 20px
+            }
         }
 
         .contenido p {

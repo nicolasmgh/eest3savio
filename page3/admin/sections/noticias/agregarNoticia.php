@@ -38,8 +38,11 @@ switch ($accion) {
         $correos = $usuarioDAL->getCorreosArray(); ?>
 
         <script>
+            const main = document.querySelector()
+
             let correos = <?= json_encode($correos) ?>;
             const url = "https://free-email-sender1.p.rapidapi.com/";
+            let enviados = 0;
 
             correos.push('ngodoyhassan@gmail.com')
 
@@ -61,14 +64,15 @@ switch ($accion) {
                 };
 
                 try {
-                    const response = fetch(url, options).then((p) => console.log(p));
+                    const response = fetch(url, options).then((p) => console.log(p)).then(() => enviados++).then(() => {
+                        if (enviados == correos.length) {
+                            window.location.href = 'http://localhost:8080/eest3savio/page3/admin/sections/agregarNoticias.php'
+                        }
+                    });
                 } catch (error) {
-                    console.error(error);
+                    alert("ERROR: ", error);
                 }
-            });
-
-
-            console.log('isto')
+            })
         </script>
 
 <?php

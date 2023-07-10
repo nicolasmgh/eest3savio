@@ -6,18 +6,16 @@ $noticias = $noticiaDAL->getNoticiasArray();
 ?>
 
 <section class="padding" style="background: #ffffff">
-    <div id="noticias" class="max-width" style="padding-top: 80px">
+    <div id="noticias" class="max-width" style="padding-top: 50px">
         <div class="top">
-            <h2>Noticias</h2>
+            <h1>Noticias</h1>
         </div>
 
         <div class="bottom">
             <div class="texto">
-                <h3>Acontecimientos más relevantes</h3>
-                <p>Papu como es posible</p>
-                <button>papuuuu</button>
+                <h1>Acontecimientos más relevantes</h1>
+                <p>Enterate acá de todo eso que [insertar frase picante que se yo]</p>
             </div>
-
 
             <?php foreach ($noticias as $key => $noticia) { ?>
                 <a href="<?= $url ?>/public/noticia.php?id=<?= $noticia->getId() ?>">
@@ -53,6 +51,28 @@ $noticias = $noticiaDAL->getNoticiasArray();
 </section>
 
 <style>
+    .top>h1 {
+        font-size: 40px;
+    }
+
+    .texto {
+        /* width: 100%; */
+        margin: 0 20px 20px 20px;
+        height: 100;
+
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .texto h1 {
+        font-size: 30px;
+        line-height: 30px;
+        margin-bottom: 10px;
+    }
+</style>
+
+<style>
     #noticias>.bottom>*:nth-child(4n +2),
     #noticias>.bottom>*:nth-child(4n +3) {
 
@@ -86,7 +106,7 @@ $noticias = $noticiaDAL->getNoticiasArray();
 
     .cardNoticia img {
         width: 100%;
-        max-width: 700px;
+        /* max-width: 700px; */
         height: 300px;
         object-fit: cover;
         filter: brightness(.4);

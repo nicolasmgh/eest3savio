@@ -4,7 +4,7 @@
         $noticias = $noticiaDAL->getNoticiasArray(6);
 
         $eventoDAL = new EventoDAL();
-        $eventos = $eventoDAL->getEventosArray(4);
+        $eventos = $eventoDAL->getEventosArray(5);
         ?>
 
         <section>
@@ -610,6 +610,12 @@
                         <h2>Noticias</h2>
                     </div>
 
+                    <style>
+                        #noticias .slick-list {
+                            overflow: visible;
+                        }
+                    </style>
+
                     <div id="cardsNoticias" class="multiple-items">
 
                         <?php foreach ($noticias as $noticia) : ?>
@@ -651,6 +657,12 @@
                         <h2>Eventos</h2>
                     </div>
 
+                    <style>
+                        #eventos .slick-list {
+                            overflow: visible;
+                        }
+                    </style>
+
                     <div id="cardsEventos" class="multiple-items">
                         <?php foreach ($eventos as $evento) : ?>
                             <a href="<?= $url ?>/public/evento.php?id=<?= $evento->getId() ?>">
@@ -685,17 +697,18 @@
 
             <script>
                 $('.multiple-items#cardsNoticias').slick({
-                    infinite: true,
+                    // infinite: true,
+                    infinite: false,
                     slidesToShow: 3,
-                    slidesToScroll: 3,
+                    slidesToScroll: 1,
                     dots: true,
                     speed: 300,
                     accessibility: true,
                     arrows: true,
                     draggable: true,
-                    infinite: true,
-                    autoplay: true,
-                    autoPlaySpeed: 300,
+                    initialSlide: 3,
+                    // autoplay: true,
+                    // autoPlaySpeed: 300,
 
                     responsive: [{
                             breakpoint: 1024,
@@ -719,15 +732,15 @@
                 $('.multiple-items#cardsEventos').slick({
                     infinite: false,
                     slidesToShow: 2,
-                    slidesToScroll: 2,
+                    slidesToScroll: 1,
                     dots: true,
                     speed: 300,
                     accessibility: true,
                     arrows: true,
                     draggable: true,
-                    infinite: true,
-                    autoplay: true,
-                    autoPlaySpeed: 300,
+                    // infinite: true,
+                    // autoplay: true,
+                    // autoPlaySpeed: 300,
 
                     responsive: [{
                             breakpoint: 1024,
@@ -773,6 +786,18 @@
                         <h2>Galería</h2>
                     </div>
 
+                    <style>
+                        #gallery h2 {
+                            font-size: 40px;
+                            margin: 20px auto 80px auto;
+                            text-align: center;
+                        }
+
+                        #gallery .texto {
+                            margin-bottom: 20px;
+                        }
+                    </style>
+
                     <div id="nanogallery2" data-nanogallery2='{ 
                 "thumbnailWidth": 300,
                   "thumbnailHeight": 200,
@@ -813,6 +838,17 @@
                     <div class="verMas">
                         <a href=""><button>Ver más</button></a>
                     </div>
+
+                    <style>
+                        .verMas {
+                            margin: 40px auto;
+                            display: flex;
+                            flex-direction: column;
+                            justify-content: center;
+                            align-items: center;
+                            width: 100%;
+                        }
+                    </style>
                 </div>
             </section>
         </main>

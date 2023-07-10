@@ -5,16 +5,15 @@ $eventos = $eventoDAL->getEventosArray();
 ?>
 
 <section class="padding" style="background: #ffffff">
-    <div id="eventos" class="max-width" style="padding-top: 80px">
+    <div id="eventos" class="max-width" style="padding-top: 50px">
         <div class="top">
-            <h2>Eventos</h2>
+            <h1>Eventos</h1>
         </div>
 
         <div class="bottom">
             <div class="texto">
-                <h3>Eventos más relevantes</h3>
+                <h1>Eventos más relevantes</h1>
                 <p>Papu como es posible</p>
-                <button>papuuuu</button>
             </div>
 
             <?php foreach ($eventos as $key => $evento) { ?>
@@ -41,6 +40,28 @@ $eventos = $eventoDAL->getEventosArray();
     </div>
 </section>
 </main>
+
+<style>
+    .top>h1 {
+        font-size: 40px;
+    }
+
+    .texto {
+        /* width: 100%; */
+        margin: 0 20px 20px 20px;
+        height: 100;
+
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .texto h1 {
+        font-size: 30px;
+        line-height: 30px;
+        margin-bottom: 10px;
+    }
+</style>
 
 <style>
     #eventos>.bottom>*:nth-child(4n +2),

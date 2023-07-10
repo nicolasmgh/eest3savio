@@ -63,7 +63,7 @@ span {
 
 #noticia h2,
 #evento h2 {
-    margin: 80px 0 40px 0 !important;
+    /* margin: 80px 0 40px 0 !important; */
 }
 
 #noticia .contenido p {

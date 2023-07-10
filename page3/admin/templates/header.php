@@ -94,10 +94,10 @@ require_once("{$root}/admin/components/session.php"); ?>
             </nav>
             <div class="right">
 
-                <svg class="menu" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="40" width="40">
+                <!--                 <svg class="menu" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="40" width="40">
                     <title>menu</title>
                     <path fill="505cfd" d="M3,6H21V8H3V6M3,11H21V13H3V11M3,16H21V18H3V16Z" />
-                </svg>
+                </svg> -->
 
                 <a href="<?= $url ?>/admin/components/logout.php">Cerrar sesión</a>
 

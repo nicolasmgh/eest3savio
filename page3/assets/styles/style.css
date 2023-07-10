@@ -411,6 +411,10 @@ header .megamenu a {
 
 @media (max-width: 1024px) {
 
+    header.headerTransparente .menu {
+        filter: invert(1);
+    }
+
     .menu {
         display: flex;
     }
@@ -613,14 +617,15 @@ header .megamenu a {
 
     #hero .container .texto .titulo {
         margin: 0 auto;
-        font-size: 60px;
-        line-height: 60px;
+        font-size: 40px;
+        line-height: 40px;
         margin-bottom: 10px;
         text-align: center;
     }
 
     #hero .container .texto p {
-        margin-top: 20px;
+        width: 100%;
+        margin-top: 10px;
         text-align: center;
     }
 
@@ -669,8 +674,8 @@ header .megamenu a {
 @media (max-width: 768px) {
     #hero .container .texto .titulo {
         margin: 0 auto;
-        font-size: 50px;
-        line-height: 50px;
+        font-size: 35px;
+        line-height: 35px;
         margin-bottom: 0px;
         text-align: center;
     }
@@ -678,15 +683,15 @@ header .megamenu a {
     #hero .container .texto p {
         font-size: 16px;
         line-height: 20px;
-        margin-top: 20px;
+        margin-top: 10px;
         text-align: center;
         margin-bottom: 0;
     }
 
     #hero .container button {
         font-size: 14px;
-        width: 100%;
-        margin: 20px 0;
+        width: 50%;
+        margin: 20px auto;
         padding: 15px 0;
     }
 
@@ -952,6 +957,37 @@ header * {
         background-image: url('https://www.norteenlinea.com/media/k2/items/cache/a212b4dea29bcdd29dfe614eb7947b75_XL.jpg');
     }
 }
+
+@media (max-width: 768px) {
+
+    #sobreNosotros .top {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    #sobreNosotros .bottom {
+        display: flex;
+        flex-direction: column-reverse;
+        align-items: flex-start;
+        padding-bottom: 0;
+    }
+
+    #sobreNosotros .top .texto,
+    #sobreNosotros .bottom .texto {
+        width: 80%;
+        margin-bottom: 50px;
+        margin-left: 0;
+    }
+
+    #sobreNosotros .img {
+        width: 100%;
+        height: 250px;
+        margin-bottom: 40px;
+    }
+}
+
+
 
 /*! actualizar */
 

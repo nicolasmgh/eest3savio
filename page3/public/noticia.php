@@ -68,7 +68,7 @@ $autor = $usuarioDAL->getUsuario($noticia->getIdAutor());
         bottom: 0;
         right: 0;
         left: 0;
-        width: 100%;
+        /* width: 100%; */
         margin-bottom: 20px;
         border-radius: 0 !important;
     }
@@ -84,6 +84,10 @@ $autor = $usuarioDAL->getUsuario($noticia->getIdAutor());
 
     .contenido p {
         margin: 20px 0 50px 0 !important;
+    }
+
+    .contenido img {
+        max-width: 100%;
     }
 
     main {
@@ -110,6 +114,47 @@ $autor = $usuarioDAL->getUsuario($noticia->getIdAutor());
     .contenido div {
         margin-top: 80px;
     }
+
+    @media (max-width: 1024px) {
+        .img>div h1 {
+            font-size: 40px !important;
+        }
+
+        .img>div {
+            margin: 20px;
+        }
+
+        main {
+            max-width: calc(100vw - 80px) !important;
+        }
+
+        figure {
+            width: 100%;
+            margin: auto;
+        }
+
+
+    }
+
+    @media (max-width: 768px) {
+        .img>div h1 {
+            font-size: 30px !important;
+        }
+    }
+
+    main img {
+        margin: 0 !important;
+    }
+
+    img+figcaption {
+        font-size: 13px
+    }
+
+    /*     .contenido>*,
+    figure {
+        width: 100px !important;
+        margin: 0 !important;
+    } */
 </style>
 
 <!-- <script>

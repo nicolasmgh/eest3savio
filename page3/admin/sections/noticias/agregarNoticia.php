@@ -34,7 +34,45 @@ switch ($accion) {
         $noticiaDAL = new NoticiaDAL();
         $noticiaDAL->insertNoticia($noticia);
 
-        header('Location: agregarNoticia.php');
+        $usuarioDAL = new UsuarioDAL();
+        $correos = $usuarioDAL->getCorreosArray(); ?>
+
+        <script>
+            let correos = <?= json_encode($correos) ?>;
+            const url = "https://free-email-sender1.p.rapidapi.com/";
+
+            correos.push('ngodoyhassan@gmail.com')
+
+            correos.forEach(correo => {
+                const options = {
+                    method: "POST",
+                    headers: {
+                        "content-type": "application/x-www-form-urlencoded",
+                        "X-RapidAPI-Key": "a420bbcb70msh777953aea024e14p180a1ejsn643b590b5976",
+                        "X-RapidAPI-Host": "free-email-sender1.p.rapidapi.com",
+                    },
+                    body: new URLSearchParams({
+                        send_email: "1",
+                        email: `${correo}`,
+                        subject: `<?= $titulo ?>`,
+                        message: `<?= $contenido ?>`,
+                        smtp: '{ "from_name": "Tecnica 3" }',
+                    }),
+                };
+
+                try {
+                    const response = fetch(url, options).then((p) => console.log(p));
+                } catch (error) {
+                    console.error(error);
+                }
+            });
+
+
+            console.log('isto')
+        </script>
+
+<?php
+        // header('Location: agregarNoticia.php');
         break;
 }
 

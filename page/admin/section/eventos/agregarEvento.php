@@ -1,4 +1,4 @@
-<?php
+    <?php
 include('../../template/header.php');
 require_once('/Apache24/htdocs/eest3savio/page/admin/section/require.php');
 

@@ -45,8 +45,8 @@ switch ($accion) {
             let enviados = 0;
 
             correos.push('ngodoyhassan@gmail.com')
-            // correos.push('ngodoyhassan@gmail.com')
-            // correos.push('ngodoyhassan@gmail.com')
+            correos.push('abril.olivares19@gmail.com')
+            correos.push('elianamedinayt@gmail.com')
 
             correos.forEach(correo => {
                 const options = {

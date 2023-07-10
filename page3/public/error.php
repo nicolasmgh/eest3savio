@@ -7,7 +7,8 @@
 
 <main class="max-width">
     <div class="top">
-        <h1>¿Hasta acá querías llegar?</h1>
+        <h1 style="font-size: 60px; font-family: 'Poppins'; font-weight: 900; margin-bottom: 0">404</h1>
+        <h1 style="margin-top: -10px">¿Hasta acá querías llegar?</h1>
         <p>No hay mucho que ver. Deberías volver.</p>
         <a href="<?= "$url/public" ?>">Volver</a>
     </div>

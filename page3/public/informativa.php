@@ -44,7 +44,7 @@
             border-radius: 0 !important;
             height: 100% !important;
             object-fit: cover !important;
-            filter: brightness(.5);
+            filter: brightness(.4);
         }
 
         .img {

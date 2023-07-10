@@ -68,13 +68,14 @@
             bottom: 0;
             right: 0;
             left: 0;
-            width: 100%;
+            /* width: 100%; */
             margin-bottom: 20px;
 
         }
 
         .img>div h1 {
-            font-size: 50px;
+            margin: 0 20px;
+            font-size: 50px !important;
             color: white;
         }
 
@@ -83,6 +84,12 @@
             .img h1 {
                 font-size: 40px !important;
                 margin: 0 20px
+            }
+        }
+
+        @media (max-width: 768px) {
+            .img h1 {
+                font-size: 30px !important;
             }
         }
 

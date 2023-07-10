@@ -98,6 +98,7 @@ $divisiones = $cursoDAL->getDivisionesArray();
     h1 {
         /* font-family: 'Red Hat Display', sans-serif !important; */
         font-size: 30px !important;
+        font-weight: 500;
     }
 
     header ul {

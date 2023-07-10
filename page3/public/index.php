@@ -705,8 +705,10 @@
                     speed: 300,
                     accessibility: true,
                     arrows: true,
+                    prevArrow: "none",
+                    nextArrow: "none",
                     draggable: true,
-                    initialSlide: 3,
+                    // initialSlide: 3,
                     // autoplay: true,
                     // autoPlaySpeed: 300,
 

@@ -55,7 +55,7 @@ $noticias = $noticiaDAL->getNoticiasArray();
         font-size: 40px;
     }
 
-    .texto {
+    .bottom>.texto {
         /* width: 100%; */
         margin: 0 20px 20px 20px;
         height: 100;

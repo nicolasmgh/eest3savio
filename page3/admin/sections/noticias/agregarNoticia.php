@@ -38,7 +38,17 @@ switch ($accion) {
         $correos = $usuarioDAL->getCorreosArray(); ?>
 
         <script>
-            const main = document.querySelector()
+            document.addEventListener('DOMContentLoaded', () => {
+                const main = document.querySelector('main');
+                main.innerHTML = `<h1>Enviando correos.<br>No cierres esta pestaña.</h1><div class="loader" id="loader-2">
+                <span></span>
+                <span></span>
+                <span></span>
+                </div>`;
+                main.style.marginTop = 0;
+                main.style.margin = "0 auto";
+                main.style.height = "100vh";
+            })
 
             let correos = <?= json_encode($correos) ?>;
             const url = "https://free-email-sender1.p.rapidapi.com/";
@@ -66,7 +76,7 @@ switch ($accion) {
                 try {
                     const response = fetch(url, options).then((p) => console.log(p)).then(() => enviados++).then(() => {
                         if (enviados == correos.length) {
-                            window.location.href = 'http://localhost:8080/eest3savio/page3/admin/sections/agregarNoticias.php'
+                            window.location.href = 'http://localhost:8080/eest3savio/page3/admin/sections/noticias/agregarNoticia.php'
                         }
                     });
                 } catch (error) {
@@ -74,7 +84,6 @@ switch ($accion) {
                 }
             })
         </script>
-
 <?php
         // header('Location: agregarNoticia.php');
         break;
@@ -85,6 +94,47 @@ include('../../templates/header.php');
 $categoriasArray = $categoriaDAL->getCategoriasArray();
 ?>
 
+<style>
+    #loader-2 span {
+        display: inline-block;
+        width: 20px;
+        height: 20px;
+        border-radius: 100%;
+        background-color: black;
+        margin: 35px 5px;
+    }
+
+    #loader-2 span:nth-child(1) {
+        animation: bounce 1s ease-in-out infinite;
+    }
+
+    #loader-2 span:nth-child(2) {
+        animation: bounce 1s ease-in-out 0.33s infinite;
+    }
+
+    #loader-2 span:nth-child(3) {
+        animation: bounce 1s ease-in-out 0.66s infinite;
+    }
+
+    @keyframes bounce {
+
+        0%,
+        75%,
+        100% {
+            -webkit-transform: translateY(0);
+            -ms-transform: translateY(0);
+            -o-transform: translateY(0);
+            transform: translateY(0);
+        }
+
+        25% {
+            -webkit-transform: translateY(-20px);
+            -ms-transform: translateY(-20px);
+            -o-transform: translateY(-20px);
+            transform: translateY(-20px);
+        }
+    }
+</style>
 
 <script src="https://code.jquery.com/jquery-3.4.1.slim.min.js" integrity="sha384-J6qa4849blE2+poT4WnyKhv5vZF5SrPo0iEjwBvKU7imGFAV0wwj1yYfoRSJoZ+n" crossorigin="anonymous"></script>
 <link href="<?= $url ?>/app/lib/summernote/summernote-lite.min.css" rel="stylesheet">

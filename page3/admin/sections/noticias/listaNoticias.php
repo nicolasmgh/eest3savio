@@ -14,7 +14,7 @@ if ($accion == 'Borrar') {
     $id = (isset($_POST['id'])) ? $_POST['id'] : "";
 
     $noticia = $noticiaDAL->getNoticia($id);
-    unlink("../../../img/noticias/" . $noticia->getPortada());
+    unlink("{$root}/assets/images/noticias/" . $noticia->getPortada());
 
     $noticiaDAL->eliminarNoticia($id);
     header('Location: listaNoticias.php');

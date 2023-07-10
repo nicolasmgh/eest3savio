@@ -35,10 +35,10 @@ switch ($accion) {
 
             $tmpImagen = $_FILES['portada']['tmp_name'];
 
-            move_uploaded_file($tmpImagen, "../../../img/noticias/" . $nombreArchivo);
+            move_uploaded_file($tmpImagen, "{$root}/assets/images/noticias/" . $nombreArchivo);
 
             $noticia = $noticiaDAL->getNoticia(intval($post_id));
-            // unlink("../../../img/noticias/" . $noticia->getPortada());
+            unlink("{$root}/assets/images/noticias" . $noticia->getPortada());
         }
 
         $categoriaObj = $categoriaDAL->getCategoria(intval($categoria));

@@ -1,4 +1,8 @@
-<?php require_once('../../components/session.php') ?>
+<?php
+$url = "//" . $_SERVER['HTTP_HOST'] . "/eest3savio/page3";
+$root = "{$_SERVER['DOCUMENT_ROOT']}/eest3savio/page3";
+
+require_once("{$root}/admin/components/session.php"); ?>
 
 <!DOCTYPE html>
 <html lang="es">
@@ -104,6 +108,22 @@
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Red+Hat+Display:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
 
+        .megamenu .container {
+            width: auto !important;
+        }
+
+        header .right a {
+            color: white;
+        }
+
+        header a {
+            text-decoration: none !important;
+        }
+
+        header a:hover {
+            text-decoration: none !important;
+        }
+
         #cuenta {
             height: 30px !important;
         }
@@ -163,10 +183,6 @@
             margin: 0;
             padding: 0;
             list-style-type: none;
-        }
-
-        body {
-            /* background-color: red; */
         }
 
         header {
@@ -299,7 +315,7 @@
 
 
         header nav>ul>li>a {
-            color: var(--blanco);
+            color: white;
             text-decoration: none;
             display: flex;
             height: 100%;

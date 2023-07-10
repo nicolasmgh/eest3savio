@@ -49,9 +49,9 @@ $categoriasArray = $categoriaDAL->getCategoriasArray();
 <script src="<?= $url ?>/app/lib/summernote/summernote-lite.min.js"></script>
 
 <link href="https://netdna.bootstrapcdn.com/bootstrap/3.3.5/css/bootstrap.css" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.js"></script>
+<!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.js"></script> -->
 <script src="https://netdna.bootstrapcdn.com/bootstrap/3.3.5/js/bootstrap.js"></script>
-<link href="https://cdnjs.cloudflare.com/ajax/libs/summernote/0.8.12/summernote.css" rel="stylesheet">
+<!-- <link href="https://cdnjs.cloudflare.com/ajax/libs/summernote/0.8.12/summernote.css" rel="stylesheet"> -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/summernote/0.8.12/summernote.js"></script>
 <script src="../../../app/lib/summernote-img-alt/lang/en-us.js"></script>
 <script src="../../../app/lib/summernote-img-alt/summernote-image-attributes.js"></script>
@@ -72,7 +72,7 @@ $categoriasArray = $categoriaDAL->getCategoriasArray();
             </select>
         </div>
 
-        <div>Portada (archivo de imagen para la noticia)<input type="file" name="portada" id="" value="<?php echo $portada ?>">></div>
+        <div>Portada (archivo de imagen para la noticia)<input type="file" name="portada" id="" value="<?php echo $portada ?>"></div>
         <div>Contenido <textarea readonly name="contenido" id="summernote" cols="30" rows="10"><?php echo $contenido ?></textarea></div>
 
 
@@ -109,7 +109,6 @@ $categoriasArray = $categoriaDAL->getCategoriasArray();
                 },
             });
         </script>
-        <br><br>
 
         <div class="submit">
             <input type="submit" value="Agregar" name="accion" id="agregar">
@@ -120,11 +119,24 @@ $categoriasArray = $categoriaDAL->getCategoriasArray();
 
 <style>
     h1 {
-        font-size: 30px;
+        /* font-family: 'Red Hat Display', sans-serif !important; */
+        font-size: 30px !important;
+    }
+
+    header ul {
+        margin: 0;
+    }
+
+    header nav>ul>li>a {
+        color: white !important;
+    }
+
+    body {
+        font-family: 'Poppins', sans-serif !important;
     }
 
     main {
-        margin-top: 90px;
+        margin-top: 100px;
         color: #252525;
         min-height: calc(100vh - 90px);
         display: flex;
@@ -140,10 +152,21 @@ $categoriasArray = $categoriaDAL->getCategoriasArray();
         border-radius: 8px;
         cursor: pointer;
         margin: 10px 0;
-        font-family: 'Poppins', sans-serif;
+        font-family: 'Poppins', sans-serif !important;
+    }
+
+    textarea {
+        border-radius: 8px;
+    }
+
+    div.note-editor {
+        /* border-radius: 8px; */
+        margin: 10px 0;
+
     }
 
     form {
+        width: 950px;
         padding: 20px 40px;
         border-radius: 10px;
         box-shadow: 0 4px 10px #00000080;
@@ -219,7 +242,7 @@ $categoriasArray = $categoriaDAL->getCategoriasArray();
         transition: .3s all;
     }
 
-    .submit {
+    /*     .submit {
         margin: 20px 0;
-    }
+    } */
 </style>

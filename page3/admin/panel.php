@@ -24,6 +24,10 @@ $usuario = $usuarioDAL->getUsuario($idUsuario);
         font-size: 35px;
     }
 
+    .alone ul li a {
+        color: #252525
+    }
+
     p {
         margin: 5px 0;
     }
@@ -34,7 +38,7 @@ $usuario = $usuarioDAL->getUsuario($idUsuario);
         align-items: center;
         justify-content: center;
         margin: auto;
-        height: calc(100vh - 20px);
+        height: calc(100vh - 90px);
         max-height: 100vh;
         width: 950px;
     }

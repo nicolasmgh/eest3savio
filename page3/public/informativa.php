@@ -12,11 +12,11 @@
     .img {
         height: 300px;
         width: 100%;
-        filter: brightness(.8);
     }
 
     .img img {
         height: 100px;
+        filter: brightness(.2) !important;
         object-fit: cover;
 
     }

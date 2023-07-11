@@ -50,10 +50,14 @@ $autor = $usuarioDAL->getUsuario($noticia->getIdAutor());
 
     main img {
         width: 100%;
-        height: auto;
-        max-height: 300px;
+        height: 500px;
+        /* max-height: 300px; */
         object-fit: cover;
         box-shadow: 0 4px 10px #00000025;
+    }
+
+    main .img {
+        height: 500px !important;
     }
 </style>
 

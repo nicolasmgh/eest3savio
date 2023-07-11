@@ -24,13 +24,12 @@ include("./admin/config/fechaEspanol.php");
     .img {
         height: 300px;
         width: 100%;
-        filter: brightness(.8);
     }
 
     .img img {
         height: 100px;
         object-fit: cover;
-
+        filter: brightness(.2);
     }
 </style>
 

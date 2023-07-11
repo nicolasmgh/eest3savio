@@ -36,6 +36,10 @@ if ($accion == 'Iniciar sesión') {
 ?>
 
 <style>
+    h2 {
+        margin-bottom: 20px !important;
+    }
+
     body {
         margin: 0;
         display: flex;

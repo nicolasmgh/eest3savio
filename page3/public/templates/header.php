@@ -129,7 +129,7 @@ if (isset($_SESSION['usuario'])) {
                                                 <a href="<?= $url ?>/public/informativa.php">Cooperadora</a>
                                             </li>
                                             <li>
-                                                <a href="<?= $url ?>/public/autorizaciones.php">Descarga de autorizaciones</a>
+                                                <a href="<?= $url ?>/public/error.php">Descarga de autorizaciones</a>
                                             </li>
                                         </ul>
                                     </div>

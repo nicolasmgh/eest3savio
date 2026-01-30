@@ -1,0 +1,15 @@
+{
+    "name": "eest3savio/portal",
+    "description": "Portal web de la EEST N°3 Savio",
+    "type": "project",
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/"
+        },
+        "classmap": [
+            "app/models/",
+            "app/models/DAL/"
+        ]
+    },
+    "require": {}
+}

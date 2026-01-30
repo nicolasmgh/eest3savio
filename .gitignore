@@ -1,0 +1,5 @@
+/vendor/
+/app/config/db.ini
+.DS_Store
+Thumbs.db
+*.log

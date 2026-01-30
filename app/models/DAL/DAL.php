@@ -9,6 +9,7 @@ class DAL
 
     public function __construct()
     {
+        // Ruta relativa segura usando __DIR__
         $config = parse_ini_file(__DIR__ . '/../../config/db.ini');
         $this->user = $config['user'];
         $this->pass = $config['password'];
@@ -16,11 +17,19 @@ class DAL
         $this->db = $config['db'];
     }
 
-    public function conectar(): mysqli
+    public function conectar(): PDO
     {
-        $conexion = mysqli_connect($this->host, $this->user, $this->pass, $this->db) or
-            die("ERROR: no se pudo conectar a la base de datos.");
-
-        return $conexion;
+        try {
+            $dsn = "mysql:host={$this->host};dbname={$this->db};charset=utf8mb4";
+            $options = [
+                PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, // Lanza excepciones en error
+                PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC, // Devuelve arrays asociativos
+                PDO::ATTR_EMULATE_PREPARES => false, // Usa sentencias preparadas reales
+            ];
+            return new PDO($dsn, $this->user, $this->pass, $options);
+        } catch (PDOException $e) {
+            // En producción no mostrar $e->getMessage() completo al usuario
+            die("Error de conexión a la base de datos.");
+        }
     }
 }

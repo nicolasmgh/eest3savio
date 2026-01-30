@@ -9,7 +9,7 @@ class DAL
 
     public function __construct()
     {
-        $config = parse_ini_file('C:\Apache24\htdocs\config\eest3savio.ini');
+        $config = parse_ini_file(__DIR__ . '/../../config/db.ini');
         $this->user = $config['user'];
         $this->pass = $config['password'];
         $this->host = $config['host'];

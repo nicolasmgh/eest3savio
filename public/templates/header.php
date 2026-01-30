@@ -3,8 +3,8 @@
 ini_set('session.name', 'estandar');
 session_start();
 
-require_once($_SERVER['DOCUMENT_ROOT'] . "/eest3savio/page3/app/config/require.php");
-$url = "//" . $_SERVER['HTTP_HOST'] . "/eest3savio/page3";
+require_once __DIR__ . '/../../app/config/require.php';
+$url = "";
 
 if (!isset($_COOKIE['cookies'])) {
 ?>
@@ -56,7 +56,7 @@ if (!isset($_COOKIE['cookies'])) {
         }
     </style>
 
-    <script src="<?= $url ?>/public/features/cookies.js"></script>
+    <script src="<?= $url ?>/features/cookies.js"></script>
 
 <?php
 }
@@ -87,8 +87,8 @@ if (isset($_SESSION['usuario'])) {
     <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@300;400;800&display=swap" rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" type="text/css" href="<?= $url ?>/app/lib/slick/slick.css" />
-    <link rel="stylesheet" type="text/css" href="<?= $url ?>/app/lib/slick/slick-theme.css" />
+    <link rel="stylesheet" type="text/css" href="<?= $url ?>/../app/lib/slick/slick.css" />
+    <link rel="stylesheet" type="text/css" href="<?= $url ?>/../app/lib/slick/slick-theme.css" />
 </head>
 
 <body>
@@ -96,7 +96,7 @@ if (isset($_SESSION['usuario'])) {
         <div class="max-width">
             <div class="left">
                 <div class="logo">
-                    <a href="<?= $url ?>/public/"><img src="<?= $url ?>/assets/images/dibujo2.png" alt="" srcset="" /></a>
+                    <a href="<?= $url ?>/"><img src="<?= $url ?>/assets/images/dibujo2.png" alt="" srcset="" /></a>
                 </div>
                 <nav>
                     <ul>
@@ -108,16 +108,16 @@ if (isset($_SESSION['usuario'])) {
                                         <h6>Inscripciones</h6>
                                         <ul>
                                             <li>
-                                                <a href="<?= $url ?>/public/formulario.php">A la escuela</a>
+                                                <a href="<?= $url ?>/formulario.php">A la escuela</a>
                                             </li>
                                             <li>
-                                                <a href="<?= $url ?>/public/formulario.php">A previas</a>
+                                                <a href="<?= $url ?>/formulario.php">A previas</a>
                                             </li>
                                             <li>
-                                                <a href="<?= $url ?>/public/formulario.php">A exámenes regulares</a>
+                                                <a href="<?= $url ?>/formulario.php">A exámenes regulares</a>
                                             </li>
                                             <li>
-                                                <a href="<?= $url ?>/public/formulario.php">Para rendir
+                                                <a href="<?= $url ?>/formulario.php">Para rendir
                                                     equivalencias</a>
                                             </li>
                                         </ul>
@@ -126,10 +126,10 @@ if (isset($_SESSION['usuario'])) {
                                         <h6>Más</h6>
                                         <ul>
                                             <li>
-                                                <a href="<?= $url ?>/public/informativa.php">Cooperadora</a>
+                                                <a href="<?= $url ?>/informativa.php">Cooperadora</a>
                                             </li>
                                             <li>
-                                                <a href="<?= $url ?>/public/error.php">Descarga de autorizaciones</a>
+                                                <a href="<?= $url ?>/error.php">Descarga de autorizaciones</a>
                                             </li>
                                         </ul>
                                     </div>
@@ -144,23 +144,23 @@ if (isset($_SESSION['usuario'])) {
                                         <h6>Información</h6>
                                         <ul>
                                             <li>
-                                                <a href="<?= $url ?>/public/informativa.php">Ciclo básico</a>
+                                                <a href="<?= $url ?>/informativa.php">Ciclo básico</a>
                                             </li>
                                             <li>
-                                                <a href="<?= $url ?>/public/informativa.php">Educación física</a>
+                                                <a href="<?= $url ?>/informativa.php">Educación física</a>
                                             </li>
                                             <li>
-                                                <a href="<?= $url ?>/public/informativa.php">Contraturnos</a>
+                                                <a href="<?= $url ?>/informativa.php">Contraturnos</a>
                                             </li>
                                             <li>
-                                                <a href="<?= $url ?>/public/informativa.php">Diseño curricular</a>
+                                                <a href="<?= $url ?>/informativa.php">Diseño curricular</a>
                                             </li>
                                             <li>
-                                                <a href="<?= $url ?>/public/informativa.php">Código de
+                                                <a href="<?= $url ?>/informativa.php">Código de
                                                     convivencia</a>
                                             </li>
                                             <li>
-                                                <a href="<?= $url ?>/public/informativa.php">Infraestructura</a>
+                                                <a href="<?= $url ?>/informativa.php">Infraestructura</a>
                                             </li>
                                         </ul>
                                     </div>
@@ -168,23 +168,23 @@ if (isset($_SESSION['usuario'])) {
                                         <h6>Carreras</h6>
                                         <ul>
                                             <li>
-                                                <a href="<?= $url ?>/public/informativa.php">Maestro Mayor de
+                                                <a href="<?= $url ?>/informativa.php">Maestro Mayor de
                                                     Obras</a>
                                             </li>
                                             <li>
-                                                <a href="<?= $url ?>/public/informativa.php">Técnico en Industria de
+                                                <a href="<?= $url ?>/informativa.php">Técnico en Industria de
                                                     los Alimentos</a>
                                             </li>
                                             <li>
-                                                <a href="<?= $url ?>/public/informativa.php">Técnico en
+                                                <a href="<?= $url ?>/informativa.php">Técnico en
                                                     Informática</a>
                                             </li>
                                             <li>
-                                                <a href="<?= $url ?>/public/informativa.php">Técnico en
+                                                <a href="<?= $url ?>/informativa.php">Técnico en
                                                     programación</a>
                                             </li>
                                             <li>
-                                                <a href="<?= $url ?>/public/informativa.php">Técnico
+                                                <a href="<?= $url ?>/informativa.php">Técnico
                                                     electromecánico</a>
                                             </li>
                                         </ul>
@@ -192,9 +192,9 @@ if (isset($_SESSION['usuario'])) {
                                 </div>
                             </div>
                         </li>
-                        <li><a href="<?= $url ?>/public/noticias.php">Noticias</a></li>
-                        <li><a href="<?= $url ?>/public/eventos.php">Eventos</a></li>
-                        <li><a href="<?= $url ?>/public/informativa.php">Contacto</a></li>
+                        <li><a href="<?= $url ?>/noticias.php">Noticias</a></li>
+                        <li><a href="<?= $url ?>/eventos.php">Eventos</a></li>
+                        <li><a href="<?= $url ?>/informativa.php">Contacto</a></li>
 
                         <li>
                             <a href="#">Más</a>
@@ -203,23 +203,23 @@ if (isset($_SESSION['usuario'])) {
                                     <div class="alone">
                                         <ul>
                                             <li>
-                                                <a href="<?= $url ?>/public/informativa.php">Preguntas frecuentes</a>
+                                                <a href="<?= $url ?>/informativa.php">Preguntas frecuentes</a>
                                             </li>
                                             <li>
-                                                <a href="<?= $url ?>/public/informativa.php">¿Quiénes somos?</a>
+                                                <a href="<?= $url ?>/informativa.php">¿Quiénes somos?</a>
                                             </li>
                                             <li>
-                                                <a href="<?= $url ?>/public/informativa.php">¿Quién fue Eva
+                                                <a href="<?= $url ?>/informativa.php">¿Quién fue Eva
                                                     Perón?</a>
                                             </li>
                                             <li>
-                                                <a href="<?= $url ?>/public/informativa.php">Donaciones</a>
+                                                <a href="<?= $url ?>/informativa.php">Donaciones</a>
                                             </li>
                                             <li>
-                                                <a href="<?= $url ?>/public/informativa.php">Contacto</a>
+                                                <a href="<?= $url ?>/informativa.php">Contacto</a>
                                             </li>
                                             <li>
-                                                <a href="<?= $url ?>/public/informativa.php">Quejas y sugerencias</a>
+                                                <a href="<?= $url ?>/informativa.php">Quejas y sugerencias</a>
                                             </li>
                                         </ul>
                                     </div>
@@ -260,10 +260,10 @@ if (isset($_SESSION['usuario'])) {
                                     <div class="alone">
                                         <ul>
                                             <li>
-                                                <a href="<?= $url ?>/public/usuario.php?id=<?= $idUsuario ?>">Mi perfil</a>
+                                                <a href="<?= $url ?>/usuario.php?id=<?= $idUsuario ?>">Mi perfil</a>
                                             </li>
                                             <li>
-                                                <a href="<?= $url ?>/public/logout.php">Cerrar sesión</a>
+                                                <a href="<?= $url ?>/logout.php">Cerrar sesión</a>
                                             </li>
                                         </ul>
                                     </div>
@@ -274,7 +274,7 @@ if (isset($_SESSION['usuario'])) {
                 <?php
                 } else {
                 ?>
-                    <a href="<?= $url ?>/public/login/"><button id="iniciarSesion">Iniciar sesión</button></a>
+                    <a href="<?= $url ?>/login/"><button id="iniciarSesion">Iniciar sesión</button></a>
                     <style>
                         #iniciarSesion:hover {
                             transition: .3s all;
@@ -288,10 +288,10 @@ if (isset($_SESSION['usuario'])) {
             </div>
         </div>
 
-        <script src="<?= $url ?>/public/features/header.js"></script>
+        <script src="<?= $url ?>/features/header.js"></script>
     </header>
 
-    <script src="<?= $url ?>/public/features/headerAnimation.js"></script>
+    <script src="<?= $url ?>/features/headerAnimation.js"></script>
 
     <div class="page-loader">
         <div class="page-loader-inner">
@@ -302,4 +302,4 @@ if (isset($_SESSION['usuario'])) {
         </div>
     </div>
 
-    <script src="<?= $url ?>/public/features/pageLoader.js"></script>
+    <script src="<?= $url ?>/features/pageLoader.js"></script>

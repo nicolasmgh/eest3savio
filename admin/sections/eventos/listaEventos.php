@@ -12,13 +12,20 @@ if ($accion == 'borrar') {
         die('Token de seguridad inválido.');
     }
     
-    $id = (isset($_POST['id'])) ? $_POST['id'] : "";
-
-    $evento = $eventoDAL->getEvento($id);
-    unlink("{$root}/assets/images/eventos/" . $evento->getPortada());
-
-    $eventoDAL->eliminarEvento($id);
+    $id = isset($_POST['id']) ? intval($_POST['id']) : 0;
+    
+    if ($id > 0) {
+        $evento = $eventoDAL->getEvento($id);
+        if ($evento && $evento->getPortada()) {
+            $imagePath = "{$root}/assets/images/eventos/" . $evento->getPortada();
+            if (file_exists($imagePath)) {
+                unlink($imagePath);
+            }
+        }
+        $eventoDAL->eliminarEvento($id);
+    }
     header('Location: listaEventos.php');
+    exit;
 }
 
 include('../../templates/header.php');

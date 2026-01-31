@@ -1,15 +1,48 @@
 <?php
 
+/**
+ * Modelo Evento
+ * 
+ * Representa un evento institucional (actos, ferias, reuniones, etc.)
+ * Los eventos tienen fecha programada, portada y contenido HTML.
+ * 
+ * @package EEST3\Models
+ * @author EEST N°3 Eva Perón
+ */
 class Evento
 {
+    /** @var int ID único del evento */
     private int $id;
+    
+    /** @var string Título del evento */
     private string $titulo;
+    
+    /** @var DateTime Fecha programada del evento */
     private DateTime $fecha;
+    
+    /** @var string Nombre del archivo de imagen de portada */
     private string $portada;
+    
+    /** @var string Contenido HTML con descripción del evento */
     private string $contenido;
+    
+    /** @var int ID del usuario que creó el evento */
     private int $idAutor;
+    
+    /** @var string Slug URL-friendly */
     private string $slug;
 
+    /**
+     * Constructor de Evento
+     * 
+     * @param int $id ID (0 para nuevos eventos)
+     * @param string $titulo Título del evento
+     * @param DateTime $fecha Fecha programada
+     * @param string $portada Nombre del archivo de imagen
+     * @param string $contenido Descripción HTML
+     * @param int $idAutor ID del creador
+     * @param string $slug Slug para URL amigable
+     */
     public function __construct(int $id = 0, string $titulo = "", DateTime $fecha = new DateTime(), string $portada = "", string $contenido = "", int $idAutor = 0, string $slug = "")
     {
         $this->id = $id;
@@ -91,6 +124,11 @@ class Evento
         $this->slug = $slug;
     }
 
+    /**
+     * Genera la URL completa del evento
+     * 
+     * @return string URL en formato /eventos/{id}/{slug}
+     */
     public function getUrl(): string
     {
         return "/eventos/{$this->id}/{$this->slug}";

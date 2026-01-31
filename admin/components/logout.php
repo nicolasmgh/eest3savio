@@ -1,9 +1,5 @@
 <?php
-
-ini_set('session.name', 'admin');
-session_start();
-
-$url = "//" . $_SERVER['HTTP_HOST'] . "/eest3savio/page3";
+require_once(__DIR__ . '/../config.php');
 
 session_destroy();
 header("Location: {$url}/admin");

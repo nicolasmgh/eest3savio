@@ -28,5 +28,5 @@ function removerAnimacion() {
     header.classList.remove("headerTransparente");
     header.classList.add("headerClaro");
     logo.src =
-        "//localhost:8080/eest3savio/page3/assets/images/dibujo2Negro.png";
+        "../assets/images/dibujo2Negro.png";
 }

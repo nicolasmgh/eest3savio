@@ -1,9 +1,5 @@
 <?php
-
-require_once($_SERVER['DOCUMENT_ROOT'] . "/eest3savio/page3/app/config/require.php");
-
-$url = "//" . $_SERVER['HTTP_HOST'] . "/eest3savio/page3";
-require_once("../../../admin/components/session.php");
+require_once(__DIR__ . '/../../config.php');
 
 $titulo = (isset($_POST['titulo'])) ? $_POST['titulo'] : "";
 $fecha = (isset($_POST['fecha'])) ? $_POST['fecha'] : "";
@@ -68,7 +64,7 @@ switch ($accion) {
                 try {
                     const response = fetch(url, options).then((p) => console.log(p)).then(() => enviados++).then(() => {
                         if (enviados == correos.length) {
-                            window.location.href = 'http://localhost:8080/eest3savio/page3/admin/sections/eventos/agregarEvento.php'
+                            window.location.href = '<?= $url ?>/admin/sections/eventos/agregarEvento.php'
                         }
                     });
                 } catch (error) {

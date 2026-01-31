@@ -11,22 +11,22 @@
             </section>
             <section class="menu">
                 <h5>Información</h5>
-                <div><a href="<?= $url ?>/informativa.php">Preguntas frecuentes</a></div>
-                <div><a href="<?= $url ?>/informativa.php">Ciclo Básico</a></div>
-                <div><a href="<?= $url ?>/informativa.php">Educación física</a></div>
-                <div><a href="<?= $url ?>/informativa.php">Contraturnos</a></div>
-                <div><a href="<?= $url ?>/informativa.php">Diseño curricular</a></div>
-                <div><a href="<?= $url ?>/informativa.php">Orientación profesional</a></div>
-                <div><a href="<?= $url ?>/informativa.php">Código de convivencia</a></div>
-                <div><a href="<?= $url ?>/informativa.php">Infraestructura</a></div>
+                <div><a href="<?= $url ?>/preguntas-frecuentes/">Preguntas frecuentes</a></div>
+                <div><a href="<?= $url ?>/ciclo-basico/">Ciclo Básico</a></div>
+                <div><a href="<?= $url ?>/educacion-fisica/">Educación física</a></div>
+                <div><a href="<?= $url ?>/contraturnos/">Contraturnos</a></div>
+                <div><a href="<?= $url ?>/diseno-curricular/">Diseño curricular</a></div>
+                <div><a href="<?= $url ?>/orientacion-profesional/">Orientación profesional</a></div>
+                <div><a href="<?= $url ?>/codigo-convivencia/">Código de convivencia</a></div>
+                <div><a href="<?= $url ?>/infraestructura/">Infraestructura</a></div>
             </section>
             <section class="menu">
                 <h5>Carreras</h5>
-                <div><a href="<?= $url ?>/informativa.php">Maestro Mayor de Obras</a></div>
-                <div><a href="<?= $url ?>/informativa.php">Técnico en Industria de los Alimentos</a></div>
-                <div><a href="<?= $url ?>/informativa.php">Técnico en informatica</a></div>
-                <div><a href="<?= $url ?>/informativa.php">Técnico en programación</a></div>
-                <div><a href="<?= $url ?>/informativa.php">Técnico electromecánico</a></div>
+                <div><a href="<?= $url ?>/carreras/mmo/">Maestro Mayor de Obras</a></div>
+                <div><a href="<?= $url ?>/carreras/alimentos/">Técnico en Industria de los Alimentos</a></div>
+                <div><a href="<?= $url ?>/carreras/informatica/">Técnico en Informática</a></div>
+                <div><a href="<?= $url ?>/carreras/programacion/">Técnico en Programación</a></div>
+                <div><a href="<?= $url ?>/carreras/electromecanica/">Técnico Electromecánico</a></div>
             </section>
             <section id="containerNewsletter">
                 <section id="newsletter">

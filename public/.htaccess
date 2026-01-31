@@ -19,3 +19,25 @@ RewriteRule ^eventos/(\d+)/?$ eventos/ver.php?id=$1 [L,QSA]
 # Listados - ocultar index.php
 RewriteRule ^noticias/?$ noticias/index.php [L,QSA]
 RewriteRule ^eventos/?$ eventos/index.php [L,QSA]
+
+# ============================================
+# PÁGINAS INFORMATIVAS
+# ============================================
+
+# Carreras: /carreras/mmo/ → info.php?tipo=carrera&slug=mmo
+RewriteRule ^carreras/([a-z0-9-]+)/?$ info.php?tipo=carrera&slug=$1 [L,QSA]
+
+# Páginas estáticas con URLs directas
+RewriteRule ^quienes-somos/?$ info.php?tipo=pagina&slug=quienes-somos [L,QSA]
+RewriteRule ^preguntas-frecuentes/?$ info.php?tipo=pagina&slug=preguntas-frecuentes [L,QSA]
+RewriteRule ^contacto/?$ info.php?tipo=pagina&slug=contacto [L,QSA]
+RewriteRule ^ciclo-basico/?$ info.php?tipo=pagina&slug=ciclo-basico [L,QSA]
+RewriteRule ^educacion-fisica/?$ info.php?tipo=pagina&slug=educacion-fisica [L,QSA]
+RewriteRule ^contraturnos/?$ info.php?tipo=pagina&slug=contraturnos [L,QSA]
+RewriteRule ^diseno-curricular/?$ info.php?tipo=pagina&slug=diseno-curricular [L,QSA]
+RewriteRule ^codigo-convivencia/?$ info.php?tipo=pagina&slug=codigo-convivencia [L,QSA]
+RewriteRule ^infraestructura/?$ info.php?tipo=pagina&slug=infraestructura [L,QSA]
+RewriteRule ^eva-peron/?$ info.php?tipo=pagina&slug=eva-peron [L,QSA]
+RewriteRule ^donaciones/?$ info.php?tipo=pagina&slug=donaciones [L,QSA]
+RewriteRule ^quejas-sugerencias/?$ info.php?tipo=pagina&slug=quejas-sugerencias [L,QSA]
+RewriteRule ^orientacion-profesional/?$ info.php?tipo=pagina&slug=orientacion-profesional [L,QSA]

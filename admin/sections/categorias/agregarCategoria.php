@@ -1,10 +1,5 @@
 <?php
-
-$url = "//" . $_SERVER['HTTP_HOST'] . "/eest3savio/page3";
-$root = "{$_SERVER['DOCUMENT_ROOT']}/eest3savio/page3";
-
-require_once("{$root}/app/config/require.php");
-require_once("{$root}/admin/components/session.php");
+require_once(__DIR__ . '/../../config.php');
 
 $nombre = (isset($_POST['nombre'])) ? $_POST['nombre'] : "";
 $accion = (isset($_POST['accion'])) ? $_POST['accion'] : "";

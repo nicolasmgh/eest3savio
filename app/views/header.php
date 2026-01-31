@@ -79,14 +79,20 @@ if (isset($_SESSION['usuario'])) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>EEST N°3 Eva Perón</title>
 
+    <!-- Estilos base -->
     <link rel="stylesheet" href="<?= $url ?>/assets/styles/style.css" />
     <link rel="stylesheet" href="<?= $url ?>/assets/styles/main.css" />
+    
+    <!-- Estilos modulares (páginas, componentes, formularios) -->
+    <link rel="stylesheet" href="<?= $url ?>/assets/styles/imports.css" />
 
+    <!-- Fuentes -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@300;400;800&display=swap" rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
+    <!-- Librerías -->
     <link rel="stylesheet" type="text/css" href="<?= $url ?>/../app/lib/slick/slick.css" />
     <link rel="stylesheet" type="text/css" href="<?= $url ?>/../app/lib/slick/slick-theme.css" />
 </head>

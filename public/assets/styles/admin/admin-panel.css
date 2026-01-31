@@ -1,0 +1,117 @@
+/**
+ * Admin Panel Styles
+ * Estilos para el panel principal del admin
+ * 
+ * Selectores:
+ * - #admin-panel - Contenedor del panel
+ * - #cardBienvenida - Card de bienvenida
+ */
+
+/* ==========================================================================
+   PANEL PRINCIPAL
+   ========================================================================== */
+
+#admin-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: auto;
+    height: calc(100vh - 90px);
+    max-height: 100vh;
+    width: 950px;
+}
+
+#admin-panel h1 {
+    margin: 10px 0;
+    font-size: 35px;
+    font-weight: 800;
+    color: #252525;
+}
+
+#admin-panel p {
+    margin: 5px 0;
+    font-size: 15px;
+    color: #666;
+}
+
+/* ==========================================================================
+   CARD BIENVENIDA
+   ========================================================================== */
+
+#cardBienvenida {
+    background-color: #252525;
+    color: #fff;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    width: 100%;
+    padding: 20px 40px;
+    margin: 10px;
+    margin-top: 90px;
+    height: 300px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+#cardBienvenida .top {
+    /* Contenido superior */
+}
+
+#cardBienvenida .bottom {
+    width: 100%;
+    text-align: right;
+}
+
+#cardBienvenida h2 {
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0 0 10px 0;
+}
+
+#cardBienvenida p {
+    color: rgba(255, 255, 255, 0.8);
+    margin: 5px 0;
+}
+
+/* Links en megamenu del panel */
+.alone ul li a {
+    color: #252525;
+}
+
+/* ==========================================================================
+   RESPONSIVE - Admin Panel
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+    #admin-panel {
+        width: 90%;
+        padding: 0 20px;
+    }
+
+    #admin-panel h1 {
+        font-size: 28px;
+    }
+
+    #cardBienvenida {
+        height: auto;
+        min-height: 250px;
+        padding: 25px 30px;
+    }
+}
+
+@media (max-width: 768px) {
+    #admin-panel {
+        height: auto;
+        padding: 30px 20px;
+    }
+
+    #admin-panel h1 {
+        font-size: 24px;
+    }
+
+    #cardBienvenida {
+        margin-top: 20px;
+        padding: 20px;
+    }
+}

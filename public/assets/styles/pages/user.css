@@ -1,0 +1,109 @@
+/**
+ * User Page Styles
+ * Estilos específicos para la página de perfil de usuario
+ * 
+ * Selector: .user-page, #user
+ */
+
+/* ==========================================================================
+   USER PAGE - Perfil de usuario
+   ========================================================================== */
+
+.user-page,
+#user {
+    padding-top: 90px;
+    min-height: 100vh;
+    background-color: #f5f5f5;
+}
+
+.user-page .contenido,
+#user .contenido {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.user-page h1,
+#user h1 {
+    font-size: 32px;
+    font-weight: 800;
+    color: #252525;
+    margin: 0 0 30px 0;
+}
+
+/* Cards de usuario */
+.user-page .user-card,
+#user .user-card {
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    padding: 30px;
+    margin-bottom: 20px;
+}
+
+.user-page .user-card h2,
+#user .user-card h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #252525;
+    margin: 0 0 20px 0;
+}
+
+.user-page .user-card p,
+#user .user-card p {
+    font-size: 15px;
+    color: #666;
+    margin: 0 0 10px 0;
+}
+
+.user-page .user-card a,
+#user .user-card a {
+    color: #3c4073;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.user-page .user-card a:hover,
+#user .user-card a:hover {
+    text-decoration: underline;
+}
+
+.user-page .user-card a:focus,
+#user .user-card a:focus {
+    outline: 2px solid #3c4073;
+    outline-offset: 2px;
+}
+
+/* Grid de cards */
+.user-page .user-grid,
+#user .user-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+/* ==========================================================================
+   RESPONSIVE - User Page
+   ========================================================================== */
+
+@media (max-width: 768px) {
+    .user-page .contenido,
+    #user .contenido {
+        padding: 30px 20px;
+    }
+
+    .user-page h1,
+    #user h1 {
+        font-size: 26px;
+    }
+
+    .user-page .user-grid,
+    #user .user-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .user-page .user-card,
+    #user .user-card {
+        padding: 20px;
+    }
+}

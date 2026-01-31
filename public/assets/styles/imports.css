@@ -1,0 +1,32 @@
+/**
+ * Main Imports - CSS Index File
+ * Archivo central para importar todos los CSS del proyecto
+ * 
+ * Preparado para migración a SASS:
+ * - Estructura modular por carpetas
+ * - Imports organizados por tipo
+ * - Fácil conversión a @import de SASS
+ * 
+ * USO: Incluir este archivo en el header principal
+ * <link rel="stylesheet" href="/assets/styles/imports.css">
+ */
+
+/* ==========================================================================
+   COMPONENTES - Elementos reutilizables
+   ========================================================================== */
+@import url('./components/cards.css');
+
+/* ==========================================================================
+   PÁGINAS PÚBLICAS - Estilos específicos por página
+   ========================================================================== */
+@import url('./pages/noticias.css');
+@import url('./pages/eventos.css');
+@import url('./pages/info.css');
+@import url('./pages/error.css');
+@import url('./pages/user.css');
+@import url('./pages/auth.css');
+
+/* ==========================================================================
+   FORMULARIOS - Estilos de formularios públicos
+   ========================================================================== */
+@import url('./forms/forms.css');

@@ -1,0 +1,15 @@
+/**
+ * Admin Imports - CSS Index File
+ * Archivo central para importar todos los CSS del admin
+ * 
+ * USO: Incluir este archivo en el header del admin
+ * <link rel="stylesheet" href="/assets/styles/admin-imports.css">
+ */
+
+/* ==========================================================================
+   ADMIN STYLES
+   ========================================================================== */
+@import url('./admin/admin-base.css');
+@import url('./admin/admin-panel.css');
+@import url('./admin/admin-login.css');
+@import url('./admin/admin-tables.css');

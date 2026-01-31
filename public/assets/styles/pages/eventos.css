@@ -1,0 +1,270 @@
+/**
+ * Eventos Page Styles
+ * Estilos específicos para las páginas de eventos
+ * 
+ * Selectores:
+ * - #eventos - Página de listado de eventos
+ * - #evento - Página de detalle de evento individual
+ */
+
+/* ==========================================================================
+   LISTADO DE EVENTOS - #eventos
+   ========================================================================== */
+
+#eventos {
+    padding-top: 90px;
+    min-height: 100vh;
+}
+
+#eventos .top {
+    background-color: #252525;
+    padding: 60px 0;
+}
+
+#eventos .top > h1 {
+    color: #fff;
+    font-size: 42px;
+    font-weight: 800;
+    margin: 0;
+    text-align: center;
+}
+
+#eventos .texto.intro {
+    max-width: 800px;
+    margin: 40px auto;
+    text-align: center;
+    padding: 0 20px;
+}
+
+#eventos .texto.intro p {
+    font-size: 16px;
+    color: #666;
+    line-height: 1.6;
+}
+
+#eventos .bottom {
+    padding: 60px 0;
+    background-color: #f5f5f5;
+}
+
+/* Grid de eventos */
+#eventos .grid-eventos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 0 40px;
+}
+
+/* ==========================================================================
+   DETALLE DE EVENTO - #evento
+   ========================================================================== */
+
+#evento {
+    padding-top: 90px;
+    min-height: 100vh;
+}
+
+#evento .img {
+    width: 100%;
+    height: 400px;
+    overflow: hidden;
+}
+
+#evento .img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+#evento .contenido {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+#evento .contenido h1 {
+    font-size: 36px;
+    font-weight: 800;
+    color: #252525;
+    margin: 0 0 15px 0;
+    line-height: 1.2;
+}
+
+#evento .contenido .meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #eee;
+}
+
+#evento .contenido .meta .fecha {
+    font-size: 14px;
+    color: #999;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+#evento .contenido .meta .ubicacion {
+    font-size: 14px;
+    color: #666;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+#evento .contenido .cuerpo {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #444;
+}
+
+#evento .contenido .cuerpo p {
+    margin: 0 0 20px 0;
+}
+
+#evento .contenido .cuerpo img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin: 20px 0;
+}
+
+/* Botón agregar al calendario */
+#evento .btn-calendar {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 30px;
+    padding: 12px 24px;
+    background-color: #3c4073;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+#evento .btn-calendar:hover {
+    background-color: #2d3159;
+}
+
+#evento .btn-calendar:focus {
+    outline: 3px solid #252525;
+    outline-offset: 2px;
+}
+
+#evento .contenido .btn-volver {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 20px;
+    margin-left: 15px;
+    padding: 12px 24px;
+    background-color: #252525;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+}
+
+#evento .contenido .btn-volver:hover {
+    background-color: #444;
+}
+
+#evento .contenido .btn-volver:focus {
+    outline: 3px solid #3c4073;
+    outline-offset: 2px;
+}
+
+#evento .acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 40px;
+}
+
+/* ==========================================================================
+   RESPONSIVE - Eventos
+   ========================================================================== */
+
+@media (max-width: 1366px) {
+    #eventos .grid-eventos {
+        max-width: 950px;
+    }
+}
+
+@media (max-width: 1024px) {
+    #eventos .grid-eventos {
+        grid-template-columns: repeat(2, 1fr);
+        max-width: 768px;
+    }
+
+    #eventos .top > h1 {
+        font-size: 36px;
+    }
+
+    #evento .img {
+        height: 300px;
+    }
+
+    #evento .contenido h1 {
+        font-size: 30px;
+    }
+}
+
+@media (max-width: 768px) {
+    #eventos .grid-eventos {
+        grid-template-columns: 1fr;
+        padding: 0 20px;
+    }
+
+    #eventos .top {
+        padding: 40px 20px;
+    }
+
+    #eventos .top > h1 {
+        font-size: 28px;
+    }
+
+    #eventos .bottom {
+        padding: 40px 0;
+    }
+
+    #evento .img {
+        height: 250px;
+    }
+
+    #evento .contenido {
+        padding: 30px 20px;
+    }
+
+    #evento .contenido h1 {
+        font-size: 24px;
+    }
+
+    #evento .contenido .cuerpo {
+        font-size: 15px;
+    }
+
+    #evento .contenido .meta {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    #evento .acciones {
+        flex-direction: column;
+    }
+
+    #evento .contenido .btn-volver {
+        margin-left: 0;
+    }
+}

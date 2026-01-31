@@ -6,18 +6,18 @@ $usuarioDAL = new UsuarioDAL();
 $usuario = $usuarioDAL->getUsuario($idUsuario);
 ?>
 
-<main>
-    <div id="cardBienvenida">
+<main id="main-content" role="main">
+    <article id="cardBienvenida" aria-labelledby="bienvenida-titulo">
         <div class="top">
-            <h1>¡Hola, <?= $usuario->getNombre() ?>!</h1>
+            <h1 id="bienvenida-titulo">¡Hola, <?= htmlspecialchars($usuario->getNombre()) ?>!</h1>
             <p>Estás en la página de administración del sitio.</p>
         </div>
 
         <div class="bottom">
-            <p>Que bueno estaría rellenar esta parte con más información.</p>
-            <p>Sólo encuentro en la oscuridad, lo que me une con la ciudad de la furia...</p>
+            <p>Utiliza el menú de navegación para gestionar el contenido.</p>
+            <p>Si necesitas ayuda, contacta al administrador principal.</p>
         </div>
-    </div>
+    </article>
 </main>
 
 <style>

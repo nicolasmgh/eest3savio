@@ -12,7 +12,7 @@
     main {
         margin: 100px auto 20px auto;
         width: 100%;
-        padding: 0 10px;
+        padding: 0;
     }
 
     h1 {
@@ -36,13 +36,27 @@
         flex-direction: column;
     }
 
+    /* Estilos para fieldset y legend */
+    fieldset.pregunta {
+        border: 1px solid #dadce0;
+        padding: 22px 24px;
+        margin: 15px 0;
+    }
+
+    fieldset.pregunta legend {
+        float: none;
+        width: auto;
+        padding: 0;
+        margin-bottom: 15px;
+        font-size: 17px;
+    }
+
     .pregunta>label {
         display: flex;
         flex-direction: column;
     }
 
     .tituloPregunta {
-        margin-bottom: 25px;
         font-size: 17px;
     }
 

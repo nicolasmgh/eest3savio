@@ -9,16 +9,16 @@
 
         <section>
             <div id="hero">
-                <div id="square"></div>
+                <div id="square" aria-hidden="true"></div>
                 <div class="container max-width">
                     <div class="texto">
-                        <div class="titulo">Aunque no lo creas,<br>esto es un proyecto.</div>
+                        <h1 class="titulo">Aunque no lo creas,<br>esto es un proyecto.</h1>
                         <p>
                             No hace falta más para cambiar el mundo.
                             <br>
                             Formación técnica de calidad desde 1987.
                         </p>
-                        <button>Saber más</button>
+                        <button aria-label="Conocer más sobre la escuela">Saber más</button>
                         <!-- <p style="position: relative; top: 0; bottom: 0;">Con egresados en +600.000 empresas.</p> -->
 
 
@@ -28,43 +28,43 @@
                         </div> -->
                     </div>
                     <div class="imagen">
-                        <img src="<?= $url ?>/assets/images/Sin título-12.png" alt="" />
+                        <img src="<?= $url ?>/assets/images/Sin título-12.png" alt="Estudiantes de la escuela técnica" />
                     </div>
                 </div>
                 <div class="empresas max-width">
-                    <div class="textoNuevo">Con egresados en +600.000 empresas.</div>
+                    <p class="textoNuevo">Con egresados en +600.000 empresas.</p>
 
-                    <div class="logos">
+                    <div class="logos" role="list" aria-label="Empresas donde trabajan nuestros egresados">
                         <ul>
                             <li>
-                                <img src="<?= $url ?>/assets/images/logos/acs.png" alt="" srcset="" />
+                                <img src="<?= $url ?>/assets/images/logos/acs.png" alt="ACS" />
                             </li>
                             <li>
-                                <img src="<?= $url ?>/assets/images/logos/enel.png" alt="" srcset="" />
+                                <img src="<?= $url ?>/assets/images/logos/enel.png" alt="Enel" />
                             </li>
                             <li>
-                                <img src="<?= $url ?>/assets/images/logos/m.png" alt="" srcset="" />
+                                <img src="<?= $url ?>/assets/images/logos/m.png" alt="M" />
                             </li>
                             <li>
-                                <img src="<?= $url ?>/assets/images/logos/foodtech.png" alt="" srcset="" />
+                                <img src="<?= $url ?>/assets/images/logos/foodtech.png" alt="Foodtech" />
                             </li>
                             <li>
-                                <img src="<?= $url ?>/assets/images/logos/microsoft.png" alt="" srcset="" />
+                                <img src="<?= $url ?>/assets/images/logos/microsoft.png" alt="Microsoft" />
                             </li>
                             <li>
-                                <img src="<?= $url ?>/assets/images/logos/spe.png" alt="" srcset="" />
+                                <img src="<?= $url ?>/assets/images/logos/spe.png" alt="SPE" />
                             </li>
                             <li>
-                                <img src="<?= $url ?>/assets/images/logos/tecnicaSilers.png" alt="" srcset="" />
+                                <img src="<?= $url ?>/assets/images/logos/tecnicaSilers.png" alt="Técnica Silers" />
                             </li>
                             <li>
-                                <img src="https://cdn.shopify.com/s/files/1/0252/7490/8726/files/messi-logo-word.png?v=1657033891" alt="" srcset="" />
+                                <img src="https://cdn.shopify.com/s/files/1/0252/7490/8726/files/messi-logo-word.png?v=1657033891" alt="Messi Store" />
                             </li>
                             <li>
-                                <img src="<?= $url ?>/assets/images/logos/nestle.png" alt="" srcset="" />
+                                <img src="<?= $url ?>/assets/images/logos/nestle.png" alt="Nestlé" />
                             </li>
-                            <li><img src="https://www.cariverplate.com.ar/images/escudo-river-grande.png" alt=""></li>
-                            <li><img src="https://1000marcas.net/wp-content/uploads/2020/11/MySQL-logo.png" alt=""></li>
+                            <li><img src="https://www.cariverplate.com.ar/images/escudo-river-grande.png" alt="Club Atlético River Plate"></li>
+                            <li><img src="https://1000marcas.net/wp-content/uploads/2020/11/MySQL-logo.png" alt="MySQL"></li>
                         </ul>
                     </div>
                 </div>
@@ -144,7 +144,7 @@
 
         <script src="<?= $url ?>/assets/js/animacionLista.js"></script>
 
-        <main>
+        <main id="main-content">
             <section class="padding">
                 <div id="videoPresentacion" class="max-width">
                     <div class="texto">
@@ -156,7 +156,17 @@
                         </p>
                     </div>
                     <div class="video">
-                        <video class="fondoNegro" src="<?= $url ?>/assets/videos/presentacion.mp4" controls autoplay muted loop></video>
+                        <video 
+                            class="fondoNegro" 
+                            src="<?= $url ?>/assets/videos/presentacion.mp4" 
+                            controls 
+                            muted 
+                            loop
+                            aria-label="Video de presentación de la escuela"
+                            preload="metadata">
+                            <track kind="captions" src="" srclang="es" label="Español">
+                            Tu navegador no soporta el elemento video.
+                        </video>
                     </div>
                 </div>
             </section>
@@ -604,10 +614,10 @@
                 </div>
             </section> -->
 
-            <section class="padding" style="background-color: #f6f7f9">
+            <section class="padding" style="background-color: #f6f7f9" aria-labelledby="noticias-heading">
                 <div id="noticias" class="max-width">
                     <div class="texto">
-                        <h2>Noticias</h2>
+                        <h2 id="noticias-heading">Noticias</h2>
                     </div>
 
                     <style>
@@ -616,45 +626,45 @@
                         }
                     </style>
 
-                    <div id="cardsNoticias" class="multiple-items">
+                    <div id="cardsNoticias" class="multiple-items" role="list" aria-label="Últimas noticias">
 
                         <?php foreach ($noticias as $noticia) : ?>
-                            <a href="<?= $url ?><?= $noticia->getUrl() ?>">
-                                <div class="cardNoticia">
+                            <a href="<?= $url ?><?= $noticia->getUrl() ?>" aria-label="Leer noticia: <?= htmlspecialchars($noticia->getTitulo()) ?>">
+                                <article class="cardNoticia" role="listitem">
                                     <div class="noticia">
-                                        <img src="<?= $url ?>/assets/images/noticias/<?= $noticia->getPortada() ?>" alt="" />
+                                        <img src="<?= $url ?>/assets/images/noticias/<?= $noticia->getPortada() ?>" alt="Imagen de la noticia: <?= htmlspecialchars($noticia->getTitulo()) ?>" loading="lazy" />
                                         <div class="texto">
                                             <div class="top">
-                                                <div class="categoria">
+                                                <span class="categoria">
                                                     <?= $noticia->getCategoria()->getCategoria() ?>
-                                                </div>
+                                                </span>
                                             </div>
 
                                             <div class="bottom">
-                                                <div class="fecha">
+                                                <time class="fecha" datetime="<?= date_format($noticia->getFecha(), 'Y-m-d') ?>">
                                                     <?= fechaEspanol(date_format($noticia->getFecha(), 'd/m/Y')) ?>
-                                                </div>
-                                                <div class="titulo">
+                                                </time>
+                                                <h3 class="titulo">
                                                     <?= $noticia->getTitulo() ?>
-                                                </div>
+                                                </h3>
                                             </div>
                                         </div>
                                     </div>
-                                </div>
+                                </article>
                             </a>
 
                         <?php endforeach ?>
                     </div>
                     <div class="verMas">
-                        <a href="<?= $url ?>/noticias/"><button>Ver más</button></a>
+                        <a href="<?= $url ?>/noticias/"><button type="button">Ver más noticias</button></a>
                     </div>
                 </div>
             </section>
 
-            <section class="padding">
+            <section class="padding" aria-labelledby="eventos-heading">
                 <div id="eventos" class="max-width">
                     <div class="texto">
-                        <h2>Eventos</h2>
+                        <h2 id="eventos-heading">Eventos</h2>
                     </div>
 
                     <style>
@@ -663,30 +673,30 @@
                         }
                     </style>
 
-                    <div id="cardsEventos" class="multiple-items">
+                    <div id="cardsEventos" class="multiple-items" role="list" aria-label="Próximos eventos">
                         <?php foreach ($eventos as $evento) : ?>
-                            <a href="<?= $url ?><?= $evento->getUrl() ?>">
-                                <div class="cardEvento">
+                            <a href="<?= $url ?><?= $evento->getUrl() ?>" aria-label="Ver evento: <?= htmlspecialchars($evento->getTitulo()) ?>">
+                                <article class="cardEvento" role="listitem">
                                     <div class="evento">
-                                        <img src="<?= $url ?>/assets/images/eventos/<?= $evento->getPortada() ?>" alt="" />
+                                        <img src="<?= $url ?>/assets/images/eventos/<?= $evento->getPortada() ?>" alt="Imagen del evento: <?= htmlspecialchars($evento->getTitulo()) ?>" loading="lazy" />
                                         <div class="container">
                                             <div class="texto">
-                                                <div class="fecha">
+                                                <time class="fecha" datetime="<?= date_format($evento->getFecha(), 'Y-m-d') ?>">
                                                     <?= fechaEspanol(date_format($evento->getFecha(), 'd/m/Y')) ?>
-                                                </div>
+                                                </time>
 
-                                                <div class="titulo">
+                                                <h3 class="titulo">
                                                     <?= $evento->getTitulo() ?>
-                                                </div>
+                                                </h3>
                                             </div>
                                         </div>
                                     </div>
-                                </div>
+                                </article>
                             </a>
                         <?php endforeach ?>
                     </div>
                     <div class="verMas">
-                        <a href="<?= $url ?>/eventos/"><button>Ver más</button></a>
+                        <a href="<?= $url ?>/eventos/"><button type="button">Ver más eventos</button></a>
                     </div>
                 </div>
             </section>

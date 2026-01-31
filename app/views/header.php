@@ -9,13 +9,13 @@ $url = "";
 if (!isset($_COOKIE['cookies'])) {
 ?>
 
-    <div id="cartelCookies">
+    <div id="cartelCookies" role="dialog" aria-label="Aviso de cookies" aria-describedby="cookies-info">
         <div class="max-width">
-            <div class="info">
+            <div class="info" id="cookies-info">
                 Nuestro sitio web utiliza cookies. Al navegarlo desde cualquier dispositivo, aceptás la aplicación de la normativa sobre el uso de cookies. Podés encontrar más información en Términos y condiciones.
             </div>
             <div class="btn">
-                <button id="cookies">Aceptar cookies</button>
+                <button id="cookies" aria-label="Aceptar el uso de cookies">Aceptar cookies</button>
             </div>
         </div>
     </div>
@@ -71,13 +71,13 @@ if (isset($_SESSION['usuario'])) {
 
 <head>
     <!-- Favicons-->
-    <link rel="shortcut icon" href="https://eest3savio.netlify.app/img/logo.png">
+    <link rel="shortcut icon" href="<?= $url ?>/assets/images/escudo.png">
 
     <script src="//code.iconify.design/1/1.0.6/iconify.min.js"></script>
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Técnica 3</title>
+    <title>EEST N°3 Eva Perón</title>
 
     <link rel="stylesheet" href="<?= $url ?>/assets/styles/style.css" />
     <link rel="stylesheet" href="<?= $url ?>/assets/styles/main.css" />
@@ -92,16 +92,19 @@ if (isset($_SESSION['usuario'])) {
 </head>
 
 <body>
-    <header class="headerTransparente">
+    
+    <header class="headerTransparente" role="banner">
         <div class="max-width">
             <div class="left">
                 <div class="logo">
-                    <a href="<?= $url ?>/"><img src="<?= $url ?>/assets/images/dibujo2.png" alt="" srcset="" /></a>
+                    <a href="<?= $url ?>/" aria-label="Ir al inicio">
+                        <img src="<?= $url ?>/assets/images/dibujo2.png" alt="Logo EEST N°3 Eva Perón" />
+                    </a>
                 </div>
-                <nav>
+                <nav role="navigation" aria-label="Navegación principal">
                     <ul>
                         <li>
-                            <a href="#">Administración</a>
+                            <a href="#" aria-haspopup="true" aria-expanded="false">Administración</a>
                             <div class="megamenu">
                                 <div class="containerDouble">
                                     <div class="left">
@@ -136,8 +139,8 @@ if (isset($_SESSION['usuario'])) {
                             </div>
                         </li>
                         <li>
-                            <a href="#">Escuela</a>
-                            <div class="megamenu">
+                            <a href="#" aria-haspopup="true" aria-expanded="false">Escuela</a>
+                            <div class="megamenu" role="menu">
                                 <div class="containerDouble">
                                     <div class="left">
                                         <h6>Información</h6>
@@ -190,13 +193,13 @@ if (isset($_SESSION['usuario'])) {
                         <li><a href="<?= $url ?>/contacto/">Contacto</a></li>
 
                         <li>
-                            <a href="#">Más</a>
-                            <div class="megamenu">
+                            <a href="#" aria-haspopup="true" aria-expanded="false">Más</a>
+                            <div class="megamenu" role="menu">
                                 <div class="container">
                                     <div class="alone">
-                                        <ul>
-                                            <li>
-                                                <a href="<?= $url ?>/preguntas-frecuentes/">Preguntas frecuentes</a>
+                                        <ul role="none">
+                                            <li role="none">
+                                                <a href="<?= $url ?>/preguntas-frecuentes/" role="menuitem">Preguntas frecuentes</a>
                                             </li>
                                             <li>
                                                 <a href="<?= $url ?>/quienes-somos/">¿Quiénes somos?</a>
@@ -223,10 +226,12 @@ if (isset($_SESSION['usuario'])) {
             </div>
             <div class="right">
 
-                <svg class="menu" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-                    <title>menu</title>
-                    <path fill="#000000" d="M3,6H21V8H3V6M3,11H21V13H3V11M3,16H21V18H3V16Z" />
-                </svg>
+                <button style="display: none" class="menu-toggle" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="main-nav">
+                    <svg class="menu" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <title>menu</title>
+                        <path fill="#000000" d="M3,6H21V8H3V6M3,11H21V13H3V11M3,16H21V18H3V16Z" />
+                    </svg>
+                </button>
 
 
                 <style>
@@ -244,10 +249,13 @@ if (isset($_SESSION['usuario'])) {
                 ?>
 
                     <ul>
-                        <li id="cuenta"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-                                <title>account-circle-outline</title>
-                                <path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M7.07,18.28C7.5,17.38 10.12,16.5 12,16.5C13.88,16.5 16.5,17.38 16.93,18.28C15.57,19.36 13.86,20 12,20C10.14,20 8.43,19.36 7.07,18.28M18.36,16.83C16.93,15.09 13.46,14.5 12,14.5C10.54,14.5 7.07,15.09 5.64,16.83C4.62,15.5 4,13.82 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,13.82 19.38,15.5 18.36,16.83M12,6C10.06,6 8.5,7.56 8.5,9.5C8.5,11.44 10.06,13 12,13C13.94,13 15.5,11.44 15.5,9.5C15.5,7.56 13.94,6 12,6M12,11A1.5,1.5 0 0,1 10.5,9.5A1.5,1.5 0 0,1 12,8A1.5,1.5 0 0,1 13.5,9.5A1.5,1.5 0 0,1 12,11Z" />
-                            </svg>
+                        <li id="cuenta">
+                            <button aria-label="Mi cuenta" aria-haspopup="true" aria-expanded="false" class="cuenta-btn">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                    <title>Mi cuenta</title>
+                                    <path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M7.07,18.28C7.5,17.38 10.12,16.5 12,16.5C13.88,16.5 16.5,17.38 16.93,18.28C15.57,19.36 13.86,20 12,20C10.14,20 8.43,19.36 7.07,18.28M18.36,16.83C16.93,15.09 13.46,14.5 12,14.5C10.54,14.5 7.07,15.09 5.64,16.83C4.62,15.5 4,13.82 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,13.82 19.38,15.5 18.36,16.83M12,6C10.06,6 8.5,7.56 8.5,9.5C8.5,11.44 10.06,13 12,13C13.94,13 15.5,11.44 15.5,9.5C15.5,7.56 13.94,6 12,6M12,11A1.5,1.5 0 0,1 10.5,9.5A1.5,1.5 0 0,1 12,8A1.5,1.5 0 0,1 13.5,9.5A1.5,1.5 0 0,1 12,11Z" />
+                                </svg>
+                            </button>
                             <div class="megamenu">
                                 <div class="container">
                                     <div class="alone">
@@ -286,12 +294,13 @@ if (isset($_SESSION['usuario'])) {
 
     <script src="<?= $url ?>/assets/js/headerAnimation.js"></script>
 
-    <div class="page-loader">
+    <div class="page-loader" role="status" aria-live="polite" aria-label="Cargando página">
         <div class="page-loader-inner">
-            <div class="spinner">
+            <div class="spinner" aria-hidden="true">
                 <div class="double-bounce1"></div>
                 <div class="double-bounce2"></div>
             </div>
+            <span class="sr-only">Cargando...</span>
         </div>
     </div>
 

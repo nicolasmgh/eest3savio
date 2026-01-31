@@ -5,50 +5,49 @@ $noticiaDAL = new NoticiaDAL();
 $noticias = $noticiaDAL->getNoticiasArray();
 ?>
 
-<section class="padding" style="background: #ffffff">
+<main id="main-content" class="padding" style="background: #ffffff">
     <div id="noticias" class="max-width" style="padding-top: 50px">
         <div class="top">
             <h1>Noticias</h1>
         </div>
 
-        <div class="bottom">
+        <section class="bottom" aria-labelledby="noticias-heading">
             <div class="texto">
-                <h1>Acontecimientos más relevantes</h1>
-                <p>Enterate acá de todo eso que [insertar frase picante que se yo]</p>
+                <h2 id="noticias-heading">Acontecimientos más relevantes</h2>
+                <p>Enterate de todas las novedades de nuestra escuela</p>
             </div>
 
             <?php foreach ($noticias as $key => $noticia) { ?>
-                <a href="<?= $noticia->getUrl() ?>">
-                    <div class="cardNoticia <?= $key == 0 ? 'grande' : 'chica' ?>">
+                <article class="cardNoticia <?= $key == 0 ? 'grande' : 'chica' ?>">
+                    <a href="<?= $noticia->getUrl() ?>" aria-label="Leer noticia: <?= htmlspecialchars($noticia->getTitulo()) ?>">
                         <div class="noticia">
-                            <img src="<?= $url ?>/assets/images/noticias/<?= $noticia->getPortada() ?>" alt="" />
+                            <img src="<?= $url ?>/assets/images/noticias/<?= $noticia->getPortada() ?>" 
+                                 alt="" 
+                                 loading="lazy"
+                                 aria-hidden="true" />
                             <div class="texto">
                                 <div class="top">
-                                    <div class="categoria">
-                                        <?= $noticia->getCategoria()->getCategoria() ?>
-                                    </div>
+                                    <span class="categoria">
+                                        <?= htmlspecialchars($noticia->getCategoria()->getCategoria()) ?>
+                                    </span>
                                 </div>
 
                                 <div class="bottom">
-                                    <div class="fecha">
+                                    <time class="fecha" datetime="<?= $noticia->getFecha()->format('Y-m-d') ?>">
                                         <?= fechaEspanol(date_format($noticia->getFecha(), 'd/m/Y')) ?>
-                                    </div>
-                                    <div class="titulo">
-                                        <?= $noticia->getTitulo() ?>
-                                    </div>
+                                    </time>
+                                    <h3 class="titulo">
+                                        <?= htmlspecialchars($noticia->getTitulo()) ?>
+                                    </h3>
                                 </div>
                             </div>
                         </div>
-                    </div>
-                </a>
-
+                    </a>
+                </article>
             <?php } ?>
-        </div>
+        </section>
     </div>
-
-
-    </div>
-</section>
+</main>
 
 <style>
     .top>h1 {
@@ -70,33 +69,27 @@ $noticias = $noticiaDAL->getNoticiasArray();
         line-height: 30px;
         margin-bottom: 10px;
     }
+
+    .texto h2 {
+        font-size: 30px;
+        line-height: 30px;
+        margin-bottom: 10px;
+    }
 </style>
 
 <style>
-    #noticias>.bottom>*:nth-child(4n +2),
-    #noticias>.bottom>*:nth-child(4n +3) {
-
+    #noticias>.bottom>article:nth-child(4n +2),
+    #noticias>.bottom>article:nth-child(4n +3) {
         grid-column-end: span 2;
     }
 
     #noticias>.bottom {
         margin: 60px auto;
-        /*         display: grid;
-        grid-template-columns: repeat(3, 300px); */
-
         display: grid;
         grid-template-columns: repeat(3, 1fr);
-
         gap: 20px;
         grid-auto-flow: dense;
-        /* grid-auto-rows: minmax(100px, auto); */
     }
-
-    /* img {
-        width: 100%;
-        height: 250px;
-        object-fit: cover;
-     */
 
     .cardNoticia {
         border-radius: 10px;
@@ -104,9 +97,19 @@ $noticias = $noticiaDAL->getNoticiasArray();
         overflow: hidden;
     }
 
+    .cardNoticia a {
+        display: block;
+        height: 100%;
+        text-decoration: none;
+    }
+
+    .cardNoticia a:focus {
+        outline: 3px solid var(--azulOscuro);
+        outline-offset: 2px;
+    }
+
     .cardNoticia img {
         width: 100%;
-        /* max-width: 700px; */
         height: 300px;
         object-fit: cover;
         filter: brightness(.4);

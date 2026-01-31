@@ -6,39 +6,35 @@ $accion = (isset($_POST['accion'])) ? $_POST['accion'] : "";
 
 $dal = new CategoriaDAL();
 $categorias = $dal->getCategoriasArray();
-
-/* if ($accion == 'borrar') {
-    $id = (isset($_POST['id'])) ? $_POST['id'] : "";
-
-    $dal->eliminarCategoria($id);
-    header('Location: agregarCategoria.php');
-} */
 ?>
 
-<main>
-    <h1>Categorias</h1>
+<main id="main-content" role="main">
+    <h1>Categorías</h1>
 
-    <table id="table" class="cell-border">
+    <table id="table" class="cell-border" aria-label="Lista de categorías de noticias">
         <thead>
-            <th>ID</th>
-            <th>Categoria</th>
-            <th>Acción</th>
+            <tr>
+                <th scope="col">ID</th>
+                <th scope="col">Categoría</th>
+                <th scope="col">Acción</th>
+            </tr>
         </thead>
-
+        <tbody>
         <?php foreach ($categorias as $categoria) : ?>
             <tr>
                 <td><?= $categoria->getId(); ?></td>
-                <td><?= $categoria->getCategoria(); ?></td>
-                <td>
-                    <form method="post" action="editarCategoria.php">
-                        <a href="editarCategoria.php?id=<?= $categoria->getId() ?>">Editar categoria</a>
-                    </form>
-
+                <td><?= htmlspecialchars($categoria->getCategoria()); ?></td>
+                <td class="acciones">
+                    <a href="editarCategoria.php?id=<?= $categoria->getId() ?>" 
+                       class="btn-editar"
+                       aria-label="Editar categoría: <?= htmlspecialchars($categoria->getCategoria()) ?>">
+                        Editar
+                    </a>
                 </td>
             </tr>
         <?php endforeach; ?>
+        </tbody>
     </table>
-
 </main>
 
 <style>
@@ -58,7 +54,6 @@ $categorias = $dal->getCategoriasArray();
     }
 
     table {
-        /* border: 1px solid #000; */
         border-collapse: collapse;
     }
 
@@ -69,11 +64,37 @@ $categorias = $dal->getCategoriasArray();
     td,
     th {
         padding: 5px 10px;
-
     }
 
     td form {
         margin: 5px;
+    }
+
+    .acciones {
+        display: flex;
+        gap: 5px;
+    }
+
+    .btn-editar {
+        padding: 5px 10px;
+        border-radius: 4px;
+        text-decoration: none;
+        text-align: center;
+        font-size: 12px;
+        cursor: pointer;
+        border: none;
+        font-family: 'Poppins', sans-serif;
+        background-color: #3c4073;
+        color: white !important;
+    }
+
+    .btn-editar:hover {
+        opacity: 0.9;
+    }
+
+    .btn-editar:focus-visible {
+        outline: 2px solid #252525;
+        outline-offset: 2px;
     }
 </style>
 

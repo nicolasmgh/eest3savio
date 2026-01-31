@@ -11,29 +11,32 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Panel Admin - EEST N°3 Savio</title>
+    <title>Panel Admin - EEST N°3 Eva Perón</title>
 </head>
 
 <body>
-    <header>
+    <header role="banner">
         <div class="max-width">
             <div class="left">
                 <div class="logo">
-                    <a href="<?= $url ?>/public/"><img src="<?= $url ?>/public/assets/images/dibujo2.png" alt="Logo EEST N°3" /></a>
+                    <a href="<?= $url ?>/public/" aria-label="Ir al sitio público">
+                        <img src="<?= $url ?>/public/assets/images/escudo.png" alt="Logo EEST N°3 Eva Perón" />
+                    </a>
                 </div>
             </div>
-            <nav>
+            <nav role="navigation" aria-label="Menú de administración">
                 <ul>
                     <li><a href="<?= $url; ?>/admin/panel.php">Panel</a></li>
-                    <li><a href="#">Noticias</a>
-                        <div class="megamenu">
+                    <li>
+                        <a href="#" aria-haspopup="true" aria-expanded="false">Noticias</a>
+                        <div class="megamenu" role="menu" aria-label="Submenú Noticias">
                             <div class="container">
                                 <div class="alone">
                                     <ul>
-                                        <li>
+                                        <li role="menuitem">
                                             <a href="<?= $url ?>/admin/sections/noticias/agregarNoticia.php">Agregar</a>
                                         </li>
-                                        <li>
+                                        <li role="menuitem">
                                             <a href="<?= $url ?>/admin/sections/noticias/listaNoticias.php">Lista</a>
                                         </li>
                                     </ul>
@@ -41,15 +44,16 @@
                             </div>
                         </div>
                     </li>
-                    <li><a href="#">Categorías</a>
-                        <div class="megamenu">
+                    <li>
+                        <a href="#" aria-haspopup="true" aria-expanded="false">Categorías</a>
+                        <div class="megamenu" role="menu" aria-label="Submenú Categorías">
                             <div class="container">
                                 <div class="alone">
                                     <ul>
-                                        <li>
+                                        <li role="menuitem">
                                             <a href="<?= $url ?>/admin/sections/categorias/agregarCategoria.php">Agregar</a>
                                         </li>
-                                        <li>
+                                        <li role="menuitem">
                                             <a href="<?= $url ?>/admin/sections/categorias/listaCategorias.php">Lista</a>
                                         </li>
                                     </ul>
@@ -57,15 +61,16 @@
                             </div>
                         </div>
                     </li>
-                    <li><a href="#">Eventos</a>
-                        <div class="megamenu">
+                    <li>
+                        <a href="#" aria-haspopup="true" aria-expanded="false">Eventos</a>
+                        <div class="megamenu" role="menu" aria-label="Submenú Eventos">
                             <div class="container">
                                 <div class="alone">
                                     <ul>
-                                        <li>
+                                        <li role="menuitem">
                                             <a href="<?= $url ?>/admin/sections/eventos/agregarEvento.php">Agregar</a>
                                         </li>
-                                        <li>
+                                        <li role="menuitem">
                                             <a href="<?= $url ?>/admin/sections/eventos/listaEventos.php">Lista</a>
                                         </li>
                                     </ul>
@@ -73,15 +78,16 @@
                             </div>
                         </div>
                     </li>
-                    <li><a href="#">Usuarios</a>
-                        <div class="megamenu">
+                    <li>
+                        <a href="#" aria-haspopup="true" aria-expanded="false">Usuarios</a>
+                        <div class="megamenu" role="menu" aria-label="Submenú Usuarios">
                             <div class="container">
                                 <div class="alone">
                                     <ul>
-                                        <li>
+                                        <li role="menuitem">
                                             <a href="<?= $url ?>/admin/sections/usuarios/agregarUsuario.php">Agregar</a>
                                         </li>
-                                        <li>
+                                        <li role="menuitem">
                                             <a href="<?= $url ?>/admin/sections/usuarios/listaUsuarios.php">Lista</a>
                                         </li>
                                     </ul>
@@ -89,24 +95,52 @@
                             </div>
                         </div>
                     </li>
-                    <li><a href="<?= $url; ?>/public" target="_blank">Abrir web</a></li>
+                    <li><a href="<?= $url; ?>/public" target="_blank" rel="noopener">Abrir web <span class="sr-only">(abre en nueva pestaña)</span></a></li>
                 </ul>
             </nav>
             <div class="right">
-
-                <!--                 <svg class="menu" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="40" width="40">
-                    <title>menu</title>
-                    <path fill="505cfd" d="M3,6H21V8H3V6M3,11H21V13H3V11M3,16H21V18H3V16Z" />
-                </svg> -->
-
-                <a href="<?= $url ?>/admin/components/logout.php">Cerrar sesión</a>
-
+                <a href="<?= $url ?>/admin/components/logout.php" aria-label="Cerrar sesión del panel de administración">Cerrar sesión</a>
             </div>
         </div>
     </header>
 
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Red+Hat+Display:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+        /* Skip link para accesibilidad */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: #252525;
+            color: white;
+            padding: 8px 16px;
+            z-index: 10000;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .skip-link:focus {
+            top: 0;
+        }
+        
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        /* Focus visible para teclado */
+        a:focus-visible {
+            outline: 2px solid #fff;
+            outline-offset: 2px;
+        }
 
         main {
             margin-bottom: 90px;

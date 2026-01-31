@@ -21,51 +21,64 @@ $usuarios = $usuarioDAL->getUsuariosArray();
 
 ?>
 
-<main>
+<main id="main-content" role="main">
     <h1>Usuarios</h1>
-    <table id="table" class="cell-border">
+    <table id="table" class="cell-border" aria-label="Lista de usuarios del sistema">
         <thead>
-            <th>ID</th>
-            <th>Nombre</th>
-            <th>Apellido</th>
-            <th>Correo</th>
-            <th>Legajo</th>
-            <th>Curso (id)</th>
-            <th>Tipo de cuenta (id)</th>
-            <th>Fecha de alta</th>
-            <th>Acción</th>
+            <tr>
+                <th scope="col">ID</th>
+                <th scope="col">Nombre</th>
+                <th scope="col">Apellido</th>
+                <th scope="col">Correo</th>
+                <th scope="col">Legajo</th>
+                <th scope="col">Curso (id)</th>
+                <th scope="col">Tipo de cuenta (id)</th>
+                <th scope="col">Fecha de alta</th>
+                <th scope="col">Acción</th>
+            </tr>
         </thead>
+        <tbody>
         <?php foreach ($usuarios as $usuario) : ?>
             <tr>
                 <td><?= $usuario->getId(); ?></td>
-                <td><?= $usuario->getNombre(); ?></td>
-                <td><?= $usuario->getApellido(); ?></td>
-                <td class="contenido"><?= $usuario->getCorreo(); ?></td>
-                <td><?= $usuario->getLegajo() == NULL ? "No corresponde" : $usuario->getLegajo(); ?></td>
+                <td><?= htmlspecialchars($usuario->getNombre()); ?></td>
+                <td><?= htmlspecialchars($usuario->getApellido()); ?></td>
+                <td class="contenido"><?= htmlspecialchars($usuario->getCorreo()); ?></td>
+                <td><?= $usuario->getLegajo() == NULL ? "No corresponde" : htmlspecialchars($usuario->getLegajo()); ?></td>
                 <td>
                     <?php
-
                     echo $usuario->getCurso()->getAnio() != 0
                         ? $usuario->getCurso()->getAnio() . "°" . $usuario->getCurso()->getDivision() . " (" . $usuario->getCurso()->getId() . ")"
                         : "No corresponde";
-
                     ?>
                 </td>
-                <td><?= $usuario->getTipoCuenta()->getTipoCuenta() . " (" . $usuario->getTipoCuenta()->getId() . ")" ?></td>
-                <td><?= date_format($usuario->getFechaAlta(), "d/m/Y") ?></td>
+                <td><?= htmlspecialchars($usuario->getTipoCuenta()->getTipoCuenta()) . " (" . $usuario->getTipoCuenta()->getId() . ")" ?></td>
                 <td>
-                    <form method="post" action="editarUsuario.php">
-                        <input type="hidden" name="id" value="<?= $usuario->getId() ?>">
-                        <a href="editarUsuario.php?id=<?= $usuario->getId() ?>">Editar usuario</a>
-                    </form>
+                    <time datetime="<?= $usuario->getFechaAlta()->format('Y-m-d') ?>">
+                        <?= date_format($usuario->getFechaAlta(), "d/m/Y") ?>
+                    </time>
+                </td>
+                <td class="acciones">
+                    <a href="editarUsuario.php?id=<?= $usuario->getId() ?>" 
+                       class="btn-editar"
+                       aria-label="Editar usuario: <?= htmlspecialchars($usuario->getNombre() . ' ' . $usuario->getApellido()) ?>">
+                        Editar
+                    </a>
 
-                    <form method="post">
+                    <form method="post" onsubmit="return confirm('¿Estás seguro de que deseas borrar este usuario?');">
                         <input type="hidden" name="id" value="<?= $usuario->getId() ?>">
-                        <input type="submit" name="accion" value="Borrar">
+                        <button type="submit" 
+                                name="accion" 
+                                value="Borrar" 
+                                class="btn-borrar"
+                                aria-label="Borrar usuario: <?= htmlspecialchars($usuario->getNombre() . ' ' . $usuario->getApellido()) ?>">
+                            Borrar
+                        </button>
                     </form>
                 </td>
             </tr>
         <?php endforeach; ?>
+        </tbody>
     </table>
 </main>
 
@@ -89,12 +102,10 @@ $usuarios = $usuarioDAL->getUsuariosArray();
         height: 7px;
     }
 
-    /* Track */
     .contenido::-webkit-scrollbar-track {
         border-radius: 4px;
     }
 
-    /* Handle */
     .contenido::-webkit-scrollbar-thumb {
         background: #25252566;
         border-radius: 4px;
@@ -137,6 +148,45 @@ $usuarios = $usuarioDAL->getUsuariosArray();
     body,
     main a {
         color: #252525;
+    }
+
+    .acciones {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .btn-editar,
+    .btn-borrar {
+        padding: 5px 10px;
+        border-radius: 4px;
+        text-decoration: none;
+        text-align: center;
+        font-size: 12px;
+        cursor: pointer;
+        border: none;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .btn-editar {
+        background-color: #3c4073;
+        color: white !important;
+    }
+
+    .btn-borrar {
+        background-color: #dc3545;
+        color: white;
+    }
+
+    .btn-editar:hover,
+    .btn-borrar:hover {
+        opacity: 0.9;
+    }
+
+    .btn-editar:focus-visible,
+    .btn-borrar:focus-visible {
+        outline: 2px solid #252525;
+        outline-offset: 2px;
     }
 </style>
 

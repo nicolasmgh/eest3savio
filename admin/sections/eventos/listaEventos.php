@@ -20,45 +20,62 @@ include('../../templates/header.php');
 $eventos = $eventoDAL->getEventosArray();
 ?>
 
-<main>
+<main id="main-content" role="main">
     <h1>Eventos</h1>
 
-    <table id="table" class="cell-border">
+    <table id="table" class="cell-border" aria-label="Lista de eventos del sitio">
         <thead>
-            <th>ID</th>
-            <th>Titulo</th>
-            <th>Fecha</th>
-            <th>Portada</th>
-            <th>Contenido</th>
-            <th>Autor (id)</th>
-            <th>Acción</th>
+            <tr>
+                <th scope="col">ID</th>
+                <th scope="col">Titulo</th>
+                <th scope="col">Fecha</th>
+                <th scope="col">Portada</th>
+                <th scope="col">Contenido</th>
+                <th scope="col">Autor (id)</th>
+                <th scope="col">Acción</th>
+            </tr>
         </thead>
+        <tbody>
         <?php foreach ($eventos as $evento) : ?>
             <tr>
                 <td><?= $evento->getId(); ?></td>
-                <td><?= $evento->getTitulo(); ?></td>
-                <td><?= date_format($evento->getFecha(), 'd/m/Y'); ?></td>
+                <td><?= htmlspecialchars($evento->getTitulo()); ?></td>
                 <td>
-                    <img src="<?= $url ?>/assets/images/eventos/<?= $evento->getPortada(); ?>" alt="">
+                    <time datetime="<?= $evento->getFecha()->format('Y-m-d') ?>">
+                        <?= date_format($evento->getFecha(), 'd/m/Y'); ?>
+                    </time>
                 </td>
-                <td><?= $evento->getContenido(); ?></td>
+                <td>
+                    <img src="<?= $url ?>/assets/images/eventos/<?= $evento->getPortada(); ?>" 
+                         alt="Portada de: <?= htmlspecialchars($evento->getTitulo()); ?>">
+                </td>
+                <td class="contenido"><?= $evento->getContenido(); ?></td>
                 <?php
                 $usuario = $usuarioDAL->getUsuario(intval($evento->getIdAutor()));
                 $autor = $usuario->getNombre() . " " . $usuario->getApellido();
                 ?>
-                <td><?= $autor . " ({$evento->getIdAutor()})"; ?></td>
-                <td>
-                    <form method="post" action="editarEvento.php">
-                        <a href="editarEvento.php?id=<?= $evento->getId() ?>">Editar evento</a>
-                    </form>
+                <td><?= htmlspecialchars($autor) . " ({$evento->getIdAutor()})"; ?></td>
+                <td class="acciones">
+                    <a href="editarEvento.php?id=<?= $evento->getId() ?>" 
+                       class="btn-editar"
+                       aria-label="Editar evento: <?= htmlspecialchars($evento->getTitulo()) ?>">
+                        Editar
+                    </a>
 
-                    <form method="post">
-                        <input type="hidden" name="id" value="<?php echo $evento->getId() ?>">
-                        <input type="submit" name="accion" value="borrar">
+                    <form method="post" onsubmit="return confirm('¿Estás seguro de que deseas borrar este evento?');">
+                        <input type="hidden" name="id" value="<?= $evento->getId() ?>">
+                        <button type="submit" 
+                                name="accion" 
+                                value="borrar" 
+                                class="btn-borrar"
+                                aria-label="Borrar evento: <?= htmlspecialchars($evento->getTitulo()) ?>">
+                            Borrar
+                        </button>
                     </form>
                 </td>
             </tr>
         <?php endforeach; ?>
+        </tbody>
     </table>
 </main>
 
@@ -80,12 +97,10 @@ $eventos = $eventoDAL->getEventosArray();
         height: 7px;
     }
 
-    /* Track */
     .contenido::-webkit-scrollbar-track {
         border-radius: 4px;
     }
 
-    /* Handle */
     .contenido::-webkit-scrollbar-thumb {
         background: #25252566;
         border-radius: 4px;
@@ -128,6 +143,45 @@ $eventos = $eventoDAL->getEventosArray();
     body,
     main a {
         color: #252525;
+    }
+
+    .acciones {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .btn-editar,
+    .btn-borrar {
+        padding: 5px 10px;
+        border-radius: 4px;
+        text-decoration: none;
+        text-align: center;
+        font-size: 12px;
+        cursor: pointer;
+        border: none;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .btn-editar {
+        background-color: #3c4073;
+        color: white !important;
+    }
+
+    .btn-borrar {
+        background-color: #dc3545;
+        color: white;
+    }
+
+    .btn-editar:hover,
+    .btn-borrar:hover {
+        opacity: 0.9;
+    }
+
+    .btn-editar:focus-visible,
+    .btn-borrar:focus-visible {
+        outline: 2px solid #252525;
+        outline-offset: 2px;
     }
 </style>
 

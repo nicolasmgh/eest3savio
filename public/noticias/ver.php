@@ -12,7 +12,7 @@ $noticiaDAL = new NoticiaDAL();
 $noticia = $noticiaDAL->getNoticia((int) $id);
 
 if (!$noticia) {
-    header('Location: /error.php');
+    header('Location: /error/');
     exit;
 }
 
@@ -29,20 +29,33 @@ include(__DIR__ . '/../../app/views/header.php');
 
 $usuarioDAL = new UsuarioDAL();
 $autor = $usuarioDAL->getUsuario($noticia->getIdAutor());
+
+$fechaFormateada = fechaEspanol(date_format($noticia->getFecha(), 'd/m/Y'));
+$horaFormateada = date_format($noticia->getHora(), 'H:i');
 ?>
 
-<main class="max-width" id="noticia">
-    <section class="img">
-        <img src="<?= $url ?>/assets/images/noticias/<?= $noticia->getPortada() ?>" alt="" srcset="">
-        <div class="max-width">
-            <a href="/noticias/"><?= $noticia->getCategoria()->getCategoria() ?></a>
-            <h1><?= $noticia->getTitulo() ?></h1>
-            Por <a href="<?= $url ?>/usuario.php?id=<?= $autor->getId() ?>"><?= $autor->getNombre() . " " . $autor->getApellido() ?></a>. <?= fechaEspanol(date_format($noticia->getFecha(), 'd/m/Y')) . " - " . date_format($noticia->getHora(), 'h:i:s') ?>.
-        </div>
-    </section>
-    <section class="contenido" style="margin-top: 300px">
-        <?= $noticia->getContenido() ?>
-    </section>
+<main id="main-content" class="max-width" id="noticia">
+    <article aria-labelledby="noticia-titulo">
+        <header class="img">
+            <img src="<?= $url ?>/assets/images/noticias/<?= htmlspecialchars($noticia->getPortada()) ?>" 
+                 alt="Imagen de portada de la noticia" />
+            <div class="max-width">
+                <a href="/noticias/" aria-label="Ver más noticias de <?= htmlspecialchars($noticia->getCategoria()->getCategoria()) ?>">
+                    <?= htmlspecialchars($noticia->getCategoria()->getCategoria()) ?>
+                </a>
+                <h1 id="noticia-titulo"><?= htmlspecialchars($noticia->getTitulo()) ?></h1>
+                <p class="meta">
+                    Por <a href="<?= $url ?>/usuario.php?id=<?= $autor->getId() ?>"><?= htmlspecialchars($autor->getNombre() . " " . $autor->getApellido()) ?></a>.
+                    <time datetime="<?= $noticia->getFecha()->format('Y-m-d') . 'T' . $noticia->getHora()->format('H:i:s') ?>">
+                        <?= $fechaFormateada ?> - <?= $horaFormateada ?>
+                    </time>
+                </p>
+            </div>
+        </header>
+        <section class="contenido" style="margin-top: 300px" aria-label="Contenido de la noticia">
+            <?= $noticia->getContenido() ?>
+        </section>
+    </article>
 </main>
 
 <style>

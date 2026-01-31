@@ -5,58 +5,59 @@ $eventoDAL = new EventoDAL();
 $eventos = $eventoDAL->getEventosArray();
 ?>
 
-<section class="padding" style="background: #ffffff">
+<main id="main-content" class="padding" style="background: #ffffff">
     <div id="eventos" class="max-width" style="padding-top: 50px">
         <div class="top">
             <h1>Eventos</h1>
         </div>
 
-        <div class="bottom">
-            <div class="texto">
-                <h1>Eventos más relevantes</h1>
-                <p>Papu como es posible</p>
+        <section class="bottom" aria-labelledby="eventos-heading">
+            <div class="texto intro">
+                <h2 id="eventos-heading">Eventos más relevantes</h2>
+                <p>Actividades y encuentros de nuestra comunidad educativa</p>
             </div>
 
             <?php foreach ($eventos as $key => $evento) { ?>
-                <a href="<?= $evento->getUrl() ?>">
-                    <div class="cardEvento <?= $key == 0 ? 'grande' : 'chica'; ?>">
+                <article class="cardEvento <?= $key == 0 ? 'grande' : 'chica'; ?>">
+                    <a href="<?= $evento->getUrl() ?>" aria-label="Ver evento: <?= htmlspecialchars($evento->getTitulo()) ?>">
                         <div class="evento">
-                            <img src="<?= $url ?>/assets/images/eventos/<?= $evento->getPortada() ?>" alt="" />
+                            <img src="<?= $url ?>/assets/images/eventos/<?= $evento->getPortada() ?>" 
+                                 alt="" 
+                                 loading="lazy"
+                                 aria-hidden="true" />
                             <div class="container">
                                 <div class="texto">
-                                    <div class="fecha">
+                                    <time class="fecha" datetime="<?= $evento->getFecha()->format('Y-m-d') ?>">
                                         <?= fechaEspanol(date_format($evento->getFecha(), 'd/m/Y')) ?>
-                                    </div>
+                                    </time>
 
-                                    <div class="titulo">
-                                        <?= $evento->getTitulo() ?>
-                                    </div>
+                                    <h3 class="titulo">
+                                        <?= htmlspecialchars($evento->getTitulo()) ?>
+                                    </h3>
                                 </div>
                             </div>
                         </div>
-                    </div>
-                </a>
+                    </a>
+                </article>
             <?php } ?>
-        </div>
+        </section>
     </div>
-</section>
+</main>
 
 <style>
     .top>h1 {
         font-size: 40px;
     }
 
-    .texto {
-        /* width: 100%; */
+    .texto.intro {
         margin: 0 20px 20px 20px;
         height: 100;
-
         display: flex;
         flex-direction: column;
         align-items: flex-start;
     }
 
-    .texto h1 {
+    .texto.intro h2 {
         font-size: 30px;
         line-height: 30px;
         margin-bottom: 10px;
@@ -64,30 +65,18 @@ $eventos = $eventoDAL->getEventosArray();
 </style>
 
 <style>
-    #eventos>.bottom>*:nth-child(4n +2),
-    #eventos>.bottom>*:nth-child(4n +3) {
-
+    #eventos>.bottom>article:nth-child(4n +2),
+    #eventos>.bottom>article:nth-child(4n +3) {
         grid-column-end: span 2;
     }
 
     #eventos>.bottom {
         margin: 60px auto;
-        /*         display: grid;
-        grid-template-columns: repeat(3, 300px); */
-
         display: grid;
         grid-template-columns: repeat(3, 1fr);
-
         gap: 20px;
         grid-auto-flow: dense;
-        /* grid-auto-rows: minmax(100px, auto); */
     }
-
-    /* img {
-        width: 100%;
-        height: 250px;
-        object-fit: cover;
-     */
 
     .cardEvento {
         border-radius: 10px;
@@ -95,9 +84,19 @@ $eventos = $eventoDAL->getEventosArray();
         height: 100%;
     }
 
+    .cardEvento a {
+        display: block;
+        height: 100%;
+        text-decoration: none;
+    }
+
+    .cardEvento a:focus {
+        outline: 3px solid var(--azulOscuro);
+        outline-offset: 2px;
+    }
+
     .cardEvento .evento img {
         width: 100%;
-        /* height: 100%; */
         height: 300px;
         object-fit: cover;
         filter: brightness(.4);
@@ -108,7 +107,6 @@ $eventos = $eventoDAL->getEventosArray();
         overflow: hidden;
         position: relative;
         height: 300px;
-
     }
 
     .cardEvento .container {
@@ -124,9 +122,7 @@ $eventos = $eventoDAL->getEventosArray();
         justify-content: space-between;
         align-items: flex-start;
         margin: 20px;
-        /* background: var(--violeta); */
         background: var(--azulOscuro);
-
         color: var(--blanco);
         border-radius: 8px;
         padding: 15px 20px;
@@ -148,4 +144,6 @@ $eventos = $eventoDAL->getEventosArray();
 <script>
     document.addEventListener('DOMContentLoaded', () => removerAnimacion());
 </script>
+
+<?php include(__DIR__ . "/../../app/views/footer.php"); ?>
 <?php include(__DIR__ . "/../../app/views/footer.php"); ?>

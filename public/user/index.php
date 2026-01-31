@@ -1,8 +1,13 @@
 <?php
 
-include('templates/header.php');
+include(__DIR__ . '/../../app/views/header.php');
 
-$post_id = $_GET['id'];
+$post_id = $_GET['id'] ?? null;
+
+if (!$post_id) {
+    header('Location: /');
+    exit;
+}
 
 $usuarioDAL = new UsuarioDAL();
 $usuario = $usuarioDAL->getUsuario(intval($post_id));
@@ -18,23 +23,22 @@ if (!is_object($usuario)) {
     <main class="max-width" id="noticia">
         <h1 style="margin-top: 80px">Este usuario no existe.</h1>
     </main>
-    <?php
+<?php
 } else {
     if ($usuario->getTipoCuenta()->getTipoCuenta() == "Administrador" || $usuario->getTipoCuenta()->getTipoCuenta() == "Mago" || $usuario->getId() == $post_id && $idUsuario == $post_id) {
-    ?>
+?>
         <main class="max-width" id="noticia">
-            <h1 style="margin-top: 80px"><?php echo $usuario->getNombre() . " " . $usuario->getApellido() ?></h1>
-        <?php
+            <h1 style="margin-top: 80px"><?= $usuario->getNombre() . " " . $usuario->getApellido() ?></h1>
+<?php
     } else {
-        ?>
+?>
             <main class="max-width" id="noticia">
                 <h1 style="margin-top: 80px">No tenés permisos para ver este perfil.</h1>
-            <?php
-        }
+<?php
+    }
 
-
-        if ($usuario->getTipoCuenta()->getTipoCuenta() == "Administrador" || $usuario->getTipoCuenta()->getTipoCuenta() == "Mago") {
-            ?>
+    if ($usuario->getTipoCuenta()->getTipoCuenta() == "Administrador" || $usuario->getTipoCuenta()->getTipoCuenta() == "Mago") {
+?>
                 <div>
                     <section class="padding" style="background: #ffffff">
                         <div id="noticias" class="max-width" style="align-items: flex-start">
@@ -43,19 +47,17 @@ if (!is_object($usuario)) {
                             </div>
 
                             <div id="cardsNoticias">
-
                                 <?php foreach ($noticias as $key => $noticia) { ?>
-                                    <a href="<?= $url ?>/public/noticia.php?id=<?= $noticia->getId() ?>">
+                                    <a href="<?= $noticia->getUrl() ?>">
                                         <div class="cardNoticia <?= $key == 0 ? 'grande' : 'chica' ?>">
                                             <div class="noticia">
                                                 <img src="<?= $url ?>/assets/images/noticias/<?= $noticia->getPortada() ?>" alt="" />
                                                 <div class="texto">
                                                     <div class="top">
                                                         <div class="categoria">
-                                                            <?php echo $noticia->getCategoria()->getCategoria() ?>
+                                                            <?= $noticia->getCategoria()->getCategoria() ?>
                                                         </div>
                                                     </div>
-
                                                     <div class="bottom">
                                                         <div class="fecha">
                                                             <?= fechaEspanol(date_format($noticia->getFecha(), 'd/m/Y')) ?>
@@ -68,7 +70,6 @@ if (!is_object($usuario)) {
                                             </div>
                                         </div>
                                     </a>
-
                                 <?php } ?>
                             </div>
                         </div>
@@ -82,7 +83,7 @@ if (!is_object($usuario)) {
 
                             <div id="cardsEventos">
                                 <?php foreach ($eventos as $key => $evento) { ?>
-                                    <a href="<? $url ?>/public/evento.php?id=<?= $evento->getId() ?>">
+                                    <a href="<?= $evento->getUrl() ?>">
                                         <div class="cardEvento <?= $key == 0 ? 'grande' : 'chica'; ?>">
                                             <div class="evento">
                                                 <img src="<?= $url ?>/assets/images/eventos/<?= $evento->getPortada() ?>" alt="" />
@@ -91,7 +92,6 @@ if (!is_object($usuario)) {
                                                         <div class="fecha">
                                                             <?= fechaEspanol(date_format($evento->getFecha(), 'd/m/Y')) ?>
                                                         </div>
-
                                                         <div class="titulo">
                                                             <?= $evento->getTitulo() ?>
                                                         </div>
@@ -105,47 +105,31 @@ if (!is_object($usuario)) {
                         </div>
                     </section>
                 </div>
-        <?php
-        }
+<?php
     }
-        ?>
-        <?php
+}
+?>
 
-        $anio = $usuario->getCurso()->getAnio();
-        $division = $usuario->getCurso()->getDivision();
+<?php if (is_object($usuario)) : ?>
+    <?php
+    $anio = $usuario->getCurso()->getAnio();
+    $division = $usuario->getCurso()->getDivision();
+    $ruta = 'horario' . $anio . '_' . $division . '.pdf';
+    ?>
 
-        $ruta = 'horario' . $anio . '_' . $division . '.pdf'; ?>
+    <h2>Mi horario escolar</h2>
+    <embed src="<?= $url ?>/assets/pdf/horarios/<?= $ruta ?>" type="application/pdf" width="100%" height="550px" />
+<?php endif; ?>
 
-        <h2>Mi horario escolar</h2>
+        </main>
 
-        <style>
-            h2 {
-                margin-bottom: 20px;
-            }
-        </style>
+<style>
+    h1 { margin-bottom: 40px; }
+    h2 { margin-bottom: 20px; }
+    main { max-width: 950px; width: 100%; margin: auto; }
+    footer { margin-top: 80px; }
+</style>
 
-        <embed src="<?= $url ?>/assets/pdf/horarios/<?= $ruta ?>" type="application/pdf" width="100%" height="550px" />
+<script>document.addEventListener('DOMContentLoaded', () => removerAnimacion());</script>
 
-            </main>
-
-            <style>
-                h1 {
-                    margin-bottom: 40px;
-                }
-
-                main {
-                    max-width: 950px;
-                    width: 100%;
-                    margin: auto;
-                }
-
-                footer {
-                    margin-top: 80px;
-                }
-            </style>
-
-            <script>
-                document.addEventListener('DOMContentLoaded', () => removerAnimacion());
-            </script>
-
-            <?php include("{$root}/public/templates/footer.php"); ?>
+<?php include(__DIR__ . "/../../app/views/footer.php"); ?>

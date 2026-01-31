@@ -8,8 +8,9 @@ class Evento
     private string $portada;
     private string $contenido;
     private int $idAutor;
+    private string $slug;
 
-    public function __construct(int $id = 0, string $titulo = "", DateTime $fecha = new DateTime(), string $portada = "", string $contenido = "", int $idAutor = 0)
+    public function __construct(int $id = 0, string $titulo = "", DateTime $fecha = new DateTime(), string $portada = "", string $contenido = "", int $idAutor = 0, string $slug = "")
     {
         $this->id = $id;
         $this->titulo = $titulo;
@@ -17,6 +18,7 @@ class Evento
         $this->portada = $portada;
         $this->contenido = $contenido;
         $this->idAutor = $idAutor;
+        $this->slug = $slug;
     }
     
     public function getId(): int
@@ -77,5 +79,20 @@ class Evento
     public function setIdAutor(int $idAutor): void
     {
         $this->idAutor = $idAutor;
+    }
+
+    public function getSlug(): string
+    {
+        return $this->slug;
+    }
+
+    public function setSlug(string $slug): void
+    {
+        $this->slug = $slug;
+    }
+
+    public function getUrl(): string
+    {
+        return "/eventos/{$this->id}/{$this->slug}";
     }
 }

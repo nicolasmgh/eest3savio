@@ -1,5 +1,5 @@
 <?php
-include("templates/header.php");
+include(__DIR__ . "/../../app/views/header.php");
 
 $noticiaDAL = new NoticiaDAL();
 $noticias = $noticiaDAL->getNoticiasArray();
@@ -18,7 +18,7 @@ $noticias = $noticiaDAL->getNoticiasArray();
             </div>
 
             <?php foreach ($noticias as $key => $noticia) { ?>
-                <a href="<?= $url ?>/public/noticia.php?id=<?= $noticia->getId() ?>">
+                <a href="<?= $noticia->getUrl() ?>">
                     <div class="cardNoticia <?= $key == 0 ? 'grande' : 'chica' ?>">
                         <div class="noticia">
                             <img src="<?= $url ?>/assets/images/noticias/<?= $noticia->getPortada() ?>" alt="" />
@@ -184,4 +184,4 @@ $noticias = $noticiaDAL->getNoticiasArray();
 <script>
     document.addEventListener('DOMContentLoaded', () => removerAnimacion());
 </script>
-<?php include("{$root}/public/templates/footer.php"); ?>
+<?php include(__DIR__ . "/../../app/views/footer.php"); ?>

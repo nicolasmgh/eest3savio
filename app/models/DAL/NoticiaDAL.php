@@ -2,122 +2,109 @@
 
 class NoticiaDAL extends DAL
 {
-    public function insertNoticia($noticia)
+    protected function doLoad(array $row): Noticia
     {
-        $conexion = $this->conectar();
+        $categoriaDAL = new CategoriaDAL();
+        $categoria = $categoriaDAL->getCategoria((int) $row['idCategoria']);
 
-        $query = sprintf(
-            "INSERT INTO noticias(titulo, idCategoria, portada, contenido, fecha, hora, idAutor) VALUES ('%s', '%s', '%s', '%s', '%s', '%s', '%s')",
-            $noticia->getTitulo(),
-            $noticia->getCategoria()->getId(),
-            $noticia->getPortada(),
-            $noticia->getContenido(),
-            date_format($noticia->getFecha(), 'd-m-Y'),
-            date_format($noticia->getHora(), 'H:i:s'),
-            $noticia->getIdAutor()
+        return new Noticia(
+            $row['id'],
+            $row['titulo'],
+            $row['slug'] ?? '',
+            $categoria,
+            $row['portada'],
+            $row['contenido'],
+            new DateTime($row['fecha']),
+            new DateTime($row['hora']),
+            $row['idAutor']
         );
-
-        mysqli_query($conexion, $query);
-        mysqli_close($conexion);
     }
 
-    public function getNoticiasArray(int $limite = 20, int $idAutor = 0)
+    public function insertNoticia(Noticia $noticia): bool
     {
-        $conexion = $this->conectar();
+        // Generar slug automáticamente si no tiene
+        $slug = $noticia->getSlug() ?: generarSlug($noticia->getTitulo());
 
-        if ($idAutor != 0) {
-            $query = sprintf(
-                "SELECT * FROM noticias WHERE idAutor='%s' ORDER BY id DESC LIMIT %s",
-                $idAutor,
-                $limite
-            );
+        return $this->execute(
+            "INSERT INTO noticias (titulo, slug, idCategoria, portada, contenido, fecha, hora, idAutor) 
+             VALUES (:titulo, :slug, :idCategoria, :portada, :contenido, :fecha, :hora, :idAutor)",
+            [
+                'titulo' => $noticia->getTitulo(),
+                'slug' => $slug,
+                'idCategoria' => $noticia->getCategoria()->getId(),
+                'portada' => $noticia->getPortada(),
+                'contenido' => $noticia->getContenido(),
+                'fecha' => $noticia->getFecha()->format('Y-m-d'),
+                'hora' => $noticia->getHora()->format('H:i:s'),
+                'idAutor' => $noticia->getIdAutor()
+            ]
+        );
+    }
+
+    public function getNoticiasArray(int $limite = 20, int $idAutor = 0): array
+    {
+        if ($idAutor !== 0) {
+            $pdo = $this->conectar();
+            $stmt = $pdo->prepare("SELECT * FROM noticias WHERE idAutor = :idAutor ORDER BY id DESC LIMIT :limite");
+            $stmt->bindValue(':idAutor', $idAutor, PDO::PARAM_INT);
+            $stmt->bindValue(':limite', $limite, PDO::PARAM_INT);
+            $stmt->execute();
         } else {
-            $query = sprintf(
-                "SELECT * FROM noticias ORDER BY id DESC LIMIT %s",
-                $limite
-            );
+            $pdo = $this->conectar();
+            $stmt = $pdo->prepare("SELECT * FROM noticias ORDER BY id DESC LIMIT :limite");
+            $stmt->bindValue(':limite', $limite, PDO::PARAM_INT);
+            $stmt->execute();
         }
 
-        $resultado = mysqli_query($conexion, $query);
-
         $noticias = [];
-
-        $categoriaDAL = new CategoriaDAL();
-
-        while ($columna = mysqli_fetch_array($resultado)) {
-            $categoria = $categoriaDAL->getCategoria(intval($columna['idCategoria']));
-            $noticia = new Noticia($columna['id'], $columna['titulo'], $categoria, $columna['portada'], $columna['contenido'], new DateTime($columna['fecha']), new DateTime($columna['hora']), $columna['idAutor']);
-            $noticias[] = $noticia;
+        while ($fila = $stmt->fetch()) {
+            $noticias[] = $this->doLoad($fila);
         }
 
         return $noticias;
     }
 
-    public function getNoticia($id)
+    public function getNoticia(int $id): ?Noticia
     {
-        $conexion = parent::conectar();
-
-        $query = sprintf(
-            "SELECT * FROM noticias WHERE id = '%s'",
-            $id
+        return $this->getOne(
+            "SELECT * FROM noticias WHERE id = :id",
+            ['id' => $id]
         );
-
-        $resultado = mysqli_query($conexion, $query);
-        $resultado = mysqli_fetch_array($resultado);
-        mysqli_close($conexion);
-
-        if (empty($resultado)) {
-            $mensaje = "ERROR: no se encontró el recurso solicitado.";
-            return $mensaje;
-        };
-
-        $categoriaDAL = new CategoriaDAL();
-        $categoria = $categoriaDAL->getCategoria(intval($resultado['idCategoria']));
-
-        $noticia = new Noticia($resultado['id'], $resultado['titulo'], $categoria, $resultado['portada'], $resultado['contenido'], new DateTime($resultado['fecha']), new DateTime($resultado['hora']), $resultado['idAutor']);
-
-        return $noticia;
     }
 
-    public function eliminarNoticia($id)
+    public function eliminarNoticia(int $id): bool
     {
-        $conexion = $this->conectar();
-
-        $query = sprintf(
-            "DELETE FROM noticias WHERE id = '%s'",
-            $id
+        return $this->execute(
+            "DELETE FROM noticias WHERE id = :id",
+            ['id' => $id]
         );
-
-        mysqli_query($conexion, $query);
-        mysqli_close($conexion);
     }
 
-    public function updateNoticia($noticia)
+    public function updateNoticia(Noticia $noticia): bool
     {
-        $conexion = $this->conectar();
+        $params = [
+            'titulo' => $noticia->getTitulo(),
+            'idCategoria' => $noticia->getCategoria()->getId(),
+            'fecha' => $noticia->getFecha()->format('Y-m-d'),
+            'hora' => $noticia->getHora()->format('H:i:s'),
+            'contenido' => $noticia->getContenido(),
+            'id' => $noticia->getId()
+        ];
 
-        $query = (sprintf(
-            "UPDATE noticias SET titulo = '%s', idCategoria = '%s', fecha = '%s', hora = '%s', contenido = '%s' WHERE id = '%s'",
-            $noticia->getTitulo(),
-            $noticia->getCategoria()->getId(),
-            date_format($noticia->getFecha(), 'd-m-Y'),
-            date_format($noticia->getHora(), 'H:i:s'),
-            $noticia->getContenido(),
-            $noticia->getId()
-        ));
-
-        mysqli_query($conexion, $query);
-
-        if ($noticia->getPortada() != '') {
-            $query = sprintf(
-                "UPDATE noticias SET portada = '%s' WHERE id = '%s'",
-                $noticia->getPortada(),
-                $noticia->getId()
+        if ($noticia->getPortada() !== '') {
+            return $this->execute(
+                "UPDATE noticias SET titulo = :titulo, idCategoria = :idCategoria, 
+                 fecha = :fecha, hora = :hora, contenido = :contenido, portada = :portada 
+                 WHERE id = :id",
+                array_merge($params, ['portada' => $noticia->getPortada()])
             );
-
-            mysqli_query($conexion, $query);
         }
 
-        mysqli_close($conexion);
+        return $this->execute(
+            "UPDATE noticias SET titulo = :titulo, idCategoria = :idCategoria, 
+             fecha = :fecha, hora = :hora, contenido = :contenido 
+             WHERE id = :id",
+            $params
+        );
     }
 }

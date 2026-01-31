@@ -2,75 +2,49 @@
 
 class CategoriaDAL extends DAL
 {
-    public function insertCategoria($categoria)
+    protected function doLoad(array $row): Categoria
     {
-        $conexion = $this->conectar();
-
-        $query = sprintf(
-            "INSERT INTO categorias(categoria) VALUES ('%s')",
-            $categoria->getCategoria()
-        );
-
-        mysqli_query($conexion, $query);
-        mysqli_close($conexion);
+        return new Categoria($row['id'], $row['categoria']);
     }
 
-    public function getCategoriasArray()
+    public function insertCategoria(Categoria $categoria): bool
     {
-        $conexion = $this->conectar();
+        return $this->execute(
+            "INSERT INTO categorias (categoria) VALUES (:categoria)",
+            ['categoria' => $categoria->getCategoria()]
+        );
+    }
 
+    public function getCategoriasArray(): array
+    {
         $query = "SELECT * FROM categorias";
-        $resultado = mysqli_query($conexion, $query);
-
-        $categorias = [];
-
-        while ($columna = mysqli_fetch_array($resultado)) {
-            $categoria = new Categoria($columna['id'], $columna['categoria']);
-            $categorias[] = $categoria;
-        }
-
-        mysqli_close($conexion);
-        return $categorias;
+        return $this->getAll($query, []);
     }
 
-    public function getCategoria($id)
+    public function getCategoria(int $id): Categoria
     {
-        $conexion = $this->conectar();
-
-        if (is_int($id)) {
-            $query = sprintf("SELECT * FROM categorias WHERE id = '%s'", $id);
-        } else {
-            $query = sprintf("SELECT * FROM categorias WHERE categoria = '%s'", $id);
-        }
-
-        $resultado = mysqli_query($conexion, $query);
-        $resultado = mysqli_fetch_array($resultado);
-        mysqli_close($conexion);
-
-        $categoria = new Categoria($resultado['id'], $resultado['categoria']);
-        return $categoria;
+        return $this->getOne(
+                "SELECT * FROM categorias WHERE id = :id",
+                ['id' => $id]
+            );
     }
 
-    public function eliminarCategoria($id)
+    public function deleteCategoria(int $id): bool
     {
-        $conexion = $this->conectar();
-
-        $query = sprintf("DELETE FROM categorias WHERE id = '%s'", $id);
-        mysqli_query($conexion, $query);
-        mysqli_close($conexion);
-    }
-
-    public function updateCategoria($categoria)
-    {
-        $conexion = $this->conectar();
-
-        $query = sprintf(
-            "UPDATE categorias SET categoria = '%s' WHERE id = '%s'",
-            $categoria->getCategoria(),
-            $categoria->getId()
+        return $this->execute(
+            "DELETE FROM categorias WHERE id = :id",
+            ['id' => $id]
         );
+    }
 
-        mysqli_query($conexion, $query);
-        mysqli_close($conexion);
+    public function updateCategoria(Categoria $categoria): bool
+    {
+        return $this->execute(
+            "UPDATE categorias SET categoria = :categoria WHERE id = :id",
+            [
+                'categoria' => $categoria->getCategoria(),
+                'id' => $categoria->getId()
+            ]
+        );
     }
 }

@@ -2,112 +2,98 @@
 
 class EventoDAL extends DAL
 {
-    public function insertEvento($evento)
+    protected function doLoad(array $row): Evento
     {
-        $conexion = $this->conectar();
-
-        $query = sprintf(
-            "INSERT INTO eventos(titulo, fecha, portada, contenido, idAutor) VALUES ('%s', '%s', '%s', '%s', '%s')",
-            $evento->getTitulo(),
-            date_format($evento->getFecha(), 'd-m-Y'),
-            $evento->getPortada(),
-            $evento->getContenido(),
-            $evento->getIdAutor()
+        return new Evento(
+            $row['id'],
+            $row['titulo'],
+            new DateTime($row['fecha']),
+            $row['portada'],
+            $row['contenido'],
+            $row['idAutor'],
+            $row['slug'] ?? ''
         );
-
-        mysqli_query($conexion, $query);
-        mysqli_close($conexion);
     }
 
-    public function getEventosArray(int $limite = 20, int $idAutor = 0)
+    public function insertEvento(Evento $evento): bool
     {
-        $conexion = $this->conectar();
+        require_once __DIR__ . '/../../modules/slug.php';
+        $slug = generarSlug($evento->getTitulo());
+        
+        return $this->execute(
+            "INSERT INTO eventos (titulo, fecha, portada, contenido, idAutor, slug) 
+             VALUES (:titulo, :fecha, :portada, :contenido, :idAutor, :slug)",
+            [
+                'titulo' => $evento->getTitulo(),
+                'fecha' => $evento->getFecha()->format('Y-m-d'),
+                'portada' => $evento->getPortada(),
+                'contenido' => $evento->getContenido(),
+                'idAutor' => $evento->getIdAutor(),
+                'slug' => $slug
+            ]
+        );
+    }
 
-        if ($idAutor != 0) {
-            $query = sprintf(
-                "SELECT * FROM eventos WHERE idAutor='%s' ORDER BY id DESC LIMIT %s",
-                $idAutor,
-                $limite
-            );
+    public function getEventosArray(int $limite = 20, int $idAutor = 0): array
+    {
+        $pdo = $this->conectar();
+
+        if ($idAutor !== 0) {
+            $stmt = $pdo->prepare("SELECT * FROM eventos WHERE idAutor = :idAutor ORDER BY id DESC LIMIT :limite");
+            $stmt->bindValue(':idAutor', $idAutor, PDO::PARAM_INT);
+            $stmt->bindValue(':limite', $limite, PDO::PARAM_INT);
         } else {
-            $query = sprintf(
-                "SELECT * FROM eventos ORDER BY id DESC LIMIT %s",
-                $limite
-            );
+            $stmt = $pdo->prepare("SELECT * FROM eventos ORDER BY id DESC LIMIT :limite");
+            $stmt->bindValue(':limite', $limite, PDO::PARAM_INT);
         }
 
-        $resultado = mysqli_query($conexion, $query);
+        $stmt->execute();
 
         $eventos = [];
-
-        while ($columna = mysqli_fetch_array($resultado)) {
-            $evento = new Evento($columna['id'], $columna['titulo'], new DateTime($columna['fecha']), $columna['portada'], $columna['contenido'], $columna['idAutor']);
-            $eventos[] = $evento;
+        while ($fila = $stmt->fetch()) {
+            $eventos[] = $this->doLoad($fila);
         }
 
         return $eventos;
     }
 
-    public function getEvento($id)
+    public function getEvento(int $id): ?Evento
     {
-        $conexion = parent::conectar();
-
-        $query = sprintf(
-            "SELECT * FROM eventos WHERE id = '%s'",
-            $id
+        return $this->getOne(
+            "SELECT * FROM eventos WHERE id = :id",
+            ['id' => $id]
         );
-
-        $resultado = mysqli_query($conexion, $query);
-        $resultado = mysqli_fetch_array($resultado);
-        mysqli_close($conexion);
-
-        if (empty($resultado)) {
-            $mensaje = "ERROR: no se encontró el recurso solicitado.";
-            return $mensaje;
-        };
-
-        $evento = new Evento($resultado['id'], $resultado['titulo'], new DateTime($resultado['fecha']), $resultado['portada'], $resultado['contenido'], $resultado['idAutor']);
-        return $evento;
     }
 
-    public function eliminarEvento($id)
+    public function eliminarEvento(int $id): bool
     {
-        $conexion = $this->conectar();
-
-        $query = sprintf(
-            "DELETE FROM eventos WHERE id = '%s'",
-            $id
+        return $this->execute(
+            "DELETE FROM eventos WHERE id = :id",
+            ['id' => $id]
         );
-
-        mysqli_query($conexion, $query);
-        mysqli_close($conexion);
     }
 
-    public function updateEvento($evento)
+    public function updateEvento(Evento $evento): bool
     {
-        $conexion = $this->conectar();
+        $params = [
+            'titulo' => $evento->getTitulo(),
+            'fecha' => $evento->getFecha()->format('Y-m-d'),
+            'contenido' => $evento->getContenido(),
+            'id' => $evento->getId()
+        ];
 
-        $query = (sprintf(
-            "UPDATE eventos SET titulo = '%s', fecha = '%s', contenido = '%s' WHERE id = '%s'",
-            $evento->getTitulo(),
-            date_format($evento->getFecha(), 'd-m-Y'),
-            $evento->getContenido(),
-            $evento->getId()
-        ));
-
-        mysqli_query($conexion, $query);
-
-        if ($evento->getPortada() != '') {
-            echo "luis muguel";
-            $query = sprintf(
-                "UPDATE eventos SET portada = '%s' WHERE id = '%s'",
-                $evento->getPortada(),
-                $evento->getId()
+        if ($evento->getPortada() !== '') {
+            return $this->execute(
+                "UPDATE eventos SET titulo = :titulo, fecha = :fecha, 
+                 contenido = :contenido, portada = :portada WHERE id = :id",
+                array_merge($params, ['portada' => $evento->getPortada()])
             );
-
-            mysqli_query($conexion, $query);
         }
 
-        mysqli_close($conexion);
+        return $this->execute(
+            "UPDATE eventos SET titulo = :titulo, fecha = :fecha, 
+             contenido = :contenido WHERE id = :id",
+            $params
+        );
     }
 }

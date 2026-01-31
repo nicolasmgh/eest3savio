@@ -2,95 +2,56 @@
 
 class CursoDAL extends DAL
 {
-    public function insertCurso($curso)
+    protected function doLoad(array $row): Curso
     {
-        $conexion = $this->conectar();
+        return new Curso($row['anio'], $row['division'], $row['id']);
+    }
 
-        $query = sprintf(
-            "INSERT INTO cursos(anio, division) VALUES ('%s','%s')",
-            $curso->getAnio(),
-            $curso->getDivision()
+    public function insertCurso(Curso $curso): bool
+    {
+        return $this->execute(
+            "INSERT INTO cursos (anio, division) VALUES (:anio, :division)",
+            [
+                'anio' => $curso->getAnio(),
+                'division' => $curso->getDivision()
+            ]
         );
-
-        mysqli_query($conexion, $query);
-        mysqli_close($conexion);
     }
 
-    public function getCursosArray()
+    public function getCursosArray(): array
     {
-        $conexion = $this->conectar();
-
-        $query = sprintf("SELECT * FROM cursos");
-        $resultado = mysqli_query($conexion, $query);
-
-        $cursos = [];
-
-        while ($columna = mysqli_fetch_array($resultado)) {
-            $curso = new Curso($columna['anio'], $columna['division'], $columna['id']);
-            $cursos[] = $curso;
-        }
-
-        mysqli_close($conexion);
-
-        return $cursos;
+        return $this->getAll("SELECT * FROM cursos", []);
     }
 
-    public function getCurso($id)
+    public function getCurso(int $id): ?Curso
     {
-        $conexion = parent::conectar();
+        return $this->getOne(
+            "SELECT * FROM cursos WHERE id = :id",
+            ['id' => $id]
+        ) ?? new Curso();
+    }
 
-        $query = sprintf(
-            "SELECT * FROM cursos WHERE id = '%s'",
-            $id
+    public function eliminarCurso(int $id): bool
+    {
+        return $this->execute(
+            "DELETE FROM cursos WHERE id = :id",
+            ['id' => $id]
         );
-
-        $resultado = mysqli_query($conexion, $query);
-        $resultado = mysqli_fetch_array($resultado);
-
-        mysqli_close($conexion);
-
-        if (isset($resultado['id'])) {
-            $curso = new Curso($resultado['anio'], $resultado['division'], $resultado['id']);
-        } else {
-            $curso = new Curso();
-        }
-
-        return $curso;
     }
 
-    public function eliminarCurso($id)
+    public function getAniosArray(): array
     {
+        $pdo = $this->conectar();
+        $stmt = $pdo->query("SELECT DISTINCT anio FROM cursos ORDER BY anio");
+        
+        return $stmt->fetchAll(PDO::FETCH_COLUMN);
     }
 
-    public function getAniosArray()
+    public function getDivisionesArray(): array
     {
-        $conexion = parent::conectar();
-
-        $query = "SELECT DISTINCT anio FROM cursos";
-        $resultado = mysqli_query($conexion, $query);
-
-        $anios = [];
-
-        while ($columna = mysqli_fetch_array($resultado)) {
-            $anios[] = $columna['anio'];
-        }
-
-        return $anios;
-    }
-
-    public function getDivisionesArray()
-    {
-        $conexion = parent::conectar();
-
-        $query = "SELECT DISTINCT division FROM cursos";
-        $resultado = mysqli_query($conexion, $query);
-
-        $divisiones = [];
-
-        while ($columna = mysqli_fetch_array($resultado)) {
-            $divisiones[] = $columna['division'];
-        }
-
-        return $divisiones;
+        $pdo = $this->conectar();
+        $stmt = $pdo->query("SELECT DISTINCT division FROM cursos ORDER BY division");
+        
+        return $stmt->fetchAll(PDO::FETCH_COLUMN);
     }
 }

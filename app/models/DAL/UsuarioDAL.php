@@ -2,194 +2,152 @@
 
 class UsuarioDAL extends DAL
 {
-    public function insertUsuario($usuario)
+    protected function doLoad(array $row): Usuario
     {
-        $conexion = $this->conectar();
-
-        $query = (sprintf(
-            "SELECT * FROM cursos WHERE anio = '%s' AND division = '%s'",
-            $usuario->getCurso()->getAnio(),
-            $usuario->getCurso()->getDivision()
-        ));
-
-        $cursoObj = new Curso();
-
-        $curso = mysqli_query($conexion, $query);
-        $curso = mysqli_fetch_array($curso);
-
-        $cursoObj->setAnio($curso['anio']);
-        $cursoObj->setDivision($curso['division']);
-        $cursoObj->setId($curso['id']);
-
         $tipoCuentaDAL = new TipoCuentaDAL();
-        $tipoCuenta = $tipoCuentaDAL->getTipoCuenta($usuario->getTipoCuenta()->getTipoCuenta());
-
-        $query = (sprintf(
-            "INSERT INTO usuarios(nombre, apellido, correo, password, legajo, idCurso, idTipoCuenta) VALUES ('%s','%s','%s','%s','%s','%s','%s')",
-            $usuario->getNombre(),
-            $usuario->getApellido(),
-            $usuario->getCorreo(),
-            $usuario->getPassword(),
-            $usuario->getLegajo(),
-            $cursoObj->getId(),
-            $tipoCuenta->getId()
-        ));
-
-        mysqli_query($conexion, $query);
-        mysqli_close($conexion);
-    }
-
-    public function getUsuariosArray()
-    {
-        $conexion = $this->conectar();
-
-        $query = sprintf("SELECT * FROM usuarios");
-        $resultado = mysqli_query($conexion, $query);
+        $tipoCuenta = $tipoCuentaDAL->getTipoCuenta((int) $row['idTipoCuenta']);
 
         $cursoDAL = new CursoDAL();
-        $usuarios = [];
+        $curso = isset($row['idCurso']) ? $cursoDAL->getCurso((int) $row['idCurso']) : new Curso();
 
-        while ($columna = mysqli_fetch_array($resultado)) {
+        $usuario = new Usuario(
+            $row['nombre'],
+            $row['apellido'],
+            $row['correo'],
+            $tipoCuenta,
+            $row['legajo'] ?? '',
+            $curso ?? new Curso(),
+            $row['id'],
+            new DateTime($row['fechaAlta'])
+        );
 
-            $tipoCuentaDAL = new TipoCuentaDAL();
-            $tipoCuenta = $tipoCuentaDAL->getTipoCuenta(intval($columna['idTipoCuenta']));
-
-            $curso = new Curso();
-            $usuario = new Usuario($columna['nombre'], $columna['apellido'], $columna['correo'], $tipoCuenta, "", $curso, $columna['id'], new DateTime($columna['fechaAlta']));
-
-            if (isset($columna['legajo'])) {
-                $usuario->setLegajo($columna['legajo']);
-            }
-
-            if (isset($columna['idCurso'])) {
-                $curso = $cursoDAL->getCurso($columna['idCurso']);
-                $usuario->setCurso($curso);
-            }
-
-            $usuarios[] = $usuario;
-        }
-
-
-        mysqli_close($conexion);
-        return $usuarios;
-    }
-
-    public function getUsuario($data)
-    {
-        $conexion = $this->conectar();
-
-        if (is_int($data)) {
-            $query = sprintf(
-                "SELECT * FROM usuarios WHERE id = '%s'",
-                $data
-            );
-        } else {
-            if (isset($data['tipoUsuario'])) {
-                $query = sprintf(
-                    "SELECT * FROM USUARIOS WHERE correo = '%s' AND password = '%s' AND idTipoCuenta = 1",
-                    $data['correo'],
-                    $data['password'],
-                );
-            } else {
-                $query = sprintf(
-                    "SELECT * FROM USUARIOS WHERE correo = '%s' AND password = '%s' AND idTipoCuenta <> 1",
-                    $data['correo'],
-                    $data['password'],
-                );
-            }
-        }
-
-        $resultado = mysqli_query($conexion, $query);
-        $resultado = mysqli_fetch_array($resultado);
-
-        if (empty($resultado)) {
-            $mensaje = "ERROR: el usuario o la contraseña son incorrectos.";
-            return $mensaje;
-        };
-
-        $cursoDAL = new CursoDAL();
-        $curso = $cursoDAL->getCurso($resultado['idCurso']);
-
-        $tipoCuentaDAL = new TipoCuentaDAL();
-        $tipoCuenta = $tipoCuentaDAL->getTipoCuenta(intval($resultado['idTipoCuenta']));
-
-        $usuario = new Usuario($resultado['nombre'], $resultado['apellido'], $resultado['correo'], $tipoCuenta, "", $curso, $resultado['id'], new DateTime($resultado['fechaAlta']));
-
-        if (isset($resultado['legajo'])) {
-            $usuario->setLegajo($resultado['legajo']);
-        }
-        mysqli_close($conexion);
         return $usuario;
     }
 
-    public function eliminarUsuario($id)
+    public function insertUsuario(Usuario $usuario): bool
     {
-        $conexion = $this->conectar();
+        // Obtener ID del curso
+        $pdo = $this->conectar();
+        $stmt = $pdo->prepare("SELECT id FROM cursos WHERE anio = :anio AND division = :division");
+        $stmt->execute([
+            'anio' => $usuario->getCurso()->getAnio(),
+            'division' => $usuario->getCurso()->getDivision()
+        ]);
+        $cursoId = $stmt->fetchColumn();
 
-        $query = sprintf(
-            "DELETE FROM usuarios WHERE id = '%s'",
-            $id
+        // Obtener ID del tipo de cuenta
+        $tipoCuentaDAL = new TipoCuentaDAL();
+        $tipoCuenta = $tipoCuentaDAL->getTipoCuenta($usuario->getTipoCuenta()->getTipoCuenta());
+
+        return $this->execute(
+            "INSERT INTO usuarios (nombre, apellido, correo, password, legajo, idCurso, idTipoCuenta) 
+             VALUES (:nombre, :apellido, :correo, :password, :legajo, :idCurso, :idTipoCuenta)",
+            [
+                'nombre' => $usuario->getNombre(),
+                'apellido' => $usuario->getApellido(),
+                'correo' => $usuario->getCorreo(),
+                'password' => password_hash($usuario->getPassword(), PASSWORD_DEFAULT),
+                'legajo' => $usuario->getLegajo(),
+                'idCurso' => $cursoId ?: null,
+                'idTipoCuenta' => $tipoCuenta->getId()
+            ]
         );
-
-        mysqli_query($conexion, $query);
-        mysqli_close($conexion);
     }
 
-    public function updateUsuario($usuario)
+    public function getUsuariosArray(): array
     {
-        $conexion = $this->conectar();
+        return $this->getAll("SELECT * FROM usuarios", []);
+    }
 
-        if ($usuario->getTipoCuenta()->getTipoCuenta() == 'Estandar') {
+    public function getUsuarioByID(int $id): ?Usuario
+    {
+        return $this->getOne(
+            "SELECT * FROM usuarios WHERE id = :id",
+            ['id' => $id]
+        );
+    }
 
-            $query = (sprintf(
-                "SELECT * FROM cursos WHERE anio = '%s' AND division = '%s'",
-                $usuario->getCurso()->getAnio(),
-                $usuario->getCurso()->getDivision()
-            ));
+    /**
+     * Alias de getUsuarioByID para compatibilidad
+     */
+    public function getUsuario(int $id): ?Usuario
+    {
+        return $this->getUsuarioByID($id);
+    }
 
-            $curso = mysqli_query($conexion, $query);
-            $curso = mysqli_fetch_array($curso);
+    public function getUsuarioByCredentials(string $correo, string $password, bool $isAdmin = false): ?Usuario
+    {
+        $pdo = $this->conectar();
 
-            $query = (sprintf(
-                "UPDATE usuarios SET nombre = '%s', apellido = '%s', correo = '%s', legajo = '%s', idCurso = '%s' WHERE id = '%s'",
-                $usuario->getNombre(),
-                $usuario->getApellido(),
-                $usuario->getCorreo(),
-                $usuario->getLegajo(),
-                $curso['id'],
-                $usuario->getId()
-            ));
-
-            mysqli_query($conexion, $query);
+        if ($isAdmin) {
+            $stmt = $pdo->prepare("SELECT * FROM usuarios WHERE correo = :correo AND idTipoCuenta = 1");
         } else {
-            $query = (sprintf(
-                "UPDATE usuarios SET nombre = '%s', apellido = '%s', correo = '%s' WHERE id = '%s'",
-                $usuario->getNombre(),
-                $usuario->getApellido(),
-                $usuario->getCorreo(),
-                $usuario->getId()
-            ));
-
-            mysqli_query($conexion, $query);
+            $stmt = $pdo->prepare("SELECT * FROM usuarios WHERE correo = :correo AND idTipoCuenta <> 1");
         }
 
-        mysqli_close($conexion);
+        $stmt->execute(['correo' => $correo]);
+        $fila = $stmt->fetch();
+
+        if (!$fila) {
+            return null;
+        }
+
+        // Verificar contraseña con password_verify
+        if (!password_verify($password, $fila['password'])) {
+            return null;
+        }
+
+        return $this->doLoad($fila);
     }
 
-    public function getCorreosArray()
+    public function deleteUsuario(int $id): bool
     {
-        $conexion = $this->conectar();
+        return $this->execute(
+            "DELETE FROM usuarios WHERE id = :id",
+            ['id' => $id]
+        );
+    }
 
-        $query = sprintf("SELECT correo FROM usuarios");
-        $resultado = mysqli_query($conexion, $query);
+    public function updateUsuario(Usuario $usuario): bool
+    {
+        $params = [
+            'nombre' => $usuario->getNombre(),
+            'apellido' => $usuario->getApellido(),
+            'correo' => $usuario->getCorreo(),
+            'id' => $usuario->getId()
+        ];
 
-        $correos = [];
+        if ($usuario->getTipoCuenta()->getTipoCuenta() === 'Estandar') {
+            // Obtener ID del curso
+            $pdo = $this->conectar();
+            $stmt = $pdo->prepare("SELECT id FROM cursos WHERE anio = :anio AND division = :division");
+            $stmt->execute([
+                'anio' => $usuario->getCurso()->getAnio(),
+                'division' => $usuario->getCurso()->getDivision()
+            ]);
+            $cursoId = $stmt->fetchColumn();
 
-        while ($columna = mysqli_fetch_array($resultado)) {
-            $correos[] = $columna['correo'];
+            return $this->execute(
+                "UPDATE usuarios SET nombre = :nombre, apellido = :apellido, 
+                 correo = :correo, legajo = :legajo, idCurso = :idCurso WHERE id = :id",
+                array_merge($params, [
+                    'legajo' => $usuario->getLegajo(),
+                    'idCurso' => $cursoId
+                ])
+            );
         }
 
-        mysqli_close($conexion);
-        return $correos;
+        return $this->execute(
+            "UPDATE usuarios SET nombre = :nombre, apellido = :apellido, correo = :correo WHERE id = :id",
+            $params
+        );
+    }
+
+    public function getCorreosArray(): array
+    {
+        $pdo = $this->conectar();
+        $stmt = $pdo->query("SELECT correo FROM usuarios");
+        
+        return $stmt->fetchAll(PDO::FETCH_COLUMN);
     }
 }

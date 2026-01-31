@@ -98,6 +98,9 @@
                             </div>
                         </div>
                     </li>
+                    <li>
+                        <a href="<?= $url ?>/admin/sections/newsletter/listaSuscriptores.php">Newsletter</a>
+                    </li>
                     <li><a href="<?= $url; ?>/public" target="_blank" rel="noopener">Abrir web <span class="sr-only">(abre en nueva pestaña)</span></a></li>
                 </ul>
             </nav>

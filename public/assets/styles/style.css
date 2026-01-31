@@ -1762,27 +1762,83 @@ footer a {
 }
 
 footer .top #newsletter input {
+    font-size: 14px;
+    font-weight: 500;
+    padding: 12px 16px;
+    border-radius: 10px;
+    cursor: text;
+    background: var(--negroFondo2);
+    color: var(--blanco);
+    border: 2px solid transparent;
+    transition: .35s all;
+    width: 100%;
+    font-family: 'Red Hat Display';
+}
+
+footer .top #newsletter input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+footer .top #newsletter input:focus {
+    outline: none;
+    border-color: var(--blanco);
+}
+
+footer .top #newsletter input:hover {
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+footer .top #newsletter .newsletter-input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+footer .top #newsletter button[type="submit"] {
     font-size: 12px;
     font-weight: 800;
-    padding: 8px 20px;
+    padding: 12px 24px;
     border-radius: 10px;
     cursor: pointer;
     background: var(--negroFondo2);
     color: var(--blanco);
     border: none;
     transition: .35s all;
-
-    display: flex;
-    text-align: center;
-
-    margin-top: 15px;
     font-family: 'Red Hat Display';
+    width: 100%;
 }
 
-footer .top #newsletter input:hover {
-    transition: .35s all;
+footer .top #newsletter button[type="submit"]:hover:not(:disabled) {
     background-color: var(--blanco);
     color: var(--negroTexto);
+}
+
+footer .top #newsletter button[type="submit"]:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+footer .top #newsletter .newsletter-message {
+    font-size: 13px;
+    margin-top: 10px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    display: none;
+}
+
+footer .top #newsletter .newsletter-message.success {
+    display: block;
+    background: rgba(46, 204, 113, 0.2);
+    color: #2ecc71;
+    border: 1px solid rgba(46, 204, 113, 0.3);
+}
+
+footer .top #newsletter .newsletter-message.error {
+    display: block;
+    background: rgba(231, 76, 60, 0.2);
+    color: #e74c3c;
+    border: 1px solid rgba(231, 76, 60, 0.3);
 }
 
 footer .top {
@@ -1866,27 +1922,63 @@ footer .bottom #redes .icono {
     }
 
     footer .top #newsletter input {
+        font-size: 14px;
+        font-weight: 500;
+        padding: 10px 14px;
+        border-radius: 10px;
+        cursor: text;
+        background: var(--negroFondo2);
+        color: var(--blanco);
+        border: 2px solid transparent;
+        transition: .35s all;
+        width: 100%;
+        font-family: 'Red Hat Display';
+    }
+
+    footer .top #newsletter input::placeholder {
+        color: rgba(255, 255, 255, 0.6);
+    }
+
+    footer .top #newsletter input:focus {
+        outline: none;
+        border-color: var(--blanco);
+    }
+
+    footer .top #newsletter input:hover {
+        border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    footer .top #newsletter .newsletter-input-group {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 15px;
+    }
+
+    footer .top #newsletter button[type="submit"] {
         font-size: 12px;
         font-weight: 800;
-        padding: 8px 20px;
+        padding: 10px 20px;
         border-radius: 10px;
         cursor: pointer;
         background: var(--negroFondo2);
         color: var(--blanco);
         border: none;
         transition: .35s all;
-
-        display: flex;
-        text-align: center;
-
-        margin-top: 15px;
         font-family: 'Red Hat Display';
+        width: 100%;
     }
 
-    footer .top #newsletter input:hover {
-        transition: .35s all;
+    footer .top #newsletter button[type="submit"]:hover:not(:disabled) {
         background-color: var(--blanco);
         color: var(--negroTexto);
+    }
+
+    footer .top #newsletter .newsletter-message {
+        font-size: 12px;
+        margin-top: 8px;
+        padding: 6px 10px;
+        border-radius: 6px;
     }
 
     footer .top {

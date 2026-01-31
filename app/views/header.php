@@ -3,6 +3,11 @@
 ini_set('session.name', 'estandar');
 session_start();
 
+// Generar token CSRF si no existe (para formularios como newsletter)
+if (!isset($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
+
 require_once __DIR__ . '/../config/require.php';
 $url = "";
 

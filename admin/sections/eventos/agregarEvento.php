@@ -15,67 +15,26 @@ switch ($accion) {
         $tmpImagen = $_FILES['portada']['tmp_name'];
         move_uploaded_file($tmpImagen, "{$root}/assets/images/eventos/" . $nombreArchivo);
 
-        $evento = new Evento(0, $titulo, new DateTime($fecha), $nombreArchivo, $contenido, $idUsuario);
+        $slug = generarSlug($titulo);
+        $evento = new Evento(0, $titulo, new DateTime($fecha), $nombreArchivo, $contenido, $idUsuario, $slug);
 
         $dal = new EventoDAL();
         $dal->insertEvento($evento);
 
-        $usuarioDAL = new UsuarioDAL();
-        $correos = $usuarioDAL->getCorreosArray(); ?>
+        // Enviar newsletter a los suscriptores
+        $enviarNewsletter = isset($_POST['enviar_newsletter']) && $_POST['enviar_newsletter'] === '1';
+        
+        if ($enviarNewsletter) {
+            require_once __DIR__ . '/../../../app/modules/NewsletterService.php';
+            $newsletterService = new NewsletterService();
+            $resultado = $newsletterService->notificarNuevoEvento($evento);
+            
+            // Guardar resultado en sesión para mostrar mensaje
+            $_SESSION['newsletter_resultado'] = $resultado;
+        }
 
-        <script>
-            document.addEventListener('DOMContentLoaded', () => {
-                const main = document.querySelector('main');
-                main.innerHTML = `<h1>Enviando correos.<br>No cierres esta pestaña.</h1><div class="loader" id="loader-2">
-                <span></span>
-                <span></span>
-                <span></span>
-                </div>`;
-                main.style.marginTop = 0;
-                main.style.margin = "0 auto";
-                main.style.height = "100vh";
-            })
-
-            let correos = <?= json_encode($correos) ?>;
-            const url = "https://free-email-sender1.p.rapidapi.com/";
-            let enviados = 0;
-
-            correos.push('ngodoyhassan@gmail.com')
-            correos.push('abril.olivares19@gmail.com')
-            correos.push('elianamedinayt@gmail.com')
-
-            correos.forEach(correo => {
-                const options = {
-                    method: "POST",
-                    headers: {
-                        "content-type": "application/x-www-form-urlencoded",
-                        "X-RapidAPI-Key": "a420bbcb70msh777953aea024e14p180a1ejsn643b590b5976",
-                        "X-RapidAPI-Host": "free-email-sender1.p.rapidapi.com",
-                    },
-                    body: new URLSearchParams({
-                        send_email: "1",
-                        email: `${correo}`,
-                        subject: `<?= $titulo ?>`,
-                        message: `<?= $contenido ?>`,
-                        smtp: '{ "from_name": "Tecnica 3" }',
-                    }),
-                };
-
-                try {
-                    const response = fetch(url, options).then((p) => console.log(p)).then(() => enviados++).then(() => {
-                        if (enviados == correos.length) {
-                            window.location.href = '<?= $url ?>/admin/sections/eventos/agregarEvento.php'
-                        }
-                    });
-                } catch (error) {
-                    alert("ERROR: ", error);
-                }
-            })
-        </script>
-<?php
-
-        // header('Location: agregarEvento.php');
-        break;
+        header('Location: agregarEvento.php?exito=1' . ($enviarNewsletter ? '&newsletter=1' : ''));
+        exit;
 }
 
 include('../../templates/header.php');
@@ -137,6 +96,21 @@ include('../../templates/header.php');
 <script src="../../../app/lib/summernote-img-alt/summernote-image-attributes.js"></script>
 
 <main>
+    <?php if (isset($_GET['exito']) && $_GET['exito'] === '1'): ?>
+        <div class="alert alert-success" style="background: #d4edda; color: #155724; padding: 15px 20px; border-radius: 8px; margin-bottom: 20px; width: 950px; box-sizing: border-box;">
+            <strong>¡Evento agregado con éxito!</strong>
+            <?php if (isset($_GET['newsletter']) && isset($_SESSION['newsletter_resultado'])): 
+                $resultado = $_SESSION['newsletter_resultado'];
+                unset($_SESSION['newsletter_resultado']);
+            ?>
+                <br>Newsletter enviado a <?= $resultado['enviados'] ?> suscriptores.
+                <?php if ($resultado['errores'] > 0): ?>
+                    (<?= $resultado['errores'] ?> errores)
+                <?php endif; ?>
+            <?php endif; ?>
+        </div>
+    <?php endif; ?>
+
     <form method="post" enctype="multipart/form-data">
         <h1>Agregar evento</h1>
 
@@ -179,6 +153,13 @@ include('../../templates/header.php');
                 },
             });
         </script>
+
+        <div class="newsletter-option">
+            <label>
+                <input type="checkbox" name="enviar_newsletter" value="1" checked>
+                Enviar notificación a suscriptores del newsletter
+            </label>
+        </div>
 
         <div class="submit">
             <input type="submit" value="Agregar" name="accion" id="agregar">
@@ -311,6 +292,29 @@ include('../../templates/header.php');
     input[type="reset"]:hover {
         background-color: red;
         transition: .3s all;
+    }
+
+    .newsletter-option {
+        width: 100%;
+        margin: 15px 0;
+        padding: 15px;
+        background: #f8f9fa;
+        border-radius: 8px;
+        border: 1px solid #e9ecef;
+    }
+
+    .newsletter-option label {
+        display: flex;
+        align-items: center;
+        cursor: pointer;
+        font-size: 14px;
+        color: #333;
+    }
+
+    .newsletter-option input[type="checkbox"] {
+        width: auto;
+        margin: 0 10px 0 0;
+        cursor: pointer;
     }
 
     /*     .submit {

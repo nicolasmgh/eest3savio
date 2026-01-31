@@ -9,24 +9,16 @@ if (isset($_SESSION['admin'])) {
 $correo = (isset($_POST['correo'])) ? $_POST['correo'] : "";
 $password = (isset($_POST['password'])) ? $_POST['password'] : "";
 $accion = (isset($_POST['accion'])) ? $_POST['accion'] : "";
+$error = '';
 
 if ($accion == 'Iniciar sesión') {
-    $dal = new UsuarioDAL();
-    $conexion = $dal->conectar();
-    $usuario = $dal->getUsuario(['correo' => $correo, 'password' => $password]);
-
-    if (is_object($usuario)) {
-
-        // ini_set('session.save_path', './');
-        ini_set('session.name', 'admin');
-        session_start();
-
-        $_SESSION['admin'] = 'admin';
-        $_SESSION['idAdmin'] = $usuario->getId();
-
+    $result = AuthService::loginAdmin($correo, $password);
+    
+    if ($result['success']) {
         header('Location: panel.php');
+        exit;
     } else {
-        $error = $usuario;
+        $error = $result['error'];
     }
 }
 ?>

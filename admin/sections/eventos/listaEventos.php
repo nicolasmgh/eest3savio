@@ -7,6 +7,11 @@ $eventoDAL = new EventoDAL();
 $usuarioDAL = new UsuarioDAL();
 
 if ($accion == 'borrar') {
+    // Validar token CSRF
+    if (!AuthService::validateCsrfToken($_POST['csrf_token'] ?? null)) {
+        die('Token de seguridad inválido.');
+    }
+    
     $id = (isset($_POST['id'])) ? $_POST['id'] : "";
 
     $evento = $eventoDAL->getEvento($id);
@@ -63,6 +68,7 @@ $eventos = $eventoDAL->getEventosArray();
                     </a>
 
                     <form method="post" onsubmit="return confirm('¿Estás seguro de que deseas borrar este evento?');">
+                        <?= AuthService::csrfField() ?>
                         <input type="hidden" name="id" value="<?= $evento->getId() ?>">
                         <button type="submit" 
                                 name="accion" 

@@ -1,8 +1,11 @@
 <?php
 require_once(__DIR__ . '/../../config.php');
 
-$post_id = $_GET['id'];
-isset($post_id) ?: header('Location: ' . $url . '/admin/panel.php');
+$post_id = isset($_GET['id']) ? (int) $_GET['id'] : 0;
+if ($post_id <= 0) {
+    header('Location: ' . $url . '/admin/panel.php');
+    exit;
+}
 
 $accion = (isset($_POST['accion'])) ? $_POST['accion'] : "";
 
@@ -10,6 +13,10 @@ $dal = new EventoDAL();
 
 switch ($accion) {
     case 'Aplicar cambios':
+        // Validar token CSRF
+        if (!AuthService::validateCsrfToken($_POST['csrf_token'] ?? null)) {
+            die('Token de seguridad inválido. Recarga la página e intenta de nuevo.');
+        }
 
         $id = (isset($_POST['id'])) ? $_POST['id'] : "";
         $titulo = (isset($_POST['titulo'])) ? $_POST['titulo'] : "";
@@ -17,18 +24,32 @@ switch ($accion) {
         $portada = (isset($_FILES['portada']['name'])) ? $_FILES['portada']['name'] : "";
         $contenido = (isset($_POST['contenido'])) ? $_POST['contenido'] : "";
 
-        $nombreArchivo = $portada;
+        // Obtener evento actual para mantener portada si no se sube nueva
+        $eventoActual = $dal->getEvento(intval($post_id));
+        $nombreArchivo = $eventoActual->getPortada();
 
-        if ($portada != "") {
-            $fechaObj = new DateTime();
-            $nombreArchivo = $fechaObj->getTimestamp() . "_" . $portada;
-
-            $tmpImagen = $_FILES['portada']['tmp_name'];
-
-            move_uploaded_file($tmpImagen, "{$root}/assets/images/eventos/" . $nombreArchivo);
-
-            $evento = $dal->getEvento(intval($post_id));
-            unlink("{$root}/assets/images/eventos/" . $evento->getPortada());
+        // Si se subió una nueva imagen, validarla
+        if (!empty($portada)) {
+            $uploadResult = UploadService::upload(
+                $_FILES['portada'],
+                "{$root}/assets/images/eventos",
+                'image',
+                5 * 1024 * 1024
+            );
+            
+            if (!$uploadResult['success']) {
+                $_SESSION['error'] = $uploadResult['error'];
+                header("Location: editarEvento.php?id={$post_id}");
+                exit;
+            }
+            
+            // Eliminar imagen anterior
+            $oldImage = "{$root}/assets/images/eventos/" . $eventoActual->getPortada();
+            if (file_exists($oldImage)) {
+                unlink($oldImage);
+            }
+            
+            $nombreArchivo = $uploadResult['filename'];
         }
 
         $eventoObj = new Evento($post_id, $titulo, new DateTime($fecha), $nombreArchivo, $contenido);
@@ -72,6 +93,7 @@ if (!is_object($evento)) {
 
 <main>
     <form method="post" enctype="multipart/form-data">
+        <?= AuthService::csrfField() ?>
         <h1>Editar evento</h1>
         <div>Id <input readonly name="id" value="<?= $evento->getId() ?>"></div>
         <div>Titulo <input type="text" name="titulo" id="titulo" placeholder="Titulo" value="<?= $evento->getTitulo() ?>"></div>

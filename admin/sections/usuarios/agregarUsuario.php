@@ -12,6 +12,10 @@ $tipoCuenta = (isset($_POST['tipoCuenta'])) ? $_POST['tipoCuenta'] : "";
 $accion = (isset($_POST['accion'])) ? $_POST['accion'] : "";
 
 if ($accion == 'Agregar usuario') {
+    // Validar token CSRF
+    if (!AuthService::validateCsrfToken($_POST['csrf_token'] ?? null)) {
+        die('Token de seguridad inválido. Recarga la página e intenta de nuevo.');
+    }
 
     $tipoCuenta = new TipoCuenta($tipoCuenta);
     $usuario = new Usuario($nombre, $apellido, $correo, $tipoCuenta);
@@ -46,6 +50,7 @@ $divisiones = $cursoDAL->getDivisionesArray();
 <main>
 
     <form method="post" id="cliente">
+        <?= AuthService::csrfField() ?>
         <h1>Agregar Usuario</h1>
         <div>Nombre <input required type="text" name="nombre" id="nombre" placeholder="Nombre"></div>
         <div>Apellido <input required type="text" name="apellido" id="apellido" placeholder="Apellido"></div>

@@ -6,6 +6,11 @@ $accion = (isset($_POST['accion'])) ? $_POST['accion'] : "";
 
 switch ($accion) {
     case 'Agregar':
+        // Validar token CSRF
+        if (!AuthService::validateCsrfToken($_POST['csrf_token'] ?? null)) {
+            die('Token de seguridad inválido. Recarga la página e intenta de nuevo.');
+        }
+        
         $categoria = new Categoria(0, $nombre);
 
         $dal = new CategoriaDAL();
@@ -25,6 +30,7 @@ include('../../templates/header.php');
 
 <main>
     <form method="post" enctype="multipart/form-data">
+        <?= AuthService::csrfField() ?>
         <h1>Agregar categoría</h1>
 
         <div>Nombre<input type="text" name="nombre" id="nombre" placeholder="Nombre" required></div>

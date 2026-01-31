@@ -1,5 +1,6 @@
 /vendor/
 /app/config/db.ini
+/app/config/mail.ini
 .DS_Store
 Thumbs.db
 *.log

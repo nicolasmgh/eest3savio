@@ -2,8 +2,15 @@
 
 require_once('../../app/config/require.php');
 
+// Iniciar sesión pública
+ini_set('session.name', 'estandar');
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
 if (isset($_SESSION['usuario'])) {
     header('Location: ../../index.php');
+    exit;
 }
 
 $correo = (isset($_POST['correo'])) ? $_POST['correo'] : "";
@@ -13,20 +20,13 @@ $accion = (isset($_POST['accion'])) ? $_POST['accion'] : "";
 $error = '';
 
 if ($accion == 'Iniciar sesión') {
-    $dal = new UsuarioDAL();
-    $conexion = $dal->conectar();
-    $usuario = $dal->getUsuario(['correo' => $correo, 'password' => $password, 'tipoUsuario' => 'estandar']);
-
-    if (is_object($usuario)) {
-        ini_set('session.name', 'estandar');
-        session_start();
-
-        $_SESSION['usuario'] = 'estandar';
-        $_SESSION['id'] = $usuario->getId();
-
+    $result = AuthService::loginPublic($correo, $password);
+    
+    if ($result['success']) {
         header('Location: ../');
+        exit;
     } else {
-        $error = "El usuario y/o contraseña es/son incorrecto/s";
+        $error = $result['error'];
     }
 }
 ?>

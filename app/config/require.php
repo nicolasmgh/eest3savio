@@ -2,10 +2,11 @@
 
 require_once __DIR__ . '/../../vendor/autoload.php';
 
-// Definimos $root por compatibilidad si algo viejo lo usa, 
-// pero idealmente deberíamos eliminarlo.
-$root = dirname(__DIR__, 2);
+// Configuración centralizada de rutas
+require_once __DIR__ . '/paths.php';
 
-// Incluir helpers que no son clases (como fechaEspanol)
+// Incluir helpers que no son clases
 require_once __DIR__ . '/../modules/fechaEspanol.php';
 require_once __DIR__ . '/../modules/slug.php';
+require_once __DIR__ . '/../modules/AuthService.php';
+require_once __DIR__ . '/../modules/UploadService.php';

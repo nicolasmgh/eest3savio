@@ -10,10 +10,32 @@ $accion = (isset($_POST['accion'])) ? $_POST['accion'] : "";
 
 switch ($accion) {
     case 'Agregar':
-        $fechaObj = new DateTime();
-        $nombreArchivo = $fechaObj->getTimestamp() . "_" . $portada;
-        $tmpImagen = $_FILES['portada']['tmp_name'];
-        move_uploaded_file($tmpImagen, "{$root}/assets/images/eventos/" . $nombreArchivo);
+        // Validar token CSRF
+        if (!AuthService::validateCsrfToken($_POST['csrf_token'] ?? null)) {
+            die('Token de seguridad inválido. Recarga la página e intenta de nuevo.');
+        }
+        
+        // Validar y subir imagen
+        if (empty($_FILES['portada']['name'])) {
+            $_SESSION['error'] = 'Debe seleccionar una imagen de portada.';
+            header('Location: agregarEvento.php');
+            exit;
+        }
+        
+        $uploadResult = UploadService::upload(
+            $_FILES['portada'],
+            "{$root}/assets/images/eventos",
+            'image',
+            5 * 1024 * 1024 // 5MB máximo
+        );
+        
+        if (!$uploadResult['success']) {
+            $_SESSION['error'] = $uploadResult['error'];
+            header('Location: agregarEvento.php');
+            exit;
+        }
+        
+        $nombreArchivo = $uploadResult['filename'];
 
         $slug = generarSlug($titulo);
         $evento = new Evento(0, $titulo, new DateTime($fecha), $nombreArchivo, $contenido, $idUsuario, $slug);
@@ -96,6 +118,13 @@ include('../../templates/header.php');
 <script src="../../../app/lib/summernote-img-alt/summernote-image-attributes.js"></script>
 
 <main>
+    <?php if (isset($_SESSION['error'])): ?>
+        <div class="alert alert-danger" style="background: #f8d7da; color: #721c24; padding: 15px 20px; border-radius: 8px; margin-bottom: 20px; width: 950px; box-sizing: border-box;">
+            <strong>Error:</strong> <?= htmlspecialchars($_SESSION['error']) ?>
+        </div>
+        <?php unset($_SESSION['error']); ?>
+    <?php endif; ?>
+
     <?php if (isset($_GET['exito']) && $_GET['exito'] === '1'): ?>
         <div class="alert alert-success" style="background: #d4edda; color: #155724; padding: 15px 20px; border-radius: 8px; margin-bottom: 20px; width: 950px; box-sizing: border-box;">
             <strong>¡Evento agregado con éxito!</strong>
@@ -112,6 +141,7 @@ include('../../templates/header.php');
     <?php endif; ?>
 
     <form method="post" enctype="multipart/form-data">
+        <?= AuthService::csrfField() ?>
         <h1>Agregar evento</h1>
 
         <div>Título <input type="text" name="titulo" id="" required></div>

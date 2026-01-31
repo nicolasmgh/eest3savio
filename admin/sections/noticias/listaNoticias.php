@@ -7,6 +7,11 @@ $noticiaDAL = new NoticiaDAL();
 $usuarioDAL = new UsuarioDAL();
 
 if ($accion == 'Borrar') {
+    // Validar token CSRF
+    if (!AuthService::validateCsrfToken($_POST['csrf_token'] ?? null)) {
+        die('Token de seguridad inválido.');
+    }
+    
     $id = (isset($_POST['id'])) ? $_POST['id'] : "";
 
     $noticia = $noticiaDAL->getNoticia($id);
@@ -68,6 +73,7 @@ $noticias = $noticiaDAL->getNoticiasArray();
                     </a>
 
                     <form method="post" onsubmit="return confirm('¿Estás seguro de que deseas borrar esta noticia?');">
+                        <?= AuthService::csrfField() ?>
                         <input type="hidden" name="id" value="<?= $noticia->getId() ?>">
                         <button type="submit" 
                                 name="accion" 

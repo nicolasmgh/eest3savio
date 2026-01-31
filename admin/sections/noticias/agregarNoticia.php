@@ -18,10 +18,33 @@ $categoriaDAL = new CategoriaDAL();
 
 switch ($accion) {
     case 'Agregar':
+        // Validar token CSRF
+        if (!AuthService::validateCsrfToken($_POST['csrf_token'] ?? null)) {
+            die('Token de seguridad inválido. Recarga la página e intenta de nuevo.');
+        }
+        
+        // Validar y subir imagen
+        if (empty($_FILES['portada']['name'])) {
+            $_SESSION['error'] = 'Debe seleccionar una imagen de portada.';
+            header('Location: agregarNoticia.php');
+            exit;
+        }
+        
+        $uploadResult = UploadService::upload(
+            $_FILES['portada'],
+            "{$root}/assets/images/noticias",
+            'image',
+            5 * 1024 * 1024 // 5MB máximo
+        );
+        
+        if (!$uploadResult['success']) {
+            $_SESSION['error'] = $uploadResult['error'];
+            header('Location: agregarNoticia.php');
+            exit;
+        }
+        
+        $nombreArchivo = $uploadResult['filename'];
         $fechaObj = new DateTime();
-        $nombreArchivo = $fechaObj->getTimestamp() . "_" . $portada;
-        $tmpImagen = $_FILES['portada']['tmp_name'];
-        move_uploaded_file($tmpImagen, "{$root}/assets/images/noticias/" . $nombreArchivo);
 
         $categoriaObj = $categoriaDAL->getCategoria(intval($categoria));
 
@@ -110,6 +133,13 @@ $categoriasArray = $categoriaDAL->getCategoriasArray();
 <script src="../../../app/lib/summernote-img-alt/summernote-image-attributes.js"></script>
 
 <main>
+    <?php if (isset($_SESSION['error'])): ?>
+        <div class="alert alert-danger" style="background: #f8d7da; color: #721c24; padding: 15px 20px; border-radius: 8px; margin-bottom: 20px; width: 950px; box-sizing: border-box;">
+            <strong>Error:</strong> <?= htmlspecialchars($_SESSION['error']) ?>
+        </div>
+        <?php unset($_SESSION['error']); ?>
+    <?php endif; ?>
+
     <?php if (isset($_GET['exito']) && $_GET['exito'] === '1'): ?>
         <div class="alert alert-success" style="background: #d4edda; color: #155724; padding: 15px 20px; border-radius: 8px; margin-bottom: 20px; width: 950px; box-sizing: border-box;">
             <strong>¡Noticia agregada con éxito!</strong>
@@ -126,6 +156,7 @@ $categoriasArray = $categoriaDAL->getCategoriasArray();
     <?php endif; ?>
 
     <form method="post" enctype="multipart/form-data">
+        <?= AuthService::csrfField() ?>
         <h1>Agregar noticia</h1>
 
         <div>Título <input placeholder="Título de la noticia" type="text" name="titulo" id="" value="<?php echo $titulo ?>" required></div>

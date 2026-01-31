@@ -64,15 +64,17 @@ http_response_code(404);
     </style>
 </head>
 <body>
-    <main>
+    <main id="main-content" role="main" aria-labelledby="error-title">
         <div class="top">
-            <h1 class="code">404</h1>
-            <h1 class="message">¿Hasta acá querías llegar?</h1>
+            <p class="code" aria-hidden="true">404</p>
+            <h1 id="error-title" class="message">¿Hasta acá querías llegar?</h1>
             <p>No hay mucho que ver. Deberías volver.</p>
-            <a href="#" onclick="history.back(); return false;">Volver</a>
+            <a href="#" onclick="history.back(); return false;" role="button">Volver a la página anterior</a>
+            <span class="sr-only"> o </span>
+            <a href="/">Ir al inicio</a>
         </div>
     </main>
 
-    <img id="vaca" src="/assets/images/vaca.png" alt="Vaca abducida por un OVNI">
+    <img id="vaca" src="/assets/images/vaca.png" alt="" role="presentation" aria-hidden="true">
 </body>
 </html>

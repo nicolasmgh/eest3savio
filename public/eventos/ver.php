@@ -12,7 +12,7 @@ $eventoDAL = new EventoDAL();
 $evento = $eventoDAL->getEvento((int) $id);
 
 if (!$evento) {
-    header('Location: /error.php');
+    header('Location: /error/');
     exit;
 }
 
@@ -29,29 +29,44 @@ include(__DIR__ . '/../../app/views/header.php');
 
 $usuarioDAL = new UsuarioDAL();
 $autor = $usuarioDAL->getUsuario($evento->getIdAutor());
+
+$fechaFormateada = fechaEspanol(date_format($evento->getFecha(), 'd/m/Y'));
+$fechaFormatoCalendario = date_format($evento->getFecha(), 'Ymd') . "T000000Z";
+$tituloFormatoCalendario = rawurlencode($evento->getTitulo());
+$tituloArchivo = str_replace(" ", "-", $evento->getTitulo());
 ?>
 
-<main class="max-width" id="evento">
-    <section class="img">
-        <img src="<?= $url ?>/assets/images/eventos/<?= $evento->getPortada() ?>" alt="" srcset="">
-        <div class="max-width">
-            <h1><?= $evento->getTitulo() ?></h1>
-            <div class="fecha"><?= fechaEspanol(date_format($evento->getFecha(), 'd/m/Y')) ?>.</div>
-        </div>
-    </section>
-    <section class="contenido" style="margin-top: 300px">
-        <?= $evento->getContenido() ?>
+<main id="main-content" class="max-width" id="evento">
+    <article aria-labelledby="evento-titulo">
+        <header class="img">
+            <img src="<?= $url ?>/assets/images/eventos/<?= htmlspecialchars($evento->getPortada()) ?>" 
+                 alt="Imagen de portada del evento" />
+            <div class="max-width">
+                <h1 id="evento-titulo"><?= htmlspecialchars($evento->getTitulo()) ?></h1>
+                <time class="fecha" datetime="<?= $evento->getFecha()->format('Y-m-d') ?>">
+                    <?= $fechaFormateada ?>
+                </time>
+            </div>
+        </header>
+        <section class="contenido" style="margin-top: 300px" aria-label="Detalles del evento">
+            <?= $evento->getContenido() ?>
 
-        <div>
-            <?php
-            $fechaFormatoCalendario = date_format($evento->getFecha(), 'Ymd') . "T000000Z";
-            $tituloFormatoCalendario = str_replace(" ", "%20", $evento->getTitulo());
-            ?>
-
-            <a download="<?= str_replace(" ", "-", $evento->getTitulo()) . "-" . $fechaFormatoCalendario ?>.ics" href="data:text/calendar;charset=utf-8,BEGIN:VCALENDAR%0D%0AVERSION:2.0%0D%0APRODID:-//EEST3-<?= $fechaFormatoCalendario ?>%0D%0A%0D%0ABEGIN:VEVENT%0D%0AUID:10%0D%0ADTSTART:<?= $fechaFormatoCalendario ?>%0D%0ADTSTAMP:<?= $fechaFormatoCalendario ?>%0D%0ASUMMARY:<?= $tituloFormatoCalendario ?>%0ADESCRIPTION:<?= "Un evento sapeeee" ?>%0D%0ALOCATION:Maquinista%20Savio%0D%0AEND:VEVENT%0D%0A%0D%0AEND:VCALENDAR">Agregar evento al calendario</a>
-
-        </div>
-    </section>
+            <div class="acciones">
+                <a download="<?= $tituloArchivo ?>-<?= $fechaFormatoCalendario ?>.ics" 
+                   href="data:text/calendar;charset=utf-8,BEGIN:VCALENDAR%0D%0AVERSION:2.0%0D%0APRODID:-//EEST3-<?= $fechaFormatoCalendario ?>%0D%0A%0D%0ABEGIN:VEVENT%0D%0AUID:10%0D%0ADTSTART:<?= $fechaFormatoCalendario ?>%0D%0ADTSTAMP:<?= $fechaFormatoCalendario ?>%0D%0ASUMMARY:<?= $tituloFormatoCalendario ?>%0ADESCRIPTION:Evento%20de%20EEST%20N%C2%B03%20Eva%20Per%C3%B3n%0D%0ALOCATION:EEST%20N%C2%B03%20Eva%20Per%C3%B3n%0D%0AEND:VEVENT%0D%0A%0D%0AEND:VCALENDAR"
+                   class="btn-calendar"
+                   aria-label="Descargar evento <?= htmlspecialchars($evento->getTitulo()) ?> para agregar al calendario">
+                    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    Agregar al calendario
+                </a>
+            </div>
+        </section>
+    </article>
 </main>
 
 <style>

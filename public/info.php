@@ -111,7 +111,7 @@ $paginas = [
             'subtitulo' => 'Nuestra historia',
             'icono' => 'fa-solid fa-school',
             'contenido' => '
-                <p>La <strong>Escuela de Educación Secundaria Técnica N°3 "Domingo Faustino Savio"</strong> es una institución educativa con más de 50 años de trayectoria formando técnicos profesionales.</p>
+                <p>La <strong>Escuela de Educación Secundaria Técnica N°3 "Eva Perón"</strong> es una institución educativa con más de 50 años de trayectoria formando técnicos profesionales.</p>
                 <h3>Nuestra misión</h3>
                 <p>Formar ciudadanos responsables y profesionales técnicos competentes, capaces de insertarse en el mundo laboral y continuar estudios superiores.</p>
                 <h3>Nuestra visión</h3>
@@ -248,7 +248,7 @@ $paginas = [
                 <p>(011) 1234-5678</p>
                 
                 <h3>Email</h3>
-                <p>info@eest3savio.edu.ar</p>
+                <p>info@eest3evaperon.edu.ar</p>
                 
                 <h3>Horario de atención</h3>
                 <p>Lunes a viernes de 8:00 a 18:00 hs</p>
@@ -273,7 +273,7 @@ $paginas = [
                 <h3>Canales disponibles</h3>
                 <ul>
                     <li>Buzón de sugerencias en la entrada de la escuela</li>
-                    <li>Email: sugerencias@eest3savio.edu.ar</li>
+                    <li>Email: sugerencias@eest3evaperon.edu.ar</li>
                     <li>Personalmente en secretaría</li>
                 </ul>
             '
@@ -315,18 +315,18 @@ if (!$pagina) {
 include("{$root}/app/views/header.php");
 ?>
 
-<main class="info-page">
-    <section class="hero">
+<main id="main-content" class="info-page">
+    <section class="hero" aria-labelledby="page-title">
         <div class="max-width">
-            <div class="icono">
+            <div class="icono" aria-hidden="true">
                 <i class="<?= $pagina['icono'] ?>"></i>
             </div>
-            <h1><?= $pagina['titulo'] ?></h1>
-            <p class="subtitulo"><?= $pagina['subtitulo'] ?></p>
+            <h1 id="page-title"><?= htmlspecialchars($pagina['titulo']) ?></h1>
+            <p class="subtitulo"><?= htmlspecialchars($pagina['subtitulo']) ?></p>
         </div>
     </section>
 
-    <section class="contenido">
+    <section class="contenido" aria-label="Contenido principal">
         <div class="max-width">
             <article>
                 <?= $pagina['contenido'] ?>
@@ -334,7 +334,7 @@ include("{$root}/app/views/header.php");
             
             <?php if ($pagina['tipo'] === 'carrera'): ?>
             <div class="cta">
-                <a href="<?= $url ?>/form/inscripcion/escuela/" class="btn-primary">Inscribite ahora</a>
+                <a href="<?= $url ?>/form/inscripcion/escuela/" class="btn-primary" aria-label="Inscribirse a la carrera de <?= htmlspecialchars($pagina['titulo']) ?>">Inscribite ahora</a>
             </div>
             <?php endif; ?>
         </div>

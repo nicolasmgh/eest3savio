@@ -1,6 +1,6 @@
 {
-    "name": "eest3savio/portal",
-    "description": "Portal web de la EEST N°3 Savio",
+    "name": "eest3evaperon/portal",
+    "description": "Portal web de la EEST N°3 Eva Perón",
     "type": "project",
     "autoload": {
         "psr-4": {

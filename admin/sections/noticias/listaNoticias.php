@@ -21,47 +21,66 @@ include('../../templates/header.php');
 $noticias = $noticiaDAL->getNoticiasArray();
 ?>
 
-<main>
+<main id="main-content" role="main">
     <h1>Noticias</h1>
 
-    <table id="table" class="cell-border">
+    <table id="table" class="cell-border" aria-label="Lista de noticias del sitio">
         <thead>
-            <th>ID</th>
-            <th>Titulo</th>
-            <th>Categoría</th>
-            <th>Portada</th>
-            <th>Contenido</th>
-            <th>Fecha y hora</th>
-            <th>Autor (id)</th>
-            <th>Acción</th>
+            <tr>
+                <th scope="col">ID</th>
+                <th scope="col">Titulo</th>
+                <th scope="col">Categoría</th>
+                <th scope="col">Portada</th>
+                <th scope="col">Contenido</th>
+                <th scope="col">Fecha y hora</th>
+                <th scope="col">Autor (id)</th>
+                <th scope="col">Acción</th>
+            </tr>
         </thead>
+        <tbody>
         <?php foreach ($noticias as $noticia) : ?>
             <tr>
                 <td><?= $noticia->getId(); ?></td>
-                <td><?= $noticia->getTitulo(); ?></td>
-                <td><?= $noticia->getCategoria()->getCategoria(); ?></td>
-                <td><img src="<?= $url ?>/assets/images/noticias/<?= $noticia->getPortada(); ?>" alt="" srcset=""></td>
+                <td><?= htmlspecialchars($noticia->getTitulo()); ?></td>
+                <td><?= htmlspecialchars($noticia->getCategoria()->getCategoria()); ?></td>
+                <td>
+                    <img src="<?= $url ?>/assets/images/noticias/<?= $noticia->getPortada(); ?>" 
+                         alt="Portada de: <?= htmlspecialchars($noticia->getTitulo()); ?>">
+                </td>
                 <td class="contenido"><?= $noticia->getContenido(); ?></td>
-                <td><?= date_format($noticia->getFecha(), 'd-m-Y') . " " . date_format($noticia->getHora(), 'H:i:s') ?></td>
+                <td>
+                    <time datetime="<?= $noticia->getFecha()->format('Y-m-d') . 'T' . $noticia->getHora()->format('H:i:s') ?>">
+                        <?= date_format($noticia->getFecha(), 'd-m-Y') . " " . date_format($noticia->getHora(), 'H:i:s') ?>
+                    </time>
+                </td>
 
                 <?php
                 $usuario = $usuarioDAL->getUsuario(intval($noticia->getIdAutor()));
                 $autor = $usuario->getNombre() . " " . $usuario->getApellido();
                 ?>
 
-                <td><?= $autor . " ({$noticia->getIdAutor()})"; ?></td>
-                <td>
-                    <form method="post" action="editarNoticia.php">
-                        <a href="editarNoticia.php?id=<?= $noticia->getId() ?>">Editar noticia</a>
-                    </form>
+                <td><?= htmlspecialchars($autor) . " ({$noticia->getIdAutor()})"; ?></td>
+                <td class="acciones">
+                    <a href="editarNoticia.php?id=<?= $noticia->getId() ?>" 
+                       class="btn-editar"
+                       aria-label="Editar noticia: <?= htmlspecialchars($noticia->getTitulo()) ?>">
+                        Editar
+                    </a>
 
-                    <form method="post">
-                        <input type="hidden" name="id" value="<?php echo $noticia->getId() ?>">
-                        <input type="submit" name="accion" value="Borrar">
+                    <form method="post" onsubmit="return confirm('¿Estás seguro de que deseas borrar esta noticia?');">
+                        <input type="hidden" name="id" value="<?= $noticia->getId() ?>">
+                        <button type="submit" 
+                                name="accion" 
+                                value="Borrar" 
+                                class="btn-borrar"
+                                aria-label="Borrar noticia: <?= htmlspecialchars($noticia->getTitulo()) ?>">
+                            Borrar
+                        </button>
                     </form>
                 </td>
             </tr>
         <?php endforeach; ?>
+        </tbody>
     </table>
 
     <style>
@@ -82,12 +101,10 @@ $noticias = $noticiaDAL->getNoticiasArray();
             height: 7px;
         }
 
-        /* Track */
         .contenido::-webkit-scrollbar-track {
             border-radius: 4px;
         }
 
-        /* Handle */
         .contenido::-webkit-scrollbar-thumb {
             background: #25252566;
             border-radius: 4px;
@@ -130,6 +147,46 @@ $noticias = $noticiaDAL->getNoticiasArray();
         body,
         main a {
             color: #252525;
+        }
+
+        /* Estilos para acciones */
+        .acciones {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .btn-editar,
+        .btn-borrar {
+            padding: 5px 10px;
+            border-radius: 4px;
+            text-decoration: none;
+            text-align: center;
+            font-size: 12px;
+            cursor: pointer;
+            border: none;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .btn-editar {
+            background-color: #3c4073;
+            color: white !important;
+        }
+
+        .btn-borrar {
+            background-color: #dc3545;
+            color: white;
+        }
+
+        .btn-editar:hover,
+        .btn-borrar:hover {
+            opacity: 0.9;
+        }
+
+        .btn-editar:focus-visible,
+        .btn-borrar:focus-visible {
+            outline: 2px solid #252525;
+            outline-offset: 2px;
         }
     </style>
 </main>

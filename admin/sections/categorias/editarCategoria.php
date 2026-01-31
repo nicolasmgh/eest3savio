@@ -1,8 +1,11 @@
 <?php
 require_once(__DIR__ . '/../../config.php');
 
-$post_id = $_GET['id'];
-isset($post_id) ?: header('Location: ' . $url . '/admin/panel.php');
+$post_id = isset($_GET['id']) ? (int) $_GET['id'] : 0;
+if ($post_id <= 0) {
+    header('Location: ' . $url . '/admin/panel.php');
+    exit;
+}
 
 $accion = (isset($_POST['accion'])) ? $_POST['accion'] : "";
 
@@ -10,6 +13,10 @@ $dal = new CategoriaDAL();
 
 switch ($accion) {
     case 'Aplicar cambios':
+        // Validar token CSRF
+        if (!AuthService::validateCsrfToken($_POST['csrf_token'] ?? null)) {
+            die('Token de seguridad inválido. Recarga la página e intenta de nuevo.');
+        }
 
         $id = (isset($_POST['id'])) ? $_POST['id'] : "";
         $categoria = (isset($_POST['categoria'])) ? $_POST['categoria'] : "";
@@ -41,6 +48,7 @@ if (!is_object($categoria)) {
 
 <main>
     <form method="post" enctype="multipart/form-data">
+        <?= AuthService::csrfField() ?>
         <h1>Editar categoría</h1>
         <div>Id <input readonly name="id" value="<?= $categoria->getId() ?>"></div>
         <div>Categoria <input type="text" name="categoria" id="categoria" placeholder="Categoria" value="<?= $categoria->getCategoria() ?>"></div>

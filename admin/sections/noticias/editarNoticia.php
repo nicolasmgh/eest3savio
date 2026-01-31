@@ -1,8 +1,11 @@
 <?php
 require_once(__DIR__ . '/../../config.php');
 
-$post_id = $_GET['id'];
-isset($post_id) ?: header('Location: ' . $url . '/admin/panel.php');
+$post_id = isset($_GET['id']) ? (int) $_GET['id'] : 0;
+if ($post_id <= 0) {
+    header('Location: ' . $url . '/admin/panel.php');
+    exit;
+}
 
 $accion = (isset($_POST['accion'])) ? $_POST['accion'] : "";
 
@@ -11,6 +14,10 @@ $noticiaDAL = new NoticiaDAL();
 
 switch ($accion) {
     case 'Aplicar cambios':
+        // Validar token CSRF
+        if (!AuthService::validateCsrfToken($_POST['csrf_token'] ?? null)) {
+            die('Token de seguridad inválido. Recarga la página e intenta de nuevo.');
+        }
 
         $id = (isset($_POST['id'])) ? $_POST['id'] : "";
         $titulo = (isset($_POST['titulo'])) ? $_POST['titulo'] : "";
@@ -23,18 +30,32 @@ switch ($accion) {
         $portada = (isset($_FILES['portada']['name'])) ? $_FILES['portada']['name'] : "";
         $contenido = (isset($_POST['contenido'])) ? $_POST['contenido'] : "";
 
-        $nombreArchivo = $portada;
+        // Obtener noticia actual para mantener portada si no se sube nueva
+        $noticiaActual = $noticiaDAL->getNoticia(intval($post_id));
+        $nombreArchivo = $noticiaActual->getPortada();
 
-        if ($portada != "") {
-            $fechaObj = new DateTime();
-            $nombreArchivo = $fechaObj->getTimestamp() . "_" . $portada;
-
-            $tmpImagen = $_FILES['portada']['tmp_name'];
-
-            move_uploaded_file($tmpImagen, "{$root}/assets/images/noticias/" . $nombreArchivo);
-
-            $noticia = $noticiaDAL->getNoticia(intval($post_id));
-            unlink("{$root}/assets/images/noticias" . $noticia->getPortada());
+        // Si se subió una nueva imagen, validarla
+        if (!empty($portada)) {
+            $uploadResult = UploadService::upload(
+                $_FILES['portada'],
+                "{$root}/assets/images/noticias",
+                'image',
+                5 * 1024 * 1024
+            );
+            
+            if (!$uploadResult['success']) {
+                $_SESSION['error'] = $uploadResult['error'];
+                header("Location: editarNoticia.php?id={$post_id}");
+                exit;
+            }
+            
+            // Eliminar imagen anterior
+            $oldImage = "{$root}/assets/images/noticias/" . $noticiaActual->getPortada();
+            if (file_exists($oldImage)) {
+                unlink($oldImage);
+            }
+            
+            $nombreArchivo = $uploadResult['filename'];
         }
 
         $categoriaObj = $categoriaDAL->getCategoria(intval($categoria));
@@ -82,6 +103,7 @@ $categoriasArray = $categoriaDAL->getCategoriasArray();
 
 <main>
     <form method="post" enctype="multipart/form-data">
+        <?= AuthService::csrfField() ?>
         <h1>Editar noticia</h1>
 
 

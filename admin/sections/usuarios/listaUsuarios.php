@@ -7,6 +7,11 @@ $usuarioDAL = new UsuarioDAL();
 
 switch ($accion) {
     case 'Borrar':
+        // Validar token CSRF
+        if (!AuthService::validateCsrfToken($_POST['csrf_token'] ?? null)) {
+            die('Token de seguridad inválido.');
+        }
+        
         $id = (isset($_POST['id'])) ? $_POST['id'] : "";
         $usuarioDAL->eliminarUsuario($id);
         break;
@@ -66,6 +71,7 @@ $usuarios = $usuarioDAL->getUsuariosArray();
                     </a>
 
                     <form method="post" onsubmit="return confirm('¿Estás seguro de que deseas borrar este usuario?');">
+                        <?= AuthService::csrfField() ?>
                         <input type="hidden" name="id" value="<?= $usuario->getId() ?>">
                         <button type="submit" 
                                 name="accion" 

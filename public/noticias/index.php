@@ -49,35 +49,9 @@ $noticias = $noticiaDAL->getNoticiasArray();
     </div>
 </main>
 
+<!-- Estilos movidos a /assets/styles/pages/noticias.css y /assets/styles/components/cards.css -->
 <style>
-    .top>h1 {
-        font-size: 40px;
-    }
-
-    .bottom>.texto {
-        /* width: 100%; */
-        margin: 0 20px 20px 20px;
-        height: 100;
-
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .texto h1 {
-        font-size: 30px;
-        line-height: 30px;
-        margin-bottom: 10px;
-    }
-
-    .texto h2 {
-        font-size: 30px;
-        line-height: 30px;
-        margin-bottom: 10px;
-    }
-</style>
-
-<style>
+    /* Estilos específicos de grid de noticias - conservar por la lógica de masonry */
     #noticias>.bottom>article:nth-child(4n +2),
     #noticias>.bottom>article:nth-child(4n +3) {
         grid-column-end: span 2;
@@ -146,19 +120,10 @@ $noticias = $noticiaDAL->getNoticiasArray();
         margin: 20px;
     }
 
-    /* .cardNoticia.grande .top {
-    font-size: 14px;
-    padding: 8px 20px;
-} */
-
     .cardNoticia .texto .bottom {
         padding: 15px 25px;
         margin: 20px;
     }
-
-    /* .cardNoticia.grande .bottom {
-    width: 50%;
-} */
 
     .cardNoticia .texto .bottom .fecha {
         font-weight: 300;
@@ -167,21 +132,11 @@ $noticias = $noticiaDAL->getNoticiasArray();
         width: 100%;
     }
 
-    /* .cardNoticia.grande .fecha {
-    font-size: 14px;
-    margin-bottom: 5px;
-} */
-
     .cardNoticia .texto .bottom .titulo {
         font-weight: 800;
         font-size: 18px;
         width: 100%;
     }
-
-    /* .cardNoticia.grande .titulo {
-    font-size: 24px;
-    line-height: 28px;
-} */
 </style>
 
 <script>

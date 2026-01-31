@@ -13,14 +13,15 @@ http_response_code(404);
     <title>404 - Página no encontrada</title>
     <link rel="stylesheet" href="/assets/styles/style.css" />
     <link rel="stylesheet" href="/assets/styles/main.css" />
+    <link rel="stylesheet" href="/assets/styles/pages/error.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700;900&display=swap" rel="stylesheet">
     <style>
+        /* Estilos específicos de esta página 404 con vaca */
         body {
             background: #252525;
             color: #fff;
             overflow: hidden;
-            font-family: 'Poppins', sans-serif;
         }
         main {
             margin: 150px auto 0 auto !important;
@@ -32,7 +33,7 @@ http_response_code(404);
             width: 100%;
             text-align: left;
         }
-        h1.code {
+        h1.code, p.code {
             font-size: 60px;
             font-weight: 900;
             margin-bottom: 0;
@@ -49,6 +50,10 @@ http_response_code(404);
         }
         a:hover {
             color: #ccc;
+        }
+        a:focus {
+            outline: 2px solid #fff;
+            outline-offset: 2px;
         }
         #vaca {
             position: absolute;

@@ -44,27 +44,9 @@ $eventos = $eventoDAL->getEventosArray();
     </div>
 </main>
 
+<!-- Estilos movidos a /assets/styles/pages/eventos.css y /assets/styles/components/cards.css -->
 <style>
-    .top>h1 {
-        font-size: 40px;
-    }
-
-    .texto.intro {
-        margin: 0 20px 20px 20px;
-        height: 100;
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .texto.intro h2 {
-        font-size: 30px;
-        line-height: 30px;
-        margin-bottom: 10px;
-    }
-</style>
-
-<style>
+    /* Estilos específicos de grid de eventos - conservar por la lógica de masonry */
     #eventos>.bottom>article:nth-child(4n +2),
     #eventos>.bottom>article:nth-child(4n +3) {
         grid-column-end: span 2;
@@ -145,5 +127,4 @@ $eventos = $eventoDAL->getEventosArray();
     document.addEventListener('DOMContentLoaded', () => removerAnimacion());
 </script>
 
-<?php include(__DIR__ . "/../../app/views/footer.php"); ?>
 <?php include(__DIR__ . "/../../app/views/footer.php"); ?>

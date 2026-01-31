@@ -1,7 +1,25 @@
 <?php
 
+/**
+ * Data Access Layer para Noticia
+ * 
+ * Gestiona las operaciones de base de datos para noticias:
+ * crear, leer, actualizar y eliminar noticias institucionales.
+ * 
+ * @package EEST3\Models\DAL
+ * @extends DAL
+ * @author EEST N°3 Eva Perón
+ */
 class NoticiaDAL extends DAL
 {
+    /**
+     * Transforma una fila de BD en objeto Noticia
+     * 
+     * Carga automáticamente la categoría asociada.
+     * 
+     * @param array $row Fila de la tabla noticias
+     * @return Noticia Instancia de la noticia
+     */
     protected function doLoad(array $row): Noticia
     {
         $categoriaDAL = new CategoriaDAL();
@@ -20,6 +38,15 @@ class NoticiaDAL extends DAL
         );
     }
 
+    /**
+     * Inserta una nueva noticia en la base de datos
+     * 
+     * El slug se genera automáticamente a partir del título
+     * si no se proporciona uno.
+     * 
+     * @param Noticia $noticia Noticia a insertar
+     * @return bool True si se insertó correctamente
+     */
     public function insertNoticia(Noticia $noticia): bool
     {
         // Generar slug automáticamente si no tiene
@@ -41,6 +68,13 @@ class NoticiaDAL extends DAL
         );
     }
 
+    /**
+     * Obtiene noticias ordenadas por fecha (más recientes primero)
+     * 
+     * @param int $limite Cantidad máxima de noticias a retornar
+     * @param int $idAutor Filtrar por autor (0 = todos los autores)
+     * @return array<Noticia> Array de objetos Noticia
+     */
     public function getNoticiasArray(int $limite = 20, int $idAutor = 0): array
     {
         if ($idAutor !== 0) {
@@ -64,6 +98,12 @@ class NoticiaDAL extends DAL
         return $noticias;
     }
 
+    /**
+     * Busca una noticia por su ID
+     * 
+     * @param int $id ID de la noticia
+     * @return Noticia|null Noticia encontrada o null
+     */
     public function getNoticia(int $id): ?Noticia
     {
         return $this->getOne(
@@ -72,6 +112,14 @@ class NoticiaDAL extends DAL
         );
     }
 
+    /**
+     * Elimina una noticia de la base de datos
+     * 
+     * @param int $id ID de la noticia a eliminar
+     * @return bool True si se eliminó correctamente
+     * 
+     * @warning No elimina la imagen de portada del servidor
+     */
     public function eliminarNoticia(int $id): bool
     {
         return $this->execute(
@@ -80,6 +128,14 @@ class NoticiaDAL extends DAL
         );
     }
 
+    /**
+     * Actualiza los datos de una noticia existente
+     * 
+     * Si la portada está vacía, mantiene la imagen actual.
+     * 
+     * @param Noticia $noticia Noticia con los datos actualizados
+     * @return bool True si se actualizó correctamente
+     */
     public function updateNoticia(Noticia $noticia): bool
     {
         $params = [

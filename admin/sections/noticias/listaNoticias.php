@@ -12,13 +12,20 @@ if ($accion == 'Borrar') {
         die('Token de seguridad inválido.');
     }
     
-    $id = (isset($_POST['id'])) ? $_POST['id'] : "";
-
-    $noticia = $noticiaDAL->getNoticia($id);
-    unlink("{$root}/assets/images/noticias/" . $noticia->getPortada());
-
-    $noticiaDAL->eliminarNoticia($id);
+    $id = isset($_POST['id']) ? intval($_POST['id']) : 0;
+    
+    if ($id > 0) {
+        $noticia = $noticiaDAL->getNoticia($id);
+        if ($noticia && $noticia->getPortada()) {
+            $imagePath = "{$root}/assets/images/noticias/" . $noticia->getPortada();
+            if (file_exists($imagePath)) {
+                unlink($imagePath);
+            }
+        }
+        $noticiaDAL->eliminarNoticia($id);
+    }
     header('Location: listaNoticias.php');
+    exit;
 }
 
 include('../../templates/header.php');

@@ -32,7 +32,6 @@ if ($accion == 'Agregar usuario') {
     $curso = new Curso($year, $division);
 
     $usuario->setCurso($curso);
-    print_r($usuario);
 
     $dal = new UsuarioDAL();
     $dal->insertUsuario($usuario);

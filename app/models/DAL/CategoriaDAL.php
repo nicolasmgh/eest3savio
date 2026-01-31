@@ -1,12 +1,33 @@
 <?php
 
+/**
+ * Data Access Layer para Categoria
+ * 
+ * Gestiona las operaciones CRUD para categorías de noticias.
+ * 
+ * @package EEST3\Models\DAL
+ * @extends DAL
+ * @author EEST N°3 Eva Perón
+ */
 class CategoriaDAL extends DAL
 {
+    /**
+     * Transforma una fila de BD en objeto Categoria
+     * 
+     * @param array $row Fila de la tabla categorias
+     * @return Categoria Instancia de la categoría
+     */
     protected function doLoad(array $row): Categoria
     {
         return new Categoria($row['id'], $row['categoria']);
     }
 
+    /**
+     * Inserta una nueva categoría
+     * 
+     * @param Categoria $categoria Categoría a insertar
+     * @return bool True si se insertó correctamente
+     */
     public function insertCategoria(Categoria $categoria): bool
     {
         return $this->execute(
@@ -15,12 +36,25 @@ class CategoriaDAL extends DAL
         );
     }
 
+    /**
+     * Obtiene todas las categorías
+     * 
+     * @return array<Categoria> Array de objetos Categoria
+     */
     public function getCategoriasArray(): array
     {
         $query = "SELECT * FROM categorias";
         return $this->getAll($query, []);
     }
 
+    /**
+     * Busca una categoría por su ID
+     * 
+     * @param int $id ID de la categoría
+     * @return Categoria Categoría encontrada
+     * 
+     * @throws Exception Si no se encuentra la categoría
+     */
     public function getCategoria(int $id): Categoria
     {
         return $this->getOne(
@@ -29,6 +63,14 @@ class CategoriaDAL extends DAL
             );
     }
 
+    /**
+     * Elimina una categoría
+     * 
+     * @param int $id ID de la categoría a eliminar
+     * @return bool True si se eliminó correctamente
+     * 
+     * @warning Puede causar errores si hay noticias asociadas
+     */
     public function deleteCategoria(int $id): bool
     {
         return $this->execute(
@@ -37,6 +79,12 @@ class CategoriaDAL extends DAL
         );
     }
 
+    /**
+     * Actualiza los datos de una categoría
+     * 
+     * @param Categoria $categoria Categoría con datos actualizados
+     * @return bool True si se actualizó correctamente
+     */
     public function updateCategoria(Categoria $categoria): bool
     {
         return $this->execute(

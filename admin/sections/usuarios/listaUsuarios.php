@@ -12,13 +12,14 @@ switch ($accion) {
             die('Token de seguridad inválido.');
         }
         
-        $id = (isset($_POST['id'])) ? $_POST['id'] : "";
-        $usuarioDAL->eliminarUsuario($id);
-        break;
+        $id = isset($_POST['id']) ? intval($_POST['id']) : 0;
+        if ($id > 0) {
+            $usuarioDAL->eliminarUsuario($id);
+        }
+        header('Location: listaUsuarios.php');
+        exit;
     case 'Aplicar cambios':
         break;
-}
-if ($accion == 'borrar') {
 }
 
 include('../../templates/header.php');

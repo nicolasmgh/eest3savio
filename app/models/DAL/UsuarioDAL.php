@@ -1,7 +1,25 @@
 <?php
 
+/**
+ * Data Access Layer para Usuario
+ * 
+ * Gestiona todas las operaciones de base de datos relacionadas
+ * con usuarios: CRUD, autenticación y búsquedas.
+ * 
+ * @package EEST3\Models\DAL
+ * @extends DAL
+ * @author EEST N°3 Eva Perón
+ */
 class UsuarioDAL extends DAL
 {
+    /**
+     * Transforma una fila de BD en objeto Usuario
+     * 
+     * Carga automáticamente las relaciones con TipoCuenta y Curso.
+     * 
+     * @param array $row Fila de la tabla usuarios
+     * @return Usuario Instancia del usuario
+     */
     protected function doLoad(array $row): Usuario
     {
         $tipoCuentaDAL = new TipoCuentaDAL();
@@ -24,6 +42,15 @@ class UsuarioDAL extends DAL
         return $usuario;
     }
 
+    /**
+     * Inserta un nuevo usuario en la base de datos
+     * 
+     * La contraseña se hashea automáticamente con bcrypt.
+     * Resuelve automáticamente el ID del curso y tipo de cuenta.
+     * 
+     * @param Usuario $usuario Usuario a insertar (con password en texto plano)
+     * @return bool True si se insertó correctamente
+     */
     public function insertUsuario(Usuario $usuario): bool
     {
         // Obtener ID del curso
@@ -54,11 +81,22 @@ class UsuarioDAL extends DAL
         );
     }
 
+    /**
+     * Obtiene todos los usuarios del sistema
+     * 
+     * @return array<Usuario> Array de objetos Usuario
+     */
     public function getUsuariosArray(): array
     {
         return $this->getAll("SELECT * FROM usuarios", []);
     }
 
+    /**
+     * Busca un usuario por su ID
+     * 
+     * @param int $id ID del usuario
+     * @return Usuario|null Usuario encontrado o null
+     */
     public function getUsuarioByID(int $id): ?Usuario
     {
         return $this->getOne(
@@ -68,13 +106,31 @@ class UsuarioDAL extends DAL
     }
 
     /**
-     * Alias de getUsuarioByID para compatibilidad
+     * Alias de getUsuarioByID para compatibilidad con código legacy
+     * 
+     * @param int $id ID del usuario
+     * @return Usuario|null Usuario encontrado o null
+     * @deprecated Usar getUsuarioByID() en código nuevo
      */
     public function getUsuario(int $id): ?Usuario
     {
         return $this->getUsuarioByID($id);
     }
 
+    /**
+     * Autentica un usuario por correo y contraseña
+     * 
+     * Verifica la contraseña usando password_verify() contra el hash
+     * almacenado. Diferencia entre usuarios normales y administradores.
+     * 
+     * @param string $correo Correo electrónico del usuario
+     * @param string $password Contraseña en texto plano
+     * @param bool $isAdmin True para buscar solo administradores
+     * @return Usuario|null Usuario autenticado o null si falla
+     * 
+     * @example
+     * $usuario = $dal->getUsuarioByCredentials('admin@email.com', '1234', true);
+     */
     public function getUsuarioByCredentials(string $correo, string $password, bool $isAdmin = false): ?Usuario
     {
         $pdo = $this->conectar();
@@ -100,6 +156,14 @@ class UsuarioDAL extends DAL
         return $this->doLoad($fila);
     }
 
+    /**
+     * Elimina un usuario de la base de datos
+     * 
+     * @param int $id ID del usuario a eliminar
+     * @return bool True si se eliminó correctamente
+     * 
+     * @warning Esta operación es irreversible
+     */
     public function deleteUsuario(int $id): bool
     {
         return $this->execute(
@@ -108,6 +172,15 @@ class UsuarioDAL extends DAL
         );
     }
 
+    /**
+     * Actualiza los datos de un usuario existente
+     * 
+     * No modifica la contraseña. Para usuarios estándar,
+     * también actualiza legajo y curso.
+     * 
+     * @param Usuario $usuario Usuario con los datos actualizados
+     * @return bool True si se actualizó correctamente
+     */
     public function updateUsuario(Usuario $usuario): bool
     {
         $params = [
@@ -143,6 +216,13 @@ class UsuarioDAL extends DAL
         );
     }
 
+    /**
+     * Obtiene todos los correos electrónicos de usuarios
+     * 
+     * Útil para validaciones de unicidad o envíos masivos.
+     * 
+     * @return array<string> Array de direcciones de correo
+     */
     public function getCorreosArray(): array
     {
         $pdo = $this->conectar();

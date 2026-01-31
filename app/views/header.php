@@ -143,23 +143,22 @@ if (isset($_SESSION['usuario'])) {
                                         <h6>Información</h6>
                                         <ul>
                                             <li>
-                                                <a href="<?= $url ?>/informativa.php">Ciclo básico</a>
+                                                <a href="<?= $url ?>/ciclo-basico/">Ciclo básico</a>
                                             </li>
                                             <li>
-                                                <a href="<?= $url ?>/informativa.php">Educación física</a>
+                                                <a href="<?= $url ?>/educacion-fisica/">Educación física</a>
                                             </li>
                                             <li>
-                                                <a href="<?= $url ?>/informativa.php">Contraturnos</a>
+                                                <a href="<?= $url ?>/contraturnos/">Contraturnos</a>
                                             </li>
                                             <li>
-                                                <a href="<?= $url ?>/informativa.php">Diseño curricular</a>
+                                                <a href="<?= $url ?>/diseno-curricular/">Diseño curricular</a>
                                             </li>
                                             <li>
-                                                <a href="<?= $url ?>/informativa.php">Código de
-                                                    convivencia</a>
+                                                <a href="<?= $url ?>/codigo-convivencia/">Código de convivencia</a>
                                             </li>
                                             <li>
-                                                <a href="<?= $url ?>/informativa.php">Infraestructura</a>
+                                                <a href="<?= $url ?>/infraestructura/">Infraestructura</a>
                                             </li>
                                         </ul>
                                     </div>
@@ -167,24 +166,19 @@ if (isset($_SESSION['usuario'])) {
                                         <h6>Carreras</h6>
                                         <ul>
                                             <li>
-                                                <a href="<?= $url ?>/informativa.php">Maestro Mayor de
-                                                    Obras</a>
+                                                <a href="<?= $url ?>/carreras/mmo/">Maestro Mayor de Obras</a>
                                             </li>
                                             <li>
-                                                <a href="<?= $url ?>/informativa.php">Técnico en Industria de
-                                                    los Alimentos</a>
+                                                <a href="<?= $url ?>/carreras/alimentos/">Técnico en Industria de los Alimentos</a>
                                             </li>
                                             <li>
-                                                <a href="<?= $url ?>/informativa.php">Técnico en
-                                                    Informática</a>
+                                                <a href="<?= $url ?>/carreras/informatica/">Técnico en Informática</a>
                                             </li>
                                             <li>
-                                                <a href="<?= $url ?>/informativa.php">Técnico en
-                                                    programación</a>
+                                                <a href="<?= $url ?>/carreras/programacion/">Técnico en Programación</a>
                                             </li>
                                             <li>
-                                                <a href="<?= $url ?>/informativa.php">Técnico
-                                                    electromecánico</a>
+                                                <a href="<?= $url ?>/carreras/electromecanica/">Técnico Electromecánico</a>
                                             </li>
                                         </ul>
                                     </div>
@@ -193,7 +187,7 @@ if (isset($_SESSION['usuario'])) {
                         </li>
                         <li><a href="<?= $url ?>/noticias/">Noticias</a></li>
                         <li><a href="<?= $url ?>/eventos/">Eventos</a></li>
-                        <li><a href="<?= $url ?>/informativa.php">Contacto</a></li>
+                        <li><a href="<?= $url ?>/contacto/">Contacto</a></li>
 
                         <li>
                             <a href="#">Más</a>
@@ -202,23 +196,22 @@ if (isset($_SESSION['usuario'])) {
                                     <div class="alone">
                                         <ul>
                                             <li>
-                                                <a href="<?= $url ?>/informativa.php">Preguntas frecuentes</a>
+                                                <a href="<?= $url ?>/preguntas-frecuentes/">Preguntas frecuentes</a>
                                             </li>
                                             <li>
-                                                <a href="<?= $url ?>/informativa.php">¿Quiénes somos?</a>
+                                                <a href="<?= $url ?>/quienes-somos/">¿Quiénes somos?</a>
                                             </li>
                                             <li>
-                                                <a href="<?= $url ?>/informativa.php">¿Quién fue Eva
-                                                    Perón?</a>
+                                                <a href="<?= $url ?>/eva-peron/">¿Quién fue Eva Perón?</a>
                                             </li>
                                             <li>
-                                                <a href="<?= $url ?>/informativa.php">Donaciones</a>
+                                                <a href="<?= $url ?>/donaciones/">Donaciones</a>
                                             </li>
                                             <li>
-                                                <a href="<?= $url ?>/informativa.php">Contacto</a>
+                                                <a href="<?= $url ?>/contacto/">Contacto</a>
                                             </li>
                                             <li>
-                                                <a href="<?= $url ?>/informativa.php">Quejas y sugerencias</a>
+                                                <a href="<?= $url ?>/quejas-sugerencias/">Quejas y sugerencias</a>
                                             </li>
                                         </ul>
                                     </div>
@@ -234,6 +227,7 @@ if (isset($_SESSION['usuario'])) {
                     <title>menu</title>
                     <path fill="#000000" d="M3,6H21V8H3V6M3,11H21V13H3V11M3,16H21V18H3V16Z" />
                 </svg>
+
 
                 <style>
                     .right .menu path {

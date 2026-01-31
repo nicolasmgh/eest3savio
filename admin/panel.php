@@ -1,4 +1,6 @@
-<?php include('templates/header.php');
+<?php
+require_once(__DIR__ . '/config.php');
+include('templates/header.php');
 
 $usuarioDAL = new UsuarioDAL();
 $usuario = $usuarioDAL->getUsuario($idUsuario);

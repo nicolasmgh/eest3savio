@@ -1,9 +1,9 @@
 <?php
-$url = "//" . $_SERVER['HTTP_HOST'] . "/eest3savio/page3";
-$root = "{$_SERVER['DOCUMENT_ROOT']}/eest3savio/page3";
-
-require_once("{$root}/admin/components/session.php"); ?>
-
+/**
+ * Header del panel de administración
+ * La configuración ($url, $root, $idUsuario) se carga desde config.php
+ */
+?>
 <!DOCTYPE html>
 <html lang="es">
 
@@ -11,7 +11,7 @@ require_once("{$root}/admin/components/session.php"); ?>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>sadsaadsdsa</title>
+    <title>Panel Admin - EEST N°3 Savio</title>
 </head>
 
 <body>
@@ -19,7 +19,7 @@ require_once("{$root}/admin/components/session.php"); ?>
         <div class="max-width">
             <div class="left">
                 <div class="logo">
-                    <a href="<?= $url ?>/public/"><img src="<?= $url ?>/assets/images/dibujo2.png" alt="" srcset="" /></a>
+                    <a href="<?= $url ?>/public/"><img src="<?= $url ?>/public/assets/images/dibujo2.png" alt="Logo EEST N°3" /></a>
                 </div>
             </div>
             <nav>

@@ -1,4 +1,5 @@
 <?php
+require_once(__DIR__ . '/../../config.php');
 include('../../templates/header.php');
 
 $accion = (isset($_POST['accion'])) ? $_POST['accion'] : "";

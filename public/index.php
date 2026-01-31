@@ -517,7 +517,7 @@
                                 </div>
                             </div>
                             <div class="bottom">
-                                <a href="./informativa.php"><button>Ver más</button></a>
+                                <a href="<?= $url ?>/carreras/mmo/"><button>Ver más</button></a>
                             </div>
                         </div>
                         <div class="cardCarrera">
@@ -533,7 +533,7 @@
                                 </div>
                             </div>
                             <div class="bottom">
-                                <a href="./informativa.php"><button>Ver más</button></a>
+                                <a href="<?= $url ?>/carreras/alimentos/"><button>Ver más</button></a>
                             </div>
                         </div>
                         <div class="cardCarrera">
@@ -549,7 +549,7 @@
                                 </div>
                             </div>
                             <div class="bottom">
-                                <a href="./informativa.php"><button>Ver más</button></a>
+                                <a href="<?= $url ?>/carreras/electromecanica/"><button>Ver más</button></a>
                             </div>
                         </div>
                         <div class="cardCarrera">
@@ -565,7 +565,7 @@
                                 </div>
                             </div>
                             <div class="bottom">
-                                <a href="./informativa.php"><button>Ver más</button></a>
+                                <a href="<?= $url ?>/carreras/programacion/"><button>Ver más</button></a>
                             </div>
                         </div>
                         <div class="cardCarrera">
@@ -581,7 +581,7 @@
                                 </div>
                             </div>
                             <div class="bottom">
-                                <a href="./informativa.php"><button>Ver más</button></a>
+                                <a href="<?= $url ?>/carreras/informatica/"><button>Ver más</button></a>
                             </div>
                         </div>
                         <div class="cardCarrera">
@@ -597,7 +597,7 @@
                                 </div>
                             </div>
                             <div class="bottom">
-                                <a href="./informativa.php"><button>Ver más</button></a>
+                                <a href="<?= $url ?>/ciclo-basico/"><button>Ver más</button></a>
                             </div>
                         </div>
                     </div>

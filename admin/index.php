@@ -1,13 +1,9 @@
 <?php
-
-ini_set('session.name', 'admin');
-session_start();
-
-require_once($_SERVER['DOCUMENT_ROOT'] . "/eest3savio/page3/app/config/require.php");
-$url = "//" . $_SERVER['HTTP_HOST'] . "/eest3savio/page3";
+require_once(__DIR__ . '/config.php');
 
 if (isset($_SESSION['admin'])) {
     header("Location: {$url}/admin/panel.php");
+    exit;
 }
 
 $correo = (isset($_POST['correo'])) ? $_POST['correo'] : "";

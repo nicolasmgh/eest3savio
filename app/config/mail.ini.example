@@ -1,0 +1,9 @@
+[smtp]
+host = smtp.gmail.com
+port = 465
+username = tu_email@gmail.com
+password = "tu_app_password"
+from_name = "EEST N°3 Eva Perón"
+
+[site]
+base_url = https://tu-dominio.edu.ar

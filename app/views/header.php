@@ -1,7 +1,9 @@
 <?php
-// ini_set('session.save_path', './');
-ini_set('session.name', 'estandar');
-session_start();
+// Iniciar sesión solo si no está activa
+if (session_status() === PHP_SESSION_NONE) {
+    ini_set('session.name', 'estandar');
+    session_start();
+}
 
 // Generar token CSRF si no existe (para formularios como newsletter)
 if (!isset($_SESSION['csrf_token'])) {

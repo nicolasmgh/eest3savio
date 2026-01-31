@@ -1,4 +1,5 @@
-<?php include("templates/header.php");
+<?php
+include(__DIR__ . "/../../app/views/header.php");
 
 $eventoDAL = new EventoDAL();
 $eventos = $eventoDAL->getEventosArray();
@@ -17,7 +18,7 @@ $eventos = $eventoDAL->getEventosArray();
             </div>
 
             <?php foreach ($eventos as $key => $evento) { ?>
-                <a href="<?= $url ?>/public/evento.php?id=<?= $evento->getId() ?>">
+                <a href="<?= $evento->getUrl() ?>">
                     <div class="cardEvento <?= $key == 0 ? 'grande' : 'chica'; ?>">
                         <div class="evento">
                             <img src="<?= $url ?>/assets/images/eventos/<?= $evento->getPortada() ?>" alt="" />
@@ -39,7 +40,6 @@ $eventos = $eventoDAL->getEventosArray();
         </div>
     </div>
 </section>
-</main>
 
 <style>
     .top>h1 {
@@ -147,4 +147,5 @@ $eventos = $eventoDAL->getEventosArray();
 </style>
 <script>
     document.addEventListener('DOMContentLoaded', () => removerAnimacion());
-</script><?php include("{$root}/public/templates/footer.php"); ?>
+</script>
+<?php include(__DIR__ . "/../../app/views/footer.php"); ?>

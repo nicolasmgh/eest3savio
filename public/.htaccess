@@ -1,0 +1,21 @@
+RewriteEngine On
+
+# Si el archivo o directorio existe, no reescribir
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# URLs amigables para noticias: /noticias/9/titulo-de-la-noticia → noticias/ver.php?id=9
+RewriteRule ^noticias/(\d+)/[a-z0-9-]+/?$ noticias/ver.php?id=$1 [L,QSA]
+
+# Solo ID sin slug: /noticias/9 → noticias/ver.php?id=9
+RewriteRule ^noticias/(\d+)/?$ noticias/ver.php?id=$1 [L,QSA]
+
+# URLs amigables para eventos: /eventos/5/nombre-del-evento → eventos/ver.php?id=5
+RewriteRule ^eventos/(\d+)/[a-z0-9-]+/?$ eventos/ver.php?id=$1 [L,QSA]
+
+# Solo ID sin slug: /eventos/5 → eventos/ver.php?id=5
+RewriteRule ^eventos/(\d+)/?$ eventos/ver.php?id=$1 [L,QSA]
+
+# Listados - ocultar index.php
+RewriteRule ^noticias/?$ noticias/index.php [L,QSA]
+RewriteRule ^eventos/?$ eventos/index.php [L,QSA]

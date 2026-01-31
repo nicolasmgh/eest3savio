@@ -1,4 +1,4 @@
-        <?php include("templates/header.php");
+        <?php include(__DIR__ . "/../app/views/header.php");
 
         $noticiaDAL = new NoticiaDAL();
         $noticias = $noticiaDAL->getNoticiasArray(6);
@@ -142,7 +142,7 @@
             }
         </style>
 
-        <script src="<?= $url ?>/public/features/animacionLista.js"></script>
+        <script src="<?= $url ?>/assets/js/animacionLista.js"></script>
 
         <main>
             <section class="padding">
@@ -619,7 +619,7 @@
                     <div id="cardsNoticias" class="multiple-items">
 
                         <?php foreach ($noticias as $noticia) : ?>
-                            <a href="<?= $url ?>/public/noticia.php?id=<?= $noticia->getId() ?>">
+                            <a href="<?= $url ?><?= $noticia->getUrl() ?>">
                                 <div class="cardNoticia">
                                     <div class="noticia">
                                         <img src="<?= $url ?>/assets/images/noticias/<?= $noticia->getPortada() ?>" alt="" />
@@ -646,7 +646,7 @@
                         <?php endforeach ?>
                     </div>
                     <div class="verMas">
-                        <a href="<?= $url ?>/noticias.php"><button>Ver más</button></a>
+                        <a href="<?= $url ?>/noticias/"><button>Ver más</button></a>
                     </div>
                 </div>
             </section>
@@ -665,7 +665,7 @@
 
                     <div id="cardsEventos" class="multiple-items">
                         <?php foreach ($eventos as $evento) : ?>
-                            <a href="<?= $url ?>/public/evento.php?id=<?= $evento->getId() ?>">
+                            <a href="<?= $url ?><?= $evento->getUrl() ?>">
                                 <div class="cardEvento">
                                     <div class="evento">
                                         <img src="<?= $url ?>/assets/images/eventos/<?= $evento->getPortada() ?>" alt="" />
@@ -686,7 +686,7 @@
                         <?php endforeach ?>
                     </div>
                     <div class="verMas">
-                        <a href="<?= $url ?>/eventos.php"><button>Ver más</button></a>
+                        <a href="<?= $url ?>/eventos/"><button>Ver más</button></a>
                     </div>
                 </div>
             </section>
@@ -838,6 +838,6 @@
             </section>
         </main>
 
-        <script src="<?= $url ?>/public/features/animacionEscudo.js"></script>
+        <script src="<?= $url ?>/assets/js/animacionEscudo.js"></script>
 
-        <?php include("{$root}/public/templates/footer.php"); ?>
+        <?php include(__DIR__ . "/../app/views/footer.php"); ?>

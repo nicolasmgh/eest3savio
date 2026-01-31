@@ -1,11 +1,31 @@
 <?php
+require_once __DIR__ . '/../../app/config/require.php';
 
-include('templates/header.php');
+$id = $_GET['id'] ?? null;
 
-$post_id = $_GET['id'];
+if (!$id) {
+    header('Location: /noticias/');
+    exit;
+}
 
 $noticiaDAL = new NoticiaDAL();
-$noticia = $noticiaDAL->getNoticia(intval($post_id));
+$noticia = $noticiaDAL->getNoticia((int) $id);
+
+if (!$noticia) {
+    header('Location: /error.php');
+    exit;
+}
+
+// Redirect a URL canónica con slug si no lo tiene
+$urlActual = $_SERVER['REQUEST_URI'];
+$urlCanonica = $noticia->getUrl();
+
+if (rtrim($urlActual, '/') !== rtrim($urlCanonica, '/')) {
+    header("Location: $urlCanonica", true, 301);
+    exit;
+}
+
+include(__DIR__ . '/../../app/views/header.php');
 
 $usuarioDAL = new UsuarioDAL();
 $autor = $usuarioDAL->getUsuario($noticia->getIdAutor());
@@ -15,9 +35,9 @@ $autor = $usuarioDAL->getUsuario($noticia->getIdAutor());
     <section class="img">
         <img src="<?= $url ?>/assets/images/noticias/<?= $noticia->getPortada() ?>" alt="" srcset="">
         <div class="max-width">
-            <a href="error.php"><?= $noticia->getCategoria()->getCategoria() ?></a>
+            <a href="/noticias/"><?= $noticia->getCategoria()->getCategoria() ?></a>
             <h1><?= $noticia->getTitulo() ?></h1>
-            Por <a href="<?= $url ?>/public/usuario.php?id=<?= $autor->getId() ?>"><?= $autor->getNombre() . " " . $autor->getApellido() ?></a>. <?= fechaEspanol(date_format($noticia->getFecha(), 'd/m/Y')) . " - " . date_format($noticia->getHora(), 'h:i:s') ?>.
+            Por <a href="<?= $url ?>/usuario.php?id=<?= $autor->getId() ?>"><?= $autor->getNombre() . " " . $autor->getApellido() ?></a>. <?= fechaEspanol(date_format($noticia->getFecha(), 'd/m/Y')) . " - " . date_format($noticia->getHora(), 'h:i:s') ?>.
         </div>
     </section>
     <section class="contenido" style="margin-top: 300px">
@@ -157,7 +177,4 @@ $autor = $usuarioDAL->getUsuario($noticia->getIdAutor());
     } */
 </style>
 
-<!-- <script>
-    document.addEventListener('DOMContentLoaded', () => removerAnimacion());
-</script> -->
-<?php include("{$root}/public/templates/footer.php"); ?>
+<?php include(__DIR__ . "/../../app/views/footer.php"); ?>

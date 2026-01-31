@@ -2,47 +2,28 @@
 
 class TipoCuentaDAL extends DAL
 {
-
-    public function getTiposCuentaArray()
+    protected function doLoad(array $row): TipoCuenta
     {
-        $conexion = $this->conectar();
-
-        $query = sprintf("SELECT * FROM tiposCuenta");
-        $resultado = mysqli_query($conexion, $query);
-
-        $tiposCuenta = [];
-
-        while ($columna = mysqli_fetch_array($resultado)) {
-            $tipoCuentaObj = new TipoCuenta($columna['id'], $columna['tipoCuenta']);
-            $tiposCuenta[] = $tipoCuentaObj;
-        }
-
-        mysqli_close($conexion);
-        return $tiposCuenta;
+        return new TipoCuenta($row['tipoCuenta'], $row['id']);
     }
 
-    public function getTipoCuenta($tipoCuenta)
+    public function getTiposCuentaArray(): array
     {
-        $conexion = parent::conectar();
+        return $this->getAll("SELECT * FROM tiposCuenta", []);
+    }
 
+    public function getTipoCuenta(int|string $tipoCuenta): ?TipoCuenta
+    {
         if (is_int($tipoCuenta)) {
-            $query = sprintf(
-                "SELECT * FROM tiposCuenta WHERE id = '%s'",
-                $tipoCuenta
-            );
-        } else {
-            $query = sprintf(
-                "SELECT * FROM tiposCuenta WHERE tipoCuenta = '%s'",
-                $tipoCuenta
+            return $this->getOne(
+                "SELECT * FROM tiposCuenta WHERE id = :id",
+                ['id' => $tipoCuenta]
             );
         }
 
-        $resultado = mysqli_query($conexion, $query);
-        $resultado = mysqli_fetch_array($resultado);
-
-        mysqli_close($conexion);
-
-        $tipoCuenta = new TipoCuenta($resultado['tipoCuenta'], $resultado['id']);
-        return $tipoCuenta;
+        return $this->getOne(
+            "SELECT * FROM tiposCuenta WHERE tipoCuenta = :tipoCuenta",
+            ['tipoCuenta' => $tipoCuenta]
+        );
     }
 }

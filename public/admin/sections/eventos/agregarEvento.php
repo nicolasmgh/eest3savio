@@ -47,7 +47,7 @@ switch ($accion) {
         $enviarNewsletter = isset($_POST['enviar_newsletter']) && $_POST['enviar_newsletter'] === '1';
         
         if ($enviarNewsletter) {
-            require_once __DIR__ . '/../../../app/modules/NewsletterService.php';
+            require_once __DIR__ . '/../../../../app/modules/NewsletterService.php';
             $newsletterService = new NewsletterService();
             $resultado = $newsletterService->notificarNuevoEvento($evento);
             

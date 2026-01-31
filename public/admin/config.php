@@ -16,7 +16,7 @@ if (session_status() === PHP_SESSION_NONE) {
 date_default_timezone_set('America/Argentina/Buenos_Aires');
 
 // Cargar autoloader y configuración de la aplicación (incluye paths.php)
-require_once(__DIR__ . '/../app/config/require.php');
+require_once(__DIR__ . '/../../app/config/require.php');
 
 // Variables legacy para compatibilidad (las constantes están en paths.php)
 $root = ROOT_PATH;
@@ -31,7 +31,7 @@ $publicPages = ['index.php']; // Páginas que no requieren autenticación
 
 if (!in_array($currentScript, $publicPages)) {
     if (!isset($_SESSION['admin'])) {
-        header('Location: ' . $url . '/admin/');
+        header('Location: ' . $url . '/public/admin/');
         exit;
     }
     $idUsuario = $_SESSION['idAdmin'];

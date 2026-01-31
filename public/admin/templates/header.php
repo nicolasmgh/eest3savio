@@ -2,8 +2,11 @@
 /**
  * Header del panel de administración
  * La configuración ($url, $root, $idUsuario) se carga desde config.php
+ * 
+ * Nota: El document root de Apache es /public/, así que las URLs
+ * son relativas a esa carpeta (sin /public/ en la ruta)
  */
-$adminUrl = $url . '/public/admin';
+$adminUrl = $url . '/admin';
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -15,7 +18,7 @@ $adminUrl = $url . '/public/admin';
     <title>Panel Admin - EEST N°3 Eva Perón</title>
     
     <!-- Estilos del Admin -->
-    <link rel="stylesheet" href="<?= $url ?>/public/assets/styles/admin-imports.css" />
+    <link rel="stylesheet" href="<?= $url ?>/assets/styles/admin-imports.css" />
 </head>
 
 <body class="admin-body">
@@ -23,8 +26,8 @@ $adminUrl = $url . '/public/admin';
         <div class="max-width">
             <div class="left">
                 <div class="logo">
-                    <a href="<?= $url ?>/public/" aria-label="Ir al sitio público">
-                        <img src="<?= $url ?>/public/assets/images/escudo.png" alt="Logo EEST N°3 Eva Perón" />
+                    <a href="<?= $url ?>/" aria-label="Ir al sitio público">
+                        <img src="<?= $url ?>/assets/images/escudo.png" alt="Logo EEST N°3 Eva Perón" />
                     </a>
                 </div>
             </div>
@@ -102,7 +105,7 @@ $adminUrl = $url . '/public/admin';
                     <li>
                         <a href="<?= $adminUrl ?>/sections/newsletter/listaSuscriptores.php">Newsletter</a>
                     </li>
-                    <li><a href="<?= $url ?>/public" target="_blank" rel="noopener">Abrir web <span class="sr-only">(abre en nueva pestaña)</span></a></li>
+                    <li><a href="<?= $url ?>/" target="_blank" rel="noopener">Abrir web <span class="sr-only">(abre en nueva pestaña)</span></a></li>
                 </ul>
             </nav>
             <div class="right">

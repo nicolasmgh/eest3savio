@@ -61,7 +61,7 @@ if (!is_object($usuario)) {
                                     <article class="cardNoticia <?= $key == 0 ? 'grande' : 'chica' ?>" role="listitem">
                                         <a href="<?= $noticia->getUrl() ?>" aria-label="Leer noticia: <?= htmlspecialchars($noticia->getTitulo()) ?>">
                                             <div class="noticia">
-                                                <img src="<?= $url ?>/assets/images/noticias/<?= $noticia->getPortada() ?>" 
+                                                <img src="<?= $url ?><?= $noticia->getPortadaUrl() ?>" 
                                                      alt="" 
                                                      loading="lazy"
                                                      aria-hidden="true" />
@@ -99,7 +99,7 @@ if (!is_object($usuario)) {
                                     <article class="cardEvento <?= $key == 0 ? 'grande' : 'chica'; ?>" role="listitem">
                                         <a href="<?= $evento->getUrl() ?>" aria-label="Ver evento: <?= htmlspecialchars($evento->getTitulo()) ?>">
                                             <div class="evento">
-                                                <img src="<?= $url ?>/assets/images/eventos/<?= $evento->getPortada() ?>" 
+                                                <img src="<?= $url ?><?= $evento->getPortadaUrl() ?>" 
                                                      alt="" 
                                                      loading="lazy"
                                                      aria-hidden="true" />

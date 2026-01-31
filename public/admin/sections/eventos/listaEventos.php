@@ -17,7 +17,7 @@ if ($accion == 'borrar') {
     if ($id > 0) {
         $evento = $eventoDAL->getEvento($id);
         if ($evento && $evento->getPortada()) {
-            $imagePath = "{$root}/assets/images/eventos/" . $evento->getPortada();
+            $imagePath = PUBLIC_PATH . "/assets/images/eventos/" . $evento->getPortada();
             if (file_exists($imagePath)) {
                 unlink($imagePath);
             }
@@ -58,7 +58,7 @@ $eventos = $eventoDAL->getEventosArray();
                     </time>
                 </td>
                 <td>
-                    <img src="<?= $url ?>/assets/images/eventos/<?= $evento->getPortada(); ?>" 
+                    <img src="<?= $url ?><?= $evento->getPortadaUrl(); ?>" 
                          alt="Portada de: <?= htmlspecialchars($evento->getTitulo()); ?>">
                 </td>
                 <td class="contenido"><?= $evento->getContenido(); ?></td>

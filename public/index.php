@@ -632,7 +632,7 @@
                             <a href="<?= $url ?><?= $noticia->getUrl() ?>" aria-label="Leer noticia: <?= htmlspecialchars($noticia->getTitulo()) ?>">
                                 <article class="cardNoticia" role="listitem">
                                     <div class="noticia">
-                                        <img src="<?= $url ?>/assets/images/noticias/<?= $noticia->getPortada() ?>" alt="Imagen de la noticia: <?= htmlspecialchars($noticia->getTitulo()) ?>" loading="lazy" />
+                                        <img src="<?= $url ?><?= $noticia->getPortadaUrl() ?>" alt="Imagen de la noticia: <?= htmlspecialchars($noticia->getTitulo()) ?>" loading="lazy" />
                                         <div class="texto">
                                             <div class="top">
                                                 <span class="categoria">
@@ -678,7 +678,7 @@
                             <a href="<?= $url ?><?= $evento->getUrl() ?>" aria-label="Ver evento: <?= htmlspecialchars($evento->getTitulo()) ?>">
                                 <article class="cardEvento" role="listitem">
                                     <div class="evento">
-                                        <img src="<?= $url ?>/assets/images/eventos/<?= $evento->getPortada() ?>" alt="Imagen del evento: <?= htmlspecialchars($evento->getTitulo()) ?>" loading="lazy" />
+                                        <img src="<?= $url ?><?= $evento->getPortadaUrl() ?>" alt="Imagen del evento: <?= htmlspecialchars($evento->getTitulo()) ?>" loading="lazy" />
                                         <div class="container">
                                             <div class="texto">
                                                 <time class="fecha" datetime="<?= date_format($evento->getFecha(), 'Y-m-d') ?>">

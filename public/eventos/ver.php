@@ -39,7 +39,7 @@ $tituloArchivo = str_replace(" ", "-", $evento->getTitulo());
 <main id="main-content" class="max-width" id="evento">
     <article aria-labelledby="evento-titulo">
         <header class="img">
-            <img src="<?= $url ?>/assets/images/eventos/<?= htmlspecialchars($evento->getPortada()) ?>" 
+            <img src="<?= $url ?><?= $evento->getPortadaUrl() ?>" 
                  alt="Imagen de portada del evento" />
             <div class="max-width">
                 <h1 id="evento-titulo"><?= htmlspecialchars($evento->getTitulo()) ?></h1>

@@ -30,11 +30,10 @@ switch ($accion) {
             exit;
         }
         
-        $uploadResult = UploadService::upload(
+        $uploadResult = UploadService::uploadOptimized(
             $_FILES['portada'],
-            "{$root}/assets/images/noticias",
-            'image',
-            5 * 1024 * 1024 // 5MB máximo
+            PUBLIC_PATH . "/assets/images/noticias",
+            20 * 1024 * 1024 // 20MB máximo (se comprimirá a WebP)
         );
         
         if (!$uploadResult['success']) {

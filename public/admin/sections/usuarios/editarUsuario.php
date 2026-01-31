@@ -3,7 +3,7 @@ require_once(__DIR__ . '/../../config.php');
 
 $post_id = isset($_GET['id']) ? (int) $_GET['id'] : 0;
 if ($post_id <= 0) {
-    header('Location: ' . $url . '/public/admin/panel.php');
+    header('Location: ' . $url . '/admin/panel.php');
     exit;
 }
 
@@ -44,7 +44,7 @@ if (!is_object($usuario)) {
     echo "El usuario no se encontró.";
 ?>
 
-    <br> <a href="<?= $url . '/public/admin/panel.php' ?>">Volver</a>
+    <br> <a href="<?= $url . '/admin/panel.php' ?>">Volver</a>
 
 <?php
     exit;

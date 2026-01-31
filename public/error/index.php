@@ -1,6 +1,9 @@
 <?php
 require_once __DIR__ . '/../../app/config/require.php';
-$url = "";
+$url = ""; // DocumentRoot es public/, así que rutas relativas desde raíz
+
+// Asegurar que devuelva código 404
+http_response_code(404);
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -8,8 +11,8 @@ $url = "";
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>404 - Página no encontrada</title>
-    <link rel="stylesheet" href="<?= $url ?>/assets/styles/style.css" />
-    <link rel="stylesheet" href="<?= $url ?>/assets/styles/main.css" />
+    <link rel="stylesheet" href="/assets/styles/style.css" />
+    <link rel="stylesheet" href="/assets/styles/main.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700;900&display=swap" rel="stylesheet">
     <style>
@@ -70,6 +73,6 @@ $url = "";
         </div>
     </main>
 
-    <img id="vaca" src="<?= $url ?>/assets/images/vaca.png" alt="">
+    <img id="vaca" src="/assets/images/vaca.png" alt="Vaca abducida por un OVNI">
 </body>
 </html>

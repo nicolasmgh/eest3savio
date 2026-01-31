@@ -41,3 +41,8 @@ RewriteRule ^eva-peron/?$ info.php?tipo=pagina&slug=eva-peron [L,QSA]
 RewriteRule ^donaciones/?$ info.php?tipo=pagina&slug=donaciones [L,QSA]
 RewriteRule ^quejas-sugerencias/?$ info.php?tipo=pagina&slug=quejas-sugerencias [L,QSA]
 RewriteRule ^orientacion-profesional/?$ info.php?tipo=pagina&slug=orientacion-profesional [L,QSA]
+
+# ============================================
+# ERROR 404 - Página no encontrada
+# ============================================
+ErrorDocument 404 /error/

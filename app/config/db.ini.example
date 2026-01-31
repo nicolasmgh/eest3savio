@@ -1,0 +1,5 @@
+[database]
+host = localhost
+user = tu_usuario
+password = tu_contraseña
+db = eest3savio

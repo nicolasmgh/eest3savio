@@ -1,6 +1,6 @@
-# EEST N°3 "Domingo Faustino Sarmiento" - Eva Perón
+# EEST N°3 - Eva Perón
 
-Sitio web institucional de la Escuela de Educación Secundaria Técnica N°3 de Merlo, Buenos Aires.
+Sitio web institucional de la Escuela de Educación Secundaria Técnica N°3 de Maquinista F. Savio, Buenos Aires.
 
 ## 📋 Descripción
 

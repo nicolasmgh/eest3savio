@@ -144,6 +144,23 @@ class UsuarioDAL extends DAL
         $stmt->execute(['correo' => $correo]);
         $fila = $stmt->fetch();
 
+        // DEBUG - BORRAR DESPUÉS
+        echo "<pre style='background:#fff;color:#000;padding:10px;'>";
+        echo "=== DEBUG LOGIN ===\n";
+        echo "Correo buscado: " . htmlspecialchars($correo) . "\n";
+        echo "isAdmin: " . ($isAdmin ? 'true' : 'false') . "\n";
+        echo "Usuario encontrado: " . ($fila ? 'SÍ' : 'NO') . "\n";
+        if ($fila) {
+            echo "ID: " . $fila['id'] . "\n";
+            echo "Correo en DB: " . $fila['correo'] . "\n";
+            echo "idTipoCuenta: " . $fila['idTipoCuenta'] . "\n";
+            echo "Password en DB (primeros 20 chars): " . substr($fila['password'], 0, 20) . "...\n";
+            echo "Largo password en DB: " . strlen($fila['password']) . "\n";
+            echo "password_verify result: " . (password_verify($password, $fila['password']) ? 'TRUE' : 'FALSE') . "\n";
+        }
+        echo "</pre>";
+        // FIN DEBUG
+
         if (!$fila) {
             return null;
         }

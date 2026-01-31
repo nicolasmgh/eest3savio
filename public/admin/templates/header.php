@@ -3,6 +3,7 @@
  * Header del panel de administración
  * La configuración ($url, $root, $idUsuario) se carga desde config.php
  */
+$adminUrl = $url . '/public/admin';
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -29,7 +30,7 @@
             </div>
             <nav role="navigation" aria-label="Menú de administración">
                 <ul>
-                    <li><a href="<?= $url; ?>/admin/panel.php">Panel</a></li>
+                    <li><a href="<?= $adminUrl ?>/panel.php">Panel</a></li>
                     <li>
                         <a href="#" aria-haspopup="true" aria-expanded="false">Noticias</a>
                         <div class="megamenu" role="menu" aria-label="Submenú Noticias">
@@ -37,10 +38,10 @@
                                 <div class="alone">
                                     <ul>
                                         <li role="menuitem">
-                                            <a href="<?= $url ?>/admin/sections/noticias/agregarNoticia.php">Agregar</a>
+                                            <a href="<?= $adminUrl ?>/sections/noticias/agregarNoticia.php">Agregar</a>
                                         </li>
                                         <li role="menuitem">
-                                            <a href="<?= $url ?>/admin/sections/noticias/listaNoticias.php">Lista</a>
+                                            <a href="<?= $adminUrl ?>/sections/noticias/listaNoticias.php">Lista</a>
                                         </li>
                                     </ul>
                                 </div>
@@ -54,10 +55,10 @@
                                 <div class="alone">
                                     <ul>
                                         <li role="menuitem">
-                                            <a href="<?= $url ?>/admin/sections/categorias/agregarCategoria.php">Agregar</a>
+                                            <a href="<?= $adminUrl ?>/sections/categorias/agregarCategoria.php">Agregar</a>
                                         </li>
                                         <li role="menuitem">
-                                            <a href="<?= $url ?>/admin/sections/categorias/listaCategorias.php">Lista</a>
+                                            <a href="<?= $adminUrl ?>/sections/categorias/listaCategorias.php">Lista</a>
                                         </li>
                                     </ul>
                                 </div>
@@ -71,10 +72,10 @@
                                 <div class="alone">
                                     <ul>
                                         <li role="menuitem">
-                                            <a href="<?= $url ?>/admin/sections/eventos/agregarEvento.php">Agregar</a>
+                                            <a href="<?= $adminUrl ?>/sections/eventos/agregarEvento.php">Agregar</a>
                                         </li>
                                         <li role="menuitem">
-                                            <a href="<?= $url ?>/admin/sections/eventos/listaEventos.php">Lista</a>
+                                            <a href="<?= $adminUrl ?>/sections/eventos/listaEventos.php">Lista</a>
                                         </li>
                                     </ul>
                                 </div>
@@ -88,10 +89,10 @@
                                 <div class="alone">
                                     <ul>
                                         <li role="menuitem">
-                                            <a href="<?= $url ?>/admin/sections/usuarios/agregarUsuario.php">Agregar</a>
+                                            <a href="<?= $adminUrl ?>/sections/usuarios/agregarUsuario.php">Agregar</a>
                                         </li>
                                         <li role="menuitem">
-                                            <a href="<?= $url ?>/admin/sections/usuarios/listaUsuarios.php">Lista</a>
+                                            <a href="<?= $adminUrl ?>/sections/usuarios/listaUsuarios.php">Lista</a>
                                         </li>
                                     </ul>
                                 </div>
@@ -99,17 +100,17 @@
                         </div>
                     </li>
                     <li>
-                        <a href="<?= $url ?>/admin/sections/newsletter/listaSuscriptores.php">Newsletter</a>
+                        <a href="<?= $adminUrl ?>/sections/newsletter/listaSuscriptores.php">Newsletter</a>
                     </li>
-                    <li><a href="<?= $url; ?>/public" target="_blank" rel="noopener">Abrir web <span class="sr-only">(abre en nueva pestaña)</span></a></li>
+                    <li><a href="<?= $url ?>/public" target="_blank" rel="noopener">Abrir web <span class="sr-only">(abre en nueva pestaña)</span></a></li>
                 </ul>
             </nav>
             <div class="right">
-                <a href="<?= $url ?>/admin/components/logout.php" aria-label="Cerrar sesión del panel de administración">Cerrar sesión</a>
+                <a href="<?= $adminUrl ?>/components/logout.php" aria-label="Cerrar sesión del panel de administración">Cerrar sesión</a>
             </div>
         </div>
     </header>
 
     <!-- Estilos movidos a /public/assets/styles/admin/ -->
 
-    <script src="<?= $url ?>/admin/features/header.js"></script>
+    <script src="<?= $adminUrl ?>/features/header.js"></script>

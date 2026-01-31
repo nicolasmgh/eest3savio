@@ -3,14 +3,13 @@ require_once(__DIR__ . '/../../config.php');
 
 $post_id = isset($_GET['id']) ? (int) $_GET['id'] : 0;
 if ($post_id <= 0) {
-    header('Location: ' . $url . '/admin/panel.php');
+    header('Location: ' . $url . '/public/admin/panel.php');
     exit;
 }
 
 $accion = (isset($_POST['accion'])) ? $_POST['accion'] : "";
 
-$categoriaDAL = new CategoriaDAL();
-$noticiaDAL = new NoticiaDAL();
+$dal = new EventoDAL();
 
 switch ($accion) {
     case 'Aplicar cambios':
@@ -21,36 +20,31 @@ switch ($accion) {
 
         $id = (isset($_POST['id'])) ? $_POST['id'] : "";
         $titulo = (isset($_POST['titulo'])) ? $_POST['titulo'] : "";
-        $categoria = (isset($_POST['categoria'])) ? $_POST['categoria'] : "";
-
-        $fecha = new DateTime();
-        $nuevaFecha = $fecha->format('Y-m-d');
-        $hora = $fecha->format('H:i:s');
-
+        $fecha = (isset($_POST['fecha'])) ? $_POST['fecha'] : "";
         $portada = (isset($_FILES['portada']['name'])) ? $_FILES['portada']['name'] : "";
         $contenido = (isset($_POST['contenido'])) ? $_POST['contenido'] : "";
 
-        // Obtener noticia actual para mantener portada si no se sube nueva
-        $noticiaActual = $noticiaDAL->getNoticia(intval($post_id));
-        $nombreArchivo = $noticiaActual->getPortada();
+        // Obtener evento actual para mantener portada si no se sube nueva
+        $eventoActual = $dal->getEvento(intval($post_id));
+        $nombreArchivo = $eventoActual->getPortada();
 
         // Si se subió una nueva imagen, validarla
         if (!empty($portada)) {
             $uploadResult = UploadService::upload(
                 $_FILES['portada'],
-                "{$root}/assets/images/noticias",
+                "{$root}/assets/images/eventos",
                 'image',
                 5 * 1024 * 1024
             );
             
             if (!$uploadResult['success']) {
                 $_SESSION['error'] = $uploadResult['error'];
-                header("Location: editarNoticia.php?id={$post_id}");
+                header("Location: editarEvento.php?id={$post_id}");
                 exit;
             }
             
             // Eliminar imagen anterior
-            $oldImage = "{$root}/assets/images/noticias/" . $noticiaActual->getPortada();
+            $oldImage = "{$root}/assets/images/eventos/" . $eventoActual->getPortada();
             if (file_exists($oldImage)) {
                 unlink($oldImage);
             }
@@ -58,34 +52,30 @@ switch ($accion) {
             $nombreArchivo = $uploadResult['filename'];
         }
 
-        $categoriaObj = $categoriaDAL->getCategoria(intval($categoria));
-
-        $noticiaObj = new Noticia($post_id, $titulo, $categoriaObj, $nombreArchivo, $contenido, new DateTime($nuevaFecha), new DateTime($hora), $idUsuario);
-
-        $noticiaDAL->updateNoticia($noticiaObj);
-        header('Location: listaNoticias.php');
+        $eventoObj = new Evento($post_id, $titulo, new DateTime($fecha), $nombreArchivo, $contenido);
+        $dal->updateEvento($eventoObj);
+        header('Location: listaEventos.php');
         break;
 
     case 'Cancelar':
-        header('Location: listaNoticias.php');
+        header('Location: listaEventos.php');
         break;
 }
 
 include('../../templates/header.php');
 
-$noticia = $noticiaDAL->getNoticia(intval($post_id));
+$evento = $dal->getEvento(intval($post_id));
 
-if (!is_object($noticia)) {
-    echo "La noticia no se encontró.";
+if (!is_object($evento)) {
+    echo "El evento no se encontró.";
 ?>
 
-    <br> <a href="<?= $url . '/admin/panel.php' ?>">Volver</a>
+    <br> <a href="<?= $url . '/public/admin/panel.php' ?>">Volver</a>
 
 <?php
     exit;
 };
 
-$categoriasArray = $categoriaDAL->getCategoriasArray();
 ?>
 
 
@@ -104,31 +94,14 @@ $categoriasArray = $categoriaDAL->getCategoriasArray();
 <main>
     <form method="post" enctype="multipart/form-data">
         <?= AuthService::csrfField() ?>
-        <h1>Editar noticia</h1>
+        <h1>Editar evento</h1>
+        <div>Id <input readonly name="id" value="<?= $evento->getId() ?>"></div>
+        <div>Titulo <input type="text" name="titulo" id="titulo" placeholder="Titulo" value="<?= $evento->getTitulo() ?>"></div>
+        <div>Fecha <input type="date" name="fecha" id="fecha" value="<?= date_format($evento->getFecha(), 'Y-m-d'); ?>"></div>
+        <div>Portada <input type="file" name="portada" id="portada" value="<?= $evento->getPortada() ?>"></div>
 
+        <div>Contenido <textarea readonly name="contenido" id="summernote" cols="30" rows="10" required><?= $evento->getContenido() ?></textarea></div>
 
-        <div>Id <input readonly type="number" name="id" id="id" value="<?= $noticia->getId() ?>"></div>
-        <div>Título <input type="text" name="titulo" id="" value="<?= $noticia->getTitulo() ?>" required></div>
-
-        <div>Categoría
-
-            <select name="categoria" id="categoria">
-
-
-                <option value="<?= $noticia->getCategoria()->getId() ?>" selected><?= $noticia->getCategoria()->getCategoria() ?></option>
-
-                <?php foreach ($categoriasArray as $categoria) :
-                    if ($categoria->getCategoria() != $noticia->getCategoria()->getCategoria()) {
-                ?><option value="<?= $categoria->getId() ?>"><?= $categoria->getCategoria() ?></option>
-                <?php
-                    }
-                endforeach;
-                ?>
-            </select>
-        </div>
-
-        <div>Portada <input type="file" name="portada" id="" value="<?= $noticia->getPortada() ?>"></div>
-        <div>Contenido <textarea readonly name="contenido" id="summernote" cols="30" rows="10" required><?= $noticia->getContenido() ?></textarea></div>
 
         <script>
             $('#summernote').summernote({

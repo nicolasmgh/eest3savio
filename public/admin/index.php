@@ -2,7 +2,7 @@
 require_once(__DIR__ . '/config.php');
 
 if (isset($_SESSION['admin'])) {
-    header("Location: {$url}/admin/panel.php");
+    header("Location: {$url}/public/admin/panel.php");
     exit;
 }
 

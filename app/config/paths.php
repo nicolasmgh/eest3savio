@@ -33,9 +33,9 @@ define('APP_PATH', ROOT_PATH . '/app');
 define('PUBLIC_PATH', ROOT_PATH . '/public');
 
 /**
- * Ruta al directorio de administración
+ * Ruta al directorio de administración (dentro de public)
  */
-define('ADMIN_PATH', ROOT_PATH . '/admin');
+define('ADMIN_PATH', PUBLIC_PATH . '/admin');
 
 /**
  * Ruta al directorio de assets
@@ -98,9 +98,9 @@ define('BASE_URL_RELATIVE', '//' . ($_SERVER['HTTP_HOST'] ?? 'localhost') . '/ee
 define('PUBLIC_URL', BASE_URL . '/public');
 
 /**
- * URL del directorio de administración
+ * URL del directorio de administración (dentro de public)
  */
-define('ADMIN_URL', BASE_URL . '/admin');
+define('ADMIN_URL', PUBLIC_URL . '/admin');
 
 /**
  * URL del directorio de assets

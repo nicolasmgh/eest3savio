@@ -212,6 +212,320 @@ class UploadService
         return false;
     }
 
+    // ============================================
+    // OPTIMIZACIÓN DE IMÁGENES
+    // ============================================
+
+    /**
+     * Configuración por defecto para optimización
+     */
+    private const IMAGE_QUALITY = 85;          // Calidad WebP/JPEG (0-100)
+    private const MAX_WIDTH = 1920;            // Ancho máximo
+    private const MAX_HEIGHT = 1080;           // Alto máximo
+    private const THUMBNAIL_WIDTH = 400;       // Ancho thumbnail
+    private const THUMBNAIL_HEIGHT = 300;      // Alto thumbnail
+
+    /**
+     * Sube una imagen y la optimiza automáticamente
+     * Convierte a WebP, redimensiona y comprime
+     * 
+     * @param array $file El array $_FILES['campo']
+     * @param string $destination Carpeta destino
+     * @param bool $createThumbnail Crear versión thumbnail
+     * @param int|null $maxWidth Ancho máximo (null = default 1920)
+     * @param int|null $maxHeight Alto máximo (null = default 1080)
+     * @return array ['success' => bool, 'filename' => string|null, 'thumbnail' => string|null, 'error' => string|null]
+     */
+    public static function uploadOptimized(
+        array $file, 
+        string $destination, 
+        bool $createThumbnail = true,
+        ?int $maxWidth = null,
+        ?int $maxHeight = null
+    ): array {
+        // Validar archivo
+        $validation = self::validate($file, 'image');
+        if (!$validation['valid']) {
+            return [
+                'success' => false,
+                'filename' => null,
+                'thumbnail' => null,
+                'error' => $validation['error']
+            ];
+        }
+
+        // Verificar que GD esté disponible
+        if (!extension_loaded('gd')) {
+            // Fallback: subir sin optimizar
+            $result = self::upload($file, $destination, 'image');
+            return [
+                'success' => $result['success'],
+                'filename' => $result['filename'],
+                'thumbnail' => null,
+                'error' => $result['error']
+            ];
+        }
+
+        // Verificar/crear carpeta destino
+        if (!is_dir($destination)) {
+            if (!mkdir($destination, 0755, true)) {
+                return [
+                    'success' => false,
+                    'filename' => null,
+                    'thumbnail' => null,
+                    'error' => 'No se pudo crear la carpeta destino.'
+                ];
+            }
+        }
+
+        // Cargar imagen
+        $sourceImage = self::loadImage($file['tmp_name']);
+        if ($sourceImage === null) {
+            return [
+                'success' => false,
+                'filename' => null,
+                'thumbnail' => null,
+                'error' => 'No se pudo procesar la imagen.'
+            ];
+        }
+
+        // Obtener dimensiones originales
+        $origWidth = imagesx($sourceImage);
+        $origHeight = imagesy($sourceImage);
+
+        // Configurar dimensiones máximas
+        $maxW = $maxWidth ?? self::MAX_WIDTH;
+        $maxH = $maxHeight ?? self::MAX_HEIGHT;
+
+        // Redimensionar si es necesario
+        $resizedImage = self::resizeImage($sourceImage, $origWidth, $origHeight, $maxW, $maxH);
+
+        // Generar nombre (siempre .webp)
+        $timestamp = time();
+        $random = bin2hex(random_bytes(4));
+        $filename = "{$timestamp}_{$random}.webp";
+        $fullPath = rtrim($destination, '/\\') . DIRECTORY_SEPARATOR . $filename;
+
+        // Guardar como WebP
+        $saved = self::saveAsWebP($resizedImage, $fullPath);
+        
+        if (!$saved) {
+            imagedestroy($sourceImage);
+            if ($resizedImage !== $sourceImage) {
+                imagedestroy($resizedImage);
+            }
+            return [
+                'success' => false,
+                'filename' => null,
+                'thumbnail' => null,
+                'error' => 'Error al guardar la imagen optimizada.'
+            ];
+        }
+
+        $thumbnailName = null;
+
+        // Crear thumbnail si se solicita
+        if ($createThumbnail) {
+            $thumbImage = self::resizeImage(
+                $sourceImage, 
+                $origWidth, 
+                $origHeight, 
+                self::THUMBNAIL_WIDTH, 
+                self::THUMBNAIL_HEIGHT
+            );
+            
+            $thumbnailName = "{$timestamp}_{$random}_thumb.webp";
+            $thumbPath = rtrim($destination, '/\\') . DIRECTORY_SEPARATOR . $thumbnailName;
+            
+            if (!self::saveAsWebP($thumbImage, $thumbPath)) {
+                $thumbnailName = null; // Falló pero no es crítico
+            }
+            
+            if ($thumbImage !== $sourceImage) {
+                imagedestroy($thumbImage);
+            }
+        }
+
+        // Limpiar memoria
+        imagedestroy($sourceImage);
+        if ($resizedImage !== $sourceImage) {
+            imagedestroy($resizedImage);
+        }
+
+        return [
+            'success' => true,
+            'filename' => $filename,
+            'thumbnail' => $thumbnailName,
+            'error' => null
+        ];
+    }
+
+    /**
+     * Carga una imagen desde archivo (soporta JPEG, PNG, GIF, WebP)
+     * 
+     * @param string $path Ruta al archivo
+     * @return GdImage|null Recurso de imagen o null si falla
+     */
+    private static function loadImage(string $path): ?GdImage
+    {
+        $imageInfo = @getimagesize($path);
+        if ($imageInfo === false) {
+            return null;
+        }
+
+        $image = match ($imageInfo[2]) {
+            IMAGETYPE_JPEG => @imagecreatefromjpeg($path),
+            IMAGETYPE_PNG => @imagecreatefrompng($path),
+            IMAGETYPE_GIF => @imagecreatefromgif($path),
+            IMAGETYPE_WEBP => @imagecreatefromwebp($path),
+            default => null
+        };
+
+        return $image ?: null;
+    }
+
+    /**
+     * Redimensiona una imagen manteniendo proporción
+     * 
+     * @param GdImage $source Imagen fuente
+     * @param int $origWidth Ancho original
+     * @param int $origHeight Alto original
+     * @param int $maxWidth Ancho máximo
+     * @param int $maxHeight Alto máximo
+     * @return GdImage Imagen redimensionada (o la misma si no necesita)
+     */
+    private static function resizeImage(
+        GdImage $source, 
+        int $origWidth, 
+        int $origHeight, 
+        int $maxWidth, 
+        int $maxHeight
+    ): GdImage {
+        // Si ya es suficientemente pequeña, devolver la misma
+        if ($origWidth <= $maxWidth && $origHeight <= $maxHeight) {
+            return $source;
+        }
+
+        // Calcular nuevas dimensiones manteniendo proporción
+        $ratio = min($maxWidth / $origWidth, $maxHeight / $origHeight);
+        $newWidth = (int) round($origWidth * $ratio);
+        $newHeight = (int) round($origHeight * $ratio);
+
+        // Crear nueva imagen
+        $resized = imagecreatetruecolor($newWidth, $newHeight);
+        
+        // Preservar transparencia para PNG
+        imagealphablending($resized, false);
+        imagesavealpha($resized, true);
+        $transparent = imagecolorallocatealpha($resized, 0, 0, 0, 127);
+        imagefilledrectangle($resized, 0, 0, $newWidth, $newHeight, $transparent);
+
+        // Redimensionar con buena calidad
+        imagecopyresampled(
+            $resized, $source,
+            0, 0, 0, 0,
+            $newWidth, $newHeight,
+            $origWidth, $origHeight
+        );
+
+        return $resized;
+    }
+
+    /**
+     * Guarda una imagen como WebP
+     * 
+     * @param GdImage $image Imagen a guardar
+     * @param string $path Ruta destino
+     * @param int $quality Calidad (0-100)
+     * @return bool True si se guardó correctamente
+     */
+    private static function saveAsWebP(GdImage $image, string $path, int $quality = self::IMAGE_QUALITY): bool
+    {
+        // Verificar soporte WebP
+        if (!function_exists('imagewebp')) {
+            // Fallback a JPEG si no hay soporte WebP
+            $jpegPath = preg_replace('/\.webp$/', '.jpg', $path);
+            return imagejpeg($image, $jpegPath, $quality);
+        }
+
+        return imagewebp($image, $path, $quality);
+    }
+
+    /**
+     * Optimiza una imagen existente (sin reubicarla)
+     * Útil para optimizar imágenes ya subidas
+     * 
+     * @param string $sourcePath Ruta a la imagen original
+     * @param string|null $destPath Ruta destino (null = sobrescribir)
+     * @param int|null $maxWidth Ancho máximo
+     * @param int|null $maxHeight Alto máximo
+     * @return array ['success' => bool, 'path' => string|null, 'error' => string|null]
+     */
+    public static function optimizeExisting(
+        string $sourcePath, 
+        ?string $destPath = null,
+        ?int $maxWidth = null,
+        ?int $maxHeight = null
+    ): array {
+        if (!file_exists($sourcePath)) {
+            return [
+                'success' => false,
+                'path' => null,
+                'error' => 'El archivo no existe.'
+            ];
+        }
+
+        if (!extension_loaded('gd')) {
+            return [
+                'success' => false,
+                'path' => null,
+                'error' => 'La extensión GD no está disponible.'
+            ];
+        }
+
+        $source = self::loadImage($sourcePath);
+        if ($source === null) {
+            return [
+                'success' => false,
+                'path' => null,
+                'error' => 'No se pudo cargar la imagen.'
+            ];
+        }
+
+        $origWidth = imagesx($source);
+        $origHeight = imagesy($source);
+        $maxW = $maxWidth ?? self::MAX_WIDTH;
+        $maxH = $maxHeight ?? self::MAX_HEIGHT;
+
+        $resized = self::resizeImage($source, $origWidth, $origHeight, $maxW, $maxH);
+
+        // Determinar ruta destino
+        if ($destPath === null) {
+            $destPath = preg_replace('/\.(jpg|jpeg|png|gif)$/i', '.webp', $sourcePath);
+        }
+
+        $saved = self::saveAsWebP($resized, $destPath);
+
+        imagedestroy($source);
+        if ($resized !== $source) {
+            imagedestroy($resized);
+        }
+
+        if (!$saved) {
+            return [
+                'success' => false,
+                'path' => null,
+                'error' => 'Error al guardar la imagen.'
+            ];
+        }
+
+        return [
+            'success' => true,
+            'path' => $destPath,
+            'error' => null
+        ];
+    }
+
     /**
      * Obtiene el tamaño máximo de upload configurado en PHP
      * 

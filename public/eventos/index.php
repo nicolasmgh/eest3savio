@@ -21,7 +21,7 @@ $eventos = $eventoDAL->getEventosArray();
                 <article class="cardEvento <?= $key == 0 ? 'grande' : 'chica'; ?>">
                     <a href="<?= $evento->getUrl() ?>" aria-label="Ver evento: <?= htmlspecialchars($evento->getTitulo()) ?>">
                         <div class="evento">
-                            <img src="<?= $url ?>/assets/images/eventos/<?= $evento->getPortada() ?>" 
+                            <img src="<?= $url ?><?= $evento->getPortadaUrl() ?>" 
                                  alt="" 
                                  loading="lazy"
                                  aria-hidden="true" />

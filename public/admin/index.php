@@ -2,7 +2,7 @@
 require_once(__DIR__ . '/config.php');
 
 if (isset($_SESSION['admin'])) {
-    header("Location: {$url}/public/admin/panel.php");
+    header("Location: {$url}/admin/panel.php");
     exit;
 }
 
@@ -30,7 +30,7 @@ if ($accion == 'Iniciar sesión') {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Iniciar Sesión - Admin EEST N°3</title>
     <!-- Estilos del Admin Login -->
-    <link rel="stylesheet" href="<?= $url ?>/public/assets/styles/admin/admin-login.css">
+    <link rel="stylesheet" href="<?= $url ?>/assets/styles/admin/admin-login.css">
 </head>
 
 <body id="admin-login">

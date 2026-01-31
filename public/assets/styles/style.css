@@ -1275,7 +1275,7 @@ section.separador {
 
 #cardsNoticias .cardNoticia img {
     width: 100%;
-    max-width: 700px;
+    max-width: 100%;
     height: 450px;
     object-fit: cover;
     filter: brightness(.4);

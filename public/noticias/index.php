@@ -21,7 +21,7 @@ $noticias = $noticiaDAL->getNoticiasArray();
                 <article class="cardNoticia <?= $key == 0 ? 'grande' : 'chica' ?>">
                     <a href="<?= $noticia->getUrl() ?>" aria-label="Leer noticia: <?= htmlspecialchars($noticia->getTitulo()) ?>">
                         <div class="noticia">
-                            <img src="<?= $url ?>/assets/images/noticias/<?= $noticia->getPortada() ?>" 
+                            <img src="<?= $url ?><?= $noticia->getPortadaUrl() ?>" 
                                  alt="" 
                                  loading="lazy"
                                  aria-hidden="true" />

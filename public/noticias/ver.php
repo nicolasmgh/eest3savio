@@ -37,7 +37,7 @@ $horaFormateada = date_format($noticia->getHora(), 'H:i');
 <main id="main-content" class="max-width" id="noticia">
     <article aria-labelledby="noticia-titulo">
         <header class="img">
-            <img src="<?= $url ?>/assets/images/noticias/<?= htmlspecialchars($noticia->getPortada()) ?>" 
+            <img src="<?= $url ?><?= $noticia->getPortadaUrl() ?>" 
                  alt="Imagen de portada de la noticia" />
             <div class="max-width">
                 <a href="/noticias/" aria-label="Ver más noticias de <?= htmlspecialchars($noticia->getCategoria()->getCategoria()) ?>">

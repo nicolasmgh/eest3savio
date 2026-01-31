@@ -89,6 +89,22 @@ class Evento
         return $this->portada;
     }
 
+    /**
+     * Obtiene la URL de la imagen de portada
+     * Devuelve imagen por defecto si no existe el archivo
+     */
+    public function getPortadaUrl(): string
+    {
+        $basePath = "/assets/images/eventos/";
+        $filePath = PUBLIC_PATH . "/assets/images/eventos/" . $this->portada;
+        
+        if (!empty($this->portada) && file_exists($filePath)) {
+            return $basePath . $this->portada;
+        }
+        
+        return $basePath . "default.webp";
+    }
+
     public function setPortada(string $portada): void
     {
         $this->portada = $portada;

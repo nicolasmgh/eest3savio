@@ -31,7 +31,7 @@ $publicPages = ['index.php']; // Páginas que no requieren autenticación
 
 if (!in_array($currentScript, $publicPages)) {
     if (!isset($_SESSION['admin'])) {
-        header('Location: ' . $url . '/public/admin/');
+        header('Location: ' . $url . '/admin/');
         exit;
     }
     $idUsuario = $_SESSION['idAdmin'];

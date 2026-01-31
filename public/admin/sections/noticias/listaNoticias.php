@@ -17,7 +17,7 @@ if ($accion == 'Borrar') {
     if ($id > 0) {
         $noticia = $noticiaDAL->getNoticia($id);
         if ($noticia && $noticia->getPortada()) {
-            $imagePath = "{$root}/assets/images/noticias/" . $noticia->getPortada();
+            $imagePath = PUBLIC_PATH . "/assets/images/noticias/" . $noticia->getPortada();
             if (file_exists($imagePath)) {
                 unlink($imagePath);
             }
@@ -56,7 +56,7 @@ $noticias = $noticiaDAL->getNoticiasArray();
                 <td><?= htmlspecialchars($noticia->getTitulo()); ?></td>
                 <td><?= htmlspecialchars($noticia->getCategoria()->getCategoria()); ?></td>
                 <td>
-                    <img src="<?= $url ?>/assets/images/noticias/<?= $noticia->getPortada(); ?>" 
+                    <img src="<?= $url ?><?= $noticia->getPortadaUrl(); ?>" 
                          alt="Portada de: <?= htmlspecialchars($noticia->getTitulo()); ?>">
                 </td>
                 <td class="contenido"><?= $noticia->getContenido(); ?></td>

@@ -54,8 +54,7 @@
 }
 
 #noticias .cardNoticia .texto {
-    padding: 20px;
-    background-color: #fff;
+    padding: 0;
 }
 
 #noticias .cardNoticia .texto h3 {

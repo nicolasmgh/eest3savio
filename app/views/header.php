@@ -11,7 +11,8 @@ if (!isset($_SESSION['csrf_token'])) {
 }
 
 require_once __DIR__ . '/../config/require.php';
-$url = "";
+// $url viene de paths.php como BASE_URL_RELATIVE (vacío si document root es public/)
+$url = BASE_URL_RELATIVE;
 
 if (!isset($_COOKIE['cookies'])) {
 ?>

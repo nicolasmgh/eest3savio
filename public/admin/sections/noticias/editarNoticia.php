@@ -3,7 +3,7 @@ require_once(__DIR__ . '/../../config.php');
 
 $post_id = isset($_GET['id']) ? (int) $_GET['id'] : 0;
 if ($post_id <= 0) {
-    header('Location: ' . $url . '/public/admin/panel.php');
+    header('Location: ' . $url . '/admin/panel.php');
     exit;
 }
 
@@ -30,17 +30,17 @@ switch ($accion) {
         $portada = (isset($_FILES['portada']['name'])) ? $_FILES['portada']['name'] : "";
         $contenido = (isset($_POST['contenido'])) ? $_POST['contenido'] : "";
 
-        // Obtener noticia actual para mantener portada si no se sube nueva
+        // Obtener noticia actual para mantener portada y slug si no se sube nueva
         $noticiaActual = $noticiaDAL->getNoticia(intval($post_id));
         $nombreArchivo = $noticiaActual->getPortada();
+        $slug = $noticiaActual->getSlug();
 
         // Si se subió una nueva imagen, validarla
         if (!empty($portada)) {
-            $uploadResult = UploadService::upload(
+            $uploadResult = UploadService::uploadOptimized(
                 $_FILES['portada'],
-                "{$root}/assets/images/noticias",
-                'image',
-                5 * 1024 * 1024
+                PUBLIC_PATH . "/assets/images/noticias",
+                20 * 1024 * 1024 // 20MB máximo (se comprimirá a WebP)
             );
             
             if (!$uploadResult['success']) {
@@ -50,7 +50,7 @@ switch ($accion) {
             }
             
             // Eliminar imagen anterior
-            $oldImage = "{$root}/assets/images/noticias/" . $noticiaActual->getPortada();
+            $oldImage = PUBLIC_PATH . "/assets/images/noticias/" . $noticiaActual->getPortada();
             if (file_exists($oldImage)) {
                 unlink($oldImage);
             }
@@ -60,7 +60,7 @@ switch ($accion) {
 
         $categoriaObj = $categoriaDAL->getCategoria(intval($categoria));
 
-        $noticiaObj = new Noticia($post_id, $titulo, $categoriaObj, $nombreArchivo, $contenido, new DateTime($nuevaFecha), new DateTime($hora), $idUsuario);
+        $noticiaObj = new Noticia($post_id, $titulo, $slug, $categoriaObj, $nombreArchivo, $contenido, new DateTime($nuevaFecha), new DateTime($hora), $idUsuario);
 
         $noticiaDAL->updateNoticia($noticiaObj);
         header('Location: listaNoticias.php');
@@ -79,7 +79,7 @@ if (!is_object($noticia)) {
     echo "La noticia no se encontró.";
 ?>
 
-    <br> <a href="<?= $url . '/public/admin/panel.php' ?>">Volver</a>
+    <br> <a href="<?= $url . '/admin/panel.php' ?>">Volver</a>
 
 <?php
     exit;

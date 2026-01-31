@@ -3,7 +3,7 @@ require_once(__DIR__ . '/../../config.php');
 
 $post_id = isset($_GET['id']) ? (int) $_GET['id'] : 0;
 if ($post_id <= 0) {
-    header('Location: ' . $url . '/public/admin/panel.php');
+    header('Location: ' . $url . '/admin/panel.php');
     exit;
 }
 
@@ -24,17 +24,18 @@ switch ($accion) {
         $portada = (isset($_FILES['portada']['name'])) ? $_FILES['portada']['name'] : "";
         $contenido = (isset($_POST['contenido'])) ? $_POST['contenido'] : "";
 
-        // Obtener evento actual para mantener portada si no se sube nueva
+        // Obtener evento actual para mantener portada y slug si no se sube nueva
         $eventoActual = $dal->getEvento(intval($post_id));
         $nombreArchivo = $eventoActual->getPortada();
+        $slug = $eventoActual->getSlug();
+        $idAutor = $eventoActual->getIdAutor();
 
         // Si se subió una nueva imagen, validarla
         if (!empty($portada)) {
-            $uploadResult = UploadService::upload(
+            $uploadResult = UploadService::uploadOptimized(
                 $_FILES['portada'],
-                "{$root}/assets/images/eventos",
-                'image',
-                5 * 1024 * 1024
+                PUBLIC_PATH . "/assets/images/eventos",
+                20 * 1024 * 1024 // 20MB máximo (se comprimirá a WebP)
             );
             
             if (!$uploadResult['success']) {
@@ -44,7 +45,7 @@ switch ($accion) {
             }
             
             // Eliminar imagen anterior
-            $oldImage = "{$root}/assets/images/eventos/" . $eventoActual->getPortada();
+            $oldImage = PUBLIC_PATH . "/assets/images/eventos/" . $eventoActual->getPortada();
             if (file_exists($oldImage)) {
                 unlink($oldImage);
             }
@@ -52,7 +53,7 @@ switch ($accion) {
             $nombreArchivo = $uploadResult['filename'];
         }
 
-        $eventoObj = new Evento($post_id, $titulo, new DateTime($fecha), $nombreArchivo, $contenido);
+        $eventoObj = new Evento($post_id, $titulo, new DateTime($fecha), $nombreArchivo, $contenido, $idAutor, $slug);
         $dal->updateEvento($eventoObj);
         header('Location: listaEventos.php');
         break;
@@ -70,7 +71,7 @@ if (!is_object($evento)) {
     echo "El evento no se encontró.";
 ?>
 
-    <br> <a href="<?= $url . '/public/admin/panel.php' ?>">Volver</a>
+    <br> <a href="<?= $url . '/admin/panel.php' ?>">Volver</a>
 
 <?php
     exit;

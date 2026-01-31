@@ -81,26 +81,44 @@ function getBaseUrl(): string
 }
 
 /**
+ * Detecta la URL base relativa automáticamente
+ */
+function getBaseUrlRelative(): string
+{
+    $scriptName = $_SERVER['SCRIPT_NAME'] ?? '';
+    
+    // Si hay /eest3savio en la ruta, usarlo
+    if (preg_match('#^(.*/eest3savio)#', $scriptName, $matches)) {
+        return $matches[1];
+    }
+    
+    // Si no, asumir que estamos en el root
+    return '';
+}
+
+/**
  * URL base del proyecto (con protocolo)
  * Ejemplo: http://localhost/eest3savio o https://eest3savio.edu.ar
  */
 define('BASE_URL', getBaseUrl());
 
 /**
- * URL base sin protocolo (para enlaces relativos al protocolo)
- * Ejemplo: //localhost/eest3savio
+ * URL base sin protocolo (para enlaces relativos)
+ * Se detecta automáticamente según la configuración del servidor
  */
-define('BASE_URL_RELATIVE', '//' . ($_SERVER['HTTP_HOST'] ?? 'localhost') . '/eest3savio');
+define('BASE_URL_RELATIVE', getBaseUrlRelative());
 
 /**
  * URL del directorio público
+ * Nota: Si el document root de Apache es /public/, PUBLIC_URL = BASE_URL
+ * Si el document root es la raíz del proyecto, PUBLIC_URL = BASE_URL . '/public'
  */
-define('PUBLIC_URL', BASE_URL . '/public');
+define('PUBLIC_URL', BASE_URL);  // Document root es /public/
 
 /**
- * URL del directorio de administración (dentro de public)
+ * URL del directorio de administración
  */
-define('ADMIN_URL', PUBLIC_URL . '/admin');
+define('ADMIN_URL', BASE_URL . '/admin');
 
 /**
  * URL del directorio de assets

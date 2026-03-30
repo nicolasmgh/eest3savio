@@ -1,0 +1,9 @@
+[smtp]
+host = smtp.gmail.com
+port = 465
+username =
+password =
+
+[site]
+from_name = EEST N°3 Eva Perón
+base_url = http://localhost

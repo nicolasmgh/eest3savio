@@ -29,7 +29,7 @@ Patrón DAL (Data Access Layer):
 
 ```
 Controlador → DAL → Base de datos
-                ↓
+               ↓
             Modelo
 ```
 

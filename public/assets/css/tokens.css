@@ -1,0 +1,27 @@
+/* Tokens del design system (fuente: tokens.json). Solo tema claro por ahora. */
+:root {
+  --navy: #013062;
+  --navy-deep: #0A1426;
+  --yellow: #F1CF50;
+  --celeste: #0094E8;
+  --link: #0C59A1;
+  --red: #D42D13;
+  --surface: #FFFFFF;
+  --surface-alt: #F3F6FA;
+  --ink: #013062;
+  --ink-muted: #3F5170;
+  --on-dark: #FFFFFF;
+  --on-dark-muted: #C9D8EA;
+  --on-dark-subtle: #9FB6D3;
+  --border: #E3E9F1;
+  --border-strong: #C7D3E3;
+  --border-dark: #23324A;
+
+  --font-display: "Archivo", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+
+  --container: 1120px;
+  --gutter: 32px;
+  --gap: 10px;
+  --touch-min: 44px;
+}

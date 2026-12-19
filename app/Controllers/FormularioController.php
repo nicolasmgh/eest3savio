@@ -1,0 +1,180 @@
+<?php
+declare(strict_types=1);
+
+namespace App\Controllers;
+
+use App\Core\Csrf;
+use App\Core\Database;
+use App\Core\Request;
+use App\Core\Response;
+use App\Core\Throttle;
+use App\Repositories\ContenidoRepository;
+use App\Repositories\Tabla;
+use App\Services\InscripcionService;
+use App\Support\Mailer;
+use App\Support\ValidationException;
+use App\Support\Validator;
+
+/**
+ * Formularios públicos. Todos tienen CSRF (router), límite de envíos por IP
+ * y un campo trampa "sitio_web" que tiene que llegar vacío (los bots lo completan).
+ */
+final class FormularioController
+{
+    // ------------------------------------------------------------ contacto
+
+    public function contacto(): void
+    {
+        $spam = $this->antiSpam('contacto');
+        $d = Validator::validar($_POST, [
+            'nombre'  => 'required|string:120',
+            'email'   => 'required|email:150',
+            'asunto'  => 'required|string:150',
+            'mensaje' => 'required|string:5000',
+        ]);
+        (new Tabla('mensaje_contacto'))->insert($d);
+        $spam->registrar();
+
+        $destino = (new ContenidoRepository())->config()['contacto_email'] ?? null;
+        if ($destino) {
+            Mailer::enviar($destino, 'Consulta web: ' . $d['asunto'], "De: {$d['nombre']} <{$d['email']}>\n\n{$d['mensaje']}");
+        }
+        Response::json(['ok' => true, 'mensaje' => 'Recibimos tu consulta. Te respondemos por mail.'], 201);
+    }
+
+    // ------------------------------------------------------------ sugerencias (anónimas)
+
+    public function sugerenciaForm(): void
+    {
+        Response::datos(['tipos' => ['sugerencia', 'error'], 'csrf' => Csrf::token()]);
+    }
+
+    /** Anónima de verdad: no se guarda IP ni ningún dato de quien la manda. */
+    public function sugerencia(): void
+    {
+        $spam = $this->antiSpam('sugerencia', 10);
+        $d = Validator::validar($_POST, [
+            'tipo'       => 'required|in:sugerencia,error',
+            'texto'      => 'required|string:5000',
+            'url_origen' => 'string:255',
+        ]);
+        // Solo la ruta interna (sin dominio ni parámetros) para no guardar datos de más.
+        $d['url_origen'] = $d['url_origen'] ? (parse_url($d['url_origen'], PHP_URL_PATH) ?: null) : null;
+        (new Tabla('sugerencia'))->insert($d);
+        $spam->registrar();
+        Response::json(['ok' => true, 'mensaje' => '¡Gracias! Lo vamos a revisar.'], 201);
+    }
+
+    // ------------------------------------------------------------ suscripción por mail (doble opt-in)
+
+    public function suscribir(): void
+    {
+        $spam = $this->antiSpam('suscripcion');
+        $d = Validator::validar($_POST, ['email' => 'required|email:150', 'noticias' => 'bool:1', 'eventos' => 'bool:1']);
+        if (!$d['noticias'] && !$d['eventos']) {
+            throw ValidationException::campo('noticias', 'Elegí noticias, eventos o ambos.');
+        }
+
+        $st = Database::pdo()->prepare('SELECT * FROM suscripcion WHERE email = ?');
+        $st->execute([$d['email']]);
+        $existente = $st->fetch();
+
+        if (!$existente) {
+            $token = bin2hex(random_bytes(32));
+            (new Tabla('suscripcion'))->insert($d + ['token' => $token]);
+            $this->mailConfirmacion($d['email'], $token);
+        } elseif (!$existente['confirmada']) {
+            (new Tabla('suscripcion'))->update((int) $existente['id'], ['noticias' => $d['noticias'], 'eventos' => $d['eventos']]);
+            $this->mailConfirmacion($d['email'], $existente['token']);
+        }
+        $spam->registrar();
+        // Misma respuesta siempre: no revela si el mail ya estaba suscripto.
+        Response::json(['ok' => true, 'mensaje' => 'Te mandamos un mail para confirmar la suscripción.']);
+    }
+
+    public function confirmar(string $token): void
+    {
+        $s = $this->porToken($token);
+        (new Tabla('suscripcion'))->update((int) $s['id'], ['confirmada' => 1]);
+        Response::datos(['ok' => true, 'mensaje' => 'Suscripción confirmada.']);
+    }
+
+    /** GET: pantalla "¿Confirmás la baja?" (los lectores de mail abren links solos). */
+    public function bajaForm(string $token): void
+    {
+        $s = $this->porToken($token);
+        Response::datos(['email' => $s['email'], 'csrf' => Csrf::token()]);
+    }
+
+    public function baja(string $token): void
+    {
+        $s = $this->porToken($token);
+        (new Tabla('suscripcion'))->delete((int) $s['id']);
+        Response::datos(['ok' => true, 'mensaje' => 'Listo, ya no vas a recibir mails.']);
+    }
+
+    // ------------------------------------------------------------ inscripción online
+
+    public function inscripcionForm(): void
+    {
+        $c = new ContenidoRepository();
+        Response::datos([
+            'periodos'       => $c->periodosVigentes(),
+            'especialidades' => array_map(fn ($e) => ['id' => $e['id'], 'nombre' => $e['nombre']], $c->especialidades()),
+            'csrf'           => Csrf::token(),
+        ]);
+    }
+
+    public function inscribir(): void
+    {
+        $spam = $this->antiSpam('inscripcion', 20, 60); // 20 por hora: puede haber varias familias en la misma red
+        $r = (new InscripcionService())->crear($_POST);
+        $spam->registrar();
+        Response::json(['ok' => true, 'codigo' => $r['codigo']], 201);
+    }
+
+    public function consultarInscripcion(): void
+    {
+        $throttle = Throttle::formulario('consulta-inscripcion', 10);
+        if ($throttle->bloqueado()) {
+            Response::json(['error' => 'Demasiadas consultas. Probá en unos minutos.'], 429);
+        }
+        $throttle->registrar();
+        $estado = (new InscripcionService())->estado(Request::str('codigo'), Request::str('dni'));
+        $estado ?? Response::json(['error' => 'No encontramos una inscripción con ese código y DNI.'], 404);
+        Response::datos($estado);
+    }
+
+    // ------------------------------------------------------------ auxiliares
+
+    /** Corta bots y exceso de envíos. Cuenta solo los envíos que se guardaron (los errores de tipeo no suman). */
+    private function antiSpam(string $form, int $max = 5, int $minutos = 15): Throttle
+    {
+        if (Request::str('sitio_web') !== '') {
+            Response::json(['ok' => true], 201); // bot: se hace como que salió bien
+        }
+        $t = Throttle::formulario($form, $max, $minutos);
+        if ($t->bloqueado()) {
+            Response::json(['error' => 'Mandaste muchos envíos seguidos. Probá en unos minutos.'], 429);
+        }
+        return $t;
+    }
+
+    private function porToken(string $token): array
+    {
+        if (!preg_match('/^[a-f0-9]{64}$/', $token)) {
+            Response::noEncontrado();
+        }
+        $st = Database::pdo()->prepare('SELECT * FROM suscripcion WHERE token = ?');
+        $st->execute([$token]);
+        return $st->fetch() ?: Response::noEncontrado('El link no es válido o ya se usó.');
+    }
+
+    private function mailConfirmacion(string $email, string $token): void
+    {
+        $base = rtrim((require BASE_PATH . '/config/app.php')['url'] ?: 'http://localhost:8000', '/');
+        Mailer::enviar($email, 'Confirmá tu suscripción — EEST Nº 3',
+            "Para recibir novedades de la escuela, confirmá acá:\n$base/suscripcion/confirmar/$token\n\n"
+            . "Si no fuiste vos, ignorá este mail.\nPara darte de baja en cualquier momento: $base/suscripcion/baja/$token");
+    }
+}

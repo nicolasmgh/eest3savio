@@ -27,14 +27,65 @@ mysql -u root -p < db/schema.sql && mysql -u root -p eest3savio < db/seed.sql
 php -S localhost:8000 -t public public/index.php
 ```
 
-### Rutas actuales
+### Cómo está armado
+
+- Sin pantallas todavía: cada ruta devuelve en **JSON los datos que va a usar su pantalla** (`Response::datos`). Cuando se cierre el diseño de una pantalla, su controlador pasa a renderizar la vista con esos mismos datos. Los únicos HTML son formularios de login sin estilo para probar.
+- Todo POST lleva `_csrf` (las respuestas de formularios incluyen `csrf`). Errores de validación: `422 {"errores": {campo: mensaje}}`.
+- Lógica en `app/Services` y `app/Repositories`; validación en `app/Support/Validator`.
+- El HTML del editor (noticias, trámites, zonas) se limpia con lista blanca (`app/Support/Html`).
+- Subidas: se valida el tipo real del archivo, nombre aleatorio, en `public/uploads/` (no se versiona, sin ejecución de PHP).
+- Mails: `MAIL_DRIVER=log` los escribe en `storage/logs/mail.log` hasta que haya SMTP.
+
+### Sitio público
+
+| Ruta | Pantalla |
+|---|---|
+| `GET /` | Home: períodos de inscripción, trámites destacados, especialidades, 3 noticias, 4 eventos |
+| `GET /institucional`, `/ciclo-basico`, `/pases`, `/inscripciones` | Páginas con zonas editables (publicadas). Pases/Inscripciones suman períodos y vacantes |
+| `GET /especialidades`, `/especialidades/{slug}` | Termino3 y detalle (materias por año, diseño curricular) |
+| `GET /noticias?categoria=&pagina=`, `/noticias/{slug}` | Listado y nota |
+| `GET /agenda?pasados=1`, `/agenda/{slug}`, `/agenda/{slug}.ics`, `/agenda.ics` | Agenda, evento, "agregar al calendario" y feed para suscribirse |
+| `GET /galeria`, `/galeria/{slug}` | Álbumes publicados |
+| `GET /alumnos`, `/familias`, `/tramites`, `/tramites/{slug}`, `/formularios?tipo=`, `/faq` | Trámites y descargas |
+| `GET /buscar?q=` | Noticias, trámites, especialidades, FAQ y eventos |
+| `GET/POST /contacto`, `GET/POST /sugerencias` | Formularios (sugerencias: anónimas, sin IP) |
+| `POST /suscripcion`, `GET /suscripcion/confirmar/{token}`, `GET/POST /suscripcion/baja/{token}` | Suscripción con doble opt-in |
+| `GET/POST /inscripcion`, `POST /inscripcion/consultar` | Inscripción online (devuelve código) y consulta de estado con código + DNI |
+
+Formularios públicos: límite de envíos por IP y campo trampa `sitio_web` contra bots.
+
+Inscripción: `primero` → 1º, `cuarto` → 4º con especialidad, `pase` → 1º a 7º (especialidad desde 4º). Solo con el período abierto; si la escuela cargó 0 vacantes para ese año, se rechaza. Uno o dos responsables. No crea alumno.
+
+### Campus
 
 | Ruta | Qué hace |
 |---|---|
-| `GET/POST /campus/ingresar` | Login de alumno con legajo. Contraseña inicial = DNI. |
-| `GET/POST /campus/cambiar-clave` | Cambio de contraseña. Obligatorio mientras `debe_cambiar_pass = 1`: hasta entonces cualquier ruta del campus redirige acá. La nueva no puede ser el DNI (mín. 8 caracteres). |
-| `GET /campus`, `POST /campus/salir` | Inicio del campus (placeholder) y logout. |
-| `GET/POST /admin/ingresar`, `GET /admin`, `POST /admin/salir` | Login del panel por email (roles `admin` y `editor`). |
-| `POST /admin/alumnos/{id}/reset-clave` | Solo rol `admin`. La contraseña vuelve a ser el DNI y se exige cambiarla. |
+| `GET/POST /campus/ingresar` | Login con legajo. Contraseña inicial = DNI. |
+| `GET/POST /campus/cambiar-clave` | Obligatorio mientras `debe_cambiar_pass = 1` (hasta entonces todo el campus redirige acá). No puede ser el DNI, mínimo 8. |
+| `GET /campus`, `POST /campus/salir` | Perfil (datos, curso, horario PDF) y logout. |
 
-Seguridad incluida: CSRF en todo POST, contraseñas con Argon2id (los hashes bcrypt del seed se migran solos al iniciar sesión), sesión con cookie `HttpOnly`/`SameSite=Lax` (y `Secure` en producción), regeneración del id de sesión al entrar/salir, límite de 5 intentos fallidos cada 15 minutos por IP + usuario, y la cuenta se relee en cada request (si se desactiva, se corta la sesión).
+### Panel
+
+Login en `/admin/ingresar` (email). Rol `editor` = contenidos; `admin` = todo.
+
+ABMs genéricos (definidos en `config/recursos.php`): `GET /admin/{recurso}` (con `?q=`, `?pagina=` y filtros), `GET /admin/{recurso}/{id}`, `POST /admin/{recurso}`, `POST /admin/{recurso}/{id}`, `POST /admin/{recurso}/{id}/borrar`.
+
+- Editor: `noticias`, `eventos`, `albumes`, `categorias`, `tramites` (con `archivos[]`), `archivos` (PDF), `faq`, `especialidades`, `materias`.
+- Admin: `cursos`, `periodos`, `alumnos` (alta con contraseña = DNI), `usuarios`, `inscripciones` (estado y nota), `sugerencias`, `mensajes`, `suscripciones`.
+
+Además:
+
+| Ruta | Rol | Qué hace |
+|---|---|---|
+| `GET /admin` | editor | Resumen: pendientes y últimos cambios |
+| `GET /admin/paginas`, `/admin/paginas/{slug}`, `/admin/paginas/{slug}/previa` | editor | Zonas editables con borrador y vista previa |
+| `POST /admin/paginas/{slug}/zonas/{clave}`, `/publicar`, `/descartar` | editor | Guardar borrador de una zona, publicar o descartar |
+| `POST /admin/albumes/{id}/media`, `/admin/media/{id}`, `/admin/media/{id}/borrar` | editor | Fotos (subida) y videos (YouTube/Vimeo) |
+| `POST /admin/alumnos/{id}/reset-clave` | admin | Contraseña vuelve a ser el DNI, con cambio obligatorio |
+| `POST /admin/periodos/{id}/vacantes` | admin | `vacantes[año]=cantidad` |
+| `GET/POST /admin/config` | admin | Datos de contacto, video de la home, etc. |
+| `GET /admin/inscripciones/exportar`, `/admin/suscripciones/exportar` | admin | CSV para Excel |
+
+### Seguridad
+
+CSRF en todo POST, consultas preparadas, contraseñas con Argon2id (los hashes bcrypt del seed se migran solos al iniciar sesión), cookie de sesión `HttpOnly`/`SameSite=Lax` (y `Secure` en producción), id de sesión nuevo al entrar/salir, límite de 5 intentos de login cada 15 minutos por IP + usuario, la cuenta se relee en cada request (si se desactiva, se corta la sesión), HTML del editor limpiado y CSV protegido contra fórmulas.

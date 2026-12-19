@@ -28,6 +28,28 @@ final class Response
     }
 
     /**
+     * PLACEHOLDER: mientras no haya vistas, las pantallas devuelven sus datos en JSON.
+     * Cuando se cierre el diseño de cada una, el controlador pasa a renderizar la vista con estos mismos datos.
+     */
+    public static function datos(mixed $data, int $status = 200): never
+    {
+        self::json($data, $status);
+    }
+
+    public static function noEncontrado(string $que = 'No encontrado'): never
+    {
+        self::json(['error' => $que], 404);
+    }
+
+    public static function archivo(string $contenido, string $tipo, string $nombre): never
+    {
+        header('Content-Type: ' . $tipo);
+        header('Content-Disposition: attachment; filename="' . str_replace('"', '', $nombre) . '"');
+        echo $contenido;
+        exit;
+    }
+
+    /**
      * PLACEHOLDER sin estilo, solo para probar el backend en el navegador.
      * Se reemplaza por las vistas reales cuando cada pantalla tenga su diseño cerrado.
      */

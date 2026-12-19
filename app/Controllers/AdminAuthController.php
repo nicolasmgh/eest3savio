@@ -30,7 +30,7 @@ final class AdminAuthController
     {
         $email = strtolower(trim((string) ($_POST['email'] ?? '')));
         $password = (string) ($_POST['password'] ?? '');
-        $throttle = new Throttle('admin', $email);
+        $throttle = Throttle::login('admin', $email);
 
         if ($throttle->bloqueado()) {
             Session::flash('error', 'Demasiados intentos. Probá de nuevo en unos minutos.');
@@ -47,7 +47,7 @@ final class AdminAuthController
         }
 
         if (!$ok || !$admin['activo']) {
-            $throttle->fallo();
+            $throttle->registrar();
             Session::flash('error', 'Email o contraseña incorrectos.');
             Response::redirect('/admin/ingresar');
         }
@@ -59,14 +59,6 @@ final class AdminAuthController
         $repo->registrarIngreso((int) $admin['id']);
         Auth::loginAdmin($admin);
         Response::redirect('/admin');
-    }
-
-    public function inicio(): void
-    {
-        $a = Auth::admin();
-        // PLACEHOLDER
-        Response::placeholder('Panel', '<p>' . e($a['nombre']) . ' (' . e($a['rol']) . ')</p>'
-            . '<form method="post" action="/admin/salir">' . Csrf::field() . '<button>Salir</button></form>');
     }
 
     public function logout(): void

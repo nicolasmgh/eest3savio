@@ -1,18 +1,61 @@
 <?php
 declare(strict_types=1);
 
+use App\Admin\Recurso;
+use App\Admin\RecursoController;
 use App\Controllers\Admin\AlumnoController as AdminAlumno;
+use App\Controllers\Admin\GestionController as Gestion;
+use App\Controllers\Admin\PaginaController as AdminPagina;
 use App\Controllers\AdminAuthController as AdminAuth;
 use App\Controllers\AlumnoAuthController as AlumnoAuth;
-use App\Controllers\HomeController;
+use App\Controllers\FormularioController as Form;
+use App\Controllers\SitioController as Sitio;
 use App\Core\Router;
 
 $r = new Router();
 
-// Sitio público: sin pantallas todavía (se suman cuando su diseño esté cerrado).
-$r->get('/', [HomeController::class, 'index']);
+// ======================================================== sitio público
+// Todas devuelven datos (JSON) hasta que cada pantalla tenga su diseño cerrado.
+$r->get('/', [Sitio::class, 'home']);
+$r->get('/buscar', [Sitio::class, 'buscar']);
 
-// Campus (alumnos)
+$r->get('/institucional', [Sitio::class, 'institucional']);
+$r->get('/ciclo-basico', [Sitio::class, 'cicloBasico']);
+$r->get('/pases', [Sitio::class, 'pases']);
+$r->get('/inscripciones', [Sitio::class, 'inscripciones']);
+$r->get('/especialidades', [Sitio::class, 'especialidades']);
+$r->get('/especialidades/{slug}', [Sitio::class, 'especialidad']);
+
+$r->get('/noticias', [Sitio::class, 'noticias']);
+$r->get('/noticias/{slug}', [Sitio::class, 'noticia']);
+$r->get('/agenda', [Sitio::class, 'agenda']);
+$r->get('/agenda.ics', [Sitio::class, 'agendaIcs']);
+$r->get('/agenda/{slug}.ics', [Sitio::class, 'eventoIcs']);
+$r->get('/agenda/{slug}', [Sitio::class, 'evento']);
+$r->get('/galeria', [Sitio::class, 'galeria']);
+$r->get('/galeria/{slug}', [Sitio::class, 'album']);
+
+$r->get('/alumnos', [Sitio::class, 'alumnos']);
+$r->get('/familias', [Sitio::class, 'familias']);
+$r->get('/tramites', [Sitio::class, 'tramites']);
+$r->get('/tramites/{slug}', [Sitio::class, 'tramite']);
+$r->get('/formularios', [Sitio::class, 'formularios']);
+$r->get('/faq', [Sitio::class, 'faq']);
+
+// Formularios públicos
+$r->get('/contacto', [Sitio::class, 'contacto']);
+$r->post('/contacto', [Form::class, 'contacto']);
+$r->get('/sugerencias', [Form::class, 'sugerenciaForm']);
+$r->post('/sugerencias', [Form::class, 'sugerencia']);
+$r->post('/suscripcion', [Form::class, 'suscribir']);
+$r->get('/suscripcion/confirmar/{token}', [Form::class, 'confirmar']);
+$r->get('/suscripcion/baja/{token}', [Form::class, 'bajaForm']);
+$r->post('/suscripcion/baja/{token}', [Form::class, 'baja']);
+$r->get('/inscripcion', [Form::class, 'inscripcionForm']);
+$r->post('/inscripcion', [Form::class, 'inscribir']);
+$r->post('/inscripcion/consultar', [Form::class, 'consultarInscripcion']);
+
+// ======================================================== campus (alumnos)
 $r->get('/campus/ingresar', [AlumnoAuth::class, 'loginForm']);
 $r->post('/campus/ingresar', [AlumnoAuth::class, 'login']);
 $r->get('/campus/cambiar-clave', [AlumnoAuth::class, 'cambiarForm'], ['alumno']);
@@ -20,11 +63,45 @@ $r->post('/campus/cambiar-clave', [AlumnoAuth::class, 'cambiar'], ['alumno']);
 $r->post('/campus/salir', [AlumnoAuth::class, 'logout']);
 $r->get('/campus', [AlumnoAuth::class, 'inicio'], ['alumno']);
 
-// Panel (admins y editores)
+// ======================================================== panel
 $r->get('/admin/ingresar', [AdminAuth::class, 'loginForm']);
 $r->post('/admin/ingresar', [AdminAuth::class, 'login']);
 $r->post('/admin/salir', [AdminAuth::class, 'logout']);
-$r->get('/admin', [AdminAuth::class, 'inicio'], ['admin']);
-$r->post('/admin/alumnos/{id}/reset-clave', [AdminAlumno::class, 'resetPassword'], ['rol:admin']);
+$r->get('/admin', [Gestion::class, 'inicio'], ['admin']);
+
+// Contenidos (editor y admin)
+$editor = ['rol:editor'];
+$r->get('/admin/paginas', [AdminPagina::class, 'listar'], $editor);
+$r->get('/admin/paginas/{slug}', [AdminPagina::class, 'ver'], $editor);
+$r->get('/admin/paginas/{slug}/previa', [AdminPagina::class, 'previa'], $editor);
+$r->post('/admin/paginas/{slug}/zonas/{clave}', [AdminPagina::class, 'guardarZona'], $editor);
+$r->post('/admin/paginas/{slug}/publicar', [AdminPagina::class, 'publicar'], $editor);
+$r->post('/admin/paginas/{slug}/descartar', [AdminPagina::class, 'descartar'], $editor);
+$r->post('/admin/albumes/{id}/media', [Gestion::class, 'agregarMedia'], $editor);
+$r->post('/admin/media/{id}', [Gestion::class, 'editarMedia'], $editor);
+$r->post('/admin/media/{id}/borrar', [Gestion::class, 'borrarMedia'], $editor);
+
+// Gestión (solo admin)
+$admin = ['rol:admin'];
+$r->post('/admin/alumnos/{id}/reset-clave', [AdminAlumno::class, 'resetPassword'], $admin);
+$r->post('/admin/periodos/{id}/vacantes', [Gestion::class, 'guardarVacantes'], $admin);
+$r->get('/admin/inscripciones/exportar', [Gestion::class, 'exportarInscripciones'], $admin);
+$r->get('/admin/suscripciones/exportar', [Gestion::class, 'exportarSuscripciones'], $admin);
+$r->get('/admin/config', [Gestion::class, 'config'], $admin);
+$r->post('/admin/config', [Gestion::class, 'guardarConfig'], $admin);
+
+// ABMs genéricos (config/recursos.php)
+/** @var array<string, Recurso> $recursos */
+$recursos = require __DIR__ . '/recursos.php';
+foreach ($recursos as $nombre => $recurso) {
+    $mw = ['rol:' . $recurso->rol->value];
+    $c = fn () => new RecursoController($recurso);
+    $base = "/admin/$nombre";
+    if ($recurso->puede('listar')) $r->get($base, fn () => $c()->listar(), $mw);
+    if ($recurso->puede('crear'))  $r->post($base, fn () => $c()->crear(), $mw);
+    if ($recurso->puede('ver'))    $r->get("$base/{id}", fn (string $id) => $c()->ver($id), $mw);
+    if ($recurso->puede('editar')) $r->post("$base/{id}", fn (string $id) => $c()->editar($id), $mw);
+    if ($recurso->puede('borrar')) $r->post("$base/{id}/borrar", fn (string $id) => $c()->borrar($id), $mw);
+}
 
 return $r;

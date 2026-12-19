@@ -20,6 +20,8 @@ final class Database
                 PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
                 PDO::ATTR_EMULATE_PREPARES   => false,
             ]);
+            // Misma hora en PHP y en la base (NOW(), CURDATE(), DEFAULT CURRENT_TIMESTAMP).
+            self::$pdo->exec("SET time_zone = '" . (new \DateTimeImmutable())->format('P') . "'");
         }
         return self::$pdo;
     }

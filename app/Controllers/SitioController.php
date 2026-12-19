@@ -26,13 +26,15 @@ final class SitioController
     public function home(): void
     {
         $config = $this->c->config();
-        Response::datos([
+        Response::vista('sitio/home', [
+            'config'              => $config,
             'video'               => $config['home_video_url'] ?? null,
             'inscripciones'       => $this->c->periodosVigentes(),
             'tramites_destacados' => $this->c->tramites(null, true),
             'especialidades'      => $this->c->especialidades(),
             'noticias'            => $this->c->ultimasNoticias(3),
             'agenda'              => $this->c->proximosEventos(4),
+            'galeria'             => $this->c->fotosRecientes(8),
         ]);
     }
 

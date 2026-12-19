@@ -132,6 +132,17 @@ final class ContenidoRepository
         return $a;
     }
 
+    /** Últimas fotos de álbumes publicados, con su álbum (tira de la home). */
+    public function fotosRecientes(int $n = 8): array
+    {
+        return $this->filas(
+            'SELECT m.url, m.alt, a.titulo AS album, a.slug AS album_slug
+               FROM media m JOIN album a ON a.id = m.album_id
+              WHERE a.publicado = 1 AND m.tipo = \'foto\'
+              ORDER BY a.fecha DESC, m.orden, m.id LIMIT ' . $n
+        );
+    }
+
     /** Fotos de un álbum, solo si el álbum está publicado. */
     private function mediaPublica(int $albumId): array
     {

@@ -21,7 +21,12 @@
   const abrir = (li) => {
     clearTimeout(timer);
     if (abierto === li) return;
-    if (abierto) cerrar(abierto);
+    if (abierto) {
+      // Cambio directo entre mega menús: sin transición por un cuadro
+      nav.classList.add('is-cambiando');
+      cerrar(abierto);
+      requestAnimationFrame(() => requestAnimationFrame(() => nav.classList.remove('is-cambiando')));
+    }
     abierto = li;
     li.classList.add('is-abierto');
     li.querySelector('.nav__link').setAttribute('aria-expanded', 'true');

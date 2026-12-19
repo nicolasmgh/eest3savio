@@ -1,0 +1,376 @@
+<?php
+declare(strict_types=1);
+
+/*
+ * ABMs del panel. Cada uno genera estas rutas (según sus "acciones"):
+ *   GET  /admin/{nombre}              listar   (?pagina, ?q y los filtros)
+ *   GET  /admin/{nombre}/{id}         ver
+ *   POST /admin/{nombre}              crear
+ *   POST /admin/{nombre}/{id}         editar
+ *   POST /admin/{nombre}/{id}/borrar  borrar
+ * Rol editor = contenidos; rol admin = todo lo demás (y también contenidos).
+ */
+
+use App\Admin\Recurso;
+use App\Core\Auth;
+use App\Core\Database;
+use App\Core\Password;
+use App\Core\Rol;
+use App\Support\ValidationException;
+
+$adminId = fn (): ?int => isset(Auth::admin()['id']) ? (int) Auth::admin()['id'] : null;
+
+$consulta = function (string $sql, array $params = []): array {
+    $st = Database::pdo()->prepare($sql);
+    $st->execute($params);
+    return $st->fetchAll();
+};
+
+return [
+    // ------------------------------------------------------------ contenidos (editor)
+    'noticias' => new Recurso(
+        tabla: 'noticia',
+        rol: Rol::Editor,
+        reglas: [
+            'titulo'       => 'required|string:200',
+            'slug'         => 'string:220',
+            'bajada'       => 'string:300',
+            'cuerpo'       => 'required|html',
+            'categoria_id' => 'required|int|exists:categoria',
+            'importante'   => 'bool',
+            'estado'       => 'required|in:borrador,publicada',
+            'album_id'     => 'int|exists:album',
+        ],
+        orden: 'creado_en DESC',
+        filtros: ['estado' => 'estado', 'categoria' => 'categoria_id'],
+        busqueda: ['titulo'],
+        slugDesde: 'titulo',
+        subidas: ['portada' => ['imagen', 'noticias']],
+        antesDeGuardar: function (array $d, ?array $actual) use ($adminId): array {
+            if (!$actual) {
+                $d['autor_id'] = $adminId();
+            }
+            // La fecha de publicación se fija la primera vez que se publica.
+            if ($d['estado'] === 'publicada' && empty($actual['publicada_en'])) {
+                $d['publicada_en'] = date('Y-m-d H:i:s');
+            }
+            return $d;
+        },
+    ),
+
+    'eventos' => new Recurso(
+        tabla: 'evento',
+        rol: Rol::Editor,
+        reglas: [
+            'titulo'      => 'required|string:200',
+            'slug'        => 'string:220',
+            'descripcion' => 'text',
+            'inicio'      => 'required|datetime',
+            'fin'         => 'datetime',
+            'todo_el_dia' => 'bool',
+            'lugar'       => 'string:200',
+            'album_id'    => 'int|exists:album',
+        ],
+        orden: 'inicio DESC',
+        busqueda: ['titulo', 'lugar'],
+        slugDesde: 'titulo',
+        subidas: ['portada' => ['imagen', 'eventos']],
+        antesDeGuardar: function (array $d, ?array $actual) use ($adminId): array {
+            if ($d['fin'] !== null && $d['fin'] < $d['inicio']) {
+                throw ValidationException::campo('fin', 'El fin no puede ser anterior al inicio.');
+            }
+            if (!$actual) {
+                $d['autor_id'] = $adminId();
+            }
+            return $d;
+        },
+    ),
+
+    'albumes' => new Recurso(
+        tabla: 'album',
+        rol: Rol::Editor,
+        reglas: [
+            'titulo'    => 'required|string:150',
+            'slug'      => 'string:170',
+            'fecha'     => 'required|date',
+            'publicado' => 'bool',
+        ],
+        orden: 'fecha DESC',
+        filtros: ['publicado' => 'publicado'],
+        busqueda: ['titulo'],
+        slugDesde: 'titulo',
+        antesDeBorrar: function (array $album) use ($consulta): void {
+            foreach ($consulta('SELECT url FROM media WHERE album_id = ?', [$album['id']]) as $m) {
+                App\Support\Upload::borrar($m['url']);
+            }
+        },
+        detalle: fn (array $a): array => $a + [
+            'media' => $consulta('SELECT * FROM media WHERE album_id = ? ORDER BY orden, id', [$a['id']]),
+        ],
+    ),
+
+    'categorias' => new Recurso(
+        tabla: 'categoria',
+        rol: Rol::Editor,
+        reglas: ['nombre' => 'required|string:50', 'slug' => 'string:60'],
+        orden: 'nombre',
+        slugDesde: 'nombre',
+    ),
+
+    'tramites' => new Recurso(
+        tabla: 'tramite',
+        rol: Rol::Editor,
+        reglas: [
+            'titulo'     => 'required|string:150',
+            'slug'       => 'string:170',
+            'publico'    => 'required|in:alumnos,familias,ambos',
+            'pasos'      => 'html',
+            'requisitos' => 'html',
+            'donde_ir'   => 'string:200',
+            'destacado'  => 'bool',
+        ],
+        orden: 'titulo',
+        filtros: ['publico' => 'publico', 'destacado' => 'destacado'],
+        busqueda: ['titulo'],
+        slugDesde: 'titulo',
+        // archivos[]=id: PDFs asociados al trámite (reemplaza la lista).
+        despuesDeGuardar: function (int $id, array $entrada): void {
+            if (!isset($entrada['archivos'])) {
+                return;
+            }
+            $ids = array_unique(array_filter(array_map('intval', (array) $entrada['archivos'])));
+            $pdo = Database::pdo();
+            $pdo->beginTransaction();
+            $pdo->prepare('DELETE FROM tramite_archivo WHERE tramite_id = ?')->execute([$id]);
+            $ins = $pdo->prepare('INSERT INTO tramite_archivo (tramite_id, archivo_id) SELECT ?, id FROM archivo WHERE id = ?');
+            foreach ($ids as $archivoId) {
+                $ins->execute([$id, $archivoId]);
+            }
+            $pdo->commit();
+        },
+        detalle: fn (array $t): array => $t + [
+            'archivos' => $consulta(
+                'SELECT a.* FROM archivo a JOIN tramite_archivo ta ON ta.archivo_id = a.id WHERE ta.tramite_id = ? ORDER BY a.titulo',
+                [$t['id']]
+            ),
+        ],
+    ),
+
+    'archivos' => new Recurso(
+        tabla: 'archivo',
+        rol: Rol::Editor,
+        reglas: [
+            'titulo' => 'required|string:150',
+            'tipo'   => 'required|in:formulario,anexo,curricular,convivencia,horario',
+        ],
+        orden: 'subido_en DESC',
+        filtros: ['tipo' => 'tipo'],
+        busqueda: ['titulo'],
+        subidas: ['ruta' => ['pdf', 'pdf', true]],
+    ),
+
+    'faq' => new Recurso(
+        tabla: 'faq',
+        rol: Rol::Editor,
+        reglas: [
+            'pregunta'  => 'required|string:255',
+            'respuesta' => 'required|text',
+            'categoria' => 'string:60',
+            'orden'     => 'int|min:0',
+        ],
+        orden: 'categoria, orden',
+        filtros: ['categoria' => 'categoria'],
+        busqueda: ['pregunta', 'respuesta'],
+        antesDeGuardar: fn (array $d): array => ['orden' => $d['orden'] ?? 0] + $d,
+    ),
+
+    'especialidades' => new Recurso(
+        tabla: 'especialidad',
+        rol: Rol::Editor,
+        reglas: [
+            'nombre'            => 'required|string:100',
+            'slug'              => 'string:120',
+            'descripcion'       => 'html',
+            'perfil_egresado'   => 'html',
+            'titulo_otorgado'   => 'string:150',
+            'diseno_archivo_id' => 'int|exists:archivo',
+            'orden'             => 'int|min:0',
+        ],
+        orden: 'orden, nombre',
+        slugDesde: 'nombre',
+        subidas: ['imagen' => ['imagen', 'especialidades']],
+        antesDeGuardar: fn (array $d): array => ['orden' => $d['orden'] ?? 0] + $d,
+    ),
+
+    'materias' => new Recurso(
+        tabla: 'materia',
+        rol: Rol::Editor,
+        reglas: [
+            'nombre'          => 'required|string:120',
+            'anio'            => 'required|int|min:1|max:7',
+            'especialidad_id' => 'int|exists:especialidad',
+        ],
+        orden: 'especialidad_id, anio, nombre',
+        filtros: ['especialidad' => 'especialidad_id', 'anio' => 'anio'],
+        busqueda: ['nombre'],
+    ),
+
+    // ------------------------------------------------------------ gestión (admin)
+    'cursos' => new Recurso(
+        tabla: 'curso',
+        rol: Rol::Admin,
+        reglas: [
+            'anio'               => 'required|int|min:1|max:7',
+            'division'           => 'required|int|min:1|max:30',
+            'turno'              => 'required|in:manana,tarde,vespertino',
+            'especialidad_id'    => 'int|exists:especialidad',
+            'horario_archivo_id' => 'int|exists:archivo',
+        ],
+        orden: 'anio, division',
+        filtros: ['anio' => 'anio', 'turno' => 'turno', 'especialidad' => 'especialidad_id'],
+        antesDeGuardar: function (array $d): array {
+            // 1º a 3º es Ciclo Básico (sin especialidad); de 4º en adelante es obligatoria.
+            if ($d['anio'] <= 3) {
+                $d['especialidad_id'] = null;
+            } elseif ($d['especialidad_id'] === null) {
+                throw ValidationException::campo('especialidad_id', 'De 4º en adelante el curso tiene especialidad.');
+            }
+            return $d;
+        },
+    ),
+
+    'periodos' => new Recurso(
+        tabla: 'periodo_inscripcion',
+        rol: Rol::Admin,
+        reglas: [
+            'tipo'          => 'required|in:primero,pase,cuarto',
+            'ciclo_lectivo' => 'required|int|min:2000|max:2100',
+            'apertura'      => 'required|date',
+            'cierre'        => 'required|date',
+        ],
+        orden: 'ciclo_lectivo DESC, tipo',
+        filtros: ['tipo' => 'tipo', 'ciclo' => 'ciclo_lectivo'],
+        antesDeGuardar: function (array $d): array {
+            if ($d['cierre'] < $d['apertura']) {
+                throw ValidationException::campo('cierre', 'El cierre no puede ser antes de la apertura.');
+            }
+            return $d;
+        },
+        detalle: fn (array $p): array => $p + [
+            'vacantes' => $consulta('SELECT anio, cantidad FROM vacante WHERE periodo_id = ? ORDER BY anio', [$p['id']]),
+        ],
+    ),
+
+    'alumnos' => new Recurso(
+        tabla: 'alumno',
+        rol: Rol::Admin,
+        reglas: [
+            'legajo'   => 'required|string:20',
+            'dni'      => 'required|dni',
+            'nombre'   => 'required|string:80',
+            'apellido' => 'required|string:80',
+            'email'    => 'email:150',
+            'curso_id' => 'required|int|exists:curso',
+            'activo'   => 'bool:1',
+        ],
+        orden: 'apellido, nombre',
+        filtros: ['curso' => 'curso_id', 'activo' => 'activo', 'debe_cambiar' => 'debe_cambiar_pass'],
+        busqueda: ['legajo', 'apellido', 'nombre', 'dni'],
+        ocultos: ['password_hash'],
+        antesDeGuardar: function (array $d, ?array $actual): array {
+            // Alta: la contraseña inicial es el DNI. Si le corrigen el DNI antes de su
+            // primer ingreso, la contraseña inicial pasa a ser el DNI nuevo.
+            if (!$actual || ($actual['debe_cambiar_pass'] && $actual['dni'] !== $d['dni'])) {
+                $d['password_hash'] = Password::hash($d['dni']);
+                $d['debe_cambiar_pass'] = 1;
+            }
+            return $d;
+        },
+    ),
+
+    'usuarios' => new Recurso(
+        tabla: 'admin',
+        rol: Rol::Admin,
+        reglas: [
+            'nombre'   => 'required|string:120',
+            'email'    => 'required|email:150',
+            'rol'      => 'required|in:admin,editor',
+            'activo'   => 'bool:1',
+            'password' => 'string:200',
+        ],
+        orden: 'nombre',
+        filtros: ['rol' => 'rol', 'activo' => 'activo'],
+        busqueda: ['nombre', 'email'],
+        ocultos: ['password_hash'],
+        antesDeGuardar: function (array $d, ?array $actual) use ($adminId, $consulta): array {
+            $password = $d['password'];
+            unset($d['password']);
+            if ($password !== null) {
+                if (preg_match_all('/./su', $password) < 8) {
+                    throw ValidationException::campo('password', 'Mínimo 8 caracteres.');
+                }
+                $d['password_hash'] = Password::hash($password);
+            } elseif (!$actual) {
+                throw ValidationException::campo('password', 'Este campo es obligatorio.');
+            }
+            if ($actual && (int) $actual['id'] === $adminId() && ($d['rol'] !== 'admin' || !$d['activo'])) {
+                throw ValidationException::campo('rol', 'No podés quitarte el rol de admin ni desactivarte.');
+            }
+            return $d;
+        },
+        antesDeBorrar: function (array $u) use ($adminId): void {
+            if ((int) $u['id'] === $adminId()) {
+                throw ValidationException::campo('id', 'No podés borrar tu propio usuario.');
+            }
+        },
+    ),
+
+    'inscripciones' => new Recurso(
+        tabla: 'inscripcion',
+        rol: Rol::Admin,
+        reglas: [
+            'estado'       => 'required|in:nueva,en_revision,aceptada,rechazada',
+            'nota_interna' => 'text',
+        ],
+        orden: 'creada_en DESC',
+        filtros: ['estado' => 'estado', 'periodo' => 'periodo_id', 'anio' => 'anio'],
+        busqueda: ['codigo', 'aspirante_dni', 'aspirante_apellido', 'aspirante_nombre'],
+        acciones: ['listar', 'ver', 'editar'],
+        antesDeGuardar: fn (array $d): array => $d + ['revisada_por' => $adminId()],
+        detalle: fn (array $i): array => $i + [
+            'responsables' => $consulta('SELECT * FROM responsable WHERE inscripcion_id = ? ORDER BY id', [$i['id']]),
+            'periodo' => $consulta('SELECT * FROM periodo_inscripcion WHERE id = ?', [$i['periodo_id']])[0] ?? null,
+        ],
+    ),
+
+    'sugerencias' => new Recurso(
+        tabla: 'sugerencia',
+        rol: Rol::Admin,
+        reglas: ['estado' => 'required|in:nueva,leida,resuelta'],
+        orden: 'creada_en DESC',
+        filtros: ['estado' => 'estado', 'tipo' => 'tipo'],
+        busqueda: ['texto'],
+        acciones: ['listar', 'ver', 'editar', 'borrar'],
+    ),
+
+    'mensajes' => new Recurso(
+        tabla: 'mensaje_contacto',
+        rol: Rol::Admin,
+        reglas: ['leido' => 'bool'],
+        orden: 'creado_en DESC',
+        filtros: ['leido' => 'leido'],
+        busqueda: ['nombre', 'email', 'asunto', 'mensaje'],
+        acciones: ['listar', 'ver', 'editar', 'borrar'],
+    ),
+
+    'suscripciones' => new Recurso(
+        tabla: 'suscripcion',
+        rol: Rol::Admin,
+        reglas: [],
+        orden: 'creada_en DESC',
+        filtros: ['confirmada' => 'confirmada'],
+        busqueda: ['email'],
+        ocultos: ['token'],
+        acciones: ['listar', 'ver', 'borrar'],
+    ),
+];

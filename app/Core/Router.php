@@ -3,29 +3,35 @@ declare(strict_types=1);
 
 namespace App\Core;
 
+use App\Support\ValidationException;
+
 /**
  * Router mínimo: rutas GET/POST con parámetros {nombre} y middlewares por ruta.
  * Middlewares disponibles: 'csrf', 'alumno', 'admin', 'rol:admin'.
  */
 final class Router
 {
-    /** @var array<int, array{method:string, regex:string, handler:array, mw:array}> */
+    /** @var array<int, array{method:string, regex:string, handler:array|\Closure, mw:array}> */
     private array $routes = [];
 
-    public function get(string $path, array $handler, array $mw = []): void
+    public function get(string $path, array|\Closure $handler, array $mw = []): void
     {
         $this->add('GET', $path, $handler, $mw);
     }
 
-    public function post(string $path, array $handler, array $mw = []): void
+    public function post(string $path, array|\Closure $handler, array $mw = []): void
     {
         // Todo POST valida CSRF.
         $this->add('POST', $path, $handler, array_merge(['csrf'], $mw));
     }
 
-    private function add(string $method, string $path, array $handler, array $mw): void
+    private function add(string $method, string $path, array|\Closure $handler, array $mw): void
     {
-        $regex = '#^' . preg_replace('#\{(\w+)\}#', '(?P<$1>[^/]+)', rtrim($path, '/') ?: '/') . '$#';
+        $partes = preg_split('#(\{\w+\})#', rtrim($path, '/') ?: '/', -1, PREG_SPLIT_DELIM_CAPTURE);
+        $regex = '#^' . implode('', array_map(
+            fn ($p) => preg_match('#^\{(\w+)\}$#', $p, $m) ? "(?P<{$m[1]}>[^/]+?)" : preg_quote($p, '#'),
+            $partes
+        )) . '$#';
         $this->routes[] = ['method' => $method, 'regex' => $regex, 'handler' => $handler, 'mw' => $mw];
     }
 
@@ -47,8 +53,24 @@ final class Router
                 $this->runMiddleware($mw);
             }
             $params = array_filter($m, 'is_string', ARRAY_FILTER_USE_KEY);
-            [$class, $action] = $r['handler'];
-            (new $class())->$action(...$params);
+            try {
+                if ($r['handler'] instanceof \Closure) {
+                    ($r['handler'])(...$params);
+                } else {
+                    [$class, $action] = $r['handler'];
+                    (new $class())->$action(...$params);
+                }
+            } catch (ValidationException $e) {
+                Response::json(['errores' => $e->errores], 422);
+            } catch (\PDOException $e) {
+                // 23000: clave duplicada o registro en uso por otra tabla (FK)
+                if ($e->getCode() === '23000') {
+                    Response::json(['error' => str_contains($e->getMessage(), 'Duplicate')
+                        ? 'Ya existe un registro con esos datos.'
+                        : 'No se puede: hay otros datos que dependen de este registro.'], 409);
+                }
+                throw $e;
+            }
             return;
         }
 

@@ -5,6 +5,7 @@ namespace App\Controllers;
 
 use App\Core\Auth;
 use App\Core\Csrf;
+use App\Core\Database;
 use App\Core\Password;
 use App\Core\Response;
 use App\Core\Session;
@@ -30,7 +31,7 @@ final class AlumnoAuthController
     {
         $legajo = trim((string) ($_POST['legajo'] ?? ''));
         $password = (string) ($_POST['password'] ?? '');
-        $throttle = new Throttle('alumno', $legajo);
+        $throttle = Throttle::login('alumno', $legajo);
 
         if ($throttle->bloqueado()) {
             Session::flash('error', 'Demasiados intentos. Probá de nuevo en unos minutos.');
@@ -47,7 +48,7 @@ final class AlumnoAuthController
         }
 
         if (!$ok || !$alumno['activo']) {
-            $throttle->fallo();
+            $throttle->registrar();
             Session::flash('error', 'Legajo o contraseña incorrectos.');
             Response::redirect('/campus/ingresar');
         }
@@ -97,14 +98,25 @@ final class AlumnoAuthController
         Response::redirect('/campus');
     }
 
+    /** Perfil del campus: datos del alumno, su curso y el horario en PDF. */
     public function inicio(): void
     {
         $a = Auth::alumno();
-        // PLACEHOLDER
-        Response::placeholder('Campus', '<p>Hola, ' . e($a['nombre'] . ' ' . $a['apellido'])
-            . ' (legajo ' . e($a['legajo']) . ').</p>'
-            . '<p><a href="/campus/cambiar-clave">Cambiar contraseña</a></p>'
-            . '<form method="post" action="/campus/salir">' . Csrf::field() . '<button>Salir</button></form>');
+        $st = Database::pdo()->prepare(
+            'SELECT c.anio, c.division, c.turno, e.nombre AS especialidad, ar.titulo AS horario_titulo, ar.ruta AS horario_pdf
+               FROM curso c LEFT JOIN especialidad e ON e.id = c.especialidad_id
+               LEFT JOIN archivo ar ON ar.id = c.horario_archivo_id WHERE c.id = ?'
+        );
+        $st->execute([$a['curso_id']]);
+        // PLACEHOLDER: datos para la pantalla Perfil.
+        Response::datos([
+            'alumno' => [
+                'legajo' => $a['legajo'], 'nombre' => $a['nombre'], 'apellido' => $a['apellido'],
+                'email' => $a['email'], 'ultimo_ingreso' => $a['ultimo_ingreso'],
+            ],
+            'curso' => $st->fetch() ?: null,
+            'csrf'  => Csrf::token(), // para "Salir"
+        ]);
     }
 
     public function logout(): void

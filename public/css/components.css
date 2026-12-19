@@ -23,27 +23,43 @@
 .seccion-cabecera__texto { max-width: 340px; }
 .seccion-cabecera__texto p { margin-bottom: 16px; font-size: 15px; line-height: 1.55; color: var(--texto-2); }
 
-/* ===================================================== nav */
-.nav-wrap { position: relative; z-index: 20; background: #fff; color: var(--navy); border-bottom: 1px solid var(--borde); }
+/* ===================================================== nav (diseño "Header", 1024–1920) */
+/* Por defecto: blanca, compacta y fija arriba al scrollear. */
+.nav-wrap {
+  position: sticky; top: 0; z-index: 20;
+  background: #fff; color: var(--navy); border-bottom: 1px solid var(--borde);
+  box-shadow: 0 6px 18px rgba(1, 48, 98, .08);
+}
 .nav {
-  max-width: var(--ancho); margin: 0 auto; padding: 18px var(--gutter);
-  display: flex; align-items: center; gap: 16px 24px;
+  max-width: var(--ancho); margin: 0 auto; padding: 12px var(--gutter);
+  display: flex; flex-wrap: nowrap; align-items: center; gap: 18px;
 }
-/* Como en el diseño a 1440: todo en una fila; si falta lugar, "EEST Nº 3" pasa a dos líneas. */
-.nav__marca { display: flex; align-items: center; gap: 10px; min-width: 0; }
-.nav__marca img { flex: none; }
-.nav__links, .nav__acciones { flex: none; }
-.nav__marca img { width: 50px; height: 50px; object-fit: contain; }
-.nav__marca span { font-weight: 800; font-size: 22px; line-height: 1; letter-spacing: -.02em; }
+/* Firma: escudo + "EEST Nº 3" en una línea */
+.nav__marca { flex: none; display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+.nav__marca img { width: 40px; height: 40px; object-fit: contain; }
+.nav__marca span { font-weight: 800; font-size: 20px; line-height: 1; letter-spacing: -.02em; }
 .nav__links, .nav__acciones {
-  display: flex; flex-wrap: wrap; gap: 18px; align-items: center;
-  font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .02em; white-space: nowrap;
+  flex: none; display: flex; align-items: center;
+  font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .01em; white-space: nowrap;
 }
-.nav__acciones { margin-left: auto; gap: 14px; }
-.nav__ingresar { border: 2px solid var(--navy); padding: 8px 14px; font-weight: 700; }
-.nav__inscripciones { padding: 10px 16px; letter-spacing: .02em; }
-.nav__links { list-style: none; margin: 0; padding: 0; }
-.nav__link:hover, .nav__item.is-abierto > .nav__link, .nav__acciones > a:not(.btn):hover { text-decoration: underline; text-underline-offset: 4px; }
+.nav__links { gap: 14px; list-style: none; margin: 0; padding: 0; }
+.nav__link { display: block; padding: 6px 0; border-bottom: 2px solid transparent; }
+.nav__link:hover, .nav__item.is-abierto > .nav__link { border-bottom-color: var(--amarillo); }
+.nav__acciones { margin-left: auto; gap: 10px; }
+.nav__buscar {
+  display: inline-flex; width: 32px; height: 32px; align-items: center; justify-content: center; border-radius: 50%;
+}
+.nav__buscar:hover { background: rgba(127, 127, 127, .15); }
+.nav__ingresar { position: relative; border: 2px solid currentColor; padding: 8px 12px; font-weight: 700; letter-spacing: .01em; }
+.nav__inscripciones { padding: 10px 14px; letter-spacing: .01em; }
+.nav a:focus-visible { outline-offset: 3px; }
+
+/* Laptops chicas (menos de 1280): Contacto queda solo en el pie e Ingresar pasa a botón con ícono */
+@media (max-width: 1279px) {
+  .nav__contacto { display: none; }
+  .nav__ingresar { padding: 0; width: 38px; height: 38px; justify-content: center; }
+  .nav__ingresar b { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
 
 /* ---------- mega menú (diseño "Mega menú — Carreras") ---------- */
 .mega {
@@ -74,19 +90,26 @@
 .mega__tarjeta strong { font-size: 22px; line-height: 1; font-weight: 800; letter-spacing: -.03em; }
 .mega__tarjeta .ar { margin-top: auto; align-self: flex-end; color: var(--amarillo); }
 
-/* Variante sobre el video de la home: transparente y blanca */
-.nav-wrap--sobre { position: absolute; top: 0; left: 0; right: 0; background: transparent; color: #fff; border-bottom-color: transparent; }
-.nav-wrap--sobre .nav__ingresar { border-color: rgba(255, 255, 255, .85); }
+/* Variante sobre el video de la home: transparente, blanca y más alta */
+.nav-wrap--sobre {
+  position: absolute; top: 0; left: 0; right: 0;
+  background: transparent; color: #fff; border-bottom-color: transparent; box-shadow: none;
+}
+.nav-wrap--sobre .nav { padding-top: 18px; padding-bottom: 18px; }
+.nav-wrap--sobre .nav__marca img { width: 46px; height: 46px; }
+.nav-wrap--sobre .nav__marca span { font-size: 22px; }
 
-/* Al hacer scroll: fija y blanca */
+/* Al hacer scroll: fija arriba, blanca y compacta */
 .nav-wrap--sobre.is-fija {
   position: fixed; background: #fff; color: var(--navy); border-bottom-color: var(--borde);
+  box-shadow: 0 6px 18px rgba(1, 48, 98, .08);
   animation: nav-baja .2s ease-out;
 }
-.nav-wrap--sobre.is-fija .nav__ingresar { border-color: var(--navy); }
+.nav-wrap--sobre.is-fija .nav { padding-top: 12px; padding-bottom: 12px; }
+.nav-wrap--sobre.is-fija .nav__marca img { width: 40px; height: 40px; }
+.nav-wrap--sobre.is-fija .nav__marca span { font-size: 20px; }
 /* Con un mega menú abierto la barra se pone blanca, como en el diseño */
 .nav-wrap--sobre.is-mega { background: #fff; color: var(--navy); border-bottom-color: var(--borde); }
-.nav-wrap--sobre.is-mega .nav__ingresar { border-color: var(--navy); }
 @keyframes nav-baja { from { transform: translateY(-100%); } to { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .nav-wrap--sobre.is-fija { animation: none; } }
 

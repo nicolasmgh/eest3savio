@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace App\Repositories;
 
 use App\Core\Database;
+use App\Core\Password;
 
 final class AlumnoRepository
 {
@@ -39,7 +40,7 @@ final class AlumnoRepository
     {
         Database::pdo()
             ->prepare('UPDATE alumno SET password_hash = ?, debe_cambiar_pass = 0 WHERE id = ?')
-            ->execute([password_hash($nueva, PASSWORD_DEFAULT), $id]);
+            ->execute([Password::hash($nueva), $id]);
     }
 
     /** Reset desde el admin: la contraseña vuelve a ser el DNI y se exige cambiarla. */
@@ -51,7 +52,7 @@ final class AlumnoRepository
         }
         Database::pdo()
             ->prepare('UPDATE alumno SET password_hash = ?, debe_cambiar_pass = 1 WHERE id = ?')
-            ->execute([password_hash($a['dni'], PASSWORD_DEFAULT), $id]);
+            ->execute([Password::hash($a['dni']), $id]);
         return true;
     }
 }

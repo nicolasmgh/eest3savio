@@ -23,7 +23,7 @@ final class Throttle
             mkdir($dir, 0770, true);
         }
         $ip = $_SERVER['REMOTE_ADDR'] ?? 'cli';
-        $this->file = $dir . '/' . hash('sha256', $scope . '|' . $ip . '|' . mb_strtolower($usuario));
+        $this->file = $dir . '/' . hash('sha256', $scope . '|' . $ip . '|' . strtolower($usuario));
     }
 
     public function bloqueado(): bool

@@ -5,6 +5,7 @@ namespace App\Controllers;
 
 use App\Core\Auth;
 use App\Core\Csrf;
+use App\Core\Password;
 use App\Core\Response;
 use App\Core\Session;
 use App\Core\Throttle;
@@ -39,9 +40,9 @@ final class AlumnoAuthController
         $repo = new AlumnoRepository();
         $alumno = $legajo !== '' ? $repo->findByLegajo($legajo) : null;
         if ($alumno) {
-            $ok = password_verify($password, $alumno['password_hash']);
+            $ok = Password::verify($password, $alumno['password_hash']);
         } else {
-            Auth::dummyVerify($password);
+            Password::dummyVerify($password);
             $ok = false;
         }
 
@@ -52,8 +53,8 @@ final class AlumnoAuthController
         }
 
         $throttle->limpiar();
-        if (password_needs_rehash($alumno['password_hash'], PASSWORD_DEFAULT)) {
-            $repo->actualizarHash((int) $alumno['id'], password_hash($password, PASSWORD_DEFAULT));
+        if (Password::needsRehash($alumno['password_hash'])) {
+            $repo->actualizarHash((int) $alumno['id'], Password::hash($password));
         }
         $repo->registrarIngreso((int) $alumno['id']);
         Auth::loginAlumno($alumno);
@@ -80,7 +81,7 @@ final class AlumnoAuthController
         $actual = (string) ($_POST['actual'] ?? '');
         $nueva = (string) ($_POST['nueva'] ?? '');
 
-        if (!password_verify($actual, $a['password_hash'])) {
+        if (!Password::verify($actual, $a['password_hash'])) {
             Session::flash('error', 'La contraseña actual no es correcta.');
             Response::redirect('/campus/cambiar-clave');
         }

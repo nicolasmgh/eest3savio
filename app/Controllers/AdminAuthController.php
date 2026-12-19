@@ -5,6 +5,7 @@ namespace App\Controllers;
 
 use App\Core\Auth;
 use App\Core\Csrf;
+use App\Core\Password;
 use App\Core\Response;
 use App\Core\Session;
 use App\Core\Throttle;
@@ -27,7 +28,7 @@ final class AdminAuthController
 
     public function login(): void
     {
-        $email = mb_strtolower(trim((string) ($_POST['email'] ?? '')));
+        $email = strtolower(trim((string) ($_POST['email'] ?? '')));
         $password = (string) ($_POST['password'] ?? '');
         $throttle = new Throttle('admin', $email);
 
@@ -39,9 +40,9 @@ final class AdminAuthController
         $repo = new AdminRepository();
         $admin = $email !== '' ? $repo->findByEmail($email) : null;
         if ($admin) {
-            $ok = password_verify($password, $admin['password_hash']);
+            $ok = Password::verify($password, $admin['password_hash']);
         } else {
-            Auth::dummyVerify($password);
+            Password::dummyVerify($password);
             $ok = false;
         }
 
@@ -52,8 +53,8 @@ final class AdminAuthController
         }
 
         $throttle->limpiar();
-        if (password_needs_rehash($admin['password_hash'], PASSWORD_DEFAULT)) {
-            $repo->actualizarHash((int) $admin['id'], password_hash($password, PASSWORD_DEFAULT));
+        if (Password::needsRehash($admin['password_hash'])) {
+            $repo->actualizarHash((int) $admin['id'], Password::hash($password));
         }
         $repo->registrarIngreso((int) $admin['id']);
         Auth::loginAdmin($admin);

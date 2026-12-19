@@ -6,13 +6,16 @@ El código anterior quedó sin cambios en [`legacy/`](legacy/) como referencia. 
 
 ## Backend (rediseño)
 
-PHP 8.6+ sin framework, MySQL/MariaDB vía PDO. Todavía **no hay pantallas**: las rutas responden con placeholders sin estilo, solo para probar. Cada vista se implementa cuando su diseño esté cerrado.
+PHP 8.6+ sin framework, MySQL/MariaDB vía PDO. Pantallas hechas: **Home** (desktop). El resto de las rutas responde con placeholders sin estilo, solo para probar. Cada vista se implementa cuando su diseño esté cerrado.
 
 ```
 public/            docroot (index.php = único punto de entrada, .htaccess)
 app/Core/          Router, Database (PDO), Session, Auth, Csrf, Throttle, Env, Response
 app/Controllers/   login alumnos, login panel, Admin/ (gestión)
 app/Repositories/  acceso a datos (SQL a mano)
+app/Views/         vistas PHP: layouts/, partials/ (nav, footer), sitio/
+public/css/        tokens.css, base.css, components.css + uno por pantalla
+public/js/         sitio.js (común) + uno por pantalla
 config/            app.php (lee .env) y routes.php
 db/                schema.sql y seed.sql
 storage/           logs y caché (no se versionan)
@@ -29,7 +32,8 @@ php -S localhost:8000 -t public public/index.php
 
 ### Cómo está armado
 
-- Sin pantallas todavía: cada ruta devuelve en **JSON los datos que va a usar su pantalla** (`Response::datos`). Cuando se cierre el diseño de una pantalla, su controlador pasa a renderizar la vista con esos mismos datos. Los únicos HTML son formularios de login sin estilo para probar.
+- Vistas: el controlador llama `Response::vista('sitio/home', $datos)`. La vista define `$css`, `$js` y `$titulo`; el layout `sitio` arma head, nav y footer. Todo texto dinámico pasa por `e()`.
+- Las rutas sin diseño todavía: cada una devuelve en **JSON los datos que va a usar su pantalla** (`Response::datos`). Cuando se cierre el diseño de una pantalla, su controlador pasa a renderizar la vista con esos mismos datos. Los únicos HTML son formularios de login sin estilo para probar.
 - Todo POST lleva `_csrf` (las respuestas de formularios incluyen `csrf`). Errores de validación: `422 {"errores": {campo: mensaje}}`.
 - Lógica en `app/Services` y `app/Repositories`; validación en `app/Support/Validator`.
 - El HTML del editor (noticias, trámites, zonas) se limpia con lista blanca (`app/Support/Html`).

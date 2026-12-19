@@ -1,0 +1,104 @@
+/* ===================================================== botones (pill) */
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  border-radius: var(--pill); font-size: 12px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .03em; white-space: nowrap;
+  cursor: pointer; border: 0; background: none; color: inherit;
+}
+.btn--amarillo { background: var(--amarillo); color: var(--navy); padding: 12px 18px; }
+.btn--navy { background: var(--navy); color: #fff; padding: 14px 20px; letter-spacing: .05em; }
+.btn--borde { border: 2px solid currentColor; padding: 9px 16px; }
+.btn--borde-grande { border: 2px solid currentColor; padding: 12px 18px; letter-spacing: .05em; }
+
+/* Flecha ↘ de las tarjetas */
+.ar { display: inline-block; transition: transform .2s; }
+.card:hover .ar, .foto:hover .ar { transform: translate(3px, 3px); }
+@media (prefers-reduced-motion: reduce) { .ar { transition: none; } }
+
+/* ===================================================== encabezado de sección */
+.seccion-cabecera {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end;
+  gap: 24px; margin-bottom: 40px;
+}
+.seccion-cabecera__texto { max-width: 340px; }
+.seccion-cabecera__texto p { margin-bottom: 16px; font-size: 15px; line-height: 1.55; color: var(--texto-2); }
+
+/* ===================================================== nav */
+.nav-wrap { position: relative; z-index: 20; background: #fff; color: var(--navy); border-bottom: 1px solid var(--borde); }
+.nav {
+  max-width: var(--ancho); margin: 0 auto; padding: 18px var(--gutter);
+  display: flex; align-items: center; gap: 16px 24px;
+}
+/* Como en el diseño a 1440: todo en una fila; si falta lugar, "EEST Nº 3" pasa a dos líneas. */
+.nav__marca { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.nav__marca img { flex: none; }
+.nav__links, .nav__acciones { flex: none; }
+.nav__marca img { width: 50px; height: 50px; object-fit: contain; }
+.nav__marca span { font-weight: 800; font-size: 22px; line-height: 1; letter-spacing: -.02em; }
+.nav__links, .nav__acciones {
+  display: flex; flex-wrap: wrap; gap: 18px; align-items: center;
+  font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .02em; white-space: nowrap;
+}
+.nav__acciones { margin-left: auto; gap: 14px; }
+.nav__ingresar { border: 2px solid var(--navy); padding: 8px 14px; font-weight: 700; }
+.nav__inscripciones { padding: 10px 16px; letter-spacing: .02em; }
+.nav__links a:hover, .nav__acciones > a:not(.btn):hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* Variante sobre el video de la home: transparente y blanca */
+.nav-wrap--sobre { position: absolute; top: 0; left: 0; right: 0; background: transparent; color: #fff; border-bottom-color: transparent; }
+.nav-wrap--sobre .nav__ingresar { border-color: rgba(255, 255, 255, .85); }
+
+/* Al hacer scroll: fija y blanca */
+.nav-wrap--sobre.is-fija {
+  position: fixed; background: #fff; color: var(--navy); border-bottom-color: var(--borde);
+  animation: nav-baja .2s ease-out;
+}
+.nav-wrap--sobre.is-fija .nav__ingresar { border-color: var(--navy); }
+@keyframes nav-baja { from { transform: translateY(-100%); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .nav-wrap--sobre.is-fija { animation: none; } }
+
+/* ===================================================== footer (C · contacto primero) */
+.footer { color: #fff; }
+.footer .k { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
+.footer__cta { background: var(--amarillo); color: var(--navy); }
+.footer__cta .contenedor {
+  padding-top: 56px; padding-bottom: 56px;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px;
+}
+.footer__cta h2 { font-weight: 800; letter-spacing: -.035em; }
+.footer__cta-botones { display: flex; gap: 10px; }
+.footer__cuerpo { background: var(--navy-noche); }
+.footer__grilla {
+  padding-top: 80px; padding-bottom: 56px;
+  display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 40px;
+}
+.footer__col { display: flex; flex-direction: column; gap: 10px; font-size: 14px; line-height: 1.6; color: var(--sobre-oscuro); }
+.footer__col strong { color: #fff; margin-bottom: 6px; }
+.footer__col a:hover, .footer__legal a:hover { color: var(--amarillo); }
+.footer__ubicacion { gap: 14px; }
+.footer__ubicacion strong { margin: 0; }
+.footer__tel { font-size: 22px; color: #fff; font-weight: 800; letter-spacing: -.02em; }
+.footer__como-llegar { color: var(--amarillo); }
+.footer__mapa {
+  position: relative; height: 210px; background-color: var(--navy);
+  background-image:
+    linear-gradient(#0C3F7A 2px, transparent 2px),
+    linear-gradient(90deg, #0C3F7A 2px, transparent 2px),
+    linear-gradient(35deg, transparent 47%, #1D5596 47%, #1D5596 53%, transparent 53%);
+  background-size: 56px 56px, 56px 56px, 100% 100%;
+}
+.footer__mapa iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.footer__pin {
+  position: absolute; left: 54%; top: 40%; width: 22px; height: 22px; margin: -11px 0 0 -11px;
+  background: var(--amarillo); border: 4px solid var(--navy-noche); border-radius: 50%;
+}
+.footer__base { padding-bottom: 72px; }
+.footer__legal {
+  padding-top: 24px; border-top: 1px solid var(--linea-oscura);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+  font-size: 12px; color: var(--sobre-oscuro-2);
+}
+.footer__firma { display: flex; align-items: center; gap: 12px; }
+.footer__firma img { width: 36px; height: 36px; object-fit: contain; }
+.footer__firma .d { font-size: 18px; color: #fff; font-weight: 800; letter-spacing: -.02em; }
+.footer__links-legales { display: flex; gap: 20px; }

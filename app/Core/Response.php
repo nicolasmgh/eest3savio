@@ -36,6 +36,15 @@ final class Response
         self::json($data, $status);
     }
 
+    /** Renderiza una vista de app/Views con su layout. */
+    public static function vista(string $vista, array $datos = [], int $status = 200): never
+    {
+        http_response_code($status);
+        header('Content-Type: text/html; charset=utf-8');
+        echo View::render($vista, $datos);
+        exit;
+    }
+
     public static function noEncontrado(string $que = 'No encontrado'): never
     {
         self::json(['error' => $que], 404);

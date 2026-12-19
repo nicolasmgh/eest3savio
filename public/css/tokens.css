@@ -1,0 +1,26 @@
+/* Design tokens del rediseño (fuente: tokens.json / Claude Design). */
+:root {
+  /* Colores */
+  --navy: #013062;
+  --navy-noche: #0A1426;      /* fondos oscuros, footer */
+  --amarillo: #F1CF50;
+  --azul: #0C59A1;            /* eyebrows sobre fondo claro */
+  --rojo: #D42D13;            /* etiqueta "Importante" */
+  --gris-fondo: #F3F6FA;
+  --borde: #E3E9F1;
+  --texto: #013062;
+  --texto-2: #3F5170;         /* párrafos secundarios */
+  --sobre-oscuro: #C9D8EA;    /* texto secundario sobre navy */
+  --sobre-oscuro-2: #9FB6D3;  /* metadatos sobre navy */
+  --linea-oscura: #23324A;
+
+  /* Tipografía */
+  --f-display: 'Archivo', sans-serif;
+  --f-texto: 'Inter', sans-serif;
+
+  /* Layout */
+  --ancho: 1120px;
+  --gutter: 32px;
+  --gap: 10px;
+  --pill: 999px;
+}

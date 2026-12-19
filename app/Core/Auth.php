@@ -86,11 +86,10 @@ final class Auth
         }
     }
 
-    /** 'admin' puede todo; 'editor' solo contenidos. */
-    public static function requireRol(string $rol): void
+    public static function requireRol(Rol $rol): void
     {
         self::requireAdmin();
-        if (self::$admin['rol'] !== $rol && self::$admin['rol'] !== 'admin') {
+        if (!Rol::from(self::$admin['rol'])->puede($rol)) {
             Response::text('No tenés permiso para esto.', 403);
         }
     }
@@ -104,11 +103,6 @@ final class Auth
 
     // ----------------------------------------------------------- contraseñas
 
-    /** Hash para comparar cuando la cuenta no existe (mismo tiempo de respuesta). */
-    public static function dummyVerify(string $password): void
-    {
-        password_verify($password, '$2y$10$ftpDxT3ljmeLtQhvBZRb/.fT6I5x6BUGfa81z2UkhEZauDAoYmV/e');
-    }
 
     /** Devuelve el error, o null si la nueva contraseña es válida. */
     public static function validarNuevaPassword(string $nueva, string $confirmacion, string $dni): ?string
@@ -116,7 +110,7 @@ final class Auth
         $min = (require BASE_PATH . '/config/app.php')['auth']['min_password_length'];
         return match (true) {
             $nueva !== $confirmacion   => 'Las contraseñas no coinciden.',
-            mb_strlen($nueva) < $min   => "La contraseña tiene que tener al menos $min caracteres.",
+            preg_match_all("/./su", $nueva) < $min => "La contraseña tiene que tener al menos $min caracteres.",
             $nueva === $dni            => 'La contraseña no puede ser tu DNI.',
             default                    => null,
         };

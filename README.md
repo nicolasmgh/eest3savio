@@ -6,7 +6,7 @@ El código anterior quedó sin cambios en [`legacy/`](legacy/) como referencia. 
 
 ## Backend (rediseño)
 
-PHP 8.1+ sin framework, MySQL/MariaDB vía PDO. Todavía **no hay pantallas**: las rutas responden con placeholders sin estilo, solo para probar. Cada vista se implementa cuando su diseño esté cerrado.
+PHP 8.6+ sin framework, MySQL/MariaDB vía PDO. Todavía **no hay pantallas**: las rutas responden con placeholders sin estilo, solo para probar. Cada vista se implementa cuando su diseño esté cerrado.
 
 ```
 public/            docroot (index.php = único punto de entrada, .htaccess)
@@ -37,4 +37,4 @@ php -S localhost:8000 -t public public/index.php
 | `GET/POST /admin/ingresar`, `GET /admin`, `POST /admin/salir` | Login del panel por email (roles `admin` y `editor`). |
 | `POST /admin/alumnos/{id}/reset-clave` | Solo rol `admin`. La contraseña vuelve a ser el DNI y se exige cambiarla. |
 
-Seguridad incluida: CSRF en todo POST, `password_hash` (bcrypt) con rehash automático, sesión con cookie `HttpOnly`/`SameSite=Lax` (y `Secure` en producción), regeneración del id de sesión al entrar/salir, límite de 5 intentos fallidos cada 15 minutos por IP + usuario, y la cuenta se relee en cada request (si se desactiva, se corta la sesión).
+Seguridad incluida: CSRF en todo POST, contraseñas con Argon2id (los hashes bcrypt del seed se migran solos al iniciar sesión), sesión con cookie `HttpOnly`/`SameSite=Lax` (y `Secure` en producción), regeneración del id de sesión al entrar/salir, límite de 5 intentos fallidos cada 15 minutos por IP + usuario, y la cuenta se relee en cada request (si se desactiva, se corta la sesión).

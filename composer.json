@@ -3,7 +3,7 @@
     "description": "Sitio web EEST Nº 3 \"Eva Perón\" (rediseño)",
     "type": "project",
     "require": {
-        "php": ">=8.1",
+        "php": ">=8.6",
         "ext-pdo": "*",
         "ext-pdo_mysql": "*"
     },

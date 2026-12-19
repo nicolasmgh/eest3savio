@@ -70,7 +70,7 @@ final class Router
                 Auth::requireAdmin();
                 break;
             case str_starts_with($mw, 'rol:'):
-                Auth::requireRol(substr($mw, 4));
+                Auth::requireRol(Rol::from(substr($mw, 4)));
                 break;
             default:
                 throw new \LogicException("Middleware desconocido: $mw");

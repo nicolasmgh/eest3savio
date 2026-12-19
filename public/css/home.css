@@ -152,3 +152,29 @@
 @media (prefers-reduced-motion: reduce) { .cursor-arrastre { transition: none; } }
 /* Sin mouse fino: cursor normal y sin círculo */
 @media (hover: none), (pointer: coarse) { .tira { cursor: auto; } .cursor-arrastre { display: none; } }
+
+/* ===================================================== hovers de la home */
+/* Accesos del hero: amarilla se oscurece; oscuras pasan a blanco */
+.acceso--amarillo:hover { background-color: var(--amarillo-hover); }
+.acceso:not(.acceso--amarillo):hover { background-color: #fff; color: var(--navy); }
+.acceso:not(.acceso--amarillo):hover .acceso__texto,
+.acceso:not(.acceso--amarillo):hover .acceso__flecha { color: var(--navy); }
+
+/* Cards claras (trámites, especialidades) → azules, acentos en amarillo */
+.tramite:hover, .esp:not(.esp--basico):hover { background-color: var(--navy); color: #fff; }
+.tramite:hover .tramite__publico, .esp:not(.esp--basico):hover .esp__anios { color: var(--amarillo); }
+.tramite:hover .tramite__texto, .esp:not(.esp--basico):hover .esp__texto { color: #fff; }
+
+/* Ciclo Básico (azul sólido) → amarillo */
+.esp--basico:hover { background-color: var(--amarillo); color: var(--navy); }
+.esp--basico:hover .esp__anios, .esp--basico:hover .esp__texto-basico, .esp--basico:hover .esp__flecha { color: var(--navy); }
+
+/* Cards oscuras (noticias, agenda) → blancas */
+.nota-destacada:hover, .nota:hover, .evento:hover { background-color: #fff; color: var(--navy); }
+.nota-destacada:hover .nota-meta, .nota:hover .nota-meta,
+.nota-destacada:hover .nota-destacada__bajada,
+.nota-destacada:hover .flecha-amarilla, .nota:hover .flecha-amarilla, .evento:hover .flecha-amarilla,
+.evento:hover .evento__lugar { color: var(--navy); }
+
+/* Flechas de la galería (borde azul) → relleno azul */
+.galeria__flecha:not([aria-disabled="true"]):hover { background-color: var(--navy); color: #fff; }

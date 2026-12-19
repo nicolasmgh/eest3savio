@@ -52,6 +52,8 @@ php -S localhost:8000 -t public public/index.php
 | `POST /suscripcion`, `GET /suscripcion/confirmar/{token}`, `GET/POST /suscripcion/baja/{token}` | Suscripción con doble opt-in |
 | `GET/POST /inscripcion`, `POST /inscripcion/consultar` | Inscripción online (devuelve código) y consulta de estado con código + DNI |
 
+Avisos: al publicar una noticia por primera vez o cargar un evento futuro, se manda un mail a los suscriptores confirmados de ese tipo (con link de baja).
+
 Formularios públicos: límite de envíos por IP y campo trampa `sitio_web` contra bots.
 
 Inscripción: `primero` → 1º, `cuarto` → 4º con especialidad, `pase` → 1º a 7º (especialidad desde 4º). Solo con el período abierto; si la escuela cargó 0 vacantes para ese año, se rechaza. Uno o dos responsables. No crea alumno.

@@ -16,9 +16,14 @@ use App\Core\Auth;
 use App\Core\Database;
 use App\Core\Password;
 use App\Core\Rol;
+use App\Services\AvisoService;
 use App\Support\ValidationException;
 
 $adminId = fn (): ?int => isset(Auth::admin()['id']) ? (int) Auth::admin()['id'] : null;
+
+// Avisos a suscriptores: la noticia se avisa la primera vez que se publica.
+$recienPublicada = false;
+$eventoNuevo = false;
 
 $consulta = function (string $sql, array $params = []): array {
     $st = Database::pdo()->prepare($sql);
@@ -46,15 +51,21 @@ return [
         busqueda: ['titulo'],
         slugDesde: 'titulo',
         subidas: ['portada' => ['imagen', 'noticias']],
-        antesDeGuardar: function (array $d, ?array $actual) use ($adminId): array {
+        antesDeGuardar: function (array $d, ?array $actual) use ($adminId, &$recienPublicada): array {
             if (!$actual) {
                 $d['autor_id'] = $adminId();
             }
             // La fecha de publicación se fija la primera vez que se publica.
             if ($d['estado'] === 'publicada' && empty($actual['publicada_en'])) {
                 $d['publicada_en'] = date('Y-m-d H:i:s');
+                $recienPublicada = true;
             }
             return $d;
+        },
+        despuesDeGuardar: function (int $id) use (&$recienPublicada): void {
+            if ($recienPublicada) {
+                (new AvisoService())->noticiaPublicada($id);
+            }
         },
     ),
 
@@ -75,7 +86,8 @@ return [
         busqueda: ['titulo', 'lugar'],
         slugDesde: 'titulo',
         subidas: ['portada' => ['imagen', 'eventos']],
-        antesDeGuardar: function (array $d, ?array $actual) use ($adminId): array {
+        antesDeGuardar: function (array $d, ?array $actual) use ($adminId, &$eventoNuevo): array {
+            $eventoNuevo = $actual === null;
             if ($d['fin'] !== null && $d['fin'] < $d['inicio']) {
                 throw ValidationException::campo('fin', 'El fin no puede ser anterior al inicio.');
             }
@@ -83,6 +95,12 @@ return [
                 $d['autor_id'] = $adminId();
             }
             return $d;
+        },
+        // Se avisa al cargar el evento (no en cada edición).
+        despuesDeGuardar: function (int $id, array $entrada) use (&$eventoNuevo): void {
+            if ($eventoNuevo) {
+                (new AvisoService())->eventoNuevo($id);
+            }
         },
     ),
 

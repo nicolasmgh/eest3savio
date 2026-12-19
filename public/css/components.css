@@ -34,10 +34,10 @@
   max-width: var(--ancho); margin: 0 auto; padding: 12px var(--gutter);
   display: flex; flex-wrap: nowrap; align-items: center; gap: 18px;
 }
-/* Firma: escudo + "EEST / Nº 3" apilado, chico para que el escudo mande */
-.nav__marca { flex: none; display: flex; align-items: center; gap: 9px; white-space: nowrap; }
+/* Firma: escudo + "EEST Nº 3" en una línea */
+.nav__marca { flex: none; display: flex; align-items: center; gap: 10px; white-space: nowrap; }
 .nav__marca img { width: 40px; height: 40px; object-fit: contain; }
-.nav__marca span { font-weight: 800; font-size: 15px; line-height: .95; letter-spacing: -.02em; }
+.nav__marca span { font-weight: 800; font-size: 20px; line-height: 1; letter-spacing: -.02em; }
 .nav__links, .nav__acciones {
   flex: none; display: flex; align-items: center;
   font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .01em; white-space: nowrap;
@@ -106,7 +106,7 @@
 }
 .nav-wrap--sobre .nav { padding-top: 18px; padding-bottom: 18px; }
 .nav-wrap--sobre .nav__marca img { width: 46px; height: 46px; }
-.nav-wrap--sobre .nav__marca span { font-size: 17px; }
+.nav-wrap--sobre .nav__marca span { font-size: 22px; }
 
 /* Al hacer scroll: fija arriba, blanca y compacta */
 .nav-wrap--sobre.is-fija {
@@ -116,7 +116,7 @@
 }
 .nav-wrap--sobre.is-fija .nav { padding-top: 12px; padding-bottom: 12px; }
 .nav-wrap--sobre.is-fija .nav__marca img { width: 40px; height: 40px; }
-.nav-wrap--sobre.is-fija .nav__marca span { font-size: 15px; }
+.nav-wrap--sobre.is-fija .nav__marca span { font-size: 20px; }
 /* Con un mega menú abierto la barra se pone blanca, como en el diseño */
 .nav-wrap--sobre.is-mega { background-color: #fff; color: var(--navy); border-bottom-color: var(--borde); }
 @keyframes nav-baja { from { transform: translateY(-100%); } to { transform: none; } }

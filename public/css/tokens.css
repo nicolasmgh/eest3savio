@@ -4,6 +4,7 @@
   --navy: #013062;
   --navy-noche: #0A1426;      /* fondos oscuros, footer */
   --amarillo: #F1CF50;
+  --amarillo-hover: #E3B92C;   /* botones y cards amarillas al pasar el mouse */
   --azul: #0C59A1;            /* eyebrows sobre fondo claro */
   --celeste: #0094E8;         /* solo acentos, no texto chico */
   --rojo: #D42D13;            /* etiqueta "Importante" */
@@ -24,4 +25,5 @@
   --gutter: 32px;
   --gap: 10px;
   --pill: 999px;
+  --t-hover: .25s ease;       /* transición de hovers */
 }

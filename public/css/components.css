@@ -170,3 +170,30 @@
 .footer__firma img { width: 36px; height: 36px; object-fit: contain; }
 .footer__firma .d { font-size: 18px; color: #fff; font-weight: 800; letter-spacing: -.02em; }
 .footer__links-legales { display: flex; gap: 20px; }
+
+/* ===================================================== hovers (decisiones: "Hovers", .25s)
+   - borde azul → relleno azul, texto blanco · borde blanco → relleno blanco, texto azul
+   - amarillo → amarillo más oscuro · azul sólido → amarillo (sobre franja amarilla → blanco)
+   - cards oscuras → blancas con texto azul · cards claras → azules con texto blanco y acentos en amarillo */
+a, button { transition: background-color var(--t-hover), color var(--t-hover), border-color var(--t-hover); }
+a *, button * { transition: color var(--t-hover); }
+a .ar, .foto .ar { transition: transform .2s, color var(--t-hover); }
+
+.btn--amarillo:hover { background-color: var(--amarillo-hover); }
+.btn--borde:hover, .btn--borde-grande:hover, .btn--borde-chico:hover { background-color: var(--navy); border-color: var(--navy); color: #fff; }
+/* Bordes blancos sobre fondo oscuro */
+.home-novedades .btn--borde-chico:hover { background-color: #fff; border-color: #fff; color: var(--navy); }
+.btn--navy:hover { background-color: var(--amarillo); color: var(--navy); }
+.footer__cta .btn--navy:hover { background-color: #fff; color: var(--navy); }
+
+/* Header */
+.nav__ingresar:hover { background-color: var(--navy); border-color: var(--navy); color: #fff; }
+.nav-wrap--sobre:not(.is-fija):not(.is-mega) .nav__ingresar:hover { background-color: #fff; border-color: #fff; color: var(--navy); }
+
+/* Mega menú: tarjeta azul → amarilla */
+.mega__tarjeta:hover { background-color: var(--amarillo); color: var(--navy); }
+.mega__tarjeta:hover .eyebrow, .mega__tarjeta:hover .ar { color: var(--navy); }
+
+@media (prefers-reduced-motion: reduce) {
+  a, button, a *, button * { transition: none; }
+}

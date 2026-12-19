@@ -10,7 +10,7 @@ $slug = fn (string $t) => strtolower(preg_replace('/[^a-z]/i', '', $t));
   <nav class="nav" aria-label="Principal">
     <a class="nav__marca" href="/">
       <img src="<?= e(asset('img/escudo.png')) ?>" alt="Escudo EEST Nº 3 Eva Perón" width="46" height="46">
-      <span class="d">EEST Nº 3</span>
+      <span class="d">EEST<br>Nº 3</span>
     </a>
     <ul class="nav__links">
       <?php foreach ($menu as $item): $id = 'mega-' . $slug($item['texto']); ?>

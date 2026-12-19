@@ -17,8 +17,8 @@
   --linea-oscura: #23324A;
 
   /* Tipografía */
-  --f-display: 'Archivo', sans-serif;
-  --f-texto: 'Inter', sans-serif;
+  --f-display: 'Chivo', sans-serif;   /* títulos (Omnibus-Type) */
+  --f-texto: 'Asap', sans-serif;     /* texto (Omnibus-Type) */
 
   /* Layout */
   --ancho: 1120px;

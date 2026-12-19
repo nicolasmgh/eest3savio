@@ -22,8 +22,8 @@ button { font: inherit; }
 /* Contenedor central */
 .contenedor { max-width: var(--ancho); margin: 0 auto; padding: 0 var(--gutter); }
 
-/* Display: Archivo ancho */
-.d { font-family: var(--f-display); font-stretch: 115%; }
+/* Display: Chivo (tipografía A) */
+.d { font-family: var(--f-display); }
 
 /* Eyebrow: etiqueta chica en mayúsculas */
 .eyebrow { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }

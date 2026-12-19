@@ -29,7 +29,7 @@ $titulo = isset($titulo) && $titulo ? $titulo . ' · EEST Nº 3 "Eva Perón"' : 
 <?php endforeach ?>
 </head>
 <body>
-<?= \App\Core\View::partial('nav', ['sobre' => $navSobre ?? false]) ?>
+<?= \App\Core\View::partial('nav', ['sobre' => $navSobre ?? false, 'menu' => \App\Support\Menu::principal($especialidades ?? null)]) ?>
 <main id="contenido">
 <?= $contenido ?>
 </main>

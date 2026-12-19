@@ -42,7 +42,37 @@
 .nav__acciones { margin-left: auto; gap: 14px; }
 .nav__ingresar { border: 2px solid var(--navy); padding: 8px 14px; font-weight: 700; }
 .nav__inscripciones { padding: 10px 16px; letter-spacing: .02em; }
-.nav__links a:hover, .nav__acciones > a:not(.btn):hover { text-decoration: underline; text-underline-offset: 4px; }
+.nav__links { list-style: none; margin: 0; padding: 0; }
+.nav__link:hover, .nav__item.is-abierto > .nav__link, .nav__acciones > a:not(.btn):hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* ---------- mega menú (diseño "Mega menú — Carreras") ---------- */
+.mega {
+  display: none; position: absolute; top: 100%; left: 0; right: 0;
+  background: #fff; color: var(--navy); border-top: 3px solid var(--amarillo);
+  text-transform: none; letter-spacing: normal; white-space: normal; font-weight: 400;
+}
+.nav__item.is-abierto > .mega { display: block; }
+.mega__grilla {
+  padding-top: 36px; padding-bottom: 40px;
+  display: grid; grid-template-columns: 1fr 1.3fr 1fr 1.2fr; gap: 40px;
+}
+.mega__titulo { margin: 0 0 14px; color: var(--azul); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
+.mega a:not(.mega__tarjeta):hover { color: var(--azul); }
+.mega__principal { display: block; font-size: 20px; padding: 8px 0; font-weight: 800; letter-spacing: -.03em; }
+.mega__col--grande .mega__link { display: block; font-size: 14px; padding: 6px 0; color: var(--texto-2); }
+.mega__col--simple .mega__link { display: block; font-size: 15px; padding: 7px 0; }
+.mega__lista {
+  display: flex; justify-content: space-between; font-size: 18px; padding: 8px 0;
+  border-bottom: 1px solid var(--borde); font-weight: 800; letter-spacing: -.03em;
+}
+.mega__lista span { color: var(--celeste); }
+.mega__tarjeta { background: var(--navy); color: #fff; display: flex; flex-direction: column; }
+.mega__tarjeta img { width: 100%; height: 130px; object-fit: cover; }
+.mega__tarjeta-cuerpo { padding: 18px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.mega__tarjeta--sin-img .mega__tarjeta-cuerpo { padding: 24px; }
+.mega__tarjeta .eyebrow { color: var(--amarillo); }
+.mega__tarjeta strong { font-size: 22px; line-height: 1; font-weight: 800; letter-spacing: -.03em; }
+.mega__tarjeta .ar { margin-top: auto; align-self: flex-end; color: var(--amarillo); }
 
 /* Variante sobre el video de la home: transparente y blanca */
 .nav-wrap--sobre { position: absolute; top: 0; left: 0; right: 0; background: transparent; color: #fff; border-bottom-color: transparent; }
@@ -54,6 +84,9 @@
   animation: nav-baja .2s ease-out;
 }
 .nav-wrap--sobre.is-fija .nav__ingresar { border-color: var(--navy); }
+/* Con un mega menú abierto la barra se pone blanca, como en el diseño */
+.nav-wrap--sobre.is-mega { background: #fff; color: var(--navy); border-bottom-color: var(--borde); }
+.nav-wrap--sobre.is-mega .nav__ingresar { border-color: var(--navy); }
 @keyframes nav-baja { from { transform: translateY(-100%); } to { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .nav-wrap--sobre.is-fija { animation: none; } }
 

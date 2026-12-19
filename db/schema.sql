@@ -1,0 +1,399 @@
+-- =====================================================================
+-- EEST Nº 3 "Eva Perón" — esquema de base de datos (rediseño)
+-- Basado en modelo-datos-v2 (UML + DER acordados el 19/12/2026).
+-- MySQL 8.0+ / MariaDB 10.5+. Crea todo desde cero: BORRA las tablas.
+--   mysql -u root -p < db/schema.sql
+-- =====================================================================
+
+CREATE DATABASE IF NOT EXISTS eest3savio
+  CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE eest3savio;
+
+SET NAMES utf8mb4;
+SET FOREIGN_KEY_CHECKS = 0;
+
+DROP TABLE IF EXISTS config, mensaje_contacto, suscripcion, sugerencia,
+  responsable, inscripcion, vacante, periodo_inscripcion,
+  pagina_zona, pagina, faq, tramite_archivo, tramite,
+  evento, noticia, media, album, categoria,
+  alumno, admin, materia, curso, especialidad, archivo;
+
+SET FOREIGN_KEY_CHECKS = 1;
+
+-- ---------------------------------------------------------------------
+-- 1. Archivos (PDFs: horarios, diseños curriculares, formularios...)
+-- ---------------------------------------------------------------------
+CREATE TABLE archivo (
+  id         INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  titulo     VARCHAR(150) NOT NULL,
+  tipo       ENUM('formulario','anexo','curricular','convivencia','horario') NOT NULL,
+  ruta       VARCHAR(255) NOT NULL,
+  subido_en  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  KEY idx_archivo_tipo (tipo)
+) ENGINE=InnoDB;
+
+-- ---------------------------------------------------------------------
+-- 2. Estructura académica y cuentas
+-- ---------------------------------------------------------------------
+CREATE TABLE especialidad (
+  id                 INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  nombre             VARCHAR(100) NOT NULL,
+  slug               VARCHAR(120) NOT NULL,
+  descripcion        TEXT NULL,
+  perfil_egresado    TEXT NULL,
+  titulo_otorgado    VARCHAR(150) NULL,
+  imagen             VARCHAR(255) NULL,
+  diseno_archivo_id  INT UNSIGNED NULL,
+  orden              TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  creado_en          DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  actualizado_en     DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY uk_especialidad_slug (slug),
+  CONSTRAINT fk_especialidad_diseno FOREIGN KEY (diseno_archivo_id)
+    REFERENCES archivo (id) ON DELETE SET NULL
+) ENGINE=InnoDB;
+
+-- especialidad_id NULL = Ciclo Básico (1º a 3º)
+CREATE TABLE curso (
+  id                  INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  anio                TINYINT UNSIGNED NOT NULL,
+  division            TINYINT UNSIGNED NOT NULL,
+  turno               ENUM('manana','tarde','vespertino') NOT NULL,
+  especialidad_id     INT UNSIGNED NULL,
+  horario_archivo_id  INT UNSIGNED NULL,
+  creado_en           DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  actualizado_en      DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY uk_curso (anio, division),
+  CONSTRAINT chk_curso_anio CHECK (anio BETWEEN 1 AND 7),
+  CONSTRAINT fk_curso_especialidad FOREIGN KEY (especialidad_id)
+    REFERENCES especialidad (id) ON DELETE RESTRICT,
+  CONSTRAINT fk_curso_horario FOREIGN KEY (horario_archivo_id)
+    REFERENCES archivo (id) ON DELETE SET NULL
+) ENGINE=InnoDB;
+
+CREATE TABLE materia (
+  id               INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  nombre           VARCHAR(120) NOT NULL,
+  anio             TINYINT UNSIGNED NOT NULL,
+  especialidad_id  INT UNSIGNED NULL,
+  PRIMARY KEY (id),
+  CONSTRAINT chk_materia_anio CHECK (anio BETWEEN 1 AND 7),
+  CONSTRAINT fk_materia_especialidad FOREIGN KEY (especialidad_id)
+    REFERENCES especialidad (id) ON DELETE RESTRICT
+) ENGINE=InnoDB;
+
+-- Login por legajo. Alta y reset: password_hash = hash(dni), debe_cambiar_pass = 1.
+CREATE TABLE alumno (
+  id                 INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  legajo             VARCHAR(20) NOT NULL,
+  dni                VARCHAR(10) NOT NULL,
+  nombre             VARCHAR(80) NOT NULL,
+  apellido           VARCHAR(80) NOT NULL,
+  email              VARCHAR(150) NULL,
+  curso_id           INT UNSIGNED NOT NULL,
+  password_hash      VARCHAR(255) NOT NULL,
+  debe_cambiar_pass  BOOLEAN NOT NULL DEFAULT TRUE,
+  activo             BOOLEAN NOT NULL DEFAULT TRUE,
+  ultimo_ingreso     DATETIME NULL,
+  creado_en          DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  actualizado_en     DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY uk_alumno_legajo (legajo),
+  UNIQUE KEY uk_alumno_dni (dni),
+  KEY idx_alumno_apellido (apellido, nombre),
+  CONSTRAINT fk_alumno_curso FOREIGN KEY (curso_id)
+    REFERENCES curso (id) ON DELETE RESTRICT
+) ENGINE=InnoDB;
+
+-- rol admin = todo; editor = solo contenidos
+CREATE TABLE admin (
+  id              INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  nombre          VARCHAR(120) NOT NULL,
+  email           VARCHAR(150) NOT NULL,
+  password_hash   VARCHAR(255) NOT NULL,
+  rol             ENUM('admin','editor') NOT NULL DEFAULT 'editor',
+  activo          BOOLEAN NOT NULL DEFAULT TRUE,
+  ultimo_ingreso  DATETIME NULL,
+  creado_en       DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  actualizado_en  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY uk_admin_email (email)
+) ENGINE=InnoDB;
+
+-- ---------------------------------------------------------------------
+-- 3. Contenidos: noticias, agenda, galería
+-- ---------------------------------------------------------------------
+CREATE TABLE categoria (
+  id      INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  nombre  VARCHAR(50) NOT NULL,
+  slug    VARCHAR(60) NOT NULL,
+  PRIMARY KEY (id),
+  UNIQUE KEY uk_categoria_slug (slug)
+) ENGINE=InnoDB;
+
+CREATE TABLE album (
+  id              INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  titulo          VARCHAR(150) NOT NULL,
+  slug            VARCHAR(170) NOT NULL,
+  fecha           DATE NOT NULL,
+  publicado       BOOLEAN NOT NULL DEFAULT FALSE,
+  creado_en       DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  actualizado_en  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY uk_album_slug (slug),
+  KEY idx_album_fecha (publicado, fecha)
+) ENGINE=InnoDB;
+
+CREATE TABLE media (
+  id        INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  album_id  INT UNSIGNED NOT NULL,
+  tipo      ENUM('foto','video') NOT NULL DEFAULT 'foto',
+  url       VARCHAR(255) NOT NULL,
+  alt       VARCHAR(200) NULL,
+  orden     SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  PRIMARY KEY (id),
+  KEY idx_media_album (album_id, orden),
+  CONSTRAINT fk_media_album FOREIGN KEY (album_id)
+    REFERENCES album (id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+CREATE TABLE noticia (
+  id              INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  titulo          VARCHAR(200) NOT NULL,
+  slug            VARCHAR(220) NOT NULL,
+  bajada          VARCHAR(300) NULL,
+  cuerpo          LONGTEXT NOT NULL,
+  portada         VARCHAR(255) NULL,
+  categoria_id    INT UNSIGNED NOT NULL,
+  importante      BOOLEAN NOT NULL DEFAULT FALSE,
+  estado          ENUM('borrador','publicada') NOT NULL DEFAULT 'borrador',
+  publicada_en    DATETIME NULL,
+  autor_id        INT UNSIGNED NULL,
+  album_id        INT UNSIGNED NULL,
+  creado_en       DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  actualizado_en  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY uk_noticia_slug (slug),
+  KEY idx_noticia_listado (estado, publicada_en),
+  CONSTRAINT fk_noticia_categoria FOREIGN KEY (categoria_id)
+    REFERENCES categoria (id) ON DELETE RESTRICT,
+  CONSTRAINT fk_noticia_autor FOREIGN KEY (autor_id)
+    REFERENCES admin (id) ON DELETE SET NULL,
+  CONSTRAINT fk_noticia_album FOREIGN KEY (album_id)
+    REFERENCES album (id) ON DELETE SET NULL
+) ENGINE=InnoDB;
+
+-- El .ics se genera al vuelo desde esta tabla.
+CREATE TABLE evento (
+  id              INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  titulo          VARCHAR(200) NOT NULL,
+  slug            VARCHAR(220) NOT NULL,
+  descripcion     TEXT NULL,
+  inicio          DATETIME NOT NULL,
+  fin             DATETIME NULL,
+  todo_el_dia     BOOLEAN NOT NULL DEFAULT FALSE,
+  lugar           VARCHAR(200) NULL,
+  portada         VARCHAR(255) NULL,
+  album_id        INT UNSIGNED NULL,
+  autor_id        INT UNSIGNED NULL,
+  creado_en       DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  actualizado_en  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY uk_evento_slug (slug),
+  KEY idx_evento_inicio (inicio),
+  CONSTRAINT chk_evento_fin CHECK (fin IS NULL OR fin >= inicio),
+  CONSTRAINT fk_evento_album FOREIGN KEY (album_id)
+    REFERENCES album (id) ON DELETE SET NULL,
+  CONSTRAINT fk_evento_autor FOREIGN KEY (autor_id)
+    REFERENCES admin (id) ON DELETE SET NULL
+) ENGINE=InnoDB;
+
+-- ---------------------------------------------------------------------
+-- 4. Trámites, FAQ y contenido editable (zonas)
+-- ---------------------------------------------------------------------
+CREATE TABLE tramite (
+  id              INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  titulo          VARCHAR(150) NOT NULL,
+  slug            VARCHAR(170) NOT NULL,
+  publico         ENUM('alumnos','familias','ambos') NOT NULL DEFAULT 'ambos',
+  pasos           TEXT NULL,
+  requisitos      TEXT NULL,
+  donde_ir        VARCHAR(200) NULL,
+  destacado       BOOLEAN NOT NULL DEFAULT FALSE,
+  creado_en       DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  actualizado_en  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY uk_tramite_slug (slug)
+) ENGINE=InnoDB;
+
+CREATE TABLE tramite_archivo (
+  tramite_id  INT UNSIGNED NOT NULL,
+  archivo_id  INT UNSIGNED NOT NULL,
+  PRIMARY KEY (tramite_id, archivo_id),
+  CONSTRAINT fk_ta_tramite FOREIGN KEY (tramite_id)
+    REFERENCES tramite (id) ON DELETE CASCADE,
+  CONSTRAINT fk_ta_archivo FOREIGN KEY (archivo_id)
+    REFERENCES archivo (id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+CREATE TABLE faq (
+  id              INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  pregunta        VARCHAR(255) NOT NULL,
+  respuesta       TEXT NOT NULL,
+  categoria       VARCHAR(60) NULL,
+  orden           SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  creado_en       DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  actualizado_en  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  KEY idx_faq_orden (categoria, orden)
+) ENGINE=InnoDB;
+
+-- Páginas con diseño fijo; el admin edita solo las zonas.
+CREATE TABLE pagina (
+  id            INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  slug          VARCHAR(60) NOT NULL,
+  titulo        VARCHAR(120) NOT NULL,
+  estado        ENUM('publicada','cambios_sin_publicar') NOT NULL DEFAULT 'publicada',
+  editado_por   INT UNSIGNED NULL,
+  editado_en    DATETIME NULL,
+  publicado_en  DATETIME NULL,
+  PRIMARY KEY (id),
+  UNIQUE KEY uk_pagina_slug (slug),
+  CONSTRAINT fk_pagina_admin FOREIGN KEY (editado_por)
+    REFERENCES admin (id) ON DELETE SET NULL
+) ENGINE=InnoDB;
+
+-- "Publicar" copia valor_borrador -> valor_publicado. El sitio lee valor_publicado.
+CREATE TABLE pagina_zona (
+  id               INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  pagina_id        INT UNSIGNED NOT NULL,
+  clave            VARCHAR(60) NOT NULL,
+  tipo             ENUM('texto','texto_formato','imagen','lista','pdf') NOT NULL,
+  valor_borrador   JSON NULL,
+  valor_publicado  JSON NULL,
+  orden            SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  PRIMARY KEY (id),
+  UNIQUE KEY uk_zona (pagina_id, clave),
+  CONSTRAINT fk_zona_pagina FOREIGN KEY (pagina_id)
+    REFERENCES pagina (id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+-- ---------------------------------------------------------------------
+-- 5. Inscripciones (las vacantes viven solo acá; Pases las lee de VACANTE)
+-- ---------------------------------------------------------------------
+CREATE TABLE periodo_inscripcion (
+  id             INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  tipo           ENUM('primero','pase','cuarto') NOT NULL,
+  ciclo_lectivo  YEAR NOT NULL,
+  apertura       DATE NOT NULL,
+  cierre         DATE NOT NULL,
+  PRIMARY KEY (id),
+  UNIQUE KEY uk_periodo (tipo, ciclo_lectivo),
+  CONSTRAINT chk_periodo_fechas CHECK (cierre >= apertura)
+) ENGINE=InnoDB;
+
+CREATE TABLE vacante (
+  periodo_id  INT UNSIGNED NOT NULL,
+  anio        TINYINT UNSIGNED NOT NULL,
+  cantidad    SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  PRIMARY KEY (periodo_id, anio),
+  CONSTRAINT chk_vacante_anio CHECK (anio BETWEEN 1 AND 7),
+  CONSTRAINT fk_vacante_periodo FOREIGN KEY (periodo_id)
+    REFERENCES periodo_inscripcion (id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+-- Pública, sin login. No crea alumno: el legajo lo asigna la escuela.
+CREATE TABLE inscripcion (
+  id                    INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  codigo                VARCHAR(12) NOT NULL,
+  periodo_id            INT UNSIGNED NOT NULL,
+  anio                  TINYINT UNSIGNED NOT NULL,
+  especialidad_id       INT UNSIGNED NULL,
+  aspirante_nombre      VARCHAR(80) NOT NULL,
+  aspirante_apellido    VARCHAR(80) NOT NULL,
+  aspirante_dni         VARCHAR(10) NOT NULL,
+  aspirante_nacimiento  DATE NOT NULL,
+  escuela_procedencia   VARCHAR(150) NULL,
+  estado                ENUM('nueva','en_revision','aceptada','rechazada') NOT NULL DEFAULT 'nueva',
+  nota_interna          TEXT NULL,
+  revisada_por          INT UNSIGNED NULL,
+  creada_en             DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  actualizada_en        DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY uk_inscripcion_codigo (codigo),
+  UNIQUE KEY uk_inscripcion_dni_periodo (periodo_id, aspirante_dni),
+  KEY idx_inscripcion_estado (estado, creada_en),
+  CONSTRAINT chk_inscripcion_anio CHECK (anio BETWEEN 1 AND 7),
+  CONSTRAINT fk_inscripcion_periodo FOREIGN KEY (periodo_id)
+    REFERENCES periodo_inscripcion (id) ON DELETE RESTRICT,
+  CONSTRAINT fk_inscripcion_especialidad FOREIGN KEY (especialidad_id)
+    REFERENCES especialidad (id) ON DELETE RESTRICT,
+  CONSTRAINT fk_inscripcion_admin FOREIGN KEY (revisada_por)
+    REFERENCES admin (id) ON DELETE SET NULL
+) ENGINE=InnoDB;
+
+-- 1 o 2 por inscripción (el tope de 2 se valida en la app)
+CREATE TABLE responsable (
+  id              INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  inscripcion_id  INT UNSIGNED NOT NULL,
+  nombre          VARCHAR(150) NOT NULL,
+  dni             VARCHAR(10) NOT NULL,
+  telefono        VARCHAR(30) NOT NULL,
+  email           VARCHAR(150) NULL,
+  vinculo         VARCHAR(40) NOT NULL,
+  PRIMARY KEY (id),
+  KEY idx_responsable_inscripcion (inscripcion_id),
+  CONSTRAINT fk_responsable_inscripcion FOREIGN KEY (inscripcion_id)
+    REFERENCES inscripcion (id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+-- DOCUMENTO_REQUERIDO e INSCRIPCION_DOCUMENTO: en pausa hasta relevar en dirección.
+
+-- ---------------------------------------------------------------------
+-- 6. Formularios públicos y configuración
+-- ---------------------------------------------------------------------
+-- Anónima de verdad: sin FK, sin IP.
+CREATE TABLE sugerencia (
+  id          INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  tipo        ENUM('sugerencia','error') NOT NULL,
+  texto       TEXT NOT NULL,
+  url_origen  VARCHAR(255) NULL,
+  estado      ENUM('nueva','leida','resuelta') NOT NULL DEFAULT 'nueva',
+  creada_en   DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  KEY idx_sugerencia_estado (estado, creada_en)
+) ENGINE=InnoDB;
+
+-- Doble opt-in; el mismo token sirve para la baja.
+CREATE TABLE suscripcion (
+  id          INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  email       VARCHAR(150) NOT NULL,
+  noticias    BOOLEAN NOT NULL DEFAULT TRUE,
+  eventos     BOOLEAN NOT NULL DEFAULT TRUE,
+  confirmada  BOOLEAN NOT NULL DEFAULT FALSE,
+  token       CHAR(64) NOT NULL,
+  creada_en   DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY uk_suscripcion_email (email),
+  UNIQUE KEY uk_suscripcion_token (token)
+) ENGINE=InnoDB;
+
+CREATE TABLE mensaje_contacto (
+  id         INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  nombre     VARCHAR(120) NOT NULL,
+  email      VARCHAR(150) NOT NULL,
+  asunto     VARCHAR(150) NOT NULL,
+  mensaje    TEXT NOT NULL,
+  leido      BOOLEAN NOT NULL DEFAULT FALSE,
+  creado_en  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  KEY idx_contacto_leido (leido, creado_en)
+) ENGINE=InnoDB;
+
+CREATE TABLE config (
+  clave  VARCHAR(60) NOT NULL,
+  valor  TEXT NULL,
+  PRIMARY KEY (clave)
+) ENGINE=InnoDB;

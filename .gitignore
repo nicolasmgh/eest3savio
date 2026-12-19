@@ -5,3 +5,7 @@
 /storage/cache/
 /public/uploads/*
 !/public/uploads/.htaccess
+
+# Credenciales del código viejo
+/legacy/app/config/mail.ini
+/legacy/generate_hash.php

@@ -9,13 +9,13 @@ $slug = fn (string $t) => strtolower(preg_replace('/[^a-z]/i', '', $t));
 <div class="nav-wrap<?= $sobre ? ' nav-wrap--sobre' : '' ?>" data-nav>
   <nav class="nav" aria-label="Principal">
     <a class="nav__marca" href="/">
-      <img src="<?= e(asset('img/escudo.png')) ?>" alt="Escudo EEST Nº 3 Eva Perón" width="50" height="50">
+      <img src="<?= e(asset('img/escudo.png')) ?>" alt="Escudo EEST Nº 3 Eva Perón" width="46" height="46">
       <span class="d">EEST Nº 3</span>
     </a>
     <ul class="nav__links">
       <?php foreach ($menu as $item): $id = 'mega-' . $slug($item['texto']); ?>
       <li class="nav__item" data-mega-item>
-        <a class="nav__link" href="<?= e($item['url']) ?>"<?php if (!empty($item['columnas'])): ?> aria-controls="<?= e($id) ?>" aria-expanded="false"<?php endif ?>><?= e($item['texto']) ?> ›</a>
+        <a class="nav__link" href="<?= e($item['url']) ?>"<?php if (!empty($item['columnas'])): ?> aria-controls="<?= e($id) ?>" aria-expanded="false"<?php endif ?>><?= e($item['texto']) ?><?= !empty($item['columnas']) ? ' ›' : '' ?></a>
         <?php if (!empty($item['columnas'])): ?>
         <div class="mega" id="<?= e($id) ?>" data-mega>
           <div class="contenedor mega__grilla">
@@ -52,9 +52,9 @@ $slug = fn (string $t) => strtolower(preg_replace('/[^a-z]/i', '', $t));
       <?php endforeach ?>
     </ul>
     <div class="nav__acciones">
-      <a href="/contacto">Contacto</a>
-      <a href="/buscar" aria-label="Buscar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></a>
-      <a class="btn nav__ingresar" href="/campus/ingresar"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Ingresar</a>
+      <a class="nav__contacto" href="/contacto">Contacto</a>
+      <a class="nav__buscar" href="/buscar" aria-label="Buscar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></a>
+      <a class="btn nav__ingresar" href="/campus/ingresar" aria-label="Ingresar al campus"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><b>Ingresar</b></a>
       <a class="btn btn--amarillo nav__inscripciones" href="/inscripciones">Inscripciones</a>
     </div>
   </nav>

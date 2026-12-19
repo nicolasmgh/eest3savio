@@ -43,7 +43,7 @@
   font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .01em; white-space: nowrap;
 }
 .nav__links { gap: 14px; list-style: none; margin: 0; padding: 0; }
-.nav__link { display: block; padding: 6px 0; border-bottom: 2px solid transparent; }
+.nav__link { display: block; padding: 6px 0; border-bottom: 2px solid transparent; transition: border-color .2s ease; }
 .nav__link:hover, .nav__item.is-abierto > .nav__link { border-bottom-color: var(--amarillo); }
 .nav__acciones { margin-left: auto; gap: 10px; }
 .nav__buscar {
@@ -63,11 +63,19 @@
 
 /* ---------- mega menú (diseño "Mega menú — Carreras") ---------- */
 .mega {
-  display: none; position: absolute; top: 100%; left: 0; right: 0;
+  position: absolute; top: 100%; left: 0; right: 0;
+  /* Aparece bajando y fundiéndose; oculto queda fuera del tab y del mouse */
+  visibility: hidden; opacity: 0; transform: translateY(-8px); pointer-events: none;
+  transition: opacity .18s ease-in, transform .18s ease-in, visibility 0s linear .18s;
   background: #fff; color: var(--navy); border-top: 3px solid var(--amarillo);
   text-transform: none; letter-spacing: normal; white-space: normal; font-weight: 400;
 }
-.nav__item.is-abierto > .mega { display: block; }
+.nav__item.is-abierto > .mega {
+  visibility: visible; opacity: 1; transform: none; pointer-events: auto;
+  transition: opacity .28s ease-out, transform .28s cubic-bezier(.2, .7, .2, 1), visibility 0s;
+}
+/* Al pasar de un mega menú a otro, el cambio es directo (sin fundido cruzado) */
+.nav-wrap.is-cambiando .mega { transition: none; }
 .mega__grilla {
   padding-top: 36px; padding-bottom: 40px;
   display: grid; grid-template-columns: 1fr 1.3fr 1fr 1.2fr; gap: 40px;
@@ -93,7 +101,8 @@
 /* Variante sobre el video de la home: transparente, blanca y más alta */
 .nav-wrap--sobre {
   position: absolute; top: 0; left: 0; right: 0;
-  background: transparent; color: #fff; border-bottom-color: transparent; box-shadow: none;
+  background-color: rgba(255, 255, 255, 0); color: #fff; border-bottom-color: transparent; box-shadow: none;
+  transition: background-color .28s ease, color .28s ease, border-color .28s ease, box-shadow .28s ease;
 }
 .nav-wrap--sobre .nav { padding-top: 18px; padding-bottom: 18px; }
 .nav-wrap--sobre .nav__marca img { width: 46px; height: 46px; }
@@ -109,9 +118,12 @@
 .nav-wrap--sobre.is-fija .nav__marca img { width: 40px; height: 40px; }
 .nav-wrap--sobre.is-fija .nav__marca span { font-size: 20px; }
 /* Con un mega menú abierto la barra se pone blanca, como en el diseño */
-.nav-wrap--sobre.is-mega { background: #fff; color: var(--navy); border-bottom-color: var(--borde); }
+.nav-wrap--sobre.is-mega { background-color: #fff; color: var(--navy); border-bottom-color: var(--borde); }
 @keyframes nav-baja { from { transform: translateY(-100%); } to { transform: none; } }
-@media (prefers-reduced-motion: reduce) { .nav-wrap--sobre.is-fija { animation: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .nav-wrap--sobre.is-fija { animation: none; }
+  .nav-wrap--sobre, .mega, .nav__item.is-abierto > .mega { transition: none; transform: none; }
+}
 
 /* ===================================================== footer (C · contacto primero) */
 .footer { color: #fff; }

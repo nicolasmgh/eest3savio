@@ -1,0 +1,21 @@
+{
+    "name": "nicolasmgh/eest3savio",
+    "description": "Sitio web EEST Nº 3 \"Eva Perón\" (rediseño)",
+    "type": "project",
+    "require": {
+        "php": ">=8.1",
+        "ext-pdo": "*",
+        "ext-pdo_mysql": "*"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/"
+        },
+        "files": [
+            "app/helpers.php"
+        ]
+    },
+    "config": {
+        "sort-packages": true
+    }
+}

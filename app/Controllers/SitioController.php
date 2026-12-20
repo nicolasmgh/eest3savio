@@ -132,14 +132,37 @@ final class SitioController
 
     // ------------------------------------------------------------ trámites
 
+    /** Zonas publicadas de una página (vacío si la página todavía no existe en la base). */
+    private function zonas(string $slug): array
+    {
+        return (new PaginaRepository())->publicada($slug)['zonas'] ?? [];
+    }
+
     public function alumnos(): void
     {
-        Response::datos(['tramites' => $this->c->tramites('alumnos')]);
+        $convivencia = $this->c->archivos('convivencia')[0] ?? null;
+        Response::vista('sitio/alumnos', [
+            'zonas'       => $this->zonas('alumnos'),
+            'eventos'     => $this->c->proximosEventos(4, 'alumnos'),
+            'mesas'       => $this->c->proximoEventoConEtiqueta('Mesas'),
+            'cursos'      => $this->c->cursos(),
+            'tramites'    => $this->c->tramites('alumnos'),
+            'convivencia' => $convivencia,
+            'config'      => $this->c->config(),
+        ]);
     }
 
     public function familias(): void
     {
-        Response::datos(['tramites' => $this->c->tramites('familias')]);
+        // Las pestañas muestran los pasos: se trae el trámite completo de los destacados (hasta 4).
+        $tramites = $this->c->tramites('familias');
+        $destacados = array_slice(array_values(array_filter($tramites, fn ($t) => $t['destacado'])) ?: $tramites, 0, 4);
+        Response::vista('sitio/familias', [
+            'zonas'    => $this->zonas('familias'),
+            'pestanas' => array_map(fn ($t) => $this->c->tramite($t['slug']) + $t, $destacados),
+            'faq'      => $this->c->faq()['familias'] ?? [],
+            'config'   => $this->c->config(),
+        ]);
     }
 
     public function tramites(): void
@@ -150,19 +173,28 @@ final class SitioController
 
     public function tramite(string $slug): void
     {
-        Response::datos($this->c->tramite($slug) ?? Response::noEncontrado());
+        $t = $this->c->tramite($slug) ?? Response::noEncontrado();
+        // Relacionados: otros del mismo público (los de "ambos" valen para los dos).
+        $publico = $t['publico'] === 'ambos' ? null : $t['publico'];
+        $relacionados = array_values(array_filter($this->c->tramites($publico), fn ($r) => $r['slug'] !== $t['slug']));
+        Response::vista('sitio/tramite', [
+            'tramite'      => $t,
+            'relacionados' => array_slice($relacionados, 0, 2),
+            'config'       => $this->c->config(),
+        ]);
     }
 
     public function formularios(): void
     {
-        $tipo = Request::query('tipo');
-        $tipos = ['formulario', 'anexo', 'curricular', 'convivencia', 'horario'];
-        Response::datos(['tipos' => $tipos, 'archivos' => $this->c->archivos(in_array($tipo, $tipos, true) ? $tipo : null)]);
+        Response::vista('sitio/formularios', [
+            'grupos' => array_values(array_filter($this->c->archivosPorGrupo(), fn ($g) => $g['archivos'])),
+            'config' => $this->c->config(),
+        ]);
     }
 
     public function faq(): void
     {
-        Response::datos($this->c->faq());
+        Response::vista('sitio/faq', ['grupos' => $this->c->faq(), 'config' => $this->c->config()]);
     }
 
     // ------------------------------------------------------------ especialidades

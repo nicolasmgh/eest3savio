@@ -1,0 +1,27 @@
+/* ===================================================== Formularios y anexos */
+.fo-arranque { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 32px 64px; }
+.fo-arranque__bajada { max-width: 360px; }
+.fo-lista { padding-top: 72px; padding-bottom: 104px; }
+
+.fo-filtros { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 48px; }
+.fo-filtros[hidden] { display: none; }
+.fo-filtro { border-color: var(--navy); color: var(--navy); }
+.fo-filtro:hover, .fo-filtro[aria-pressed="true"] { background: var(--navy); color: #fff; }
+
+.fo-grupo { margin-bottom: 48px; }
+.fo-grupo[hidden] { display: none; }
+.fo-grupo__cabecera { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; margin-bottom: 8px; padding-bottom: 12px; border-bottom: 2px solid var(--navy); }
+.fo-grupo__cabecera span { font-size: 14px; color: var(--texto-2); }
+
+.fo-item { display: flex; align-items: center; gap: 24px; padding: 18px 16px; border-bottom: 1px solid var(--sobre-oscuro); transition: background-color var(--t-hover); }
+.fo-item:hover { background: var(--amarillo); }
+.fo-item__pdf { flex: 0 0 56px; height: 64px; display: flex; align-items: center; justify-content: center; background: var(--navy); color: var(--amarillo); font-size: 14px; font-weight: 800; }
+.fo-item__texto { flex: 1; min-width: 0; }
+.fo-item__texto strong { display: block; margin-bottom: 6px; font-size: 24px; line-height: 1; font-weight: 800; letter-spacing: -.02em; }
+.fo-item__texto span { font-size: 14px; color: var(--texto-2); }
+.fo-item__nota { flex: 0 0 auto; font-size: 14px; color: var(--texto-2); }
+.fo-item__bajar { flex: 0 0 auto; color: var(--navy); }
+
+.fo-ayuda { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding: 28px 32px; background: var(--gris-fondo); }
+.fo-ayuda p { font-size: 16px; }
+.fo-vacio { margin-bottom: 48px; }

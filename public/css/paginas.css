@@ -184,9 +184,75 @@
 .lista-cuadros li { display: flex; gap: 16px; padding: 15px 0; border-bottom: 1px solid var(--sobre-oscuro); font-size: 18px; line-height: 1.35; }
 .lista-cuadros li::before { content: ''; flex: none; width: 10px; height: 10px; margin-top: 6px; background: var(--navy); }
 
+/* ---------- ficha #0A1426 a caballo entre el arranque navy y el blanco ---------- */
+.ficha { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0 0 -46px; background: var(--navy-noche); }
+.ficha > div { padding: 22px 28px 24px; border-left: 1px solid var(--linea-oscura); }
+.ficha > div:first-child { border-left: 0; }
+.ficha dt { margin-bottom: 8px; color: var(--amarillo); }
+.ficha dd { margin: 0; font-size: 22px; line-height: 1.1; font-weight: 800; letter-spacing: -.02em; }
+/* Variante con links (Alumnos): cada celda entra a algo y se pone blanca al pasar el mouse */
+.ficha--links > a {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 24px 28px;
+  border-left: 1px solid var(--linea-oscura); color: #fff; transition: background-color var(--t-hover), color var(--t-hover);
+}
+.ficha--links > a:first-child { border-left: 0; }
+.ficha--links .etiqueta { display: block; margin-bottom: 8px; color: var(--amarillo); transition: color var(--t-hover); }
+.ficha--links strong { font-family: var(--f-display); font-weight: 800; font-size: 24px; line-height: 1; letter-spacing: -.02em; }
+.ficha--links > a:hover { background: #fff; color: var(--navy); }
+.ficha--links > a:hover .etiqueta { color: var(--azul); }
+.flecha { font-family: var(--f-display); font-weight: 800; font-size: 24px; line-height: 1; transition: transform var(--t-hover), color var(--t-hover); }
+.ficha--links .flecha { color: var(--amarillo); }
+.ficha--links > a:hover .flecha { color: var(--navy); }
+/* Arranque navy con ficha: sin relleno abajo (lo pone la grilla) */
+.arranque--ficha > .contenedor { padding-bottom: 0; display: flow-root; }
+.arranque__grilla { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 56px; align-items: end; padding-bottom: 72px; }
+.arranque__grilla .estado { margin-bottom: 16px; }
+.tras-ficha > .contenedor { padding-top: 150px; } /* 104 + lo que asoma la ficha */
+
+/* Cabecera de sección en dos columnas (400 + 64): título | bajada (y acción) */
+.cabecera-col { display: grid; grid-template-columns: 400px minmax(0, 1fr); gap: 64px; align-items: end; margin-bottom: 48px; }
+.cabecera-col__der { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
+.cabecera-col .bajada { max-width: 520px; }
+
+/* ---------- lista de filas con ↘ (entrar a algo) ---------- */
+.filas { margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--navy); }
+.filas a, .filas__item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--sobre-oscuro); transition: color var(--t-hover); }
+.filas strong { display: block; font-family: var(--f-display); font-weight: 800; font-size: 24px; line-height: 1; letter-spacing: -.02em; }
+.filas small { display: block; margin-top: 6px; font-size: 14px; line-height: 1.5; color: var(--texto-2); }
+.filas a:hover { color: var(--azul); }
+.filas a:hover .flecha { transform: translate(3px, 3px); }
+.dos-columnas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 64px; }
+
+/* ---------- agenda: fecha en cuadro amarillo + título + etiqueta ---------- */
+.agenda-lista { margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--navy); }
+.agenda-lista li { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 24px; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--sobre-oscuro); }
+.agenda-lista strong { display: block; font-family: var(--f-display); font-weight: 800; font-size: 24px; line-height: 1; letter-spacing: -.02em; }
+.agenda-lista small { display: block; margin-top: 6px; font-size: 14px; color: var(--texto-2); }
+.agenda-lista a:hover strong { color: var(--azul); }
+.fecha-cuadro { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 64px; height: 64px; background: var(--amarillo); color: var(--navy); font-family: var(--f-display); font-weight: 800; line-height: 1; }
+.fecha-cuadro b { font-size: 24px; }
+.fecha-cuadro span { margin-top: 2px; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
+.tag { display: inline-block; padding: 4px 8px; background: var(--borde); color: var(--navy); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
+
+/* ---------- chips de elección (año, división) ---------- */
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 56px; height: 44px; padding: 0 16px;
+  border: 2px solid var(--sobre-oscuro); background: none; color: var(--navy); cursor: pointer;
+  font: 800 18px var(--f-display); letter-spacing: -.01em; transition: border-color .2s ease, background-color .2s ease;
+}
+.chip:hover { border-color: var(--navy); }
+.chip[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.chip:focus-visible { outline: 3px solid var(--amarillo); outline-offset: 2px; }
+
+/* Preguntas en tamaño de tarjeta (24), como piden las reglas */
+.faq--tarjeta summary { align-items: center; gap: 24px; font-size: 24px; line-height: 1.05; letter-spacing: -.02em; }
+.faq--tarjeta summary span { font-size: 26px; }
+
 @media (prefers-reduced-motion: reduce) {
   .proyecto__img, .pestana, .faq summary span { transition: none; }
 }
 /* La placa es blanca: su etiqueta va siempre en azul, también sobre fondos oscuros */
 .placa .etiqueta, .oscuro .placa .etiqueta { color: var(--azul); }
 .proyecto:hover .placa .etiqueta { color: var(--navy); }
+.oscuro .link { color: var(--amarillo); }

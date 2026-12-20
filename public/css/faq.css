@@ -1,0 +1,15 @@
+/* ===================================================== Preguntas frecuentes */
+.fq-arranque { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px 64px; }
+.fq-buscar { flex: 0 1 440px; display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 0; background: #fff; }
+.fq-buscar:focus-within { outline: 3px solid var(--amarillo); outline-offset: 2px; }
+.fq-buscar input { flex: 1; min-width: 0; height: 44px; padding: 0 20px; border: 0; background: none; font: 400 17px var(--f-texto); color: var(--navy); outline: none; }
+
+.fq-cuerpo { display: flex; flex-wrap: wrap; gap: 64px; padding-top: 104px; padding-bottom: 104px; }
+.fq-grupos { flex: 999 1 600px; min-width: 0; }
+.fq-grupo { margin-bottom: 48px; }
+.fq-grupo__titulo { margin-bottom: 12px; }
+.fq-nada[hidden] { display: none; }
+.fq-lado { flex: 1 1 280px; align-self: flex-start; position: sticky; top: 104px; padding: 28px; background: var(--amarillo); color: var(--navy); }
+.fq-lado__titulo { margin-bottom: 8px; font-size: 24px; line-height: 1; font-weight: 800; letter-spacing: -.02em; }
+.fq-lado p { margin-bottom: 16px; font-size: 14px; line-height: 1.5; }
+.fq-lado .bt--navy:hover { background: #fff; border-color: #fff; }

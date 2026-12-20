@@ -9,13 +9,13 @@
  * @var array $config
  */
 $titulo = 'Inscripción online';
-$css = ['css/paginas.css', 'css/inscripcion.css'];
+$css = ['css/paginas.css', 'css/formulario.css', 'css/inscripcion.css'];
 $js = ['js/inscripcion.js'];
 $cierre = false;
 
 $ciclo = (int) ($periodos[0]['ciclo_lectivo'] ?? (date('Y') + 1));
 $horario = $config['horario_atencion'] ?? '[horario]';
-$horario = mb_strtolower(mb_substr($horario, 0, 1)) . mb_substr($horario, 1);
+$horario = en_oracion($horario);
 
 $tipos = [
     'primero' => ['1º año', 'Termina la primaria este año'],

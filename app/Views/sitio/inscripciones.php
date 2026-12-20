@@ -11,7 +11,7 @@ $js = ['js/paginas.js'];
 
 $intro = zona($zonas, 'intro', '<p>Elegí desde dónde venís y te mostramos solo lo que te toca: fechas, pasos y papeles.</p>');
 $horario = $config['horario_atencion'] ?? '[horario]';
-$horario = mb_strtolower(mb_substr($horario, 0, 1)) . mb_substr($horario, 1); // va en medio de una oración
+$horario = en_oracion($horario); // va en medio de una oración
 $dm = fn (?array $p, string $campo) => $p ? fecha($p[$campo], 'd/m') : '[DD/MM]';
 
 $primero = periodo($periodos, 'primero');

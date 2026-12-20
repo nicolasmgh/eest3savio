@@ -102,8 +102,13 @@
 .nav-wrap--sobre {
   position: absolute; top: 0; left: 0; right: 0;
   background-color: rgba(255, 255, 255, 0); color: #fff; border-bottom-color: transparent; box-shadow: none;
-  transition: background-color .28s ease, color .28s ease, border-color .28s ease, box-shadow .28s ease;
+  transition: background-color .28s ease, border-color .28s ease, box-shadow .28s ease;
 }
+/* El color del texto lo cambia cada elemento de la barra, no el contenedor: si se
+   anidan transiciones de un color heredado, el texto de adentro titila al terminar. */
+.nav-wrap--sobre .nav__marca, .nav-wrap--sobre .nav__contacto, .nav-wrap--sobre .nav__buscar { transition: color .28s ease, background-color var(--t-hover); }
+.nav-wrap--sobre .nav__link { transition: color .28s ease, border-color .2s ease; }
+.nav__marca *, .nav__link *, .nav__acciones a * { transition: none; }
 .nav-wrap--sobre .nav { padding-top: 18px; padding-bottom: 18px; }
 .nav-wrap--sobre .nav__marca img { width: 46px; height: 46px; }
 .nav-wrap--sobre .nav__marca span { font-size: 22px; }

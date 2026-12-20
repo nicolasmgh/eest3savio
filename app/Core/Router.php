@@ -81,6 +81,11 @@ final class Router
     {
         switch (true) {
             case $mw === 'csrf':
+                // Si el envío supera post_max_size, PHP descarta todo el cuerpo (y con él el token).
+                $max = \App\Support\Upload::bytesIni('post_max_size');
+                if (!$_POST && !$_FILES && $max > 0 && (int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > $max) {
+                    Response::json(['error' => 'El envío supera el máximo del servidor (' . round($max / 1048576) . ' MB).'], 413);
+                }
                 if (!Csrf::valid($_POST['_csrf'] ?? null)) {
                     Response::text('Token CSRF inválido. Recargá la página.', 419);
                 }

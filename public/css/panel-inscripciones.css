@@ -1,0 +1,20 @@
+/* Panel · Inscripciones */
+.is-resumen { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 24px; }
+.is-dato { display: flex; flex-direction: column; gap: 4px; padding: 20px; background: #fff; transition: background-color var(--t-hover), color var(--t-hover); }
+.is-dato .d { font-size: 52px; line-height: 1; font-weight: 800; letter-spacing: -.035em; }
+.is-dato--amarillo { background: var(--amarillo); }
+.is-dato--navy { background: var(--navy); color: #fff; }
+a.is-dato:hover { background: var(--navy); color: #fff; }
+a.is-dato--navy:hover { background: var(--amarillo); color: var(--navy); }
+a.is-dato--amarillo:hover { background: var(--amarillo-hover); color: var(--navy); }
+
+.is-ficha__titulo { margin-bottom: 14px; }
+.is-datos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; margin: 0; }
+.is-datos dt { margin-bottom: 4px; color: var(--azul); }
+.is-datos dd { margin: 0; font-size: 16px; font-weight: 600; }
+.is-responsable { padding: 12px 0; border-bottom: 1px solid var(--borde); font-size: 15px; }
+.is-responsable p { margin-top: 4px; font-size: 14px; }
+.is-responsable a { color: var(--azul); text-decoration: underline; text-underline-offset: 3px; }
+.is-op { padding: 12px 16px; }
+.is-op strong { font-size: 16px; }
+.fi-ops { margin-bottom: 0; }

@@ -102,16 +102,26 @@ final class SitioController
 
     public function agenda(): void
     {
-        $pasados = Request::query('pasados') === '1';
-        Response::datos(['pasados' => $pasados, 'eventos' => $this->c->agenda($pasados, Request::pagina())]);
+        // ?mes=AAAA-MM (por defecto, el mes actual)
+        $mes = preg_match('/^(\d{4})-(\d{2})$/', Request::query('mes'), $m) && (int) $m[2] >= 1 && (int) $m[2] <= 12
+            ? [(int) $m[1], (int) $m[2]] : [(int) date('Y'), (int) date('n')];
+        Response::vista('sitio/agenda', [
+            'anio'    => $mes[0],
+            'mes'     => $mes[1],
+            'eventos' => $this->c->eventosDelMes($mes[0], $mes[1]),
+            'config'  => $this->c->config(),
+        ]);
     }
 
     public function evento(string $slug): void
     {
-        Response::datos($this->c->evento($slug) ?? Response::noEncontrado());
+        Response::vista('sitio/evento', [
+            'evento' => $this->c->evento($slug) ?? Response::noEncontrado(),
+            'csrf'   => Csrf::token(),
+            'config' => $this->c->config(),
+        ]);
     }
 
-    /** "Agregar al calendario" de un evento. */
     public function eventoIcs(string $slug): void
     {
         $e = $this->c->evento($slug) ?? Response::noEncontrado();

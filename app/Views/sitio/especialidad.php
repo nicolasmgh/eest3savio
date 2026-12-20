@@ -121,9 +121,9 @@ $largo = mb_strlen($e['nombre']) > 16;
       <a class="bt bt--borde-claro" href="/galeria">Ver todos</a>
     </div>
     <div class="proyectos">
-      <?php foreach (['[5º · AAAA]', '[6º · AAAA]', '[7º · AAAA]'] as $curso): ?>
+      <?php foreach (['[5º · AAAA]', '[6º · AAAA]', '[7º · AAAA]'] as $k => $curso): $img = $k === 0 ? $e['imagen'] : null; ?>
       <a class="proyecto" href="/galeria">
-        <span class="proyecto__foto"><span class="proyecto__img">[Foto]</span></span>
+        <span class="proyecto__foto"><span class="proyecto__img"<?= $img ? ' style="background-image: url(' . e($img) . ')"' : '' ?>><?= $img ? '' : '[Foto]' ?></span></span>
         <span class="placa"><span class="etiqueta"><?= e($curso) ?></span><strong>[Nombre del proyecto]</strong></span>
       </a>
       <?php endforeach ?>

@@ -1,5 +1,5 @@
 /* ===================================================== Termino 3º y elijo especialidad */
-.t3-arranque > .contenedor { padding-bottom: 0; }
+.t3-arranque > .contenedor { padding-bottom: 0; display: flow-root; } /* flow-root: el margen negativo de la ficha no colapsa con el header */
 .t3-arranque__grilla { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 56px; align-items: end; padding-bottom: 72px; }
 .t3-arranque__estado { margin-bottom: 16px; }
 
@@ -12,6 +12,7 @@
 
 .t3-panel { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 64px; }
 .t3-panel__foto { position: relative; height: 440px; background: var(--linea-oscura); }
+.t3-panel__foto .placa strong { font-size: 22px; }
 .t3-panel__foto img { width: 100%; height: 100%; object-fit: cover; }
 .t3-panel__texto { display: flex; flex-direction: column; }
 .t3-panel__texto .titulo-seccion { margin-bottom: 14px; }

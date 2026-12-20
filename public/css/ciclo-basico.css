@@ -12,7 +12,7 @@
 .cb-escalon--1 { height: 220px; background: var(--borde); }
 .cb-escalon--2 { height: 330px; background: var(--azul); color: #fff; }
 .cb-escalon--3 { height: 440px; background: var(--navy); color: #fff; }
-.cb-escalon--2 p, .cb-escalon--3 p { color: var(--sobre-oscuro); }
+.cb-escalon--2 p, .cb-escalon--3 p { color: #E8EEF7; }
 .cb-escalon--3 span { color: var(--amarillo); }
 .cb-escalon--3 .bt { margin-top: auto; align-self: flex-start; }
 

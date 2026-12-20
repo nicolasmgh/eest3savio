@@ -20,11 +20,11 @@ final class AlumnoAuthController
         if (Auth::alumno()) {
             Response::redirect('/campus');
         }
-        // PLACEHOLDER: reemplazar por la vista diseñada.
-        Response::placeholder('Campus — ingresar', '<form method="post">' . Csrf::field()
-            . '<p>Legajo <input name="legajo" required autocomplete="username"></p>'
-            . '<p>Contraseña <input name="password" type="password" required autocomplete="current-password"></p>'
-            . '<button>Ingresar</button></form>');
+        Response::vista('campus/ingresar', [
+            'error'  => Session::flash('error'),
+            'legajo' => Session::flash('legajo') ?? '',
+            'csrf'   => Csrf::token(),
+        ]);
     }
 
     public function login(): void
@@ -32,6 +32,7 @@ final class AlumnoAuthController
         $legajo = trim((string) ($_POST['legajo'] ?? ''));
         $password = (string) ($_POST['password'] ?? '');
         $throttle = Throttle::login('alumno', $legajo);
+        Session::flash('legajo', substr($legajo, 0, 20)); // para no tener que escribirlo de nuevo si falla
 
         if ($throttle->bloqueado()) {
             Session::flash('error', 'Demasiados intentos. Probá de nuevo en unos minutos.');
@@ -54,6 +55,7 @@ final class AlumnoAuthController
         }
 
         $throttle->limpiar();
+        Session::flash('legajo'); // ya no hace falta
         if (Password::needsRehash($alumno['password_hash'])) {
             $repo->actualizarHash((int) $alumno['id'], Password::hash($password));
         }
@@ -101,9 +103,11 @@ final class AlumnoAuthController
     /** Perfil del campus: datos del alumno, su curso, horario semanal y próximos eventos. */
     public function inicio(): void
     {
-        $datos = (new CampusRepository())->perfil(Auth::alumno());
-        // PLACEHOLDER: datos para la pantalla Perfil.
-        Response::datos($datos + ['csrf' => Csrf::token()]); // csrf para "Salir"
+        $datos = (new CampusRepository())->perfil(Auth::alumno()) + ['csrf' => Csrf::token()]; // csrf para "Salir"
+        if (str_contains($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json') || ($_GET['formato'] ?? '') === 'json') {
+            Response::datos($datos);
+        }
+        Response::vista('campus/perfil', $datos + ['ok' => Session::flash('ok')]);
     }
 
     public function logout(): void

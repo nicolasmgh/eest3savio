@@ -59,7 +59,7 @@
 .novedades { padding-top: 96px; padding-bottom: 96px; display: flex; flex-wrap: wrap; gap: 48px; }
 .novedades__noticias { flex: 999 1 560px; min-width: 0; }
 .novedades__cabecera { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 28px; }
-.btn--borde-chico { border: 2px solid currentColor; padding: 8px 14px; }
+.btn--borde-chico { border: 2px solid currentColor; height: 36px; padding: 0 16px; }
 .novedades__vacio { color: var(--sobre-oscuro); font-size: 15px; }
 .flecha-amarilla { margin-top: auto; align-self: flex-end; color: var(--amarillo); }
 
@@ -103,7 +103,7 @@
 .galeria__controles { display: flex; align-items: flex-end; gap: 24px; }
 .galeria__flechas { display: flex; gap: 8px; }
 .galeria__flecha {
-  width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--navy);
+  width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--navy);
   background: #fff; color: var(--navy); font-size: 18px; cursor: pointer;
   display: flex; align-items: center; justify-content: center; transition: opacity .15s;
 }

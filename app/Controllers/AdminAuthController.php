@@ -19,11 +19,11 @@ final class AdminAuthController
         if (Auth::admin()) {
             Response::redirect('/admin');
         }
-        // PLACEHOLDER
-        Response::placeholder('Panel — ingresar', '<form method="post">' . Csrf::field()
-            . '<p>Email <input name="email" type="email" required autocomplete="username"></p>'
-            . '<p>Contraseña <input name="password" type="password" required autocomplete="current-password"></p>'
-            . '<button>Ingresar</button></form>');
+        Response::vista('admin/ingresar', [
+            'error' => Session::flash('error'),
+            'email' => Session::flash('email') ?? '',
+            'csrf'  => Csrf::token(),
+        ]);
     }
 
     public function login(): void
@@ -32,6 +32,7 @@ final class AdminAuthController
         $password = (string) ($_POST['password'] ?? '');
         $throttle = Throttle::login('admin', $email);
 
+        Session::flash('email', substr($email, 0, 150)); // para no tener que escribirlo de nuevo si falla
         if ($throttle->bloqueado()) {
             Session::flash('error', 'Demasiados intentos. Probá de nuevo en unos minutos.');
             Response::redirect('/admin/ingresar');
@@ -48,11 +49,12 @@ final class AdminAuthController
 
         if (!$ok || !$admin['activo']) {
             $throttle->registrar();
-            Session::flash('error', 'Email o contraseña incorrectos.');
+            Session::flash('error', 'Correo o contraseña incorrectos.');
             Response::redirect('/admin/ingresar');
         }
 
         $throttle->limpiar();
+        Session::flash('email'); // ya no hace falta
         if (Password::needsRehash($admin['password_hash'])) {
             $repo->actualizarHash((int) $admin['id'], Password::hash($password));
         }

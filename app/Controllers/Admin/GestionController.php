@@ -58,11 +58,17 @@ final class GestionController
             'alt'  => 'string:200',
             'orden' => 'int|min:0',
         ]);
+        $file = Request::file('archivo');
         if ($d['tipo'] === 'foto') {
-            $file = Request::file('archivo') ?? throw ValidationException::campo('archivo', 'Subí una foto.');
+            $file ?? throw ValidationException::campo('archivo', 'Subí una foto.');
             $d['url'] = Upload::guardar($file, 'imagen', 'galeria', 'archivo');
-        } elseif (!$d['url'] || !self::esVideo($d['url'])) {
-            throw ValidationException::campo('url', 'Pegá el link de YouTube o Vimeo.');
+        } elseif ($file) {
+            // Video subido como archivo (mp4, webm o mov); si no, link de YouTube o Vimeo.
+            $d['url'] = Upload::guardar($file, 'video', 'galeria', 'archivo');
+        } elseif (!$d['url']) {
+            throw ValidationException::campo('archivo', 'Subí el video o pegá el link de YouTube o Vimeo.');
+        } elseif (!self::esVideo($d['url'])) {
+            throw ValidationException::campo('url', 'El link tiene que ser de YouTube o Vimeo.');
         }
         if ($d['orden'] === null) {
             $st = Database::pdo()->prepare('SELECT COALESCE(MAX(orden), 0) + 1 FROM media WHERE album_id = ?');

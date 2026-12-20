@@ -118,10 +118,11 @@ final class FormularioController
     public function inscripcionForm(): void
     {
         $c = new ContenidoRepository();
-        Response::datos([
+        Response::vista('sitio/inscripcion', [
             'periodos'       => $c->periodosVigentes(),
-            'especialidades' => array_map(fn ($e) => ['id' => $e['id'], 'nombre' => $e['nombre']], $c->especialidades()),
+            'especialidades' => $c->especialidades(),
             'csrf'           => Csrf::token(),
+            'config'         => $c->config(),
         ]);
     }
 

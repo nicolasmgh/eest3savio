@@ -1,5 +1,5 @@
 <?php
-/** Footer C (contacto primero). @var array $config */
+/** Footer C (contacto primero). @var array $config  @var bool $cierre  con la franja "¿Dudas?" */
 $direccion = $config['direccion'] ?? null;
 $telefono  = $config['contacto_telefono'] ?? null;
 $correo    = $config['contacto_email'] ?? null;
@@ -15,6 +15,7 @@ if (!$mapaUrl && $direccion) {
 }
 ?>
 <footer class="footer">
+  <?php if ($cierre ?? true): ?>
   <div class="footer__cta">
     <div class="contenedor">
       <h2 class="d titulo-seccion">¿Dudas? Acercate<br>o escribinos.</h2>
@@ -24,6 +25,7 @@ if (!$mapaUrl && $direccion) {
       </div>
     </div>
   </div>
+  <?php endif ?>
   <div class="footer__cuerpo">
     <div class="contenedor footer__grilla">
       <div class="footer__col footer__ubicacion">

@@ -1,0 +1,25 @@
+/* ===================================================== Termino 3º y elijo especialidad */
+.t3-arranque > .contenedor { padding-bottom: 0; }
+.t3-arranque__grilla { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 56px; align-items: end; padding-bottom: 72px; }
+.t3-arranque__estado { margin-bottom: 16px; }
+
+/* Ficha #0A1426 a caballo entre el arranque y el blanco */
+.ficha { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0 0 -46px; background: var(--navy-noche); }
+.ficha > div { padding: 22px 28px 24px; border-left: 1px solid var(--linea-oscura); }
+.ficha > div:first-child { border-left: 0; }
+.ficha dt { margin-bottom: 8px; color: var(--amarillo); }
+.ficha dd { margin: 0; font-size: 22px; line-height: 1.1; font-weight: 800; letter-spacing: -.02em; }
+
+.t3-panel { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 64px; }
+.t3-panel__foto { position: relative; height: 440px; background: var(--linea-oscura); }
+.t3-panel__foto img { width: 100%; height: 100%; object-fit: cover; }
+.t3-panel__texto { display: flex; flex-direction: column; }
+.t3-panel__texto .titulo-seccion { margin-bottom: 14px; }
+.t3-datos { margin: 28px 0 32px; border-top: 1px solid #23477A; }
+.t3-datos > div { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 20px; padding: 14px 0; border-bottom: 1px solid #23477A; }
+.t3-datos dt { padding-top: 2px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--amarillo); }
+.t3-datos dd { margin: 0; font-size: 15px; line-height: 1.5; color: var(--sobre-oscuro); }
+.t3-panel__botones { display: flex; gap: 12px; margin-top: auto; }
+
+.t3-dudas__titulo { margin-bottom: 20px; }
+.t3-dudas__texto { margin-bottom: 24px; }

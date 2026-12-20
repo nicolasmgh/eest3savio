@@ -110,31 +110,11 @@ $anchosFoto = [760, 280, 420, 300, 480, 480]; // ritmo de la tira (se repite)
         <a class="btn btn--borde" href="/especialidades">Ver especialidades</a>
       </div>
     </div>
-    <div class="especialidades">
-      <a class="card esp esp--basico" href="/ciclo-basico">
-        <span class="eyebrow esp__anios">1º a 3º año</span>
-        <h3 class="d esp__titulo-basico">Ciclo Básico</h3>
-        <p class="esp__texto-basico">Todos pasan por todos los talleres. Así llegás a 3º sabiendo qué te gusta de verdad.</p>
-        <span class="ar esp__flecha">↘</span>
-      </a>
-      <?php foreach ($especialidades as $esp): ?>
-      <a class="card esp" href="/especialidades/<?= e($esp['slug']) ?>">
-        <?php if ($esp['imagen']): ?>
-        <img class="esp__img" src="<?= e($esp['imagen']) ?>" alt="" loading="lazy">
-        <?php else: ?>
-        <span class="esp__img esp__img--vacia" aria-hidden="true"></span>
-        <?php endif ?>
-        <span class="esp__cuerpo">
-          <span class="eyebrow esp__anios">4º a 7º año</span>
-          <h3 class="d esp__titulo"><?= e($esp['nombre']) ?></h3>
-          <?php if ($esp['descripcion']): ?>
-          <p class="esp__texto"><?= e($esp['descripcion']) ?></p>
-          <?php endif ?>
-          <span class="ar esp__flecha">↘</span>
-        </span>
-      </a>
-      <?php endforeach ?>
-    </div>
+    <?= \App\Core\View::partial('tarjetas-especialidades', [
+      'especialidades' => $especialidades,
+      'primera' => ['href' => '/ciclo-basico', 'etiqueta' => '1º a 3º año', 'titulo' => 'Ciclo Básico',
+                    'texto' => 'Todos pasan por todos los talleres. Así llegás a 3º sabiendo qué te gusta de verdad.'],
+    ]) ?>
   </div>
 </section>
 

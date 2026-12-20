@@ -16,3 +16,5 @@ Notas:
 - Las vacantes viven solo en `vacante` (por período y año). Pases las lee de ahí.
 - `documento_requerido` e `inscripcion_documento` no se crean todavía (en pausa hasta relevar en dirección).
 - Las claves de `pagina_zona` del seed son tentativas.
+
+Sección Trámites (20/12/2026): `evento.publico` y `evento.etiqueta`; horarios, contraturno, taller y preceptor en `curso` (cursos 1º1 a 7º7 tentativos hasta tener la lista real); datos de pantalla en `tramite`; `archivo_grupo` + `archivo.grupo_id`, `descripcion` y `requiere_aprobacion`; `sugerencia.email` (solo si no es anónima). Páginas `alumnos` y `familias` con sus zonas.

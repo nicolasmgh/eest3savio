@@ -76,7 +76,7 @@ Login en `/admin/ingresar` (email). Rol `editor` = contenidos; `admin` = todo.
 
 ABMs genéricos (definidos en `config/recursos.php`): `GET /admin/{recurso}` (con `?q=`, `?pagina=` y filtros), `GET /admin/{recurso}/{id}`, `POST /admin/{recurso}`, `POST /admin/{recurso}/{id}`, `POST /admin/{recurso}/{id}/borrar`.
 
-- Editor: `noticias`, `eventos`, `albumes`, `categorias`, `tramites` (con `archivos[]`), `archivos` (PDF), `faq`, `especialidades`, `materias`.
+- Editor: `noticias`, `eventos`, `albumes`, `categorias`, `tramites` (con `archivos[]`), `archivos` (PDF), `grupos-archivos`, `faq`, `especialidades`, `materias`.
 - Admin: `cursos`, `periodos`, `alumnos` (alta con contraseña = DNI), `usuarios`, `inscripciones` (estado y nota), `sugerencias`, `mensajes`, `suscripciones`.
 
 Además:

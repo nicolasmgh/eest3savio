@@ -79,12 +79,26 @@ final class ContenidoRepository
 
     // ------------------------------------------------------------ agenda
 
-    private const string EVENTO_COLS = 'id, titulo, slug, inicio, fin, todo_el_dia, lugar, portada';
+    private const string EVENTO_COLS = 'id, titulo, slug, inicio, fin, todo_el_dia, lugar, portada, publico, etiqueta';
 
-    public function proximosEventos(int $n = 4): array
+    /** @param ?string $publico alumnos | familias: trae los de ese público y los de "todos". null = todos los eventos. */
+    public function proximosEventos(int $n = 4, ?string $publico = null): array
     {
-        return $this->filas(
-            'SELECT ' . self::EVENTO_COLS . ' FROM evento WHERE COALESCE(fin, inicio) >= NOW() ORDER BY inicio LIMIT ' . $n
+        $where = 'COALESCE(fin, inicio) >= NOW()';
+        $params = [];
+        if ($publico) {
+            $where .= " AND publico IN (?, 'todos')";
+            $params[] = $publico;
+        }
+        return $this->filas('SELECT ' . self::EVENTO_COLS . " FROM evento WHERE $where ORDER BY inicio LIMIT " . $n, $params);
+    }
+
+    /** Próximo evento (o en curso) con esa etiqueta. Ej.: 'Mesas' para "Mesas: anotate hasta el DD/MM". */
+    public function proximoEventoConEtiqueta(string $etiqueta): ?array
+    {
+        return $this->fila(
+            'SELECT ' . self::EVENTO_COLS . ' FROM evento WHERE etiqueta = ? AND COALESCE(fin, inicio) >= NOW() ORDER BY inicio LIMIT 1',
+            [$etiqueta]
         );
     }
 
@@ -168,7 +182,8 @@ final class ContenidoRepository
             $where[] = 'destacado = 1';
         }
         return $this->filas(
-            'SELECT id, titulo, slug, publico, donde_ir, destacado FROM tramite WHERE ' . implode(' AND ', $where) . ' ORDER BY destacado DESC, titulo',
+            'SELECT id, titulo, slug, bajada, etiqueta, publico, quien, plazo, como, enlace, donde_ir, destacado, orden
+               FROM tramite WHERE ' . implode(' AND ', $where) . ' ORDER BY destacado DESC, orden, titulo',
             $params
         );
     }
@@ -178,7 +193,7 @@ final class ContenidoRepository
         $t = $this->fila('SELECT * FROM tramite WHERE slug = ?', [$slug]);
         if ($t) {
             $t['archivos'] = $this->filas(
-                'SELECT a.id, a.titulo, a.tipo, a.ruta FROM archivo a JOIN tramite_archivo ta ON ta.archivo_id = a.id
+                'SELECT a.id, a.titulo, a.descripcion, a.tipo, a.requiere_aprobacion, a.ruta FROM archivo a JOIN tramite_archivo ta ON ta.archivo_id = a.id
                   WHERE ta.tramite_id = ? ORDER BY a.titulo',
                 [$t['id']]
             );
@@ -186,11 +201,31 @@ final class ContenidoRepository
         return $t;
     }
 
+    private const string ARCHIVO_COLS = 'a.id, a.titulo, a.descripcion, a.tipo, a.requiere_aprobacion, a.ruta, a.subido_en,
+                                          a.grupo_id, g.nombre AS grupo';
+
     public function archivos(?string $tipo): array
     {
+        $desde = 'FROM archivo a LEFT JOIN archivo_grupo g ON g.id = a.grupo_id';
         return $tipo
-            ? $this->filas('SELECT id, titulo, tipo, ruta, subido_en FROM archivo WHERE tipo = ? ORDER BY titulo', [$tipo])
-            : $this->filas('SELECT id, titulo, tipo, ruta, subido_en FROM archivo ORDER BY tipo, titulo');
+            ? $this->filas('SELECT ' . self::ARCHIVO_COLS . " $desde WHERE a.tipo = ? ORDER BY a.titulo", [$tipo])
+            : $this->filas('SELECT ' . self::ARCHIVO_COLS . " $desde ORDER BY a.tipo, a.titulo");
+    }
+
+    /**
+     * Pantalla Formularios: grupos (Salidas educativas, Asistencia, ...) con sus archivos.
+     * @return list<array{id:int, nombre:string, descripcion:?string, archivos:list<array>}>
+     */
+    public function archivosPorGrupo(): array
+    {
+        $grupos = $this->filas('SELECT id, nombre, descripcion FROM archivo_grupo ORDER BY orden, nombre');
+        $archivos = $this->filas(
+            'SELECT ' . self::ARCHIVO_COLS . ' FROM archivo a JOIN archivo_grupo g ON g.id = a.grupo_id ORDER BY a.titulo'
+        );
+        foreach ($grupos as &$g) {
+            $g['archivos'] = array_values(array_filter($archivos, fn ($a) => $a['grupo_id'] === $g['id']));
+        }
+        return $grupos;
     }
 
     public function archivo(int $id): ?array
@@ -206,6 +241,25 @@ final class ContenidoRepository
             $grupos[$f['categoria'] ?? 'general'][] = ['pregunta' => $f['pregunta'], 'respuesta' => $f['respuesta']];
         }
         return $grupos;
+    }
+
+    // ------------------------------------------------------------ cursos
+
+    /** Cursos con turno, horarios, contraturno, taller, preceptor, especialidad y PDF de horario. */
+    public function cursos(?int $anio = null): array
+    {
+        $where = $anio ? 'WHERE c.anio = ?' : '';
+        return $this->filas(
+            "SELECT c.id, c.anio, c.division, c.turno, TIME_FORMAT(c.entrada, '%H:%i') AS entrada,
+                    TIME_FORMAT(c.salida, '%H:%i') AS salida, c.contraturno, c.taller, c.preceptor,
+                    e.nombre AS especialidad, e.slug AS especialidad_slug,
+                    ar.titulo AS horario_titulo, ar.ruta AS horario_pdf
+               FROM curso c
+               LEFT JOIN especialidad e ON e.id = c.especialidad_id
+               LEFT JOIN archivo ar ON ar.id = c.horario_archivo_id
+               $where ORDER BY c.anio, c.division",
+            $anio ? [$anio] : []
+        );
     }
 
     // ------------------------------------------------------------ especialidades
@@ -266,8 +320,8 @@ final class ContenidoRepository
                 [$like, $like, $like]
             ),
             'tramites' => $this->filas(
-                'SELECT titulo, slug, publico FROM tramite WHERE titulo LIKE ? OR pasos LIKE ? OR requisitos LIKE ? ORDER BY titulo LIMIT 10',
-                [$like, $like, $like]
+                'SELECT titulo, slug, bajada, publico FROM tramite WHERE titulo LIKE ? OR bajada LIKE ? OR pasos LIKE ? OR requisitos LIKE ? ORDER BY titulo LIMIT 10',
+                [$like, $like, $like, $like]
             ),
             'especialidades' => $this->filas(
                 'SELECT nombre, slug FROM especialidad WHERE nombre LIKE ? OR descripcion LIKE ? ORDER BY orden LIMIT 10',

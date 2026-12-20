@@ -16,21 +16,36 @@ DROP TABLE IF EXISTS config, mensaje_contacto, suscripcion, sugerencia,
   responsable, inscripcion, vacante, periodo_inscripcion,
   pagina_zona, pagina, faq, tramite_archivo, tramite,
   evento, noticia, media, album, categoria,
-  alumno, admin, materia, curso, especialidad, archivo;
+  alumno, admin, materia, curso, especialidad, archivo, archivo_grupo;
 
 SET FOREIGN_KEY_CHECKS = 1;
 
 -- ---------------------------------------------------------------------
 -- 1. Archivos (PDFs: horarios, diseños curriculares, formularios...)
 -- ---------------------------------------------------------------------
+-- Grupos de la pantalla Formularios (Salidas educativas, Asistencia, ...)
+CREATE TABLE archivo_grupo (
+  id           INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  nombre       VARCHAR(100) NOT NULL,
+  descripcion  VARCHAR(300) NULL,
+  orden        SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  PRIMARY KEY (id)
+) ENGINE=InnoDB;
+
 CREATE TABLE archivo (
-  id         INT UNSIGNED NOT NULL AUTO_INCREMENT,
-  titulo     VARCHAR(150) NOT NULL,
-  tipo       ENUM('formulario','anexo','curricular','convivencia','horario') NOT NULL,
-  ruta       VARCHAR(255) NOT NULL,
-  subido_en  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  id                   INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  titulo               VARCHAR(150) NOT NULL,
+  descripcion          VARCHAR(300) NULL,
+  tipo                 ENUM('formulario','anexo','curricular','convivencia','horario') NOT NULL,
+  grupo_id             INT UNSIGNED NULL,
+  requiere_aprobacion  BOOLEAN NOT NULL DEFAULT FALSE,  -- lleva firma/aprobación de la escuela
+  ruta                 VARCHAR(255) NOT NULL,
+  subido_en            DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (id),
-  KEY idx_archivo_tipo (tipo)
+  KEY idx_archivo_tipo (tipo),
+  KEY idx_archivo_grupo (grupo_id),
+  CONSTRAINT fk_archivo_grupo FOREIGN KEY (grupo_id)
+    REFERENCES archivo_grupo (id) ON DELETE SET NULL
 ) ENGINE=InnoDB;
 
 -- ---------------------------------------------------------------------
@@ -60,6 +75,11 @@ CREATE TABLE curso (
   anio                TINYINT UNSIGNED NOT NULL,
   division            TINYINT UNSIGNED NOT NULL,
   turno               ENUM('manana','tarde','vespertino') NOT NULL,
+  entrada             TIME NULL,
+  salida              TIME NULL,
+  contraturno         VARCHAR(150) NULL,   -- p. ej. "Martes y jueves, 14 a 17 h"
+  taller              VARCHAR(150) NULL,
+  preceptor           VARCHAR(120) NULL,
   especialidad_id     INT UNSIGNED NULL,
   horario_archivo_id  INT UNSIGNED NULL,
   creado_en           DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -195,6 +215,8 @@ CREATE TABLE evento (
   fin             DATETIME NULL,
   todo_el_dia     BOOLEAN NOT NULL DEFAULT FALSE,
   lugar           VARCHAR(200) NULL,
+  publico         ENUM('alumnos','familias','todos') NOT NULL DEFAULT 'todos',
+  etiqueta        VARCHAR(40) NULL,     -- Mesas, Trimestre, Feriado...
   portada         VARCHAR(255) NULL,
   album_id        INT UNSIGNED NULL,
   autor_id        INT UNSIGNED NULL,
@@ -203,6 +225,7 @@ CREATE TABLE evento (
   PRIMARY KEY (id),
   UNIQUE KEY uk_evento_slug (slug),
   KEY idx_evento_inicio (inicio),
+  KEY idx_evento_etiqueta (etiqueta, inicio),
   CONSTRAINT chk_evento_fin CHECK (fin IS NULL OR fin >= inicio),
   CONSTRAINT fk_evento_album FOREIGN KEY (album_id)
     REFERENCES album (id) ON DELETE SET NULL,
@@ -217,11 +240,18 @@ CREATE TABLE tramite (
   id              INT UNSIGNED NOT NULL AUTO_INCREMENT,
   titulo          VARCHAR(150) NOT NULL,
   slug            VARCHAR(170) NOT NULL,
+  bajada          VARCHAR(300) NULL,
+  etiqueta        VARCHAR(40) NULL,     -- rótulo corto (pestaña)
   publico         ENUM('alumnos','familias','ambos') NOT NULL DEFAULT 'ambos',
-  pasos           TEXT NULL,
+  quien           VARCHAR(150) NULL,    -- quién lo hace
+  plazo           VARCHAR(150) NULL,
+  como            VARCHAR(200) NULL,    -- por dónde: presencial, online...
+  enlace          VARCHAR(255) NULL,
+  pasos           TEXT NULL,            -- <ol><li>...</li></ol>
   requisitos      TEXT NULL,
   donde_ir        VARCHAR(200) NULL,
   destacado       BOOLEAN NOT NULL DEFAULT FALSE,
+  orden           SMALLINT UNSIGNED NOT NULL DEFAULT 0,
   creado_en       DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   actualizado_en  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (id),
@@ -354,11 +384,13 @@ CREATE TABLE responsable (
 -- ---------------------------------------------------------------------
 -- 6. Formularios públicos y configuración
 -- ---------------------------------------------------------------------
--- Anónima de verdad: sin FK, sin IP.
+-- Anónima por defecto: sin FK ni IP. El email solo se guarda si la persona
+-- destilda "Enviar de forma anónima" (para poder responderle).
 CREATE TABLE sugerencia (
   id          INT UNSIGNED NOT NULL AUTO_INCREMENT,
   tipo        ENUM('sugerencia','error') NOT NULL,
   texto       TEXT NOT NULL,
+  email       VARCHAR(150) NULL,
   url_origen  VARCHAR(255) NULL,
   estado      ENUM('nueva','leida','resuelta') NOT NULL DEFAULT 'nueva',
   creada_en   DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,

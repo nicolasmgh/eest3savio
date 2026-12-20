@@ -80,14 +80,18 @@ return [
             'fin'         => 'datetime',
             'todo_el_dia' => 'bool',
             'lugar'       => 'string:200',
+            'publico'     => 'in:alumnos,familias,todos',
+            'etiqueta'    => 'string:40',
             'album_id'    => 'int|exists:album',
         ],
         orden: 'inicio DESC',
+        filtros: ['publico' => 'publico', 'etiqueta' => 'etiqueta'],
         busqueda: ['titulo', 'lugar'],
         slugDesde: 'titulo',
         subidas: ['portada' => ['imagen', 'eventos']],
         antesDeGuardar: function (array $d, ?array $actual) use ($adminId, &$eventoNuevo): array {
             $eventoNuevo = $actual === null;
+            $d['publico'] ??= 'todos';
             if ($d['fin'] !== null && $d['fin'] < $d['inicio']) {
                 throw ValidationException::campo('fin', 'El fin no puede ser anterior al inicio.');
             }
@@ -141,17 +145,25 @@ return [
         reglas: [
             'titulo'     => 'required|string:150',
             'slug'       => 'string:170',
+            'bajada'     => 'string:300',
+            'etiqueta'   => 'string:40',
             'publico'    => 'required|in:alumnos,familias,ambos',
+            'quien'      => 'string:150',
+            'plazo'      => 'string:150',
+            'como'       => 'string:200',
+            'enlace'     => 'url',
             'pasos'      => 'html',
             'requisitos' => 'html',
             'donde_ir'   => 'string:200',
             'destacado'  => 'bool',
+            'orden'      => 'int|min:0',
         ],
-        orden: 'titulo',
+        orden: 'orden, titulo',
         filtros: ['publico' => 'publico', 'destacado' => 'destacado'],
         busqueda: ['titulo'],
         slugDesde: 'titulo',
         // archivos[]=id: PDFs asociados al trámite (reemplaza la lista).
+        antesDeGuardar: fn (array $d): array => ['orden' => $d['orden'] ?? 0] + $d,
         despuesDeGuardar: function (int $id, array $entrada): void {
             if (!isset($entrada['archivos'])) {
                 return;
@@ -178,13 +190,32 @@ return [
         tabla: 'archivo',
         rol: Rol::Editor,
         reglas: [
-            'titulo' => 'required|string:150',
-            'tipo'   => 'required|in:formulario,anexo,curricular,convivencia,horario',
+            'titulo'              => 'required|string:150',
+            'descripcion'         => 'string:300',
+            'tipo'                => 'required|in:formulario,anexo,curricular,convivencia,horario',
+            'grupo_id'            => 'int|exists:archivo_grupo',
+            'requiere_aprobacion' => 'bool',
         ],
         orden: 'subido_en DESC',
-        filtros: ['tipo' => 'tipo'],
+        filtros: ['tipo' => 'tipo', 'grupo' => 'grupo_id'],
         busqueda: ['titulo'],
         subidas: ['ruta' => ['pdf', 'pdf', true]],
+    ),
+
+    // Grupos de la pantalla Formularios
+    'grupos-archivos' => new Recurso(
+        tabla: 'archivo_grupo',
+        rol: Rol::Editor,
+        reglas: [
+            'nombre'      => 'required|string:100',
+            'descripcion' => 'string:300',
+            'orden'       => 'int|min:0',
+        ],
+        orden: 'orden, nombre',
+        antesDeGuardar: fn (array $d): array => ['orden' => $d['orden'] ?? 0] + $d,
+        detalle: fn (array $g): array => $g + [
+            'archivos' => $consulta('SELECT id, titulo, tipo, ruta FROM archivo WHERE grupo_id = ? ORDER BY titulo', [$g['id']]),
+        ],
     ),
 
     'faq' => new Recurso(
@@ -241,6 +272,11 @@ return [
             'anio'               => 'required|int|min:1|max:7',
             'division'           => 'required|int|min:1|max:30',
             'turno'              => 'required|in:manana,tarde,vespertino',
+            'entrada'            => 'time',
+            'salida'             => 'time',
+            'contraturno'        => 'string:150',
+            'taller'             => 'string:150',
+            'preceptor'          => 'string:120',
             'especialidad_id'    => 'int|exists:especialidad',
             'horario_archivo_id' => 'int|exists:archivo',
         ],
@@ -248,6 +284,9 @@ return [
         filtros: ['anio' => 'anio', 'turno' => 'turno', 'especialidad' => 'especialidad_id'],
         antesDeGuardar: function (array $d): array {
             // 1º a 3º es Ciclo Básico (sin especialidad); de 4º en adelante es obligatoria.
+            if ($d['entrada'] !== null && $d['salida'] !== null && $d['salida'] <= $d['entrada']) {
+                throw ValidationException::campo('salida', 'La salida tiene que ser después de la entrada.');
+            }
             if ($d['anio'] <= 3) {
                 $d['especialidad_id'] = null;
             } elseif ($d['especialidad_id'] === null) {
@@ -367,7 +406,7 @@ return [
         reglas: ['estado' => 'required|in:nueva,leida,resuelta'],
         orden: 'creada_en DESC',
         filtros: ['estado' => 'estado', 'tipo' => 'tipo'],
-        busqueda: ['texto'],
+        busqueda: ['texto', 'email'],
         acciones: ['listar', 'ver', 'editar', 'borrar'],
     ),
 

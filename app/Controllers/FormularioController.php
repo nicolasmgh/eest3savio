@@ -49,7 +49,10 @@ final class FormularioController
         Response::datos(['tipos' => ['sugerencia', 'error'], 'csrf' => Csrf::token()]);
     }
 
-    /** Anónima de verdad: no se guarda IP ni ningún dato de quien la manda. */
+    /**
+     * Anónima por defecto: no se guarda IP ni nada de quien la manda. Solo si destilda
+     * "Enviar de forma anónima" (anonima=0) se guarda el email, para poder responderle.
+     */
     public function sugerencia(): void
     {
         $spam = $this->antiSpam('sugerencia', 10);
@@ -57,7 +60,15 @@ final class FormularioController
             'tipo'       => 'required|in:sugerencia,error',
             'texto'      => 'required|string:5000',
             'url_origen' => 'string:255',
+            'anonima'    => 'bool:1',
+            'email'      => 'email:150',
         ]);
+        if ($d['anonima']) {
+            $d['email'] = null;
+        } elseif ($d['email'] === null) {
+            throw ValidationException::campo('email', 'Dejanos un email para responderte, o marcá "Enviar de forma anónima".');
+        }
+        unset($d['anonima']);
         // Solo la ruta interna (sin dominio ni parámetros) para no guardar datos de más.
         $d['url_origen'] = $d['url_origen'] ? (parse_url($d['url_origen'], PHP_URL_PATH) ?: null) : null;
         (new Tabla('sugerencia'))->insert($d);

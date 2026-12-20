@@ -1,0 +1,30 @@
+/* ===================================================== Institucional */
+.in-arranque__grilla { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 32px 64px; }
+.in-arranque__grilla > div { flex: 999 1 600px; }
+.in-arranque > .contenedor { padding-bottom: 0; }
+.in-arranque .titulo-pagina { margin-bottom: 72px; }
+.in-escudo { position: relative; z-index: 1; flex: 0 0 240px; width: 240px; height: 240px; margin-bottom: -60px; object-fit: contain; }
+.in-portada { display: flex; width: 100%; height: 460px; object-fit: cover; }
+
+.in-texto { font-size: 18px; line-height: 1.75; color: var(--texto-2); }
+.in-texto > * + * { margin-top: 20px; }
+.in-texto a { color: var(--azul); text-decoration: underline; text-underline-offset: 3px; }
+.in-titulo { margin-bottom: 48px; }
+
+.in-hitos { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--amarillo); }
+.in-hitos li { padding: 24px 24px 0 0; }
+.in-hitos span { display: block; font-weight: 800; font-size: 52px; line-height: .95; letter-spacing: -.035em; color: var(--amarillo); }
+.in-hitos p { margin-top: 12px; font-size: 16px; line-height: 1.6; color: var(--sobre-oscuro); }
+
+.in-talleres, .in-equipo { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.in-talleres img, .in-talleres .falta-foto { display: flex; width: 100%; height: 220px; object-fit: cover; }
+.in-talleres strong { display: block; margin-top: 16px; font-size: 24px; line-height: 1; letter-spacing: -.02em; }
+
+.in-pegada { padding-top: 0; }
+.in-equipo li { display: flex; flex-direction: column; gap: 8px; padding: 24px; background: var(--gris-fondo); }
+.in-equipo__foto { width: 64px; height: 64px; margin-bottom: 8px; object-fit: cover; }
+.in-equipo__foto--vacia { display: flex; align-items: center; justify-content: center; background: var(--navy); color: var(--amarillo); font-size: 24px; }
+.in-equipo strong { font-size: 24px; line-height: 1; letter-spacing: -.02em; }
+.in-equipo__perfil { font-size: 14px; line-height: 1.5; color: var(--texto-2); }
+
+.in-pdf { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }

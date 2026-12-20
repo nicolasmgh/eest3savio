@@ -256,3 +256,36 @@
 .placa .etiqueta, .oscuro .placa .etiqueta { color: var(--azul); }
 .proyecto:hover .placa .etiqueta { color: var(--navy); }
 .oscuro .link { color: var(--amarillo); }
+
+/* ---------- subnav de Novedades ---------- */
+.subnav { display: flex; gap: 32px; border-bottom: 2px solid var(--navy); }
+.subnav a { padding: 12px 0; font-size: 24px; font-weight: 800; letter-spacing: -.02em; color: var(--azul); transition: color var(--t-hover); }
+.subnav a:hover { color: var(--navy); }
+.subnav a[aria-current="page"] { margin-bottom: -2px; border-bottom: 6px solid var(--amarillo); color: var(--navy); }
+.arranque--subnav > .contenedor { padding-bottom: 0; }
+.arranque--subnav .titulo-pagina { margin-bottom: 48px; }
+
+/* Etiquetas de categoría: rojo solo para Importante */
+.tag--importante { background: var(--rojo); color: #fff; }
+.tag--amarillo { background: var(--amarillo); color: var(--navy); }
+.tag--navy { background: var(--navy); color: #fff; }
+.meta { display: flex; gap: 10px; align-items: center; font-size: 13px; color: var(--texto-2); }
+
+/* ---------- suscripción por correo ---------- */
+.suscribir { display: flex; flex-wrap: wrap; gap: 10px; }
+.suscribir__input {
+  flex: 1; min-width: 0; height: 44px; padding: 0 16px; border: 2px solid #fff; background: #fff;
+  font: 400 16px var(--f-texto); color: var(--navy); outline: none; transition: border-color var(--t-hover);
+}
+.suscribir__input:focus { border-color: var(--amarillo); }
+.suscribir--apilado { flex-direction: column; gap: 8px; }
+.suscribir--apilado .suscribir__input { flex: none; border-color: var(--borde); }
+.suscribir--apilado .suscribir__input:focus { border-color: var(--navy); }
+.suscribir__msj { flex-basis: 100%; font-size: 14px; line-height: 1.5; font-weight: 700; }
+.suscribir__msj[hidden] { display: none; }
+.oscuro .suscribir__msj { color: var(--sobre-oscuro); }
+.suscribir__msj--error::before { content: ''; display: inline-block; width: 10px; height: 10px; margin-right: 8px; background: var(--amarillo); box-shadow: 0 0 0 2px currentColor; }
+
+/* Foto que falta: caja celeste con el texto entre corchetes */
+.falta-foto { display: flex; align-items: center; justify-content: center; background: var(--borde); color: var(--texto-2); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
+.fi-trampa { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }

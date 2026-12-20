@@ -75,3 +75,15 @@ function largo(string $texto): int
 {
     return preg_match_all('/./su', $texto);
 }
+
+/** URL de una imagen, o null si es local y el archivo no está en el servidor (así no se ve rota). */
+function imagen(?string $url): ?string
+{
+    if (!$url) {
+        return null;
+    }
+    if (str_starts_with($url, '/') && !str_contains($url, '..') && !is_file(BASE_PATH . '/public' . $url)) {
+        return null;
+    }
+    return $url;
+}

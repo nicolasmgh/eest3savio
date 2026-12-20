@@ -289,3 +289,7 @@
 /* Foto que falta: caja celeste con el texto entre corchetes */
 .falta-foto { display: flex; align-items: center; justify-content: center; background: var(--borde); color: var(--texto-2); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
 .fi-trampa { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* ---------- flecha en círculo (agenda, visor de fotos) ---------- */
+.flecha-circulo { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 2px solid var(--navy); border-radius: 50%; font-size: 18px; color: var(--navy); transition: background-color var(--t-hover), color var(--t-hover); }
+.flecha-circulo:hover { background: var(--navy); color: #fff; }

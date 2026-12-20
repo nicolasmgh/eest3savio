@@ -51,6 +51,7 @@
 }
 .nav__buscar:hover { background: rgba(127, 127, 127, .15); }
 .nav__ingresar { position: relative; border: 2px solid currentColor; height: 36px; padding: 0 12px; font-weight: 700; letter-spacing: .01em; }
+.nav__ingresar--sesion b { max-width: 14ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .nav__inscripciones { height: 36px; padding: 0 14px; letter-spacing: .01em; }
 .nav a:focus-visible { outline-offset: 3px; }
 

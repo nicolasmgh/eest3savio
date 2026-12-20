@@ -18,7 +18,7 @@ DROP TABLE IF EXISTS config, mensaje_contacto, suscripcion, sugerencia,
   responsable, inscripcion, vacante, periodo_inscripcion,
   pagina_zona, pagina, faq, tramite_archivo, tramite,
   evento, noticia, media, album, categoria,
-  alumno, admin, materia, curso, especialidad, archivo, archivo_grupo, migracion;
+  alumno, admin, horario_bloque, materia, curso, especialidad, archivo, archivo_grupo, migracion;
 
 SET FOREIGN_KEY_CHECKS = 1;
 
@@ -104,6 +104,23 @@ CREATE TABLE materia (
   CONSTRAINT chk_materia_anio CHECK (anio BETWEEN 1 AND 7),
   CONSTRAINT fk_materia_especialidad FOREIGN KEY (especialidad_id)
     REFERENCES especialidad (id) ON DELETE RESTRICT
+) ENGINE=InnoDB;
+
+-- Horario semanal (grilla del Perfil). Sin bloques, el campus muestra el PDF de horario del curso.
+CREATE TABLE horario_bloque (
+  id        INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  curso_id  INT UNSIGNED NOT NULL,
+  dia       TINYINT UNSIGNED NOT NULL,          -- 1 = lunes ... 5 = viernes
+  inicio    TIME NOT NULL,
+  fin       TIME NOT NULL,
+  materia   VARCHAR(120) NOT NULL,
+  tipo      ENUM('clase','taller') NOT NULL DEFAULT 'clase',   -- taller = taller / contraturno
+  PRIMARY KEY (id),
+  KEY idx_horario_curso (curso_id, dia, inicio),
+  CONSTRAINT chk_horario_dia CHECK (dia BETWEEN 1 AND 5),
+  CONSTRAINT chk_horario_horas CHECK (fin > inicio),
+  CONSTRAINT fk_horario_curso FOREIGN KEY (curso_id)
+    REFERENCES curso (id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
 -- Login por legajo. Alta y reset: password_hash = hash(dni), debe_cambiar_pass = 1.
@@ -446,4 +463,5 @@ CREATE TABLE migracion (
 
 INSERT INTO migracion (nombre) VALUES
  ('001_datos_tramites'),
- ('002_novedades_institucional');
+ ('002_novedades_institucional'),
+ ('003_horario_bloque');

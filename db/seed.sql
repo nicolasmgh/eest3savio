@@ -135,6 +135,26 @@ INSERT INTO admin (id, nombre, email, password_hash, rol) VALUES
  (1, 'Admin de prueba',  'admin@eest3.test',  '$2y$10$KSDeBT4xiPQYyKT6IlitoOq8glbryIndT19j6v96FzgNlOygVYS9G', 'admin'),
  (2, 'Editor de prueba', 'editor@eest3.test', '$2y$10$k/we.iksNHNVAqbGTopCjO3l8pE7TzPHGo4LUP2ou021vV33vk/KC', 'editor');
 
+-- ---------- Horario semanal (ejemplo: 4º1) ----------
+INSERT INTO horario_bloque (curso_id, dia, inicio, fin, materia, tipo) VALUES
+ (22, 1, '07:30:00', '09:30:00', 'Programación I', 'clase'),
+ (22, 1, '09:40:00', '11:00:00', 'Matemática', 'clase'),
+ (22, 1, '11:10:00', '12:10:00', 'Lengua y Literatura', 'clase'),
+ (22, 2, '07:30:00', '09:30:00', 'Base de Datos', 'clase'),
+ (22, 2, '09:40:00', '11:00:00', 'Física', 'clase'),
+ (22, 2, '11:10:00', '12:10:00', 'Inglés', 'clase'),
+ (22, 2, '13:30:00', '16:30:00', 'Taller de Programación', 'taller'),
+ (22, 3, '07:30:00', '09:30:00', 'Sistemas Digitales', 'clase'),
+ (22, 3, '09:40:00', '11:00:00', 'Matemática', 'clase'),
+ (22, 3, '11:10:00', '12:10:00', 'Historia', 'clase'),
+ (22, 4, '07:30:00', '09:30:00', 'Programación I', 'clase'),
+ (22, 4, '09:40:00', '11:00:00', 'Química', 'clase'),
+ (22, 4, '11:10:00', '12:10:00', 'Educación Física', 'clase'),
+ (22, 4, '13:30:00', '16:30:00', 'Laboratorio de Hardware', 'taller'),
+ (22, 5, '07:30:00', '09:30:00', 'Redes', 'clase'),
+ (22, 5, '09:40:00', '11:00:00', 'Geografía', 'clase'),
+ (22, 5, '11:10:00', '12:10:00', 'Ciudadanía', 'clase');
+
 -- ---------- Alumnos (contraseña = DNI) ----------
 INSERT INTO alumno (legajo, dni, nombre, apellido, email, curso_id, password_hash, debe_cambiar_pass, activo, ultimo_ingreso) VALUES
  ('A-0001', '47111222', 'Martina', 'Gómez',    NULL,                 1, '$2y$10$fIicsY.FIElJg/fjmMGuZuyQHnUDsWOVhJs5PteF/nZsBCbYKr.x2', 1, 1, NULL),

@@ -292,9 +292,9 @@ final class ContenidoRepository
     // ------------------------------------------------------------ cursos
 
     /** Cursos con turno, horarios, contraturno, taller, preceptor, especialidad y PDF de horario. */
-    public function cursos(?int $anio = null): array
+    public function cursos(?int $anio = null, ?int $id = null): array
     {
-        $where = $anio ? 'WHERE c.anio = ?' : '';
+        $where = $id ? 'WHERE c.id = ?' : ($anio ? 'WHERE c.anio = ?' : '');
         return $this->filas(
             "SELECT c.id, c.anio, c.division, c.turno, TIME_FORMAT(c.entrada, '%H:%i') AS entrada,
                     TIME_FORMAT(c.salida, '%H:%i') AS salida, c.contraturno, c.taller, c.preceptor,
@@ -304,7 +304,7 @@ final class ContenidoRepository
                LEFT JOIN especialidad e ON e.id = c.especialidad_id
                LEFT JOIN archivo ar ON ar.id = c.horario_archivo_id
                $where ORDER BY c.anio, c.division",
-            $anio ? [$anio] : []
+            $id ? [$id] : ($anio ? [$anio] : [])
         );
     }
 

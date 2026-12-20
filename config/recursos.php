@@ -297,6 +297,37 @@ return [
         },
     ),
 
+    // Horario semanal de cada curso (grilla del Perfil del campus)
+    'horarios' => new Recurso(
+        tabla: 'horario_bloque',
+        rol: Rol::Admin,
+        reglas: [
+            'curso_id' => 'required|int|exists:curso',
+            'dia'      => 'required|int|min:1|max:5',
+            'inicio'   => 'required|time',
+            'fin'      => 'required|time',
+            'materia'  => 'required|string:120',
+            'tipo'     => 'required|in:clase,taller',
+        ],
+        orden: 'curso_id, dia, inicio',
+        filtros: ['curso' => 'curso_id', 'dia' => 'dia', 'tipo' => 'tipo'],
+        busqueda: ['materia'],
+        antesDeGuardar: function (array $d, ?array $actual) use ($consulta): array {
+            if ($d['fin'] <= $d['inicio']) {
+                throw ValidationException::campo('fin', 'El fin tiene que ser después del inicio.');
+            }
+            $choca = $consulta(
+                'SELECT materia, TIME_FORMAT(inicio, \'%H:%i\') AS i, TIME_FORMAT(fin, \'%H:%i\') AS f FROM horario_bloque
+                  WHERE curso_id = ? AND dia = ? AND inicio < ? AND fin > ? AND id <> ? LIMIT 1',
+                [$d['curso_id'], $d['dia'], $d['fin'], $d['inicio'], $actual['id'] ?? 0]
+            );
+            if ($choca) {
+                throw ValidationException::campo('inicio', "Se superpone con {$choca[0]['materia']} ({$choca[0]['i']} a {$choca[0]['f']}).");
+            }
+            return $d;
+        },
+    ),
+
     'periodos' => new Recurso(
         tabla: 'periodo_inscripcion',
         rol: Rol::Admin,

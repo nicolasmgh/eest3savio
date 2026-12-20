@@ -5,12 +5,12 @@ namespace App\Controllers;
 
 use App\Core\Auth;
 use App\Core\Csrf;
-use App\Core\Database;
 use App\Core\Password;
 use App\Core\Response;
 use App\Core\Session;
 use App\Core\Throttle;
 use App\Repositories\AlumnoRepository;
+use App\Repositories\CampusRepository;
 
 /** Campus: login por legajo, contraseña inicial = DNI, cambio obligatorio. */
 final class AlumnoAuthController
@@ -98,25 +98,12 @@ final class AlumnoAuthController
         Response::redirect('/campus');
     }
 
-    /** Perfil del campus: datos del alumno, su curso y el horario en PDF. */
+    /** Perfil del campus: datos del alumno, su curso, horario semanal y próximos eventos. */
     public function inicio(): void
     {
-        $a = Auth::alumno();
-        $st = Database::pdo()->prepare(
-            'SELECT c.anio, c.division, c.turno, e.nombre AS especialidad, ar.titulo AS horario_titulo, ar.ruta AS horario_pdf
-               FROM curso c LEFT JOIN especialidad e ON e.id = c.especialidad_id
-               LEFT JOIN archivo ar ON ar.id = c.horario_archivo_id WHERE c.id = ?'
-        );
-        $st->execute([$a['curso_id']]);
+        $datos = (new CampusRepository())->perfil(Auth::alumno());
         // PLACEHOLDER: datos para la pantalla Perfil.
-        Response::datos([
-            'alumno' => [
-                'legajo' => $a['legajo'], 'nombre' => $a['nombre'], 'apellido' => $a['apellido'],
-                'email' => $a['email'], 'ultimo_ingreso' => $a['ultimo_ingreso'],
-            ],
-            'curso' => $st->fetch() ?: null,
-            'csrf'  => Csrf::token(), // para "Salir"
-        ]);
+        Response::datos($datos + ['csrf' => Csrf::token()]); // csrf para "Salir"
     }
 
     public function logout(): void

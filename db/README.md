@@ -32,3 +32,5 @@ Notas:
 - Las claves de `pagina_zona` del seed son tentativas.
 
 Sección Trámites (20/12/2026): `evento.publico` y `evento.etiqueta`; horarios, contraturno, taller y preceptor en `curso` (cursos 1º1 a 7º7 tentativos hasta tener la lista real); datos de pantalla en `tramite`; `archivo_grupo` + `archivo.grupo_id`, `descripcion` y `requiere_aprobacion`; `sugerencia.email` (solo si no es anónima). Páginas `alumnos` y `familias` con sus zonas.
+
+Sección 3 (20/12/2026, migración 002): `album.categoria`; zona `titular` en Institucional y `foto` opcional en los ítems de `equipo`; página `contacto` (zonas `intro`, `mapa`, `llegar`). La 002 también crea las páginas `alumnos` y `familias` si faltan.

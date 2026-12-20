@@ -1,0 +1,29 @@
+/* Panel · Agenda */
+.ag-panel { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
+.ag-form { flex: 1 1 340px; display: flex; flex-direction: column; gap: 16px; padding: 26px; background: var(--navy); color: #fff; }
+.ag-form__titulo { font-size: 24px; line-height: 1; letter-spacing: -.02em; }
+.ag-form .lb { color: var(--amarillo); }
+.ag-form__par { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.ag-form__ayuda { margin-top: -8px; font-size: 13px; color: var(--sobre-oscuro); }
+.ag-form .error { color: #fff; }
+.ag-form .bt--amarillo:hover { background: #fff; border-color: #fff; }
+.ag-form__cancelar { align-self: center; font-size: 14px; font-weight: 700; color: var(--sobre-oscuro); text-decoration: underline; text-underline-offset: 3px; }
+.ag-mas summary { font-size: 14px; font-weight: 700; color: var(--sobre-oscuro); cursor: pointer; }
+.ag-mas summary:hover { color: #fff; }
+.ag-mas__campos { display: flex; flex-direction: column; gap: 16px; margin-top: 16px; }
+.ag-form .pn-soltar { color: var(--sobre-oscuro); }
+.ag-form .pn-soltar u { color: var(--amarillo); }
+.ag-form .pn-soltar:hover { background: rgba(255, 255, 255, .06); border-color: #fff; }
+
+.ag-lista { flex: 999 1 480px; min-width: 0; }
+.ag-lista__filtro { margin-bottom: 20px; }
+.ag-mes { margin-bottom: 20px; }
+.ag-mes__titulo { margin-bottom: 4px; color: var(--azul); }
+.ag-fila { display: flex; gap: 16px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--borde); }
+.ag-fila--actual { margin: 0 -12px; padding-left: 12px; padding-right: 12px; background: var(--gris-fondo); }
+.ag-fila__fecha { flex-basis: 52px; height: 52px; }
+.ag-fila__fecha strong { font-size: 20px; }
+.ag-fila__texto { flex: 1; min-width: 0; }
+.ag-fila__texto strong { display: block; font-size: 16px; }
+.ag-fila__texto small { font-size: 13px; color: var(--texto-2); }
+.ag-form .pn-soltar { flex-direction: column; align-items: flex-start; gap: 12px; padding: 20px; }

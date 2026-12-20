@@ -53,6 +53,10 @@ final class SitioController
         if (in_array($slug, ['pases', 'inscripciones', 'ciclo-basico'], true)) {
             $p['periodos'] = $this->c->periodosVigentes();
         }
+        // Institucional lista los diseños curriculares junto al código de convivencia.
+        if ($slug === 'institucional') {
+            $p['documentos'] = $this->c->archivos('curricular');
+        }
         if (!is_file(BASE_PATH . "/app/Views/sitio/$slug.php")) {
             Response::datos($p); // pantalla sin diseño cerrado todavía
         }
@@ -60,6 +64,7 @@ final class SitioController
             'pagina'         => $p,
             'zonas'          => $p['zonas'],
             'periodos'       => $p['periodos'] ?? [],
+            'documentos'     => $p['documentos'] ?? [],
             'especialidades' => $this->c->especialidades(),
             'faq'            => $this->c->faq()[$slug] ?? [],
             'config'         => $this->c->config(),

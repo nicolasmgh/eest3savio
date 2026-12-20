@@ -63,6 +63,12 @@ function zona(array $zonas, string $clave, mixed $defecto = null): mixed
     return $v === null || $v === '' || $v === [] ? $defecto : $v;
 }
 
+/** Vista previa del panel: ?previa=1 con una sesión del panel abierta muestra los borradores de las páginas. */
+function en_previa(): bool
+{
+    return ($_GET['previa'] ?? '') === '1' && \App\Core\Auth::admin() !== null;
+}
+
 /** Primera letra en minúscula, para meter un texto en medio de una oración (sin mbstring). */
 function en_oracion(string $texto): string
 {

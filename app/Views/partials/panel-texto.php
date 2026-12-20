@@ -6,8 +6,9 @@
  * @var ?string $valor  HTML guardado
  * @var string $etiqueta
  * @var string $placeholder
+ * @var ?string $id  id del área (si hay más de un texto con el mismo campo en la pantalla)
  */
-$id = 'tx-' . $campo;
+$id ??= 'tx-' . $campo;
 ?>
 <div class="campo" data-campo="<?= e($campo) ?>">
   <span class="lb" id="<?= e($id) ?>-lb"><?= e($etiqueta) ?></span>

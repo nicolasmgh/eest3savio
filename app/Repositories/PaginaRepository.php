@@ -16,6 +16,14 @@ final class PaginaRepository
         return Database::pdo()->query('SELECT * FROM pagina ORDER BY titulo')->fetchAll();
     }
 
+    /** Para el listado del panel: cada página con el nombre de quien la editó por última vez. */
+    public function resumen(): array
+    {
+        return Database::pdo()->query(
+            'SELECT p.*, a.nombre AS editado_por_nombre FROM pagina p LEFT JOIN admin a ON a.id = p.editado_por ORDER BY p.id'
+        )->fetchAll();
+    }
+
     public function porSlug(string $slug): ?array
     {
         $st = Database::pdo()->prepare('SELECT * FROM pagina WHERE slug = ?');
@@ -36,8 +44,8 @@ final class PaginaRepository
         }, $st->fetchAll());
     }
 
-    /** Lo que ve el público: [clave => valor publicado]. */
-    public function publicada(string $slug): ?array
+    /** Lo que ve el público: [clave => valor publicado]. Con $borrador, la vista previa del panel. */
+    public function publicada(string $slug, bool $borrador = false): ?array
     {
         $pagina = $this->porSlug($slug);
         if (!$pagina) {
@@ -45,7 +53,7 @@ final class PaginaRepository
         }
         $zonas = [];
         foreach ($this->zonas((int) $pagina['id']) as $z) {
-            $zonas[$z['clave']] = $z['valor_publicado'];
+            $zonas[$z['clave']] = $borrador ? $z['valor_borrador'] : $z['valor_publicado'];
         }
         return ['titulo' => $pagina['titulo'], 'zonas' => $zonas];
     }

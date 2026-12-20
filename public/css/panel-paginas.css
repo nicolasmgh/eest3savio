@@ -1,0 +1,73 @@
+/* Panel · Páginas y editor de página */
+.pg-cols { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
+
+/* Listado */
+.pg-tabla { flex: 999 1 640px; min-width: 0; }
+.pg-nombre { font-weight: 400; text-align: left; }
+.pg-nombre strong { display: block; font-size: 24px; line-height: 1; letter-spacing: -.02em; }
+.pg-nombre span { display: block; margin-top: 4px; font-size: 13px; color: var(--texto-2); }
+.pg-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: var(--celeste-1); font-size: 13px; font-weight: 700; white-space: nowrap; }
+.pg-chip::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--azul); }
+.pg-chip--cambios { background: var(--amarillo); }
+.pg-chip--cambios::before { background: var(--navy); }
+.pg-ayuda { flex: 1 1 260px; display: flex; flex-direction: column; gap: 12px; font-size: 14px; line-height: 1.5; }
+.pg-ayuda .lb { margin: 0; color: var(--azul); }
+.pg-ayuda__nota { padding-top: 12px; border-top: 1px solid var(--borde); color: var(--texto-2); }
+
+/* Editor */
+.pg-cabecera { margin-bottom: 28px; }
+.pg-cabecera .pn-accion { text-decoration: underline; text-underline-offset: 3px; }
+.pg-zonas { flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+.pg-zona { display: flex; flex-direction: column; gap: 12px; padding: 28px; background: #fff; scroll-margin-top: 24px; }
+.pg-zona--editada { outline: 3px solid var(--amarillo); }
+.pg-zona__cab { display: flex; align-items: center; gap: 14px; margin-bottom: 6px; }
+.pg-zona__cab h2 { font-size: 24px; letter-spacing: -.02em; }
+.pg-zona__n { flex: 0 0 36px; height: 36px; display: flex; align-items: center; justify-content: center; background: var(--amarillo); font-size: 18px; }
+.pg-zona__estado { font-size: 12px; font-weight: 700; color: var(--azul); }
+.pg-zona__tipo { margin-left: auto; color: var(--texto-2); text-align: right; }
+.pg-zona__pie { display: flex; justify-content: flex-end; padding-top: 4px; }
+.pg-zona .pn-texto__area { min-height: 150px; }
+.pg-ayuda-campo { margin: 6px 0 0; font-size: 13px; color: var(--texto-2); }
+.pg-titular { font-size: 22px; font-weight: 800; }
+
+.pg-filas { display: flex; flex-direction: column; gap: 8px; }
+.pg-fila { display: flex; gap: 8px; align-items: center; }
+.pg-fila .in { flex: 1 1 0; min-width: 0; }
+.pg-fila .pg-corto { flex: 0 0 160px; }
+.pg-fila .pg-anio { flex: 0 0 96px; font-weight: 800; }
+.pg-ib { flex: 0 0 40px; width: 40px; height: 48px; border: 2px solid var(--borde); background: #fff; font: 700 14px var(--f-texto); color: var(--navy); cursor: pointer; transition: border-color var(--t-hover); }
+.pg-ib:hover { border-color: var(--navy); }
+.pg-foto { position: relative; flex: none; display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.pg-foto img, .pg-foto__vacia { width: 72px; height: 48px; object-fit: cover; }
+.pg-foto__vacia { display: flex; align-items: center; justify-content: center; background: var(--gris-fondo); font-size: 11px; color: var(--texto-2); }
+.pg-foto input[type="file"] { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.pg-foto__boton { display: flex; align-items: center; height: 48px; padding: 0 14px; border: 2px solid var(--borde); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; white-space: nowrap; transition: border-color var(--t-hover); }
+.pg-foto:hover .pg-foto__boton { border-color: var(--navy); }
+.pg-foto:focus-within .pg-foto__boton { outline: 3px solid var(--amarillo); outline-offset: 2px; }
+.pg-agregar { align-self: flex-start; display: inline-flex; align-items: center; height: 36px; margin-top: 8px; padding: 0 16px; border: 2px dashed var(--sobre-oscuro); border-radius: 999px; background: none; font: 700 12px/1 var(--f-texto); text-transform: uppercase; letter-spacing: .04em; color: var(--navy); cursor: pointer; transition: border-color var(--t-hover), background-color var(--t-hover); }
+.pg-agregar:hover { border-color: var(--navy); background: var(--gris-fondo); }
+.pg-lista { display: flex; flex-direction: column; }
+
+.pg-otra-seccion { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 20px 24px; border: 3px dotted var(--celeste-vivo, #0094E8); font-size: 14px; }
+.pg-otra-seccion .pn-accion { text-decoration: underline; text-underline-offset: 3px; }
+
+.pg-lado { flex: 1 1 280px; display: flex; flex-direction: column; gap: 16px; position: sticky; top: 24px; }
+.pg-lado .lb { color: var(--azul); }
+.pg-pendientes { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; font-size: 14px; }
+.pg-ultima { margin-bottom: 16px; font-size: 13px; line-height: 1.5; }
+.pg-ancho { width: 100%; justify-content: center; }
+.pg-lado .bt--borde { margin-top: 8px; }
+.pg-descartar { display: block; min-height: 44px; margin: 12px auto 0; border: 0; background: none; font: 700 12px var(--f-texto); text-transform: uppercase; letter-spacing: .05em; color: var(--texto-2); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.pg-descartar:hover { color: var(--navy); }
+.pg-indice a { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--borde); font-size: 14px; font-weight: 600; }
+.pg-indice a:hover { color: var(--azul); }
+.pg-indice a span { flex: 0 0 24px; height: 24px; display: flex; align-items: center; justify-content: center; background: var(--gris-fondo); font-size: 12px; }
+.pg-indice a em { display: none; margin-left: auto; font-size: 12px; font-style: normal; color: var(--azul); }
+.pg-indice--editada span { background: var(--amarillo) !important; }
+.pg-indice--editada em { display: inline !important; }
+.pg-campos { flex: 1 1 0; min-width: 0; display: flex; gap: 8px; }
+.pg-fila--doble { align-items: flex-start; }
+.pg-fila--doble .pg-campos { flex-wrap: wrap; }
+.pg-fila--doble .pg-campos .in, .pg-fila--doble .pg-campos .pg-corto { flex: 1 1 calc(50% - 4px); }
+.pg-fila--doble + .pg-fila--doble { margin-top: 8px; padding-top: 16px; border-top: 1px solid var(--borde); }
+.pg-titulo-bajada { margin: 8px 0 24px; }

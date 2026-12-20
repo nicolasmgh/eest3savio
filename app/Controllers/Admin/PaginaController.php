@@ -23,21 +23,52 @@ final class PaginaController
 
     public function listar(): void
     {
-        Response::datos($this->repo->todas());
+        if (self::quiereJson()) {
+            Response::datos($this->repo->todas());
+        }
+        Response::vista('admin/paginas', ['paginas' => $this->repo->resumen(), 'meta' => self::meta()]);
     }
 
     public function ver(string $slug): void
     {
         $p = $this->pagina($slug);
-        Response::datos($p + ['zonas' => $this->repo->zonas((int) $p['id'])]);
+        $zonas = $this->repo->zonas((int) $p['id']);
+        if (self::quiereJson()) {
+            Response::datos($p + ['zonas' => $zonas]);
+        }
+        $meta = self::meta()[$slug] ?? [];
+        // Solo las zonas que el sitio usa, en el orden de config/zonas.php
+        $visibles = [];
+        foreach ($zonas as $z) {
+            if (isset($meta[$z['clave']])) {
+                $visibles[$z['clave']] = $z + ['meta' => $meta[$z['clave']]];
+            }
+        }
+        $visibles = array_values(array_replace(array_intersect_key($meta, $visibles), $visibles));
+        $editor = $p['editado_por'] ? (new \App\Repositories\AdminRepository())->find((int) $p['editado_por']) : null;
+        Response::vista('admin/paginas-ficha', [
+            'pagina' => $p,
+            'zonas'  => $visibles,
+            'editor' => $editor['nombre'] ?? null,
+        ]);
     }
 
-    /** Vista previa: la página como quedaría con el borrador. */
+    /** Vista previa: la página del sitio con los borradores (ver en_previa()). */
     public function previa(string $slug): void
     {
         $p = $this->pagina($slug);
-        $zonas = array_column($this->repo->zonas((int) $p['id']), 'valor_borrador', 'clave');
-        Response::datos(['titulo' => $p['titulo'], 'zonas' => $zonas, 'previa' => true]);
+        Response::redirect('/' . $p['slug'] . '?previa=1');
+    }
+
+    private static function quiereJson(): bool
+    {
+        return str_contains($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json') || Request::query('formato') === 'json';
+    }
+
+    /** Nombres, ayudas y columnas de las zonas para el panel. */
+    private static function meta(): array
+    {
+        return require BASE_PATH . '/config/zonas.php';
     }
 
     public function guardarZona(string $slug, string $clave): void
@@ -88,7 +119,10 @@ final class PaginaController
         return ['url' => $url, 'alt' => $d['alt']];
     }
 
-    /** Lista: JSON con un array de objetos de valores simples (texto o número). */
+    /**
+     * Lista: JSON con un array de objetos de valores simples (texto o número).
+     * Las fotos de cada elemento llegan como archivos "archivo_{i}_{clave}" y reemplazan ese valor.
+     */
     private function lista(): array
     {
         $items = json_decode(Request::str('valor'), true);
@@ -105,6 +139,11 @@ final class PaginaController
                 }
                 if (is_string($v)) {
                     $items[$i][$k] = strip_tags(trim($v));
+                }
+            }
+            foreach (array_keys($item) as $k) {
+                if ($file = Request::file("archivo_{$i}_$k")) {
+                    $items[$i][$k] = Upload::guardar($file, 'imagen', 'paginas', 'valor');
                 }
             }
         }

@@ -35,6 +35,9 @@ $titulo = isset($titulo) && $titulo ? $titulo . ' · EEST Nº 3 "Eva Perón"' : 
 <?= $contenido ?>
 </main>
 <?= \App\Core\View::partial('footer', ['config' => $config, 'cierre' => $cierre ?? true]) ?>
+<?php if (en_previa()): ?>
+<div class="aviso-previa" role="status"><strong>Vista previa</strong> Así se vería la página con los cambios sin publicar. <a href="/admin/paginas">Volver al panel</a></div>
+<?php endif ?>
 <script src="<?= e(asset('js/sitio.js')) ?>" defer></script>
 <?php foreach ($js ?? [] as $script): ?>
 <script src="<?= e(asset($script)) ?>" defer></script>

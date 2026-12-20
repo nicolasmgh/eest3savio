@@ -42,7 +42,7 @@ final class SitioController
 
     public function pagina(string $slug): void
     {
-        $p = (new PaginaRepository())->publicada($slug) ?? Response::noEncontrado();
+        $p = (new PaginaRepository())->publicada($slug, en_previa()) ?? Response::noEncontrado();
         // Las zonas pdf guardan solo el id: se resuelve el archivo.
         foreach ($p['zonas'] as $clave => $valor) {
             if (is_array($valor) && isset($valor['archivo_id'])) {
@@ -173,7 +173,7 @@ final class SitioController
     /** Zonas publicadas de una página (vacío si la página todavía no existe en la base). */
     private function zonas(string $slug): array
     {
-        return (new PaginaRepository())->publicada($slug)['zonas'] ?? [];
+        return (new PaginaRepository())->publicada($slug, en_previa())['zonas'] ?? [];
     }
 
     public function alumnos(): void

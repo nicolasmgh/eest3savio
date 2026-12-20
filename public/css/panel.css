@@ -149,3 +149,10 @@ button.pn-accion { padding: 0; border: 0; background: none; cursor: pointer; }
 .pn-previa > div { padding: 12px 14px; }
 .pn-previa strong { display: block; margin-top: 8px; font-size: 16px; line-height: 1.1; }
 .pn [hidden] { display: none !important; }
+
+/* PDF (ícono) y botón de archivo */
+.pn-pdf { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 36px; height: 40px; background: var(--navy); color: var(--amarillo); font-size: 12px; font-weight: 800; letter-spacing: 0; transition: background-color var(--t-hover), color var(--t-hover); }
+a.pn-pdf:hover { background: var(--amarillo); color: var(--navy); }
+.pn-archivo-boton { position: relative; cursor: pointer; }
+.pn-archivo-boton input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.pn-archivo-boton:focus-within { outline: 3px solid var(--amarillo); outline-offset: 2px; }

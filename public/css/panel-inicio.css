@@ -1,0 +1,30 @@
+/* Panel · Inicio */
+.in-accesos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 8px 0 40px; }
+.in-acceso { display: flex; flex-direction: column; justify-content: space-between; min-height: 150px; padding: 24px; transition: background-color var(--t-hover), color var(--t-hover); }
+.in-acceso strong { font-size: 24px; line-height: 1; letter-spacing: -.02em; }
+.in-acceso__pie { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
+.in-acceso:hover .flecha { transform: translate(3px, 3px); }
+.in-acceso--amarillo { background: var(--amarillo); }
+.in-acceso--amarillo:hover { background: var(--amarillo-hover); }
+.in-acceso--navy { background: var(--navy); color: #fff; }
+.in-acceso--profundo { background: var(--navy-noche); color: #fff; }
+.in-acceso--navy .pn-k, .in-acceso--navy .flecha, .in-acceso--profundo .pn-k, .in-acceso--profundo .flecha { color: var(--amarillo); transition: color var(--t-hover); }
+.in-acceso--navy:hover { background: var(--amarillo); color: var(--navy); }
+.in-acceso--profundo:hover { background: #fff; color: var(--navy); }
+.in-acceso--navy:hover .pn-k, .in-acceso--navy:hover .flecha, .in-acceso--profundo:hover .pn-k, .in-acceso--profundo:hover .flecha { color: var(--navy); }
+
+.in-avisos { display: flex; flex-wrap: wrap; gap: 10px; margin: -16px 0 32px; padding: 0; list-style: none; }
+.in-avisos a { display: inline-flex; gap: 6px; align-items: center; padding: 10px 14px; border-left: 6px solid var(--amarillo); background: #fff; font-size: 14px; transition: background-color var(--t-hover), color var(--t-hover); }
+.in-avisos a:hover { background: var(--navy); color: #fff; }
+
+.in-dos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.in-fila { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--borde); }
+.in-fila strong { display: block; margin-bottom: 2px; font-size: 16px; transition: color var(--t-hover); }
+.in-fila small { font-size: 13px; color: var(--texto-2); }
+.in-fila:hover strong { color: var(--azul); }
+.in-fila--evento { justify-content: flex-start; gap: 14px; padding: 12px 0; }
+
+.in-actividad { margin-top: 24px; }
+.in-actividad h2 { margin-bottom: 8px; }
+.in-actividad p { padding: 12px 0; border-bottom: 1px solid var(--borde); font-size: 14px; }
+.in-actividad a:hover strong { color: var(--azul); }

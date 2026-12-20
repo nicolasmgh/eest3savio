@@ -10,7 +10,7 @@ namespace App\Core;
  */
 final class View
 {
-    private const array META = ['titulo', 'css', 'js', 'layout', 'navSobre', 'cierre'];
+    private const array META = ['titulo', 'css', 'js', 'layout', 'navSobre', 'cierre', 'panel'];
 
     public static function render(string $vista, array $datos = []): string
     {

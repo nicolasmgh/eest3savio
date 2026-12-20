@@ -67,6 +67,7 @@ $especialidad = $curso ? ($curso['especialidad'] ?? ($curso['anio'] <= 3 ? 'Cicl
       <a href="#boletin">Boletín</a>
     </nav>
     <span class="cp-h__acciones">
+      <a href="/" class="cp-h__link">Ir al sitio de la escuela</a>
       <a href="/campus/cambiar-clave" class="cp-h__link">Cambiar contraseña</a>
       <form method="post" action="/campus/salir"><input type="hidden" name="_csrf" value="<?= e($csrf) ?>"><button type="submit" class="bt bt--chico bt--borde-claro">Salir</button></form>
     </span>

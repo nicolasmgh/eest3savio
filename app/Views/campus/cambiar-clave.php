@@ -34,7 +34,7 @@ $layout = false;
     <?php if ($obligatorio): ?>
     <span class="cc-paso">Primer ingreso · <b>último paso: tu contraseña</b></span>
     <?php else: ?>
-    <a href="/campus" class="cp-h__link cc-volver">← Volver a mi perfil</a>
+    <span class="cp-h__acciones"><a href="/" class="cp-h__link">Ir al sitio de la escuela</a><a href="/campus" class="cp-h__link">← Volver a mi perfil</a></span>
     <?php endif ?>
   </div>
 </header>

@@ -41,6 +41,7 @@ $roles = ['admin' => 'Administración', 'editor' => 'Edición'];
     <a href="<?= e($i['href']) ?>"<?= $i['activo'] ? ' aria-current="page"' : '' ?>><?= e($i['nombre']) ?><?php if ($i['conteo']): ?><span><?= (int) $i['conteo'] ?></span><?php endif ?></a>
     <?php endforeach ?>
   </nav>
+  <a class="pn-sitio" href="/">Ir al sitio de la escuela <span aria-hidden="true">↗</span></a>
   <div class="pn-usuario">
     <strong><?= e($admin['nombre']) ?></strong>
     <?= e($roles[$admin['rol']] ?? $admin['rol']) ?> ·

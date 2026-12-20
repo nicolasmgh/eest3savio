@@ -17,7 +17,9 @@
 .pn-lado nav a span { font-size: 12px; opacity: .8; }
 .pn-lado nav a:hover { background: rgba(255, 255, 255, .1); }
 .pn-lado nav a[aria-current] { background: var(--amarillo); color: var(--navy); }
-.pn-usuario { margin-top: auto; padding: 16px 12px 0; border-top: 1px solid #23477A; font-size: 13px; color: var(--sobre-oscuro); }
+.pn-sitio { margin-top: auto; padding: 10px 12px; font-size: 13px; font-weight: 700; color: var(--sobre-oscuro); transition: color var(--t-hover); }
+.pn-sitio:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.pn-usuario { padding: 16px 12px 0; border-top: 1px solid #23477A; font-size: 13px; color: var(--sobre-oscuro); }
 .pn-usuario strong { display: block; color: #fff; }
 .pn-usuario form { display: inline; }
 .pn-usuario button { padding: 0; border: 0; background: none; color: var(--amarillo); font: inherit; cursor: pointer; }

@@ -1,14 +1,14 @@
 /* ===================================================== botones (pill) */
 .btn {
-  display: inline-flex; align-items: center; gap: 6px;
-  border-radius: var(--pill); font-size: 12px; font-weight: 700;
-  text-transform: uppercase; letter-spacing: .03em; white-space: nowrap;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  border-radius: var(--pill); font-size: 12px; font-weight: 700; line-height: 1;
+  text-transform: uppercase; letter-spacing: .04em; white-space: nowrap;
   cursor: pointer; border: 0; background: none; color: inherit;
 }
-.btn--amarillo { background: var(--amarillo); color: var(--navy); padding: 12px 18px; }
-.btn--navy { background: var(--navy); color: #fff; padding: 14px 20px; letter-spacing: .05em; }
-.btn--borde { border: 2px solid currentColor; padding: 9px 16px; }
-.btn--borde-grande { border: 2px solid currentColor; padding: 12px 18px; letter-spacing: .05em; }
+/* Reglas: normal 44 de alto y 22 a los lados; chico 36 y 16 (header y dentro de tarjetas) */
+.btn--amarillo { background: var(--amarillo); color: var(--navy); height: 44px; padding: 0 22px; }
+.btn--navy { background: var(--navy); color: #fff; height: 44px; padding: 0 22px; }
+.btn--borde, .btn--borde-grande { border: 2px solid currentColor; height: 44px; padding: 0 22px; }
 
 /* Flecha ↘ de las tarjetas */
 .ar { display: inline-block; transition: transform .2s; }
@@ -50,8 +50,8 @@
   display: inline-flex; width: 32px; height: 32px; align-items: center; justify-content: center; border-radius: 50%;
 }
 .nav__buscar:hover { background: rgba(127, 127, 127, .15); }
-.nav__ingresar { position: relative; border: 2px solid currentColor; padding: 8px 12px; font-weight: 700; letter-spacing: .01em; }
-.nav__inscripciones { padding: 10px 14px; letter-spacing: .01em; }
+.nav__ingresar { position: relative; border: 2px solid currentColor; height: 36px; padding: 0 12px; font-weight: 700; letter-spacing: .01em; }
+.nav__inscripciones { height: 36px; padding: 0 14px; letter-spacing: .01em; }
 .nav a:focus-visible { outline-offset: 3px; }
 
 /* Laptops chicas (menos de 1280): Contacto queda solo en el pie e Ingresar pasa a botón con ícono */

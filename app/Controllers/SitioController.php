@@ -11,8 +11,8 @@ use App\Repositories\PaginaRepository;
 use App\Support\Ics;
 
 /**
- * Sitio público. PLACEHOLDER: cada acción devuelve en JSON los datos que va a usar
- * su pantalla; cuando el diseño esté cerrado, renderiza la vista con esos mismos datos.
+ * Sitio público. Las pantallas con diseño cerrado renderizan su vista; el resto
+ * todavía devuelve en JSON los datos que va a usar (PLACEHOLDER).
  */
 final class SitioController
 {
@@ -53,7 +53,17 @@ final class SitioController
         if (in_array($slug, ['pases', 'inscripciones', 'ciclo-basico'], true)) {
             $p['periodos'] = $this->c->periodosVigentes();
         }
-        Response::datos($p);
+        if (!is_file(BASE_PATH . "/app/Views/sitio/$slug.php")) {
+            Response::datos($p); // pantalla sin diseño cerrado todavía
+        }
+        Response::vista("sitio/$slug", [
+            'pagina'         => $p,
+            'zonas'          => $p['zonas'],
+            'periodos'       => $p['periodos'] ?? [],
+            'especialidades' => $this->c->especialidades(),
+            'faq'            => $this->c->faq()[$slug] ?? [],
+            'config'         => $this->c->config(),
+        ]);
     }
 
     public function institucional(): void { $this->pagina('institucional'); }
@@ -157,14 +167,34 @@ final class SitioController
 
     // ------------------------------------------------------------ especialidades
 
+    /** "Termino 3º y elijo especialidad". */
     public function especialidades(): void
     {
-        Response::datos($this->c->especialidades());
+        $periodos = $this->c->periodosVigentes();
+        Response::vista('sitio/especialidades', [
+            'especialidades' => array_map($this->conExtras(...), $this->c->especialidades()),
+            'periodo'        => array_values(array_filter($periodos, fn ($p) => $p['tipo'] === 'cuarto'))[0] ?? null,
+            'faq'            => $this->c->faq()['especialidades'] ?? [],
+            'config'         => $this->c->config(),
+        ]);
     }
 
     public function especialidad(string $slug): void
     {
-        Response::datos($this->c->especialidad($slug) ?? Response::noEncontrado());
+        $e = $this->c->especialidad($slug) ?? Response::noEncontrado();
+        Response::vista('sitio/especialidad', [
+            'e'              => $this->conExtras($e),
+            'especialidades' => $this->c->especialidades(),
+            'config'         => $this->c->config(),
+        ]);
+    }
+
+    /** Suma el contenido que todavía no está en la base (config/especialidades.php). */
+    private function conExtras(array $e): array
+    {
+        static $extras = null;
+        $extras ??= require BASE_PATH . '/config/especialidades.php';
+        return $e + ['extra' => $extras[$e['slug']] ?? []];
     }
 
     // ------------------------------------------------------------ búsqueda y contacto

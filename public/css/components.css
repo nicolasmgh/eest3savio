@@ -130,6 +130,25 @@
   .nav-wrap--sobre, .mega, .nav__item.is-abierto > .mega { transition: none; transform: none; }
 }
 
+/* ===================================================== tarjetas de especialidad (Home, Ciclo Básico) */
+.especialidades { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--gap); }
+.esp { background: #fff; display: flex; flex-direction: column; }
+.esp--basico {
+  background: var(--navy); color: #fff; padding: 28px; gap: 12px; min-height: 330px;
+}
+.esp--basico .esp__anios { color: var(--amarillo); }
+.esp__titulo-basico { font-size: 34px; line-height: .95; font-weight: 800; letter-spacing: -.03em; }
+.esp__texto-basico { font-size: 15px; line-height: 1.55; color: var(--sobre-oscuro); }
+.esp--basico .esp__flecha { margin-top: auto; align-self: flex-end; font-size: 22px; color: var(--amarillo); }
+.esp__img { width: 100%; height: 200px; object-fit: cover; }
+.esp__img--vacia { display: block; background: var(--borde); }
+.esp__cuerpo { padding: 20px 24px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.esp__anios { color: var(--azul); }
+.esp__titulo { font-size: 24px; line-height: 1; font-weight: 800; letter-spacing: -.02em; }
+.esp__texto { font-size: 14px; line-height: 1.5; color: var(--texto-2); }
+.esp__flecha { margin-top: auto; align-self: flex-end; font-size: 20px; }
+
+
 /* ===================================================== footer (C · contacto primero) */
 .footer { color: #fff; }
 .footer .k { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
@@ -198,6 +217,13 @@ a .ar, .foto .ar { transition: transform .2s, color var(--t-hover); }
 /* Mega menú: tarjeta azul → amarilla */
 .mega__tarjeta:hover { background-color: var(--amarillo); color: var(--navy); }
 .mega__tarjeta:hover .eyebrow, .mega__tarjeta:hover .ar { color: var(--navy); }
+
+/* Tarjetas de especialidad: claras → azules con acentos amarillos; la azul → amarilla */
+.esp:not(.esp--basico):hover { background-color: var(--navy); color: #fff; }
+.esp:not(.esp--basico):hover .esp__anios { color: var(--amarillo); }
+.esp:not(.esp--basico):hover .esp__texto { color: #fff; }
+.esp--basico:hover { background-color: var(--amarillo); color: var(--navy); }
+.esp--basico:hover .esp__anios, .esp--basico:hover .esp__texto-basico, .esp--basico:hover .esp__flecha { color: var(--navy); }
 
 @media (prefers-reduced-motion: reduce) {
   a, button, a *, button * { transition: none; }

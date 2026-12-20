@@ -29,3 +29,36 @@ function fecha(?string $valor, string $formato = 'd/m/Y'): string
     $t = strtotime($valor);
     return $t === false ? '' : date($formato, $t);
 }
+
+/** Período vigente de un tipo ('primero', 'cuarto', 'pase') dentro de periodosVigentes(). */
+function periodo(array $periodos, string $tipo): ?array
+{
+    foreach ($periodos as $p) {
+        if ($p['tipo'] === $tipo) {
+            return $p;
+        }
+    }
+    return null;
+}
+
+/**
+ * Píldora de estado de un período: amarilla si está abierto ("Abierta hasta el 28/02"),
+ * con borde si todavía no ("Abre el 01/02" o "Próximamente").
+ * @return array{0: string, 1: bool} texto y si está abierto
+ */
+function estado_periodo(?array $p, string $abierta = 'Abierta hasta el'): array
+{
+    if (!$p) {
+        return ['Próximamente', false];
+    }
+    return $p['abierto']
+        ? [$abierta . ' ' . fecha($p['cierre'], 'd/m'), true]
+        : ['Abre el ' . fecha($p['apertura'], 'd/m'), false];
+}
+
+/** Valor publicado de una zona editable o, si no está cargada, el texto del diseño. */
+function zona(array $zonas, string $clave, mixed $defecto = null): mixed
+{
+    $v = $zonas[$clave] ?? null;
+    return $v === null || $v === '' || $v === [] ? $defecto : $v;
+}

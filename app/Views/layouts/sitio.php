@@ -7,6 +7,7 @@
  * @var ?array $js   scripts extra
  * @var ?array $config  tabla config (contacto, redes)
  * @var ?bool $navSobre  nav transparente sobre el hero (home)
+ * @var ?bool $cierre  false: la página cierra con su propia franja y el footer va sin "¿Dudas?"
  */
 $config ??= [];
 $titulo = isset($titulo) && $titulo ? $titulo . ' · EEST Nº 3 "Eva Perón"' : 'EEST Nº 3 "Eva Perón" · Maquinista Savio';
@@ -33,7 +34,7 @@ $titulo = isset($titulo) && $titulo ? $titulo . ' · EEST Nº 3 "Eva Perón"' : 
 <main id="contenido">
 <?= $contenido ?>
 </main>
-<?= \App\Core\View::partial('footer', ['config' => $config]) ?>
+<?= \App\Core\View::partial('footer', ['config' => $config, 'cierre' => $cierre ?? true]) ?>
 <script src="<?= e(asset('js/sitio.js')) ?>" defer></script>
 <?php foreach ($js ?? [] as $script): ?>
 <script src="<?= e(asset($script)) ?>" defer></script>

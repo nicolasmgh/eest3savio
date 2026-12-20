@@ -1,0 +1,39 @@
+/* ===================================================== Ciclo Básico: tres escalones */
+.cb-arranque > .contenedor { padding-bottom: 0; }
+.cb-escalones { position: relative; }
+.cb-escalones__texto { position: absolute; left: 0; top: 0; max-width: 520px; }
+.cb-escalones__antetitulo { margin-bottom: 8px; font-size: 24px; font-weight: 300; letter-spacing: -.01em; color: var(--azul); }
+.cb-escalones .titulo-pagina { margin-bottom: 24px; }
+.cb-escalones__bajada { max-width: 340px; }
+.cb-escalones__lista { height: 620px; margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; }
+.cb-escalon { display: flex; flex-direction: column; gap: 10px; padding: 26px 28px 30px; }
+.cb-escalon span { font-size: 64px; line-height: .9; font-weight: 800; letter-spacing: -.03em; }
+.cb-escalon p { max-width: 280px; font-size: 16px; line-height: 1.5; }
+.cb-escalon--1 { height: 220px; background: var(--borde); }
+.cb-escalon--2 { height: 330px; background: var(--azul); color: #fff; }
+.cb-escalon--3 { height: 440px; background: var(--navy); color: #fff; }
+.cb-escalon--2 p, .cb-escalon--3 p { color: var(--sobre-oscuro); }
+.cb-escalon--3 span { color: var(--amarillo); }
+.cb-escalon--3 .bt { margin-top: auto; align-self: flex-start; }
+
+.cb-foto { width: 100%; height: 300px; object-fit: cover; object-position: center 30%; }
+.cb-foto--vacia { display: flex; align-items: center; justify-content: center; background: #23477A; color: var(--sobre-oscuro-2); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
+.cb-cursada__titulo { margin: 80px 0 40px; }
+.cb-cursada { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+.cb-cursada .bajada-grande { display: block; margin-bottom: 10px; color: var(--amarillo); }
+.cb-cursada h3 { margin-bottom: 10px; font-size: 28px; font-weight: 800; letter-spacing: -.03em; }
+.cb-cursada p { font-size: 15px; line-height: 1.6; color: var(--sobre-oscuro); }
+
+.cb-elegis__texto { max-width: 340px; font-size: 15px; line-height: 1.55; color: var(--texto-2); }
+.seccion--celeste .cabecera { margin-bottom: 40px; }
+
+.cb-hecho__cabecera { margin-bottom: 48px; }
+.cb-hecho__bajada { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
+.cb-hecho__bajada .bajada { max-width: 380px; }
+.cb-hecho { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 0 72px; align-items: start; }
+.cb-hecho__chicos { display: grid; gap: 40px; padding-top: 56px; }
+.cb-hecho__chicos .proyecto__foto { height: 196px; }
+.placa__desc { display: block; font-size: 14px; line-height: 1.5; color: var(--texto-2); }
+
+.cb-cierre__titulo { margin-bottom: 12px; }
+.cb-cierre__texto { font-size: 16px; }

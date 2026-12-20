@@ -1,0 +1,58 @@
+/* ===================================================== Especialidad: la vitrina */
+.esp-arranque { display: grid; grid-template-columns: 400px minmax(0, 1fr); gap: 64px; }
+.esp-arranque__texto { display: flex; flex-direction: column; }
+.esp-arranque__prefijo { margin-bottom: 8px; font-size: 24px; font-weight: 300; letter-spacing: -.01em; color: var(--amarillo); }
+.esp-arranque__titulo { position: relative; z-index: 2; margin-bottom: 28px; white-space: nowrap; text-shadow: 0 2px 24px rgba(10, 20, 38, .45); }
+.esp-arranque__titulo--largo { white-space: normal; width: 560px; }
+.esp-arranque__bajada { max-width: 360px; margin-bottom: 32px; }
+.esp-arranque__datos { margin-top: auto; font-size: 14px; line-height: 1.7; color: var(--sobre-oscuro-2); }
+
+.esp-vitrina { padding-top: 64px; }
+.esp-vitrina__item { position: relative; margin: 0 0 0 -8px; }
+.esp-vitrina__item[hidden] { display: none; }
+.esp-vitrina__foto { height: 430px; overflow: hidden; border: 1px solid var(--linea-oscura); background: var(--linea-oscura); }
+.esp-vitrina__foto img { width: 100%; height: 100%; object-fit: cover; }
+.esp-vitrina__foto span { display: flex; height: 100%; align-items: center; justify-content: center; color: #4A6C99; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
+.esp-vitrina__placa { padding: 18px 20px 16px; }
+.esp-vitrina__placa strong { margin: 8px 0 6px; }
+.esp-vitrina__desc { display: block; font-size: 14px; line-height: 1.5; color: var(--texto-2); }
+.esp-vitrina__autores { display: block; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--sobre-oscuro); font-size: 13px; color: var(--texto-2); }
+.esp-vitrina__control { display: flex; justify-content: flex-end; align-items: center; gap: 14px; margin-top: 20px; font-size: 13px; color: var(--sobre-oscuro-2); }
+
+/* Flechas de carrusel: círculo de 44 con borde de 2 */
+.circulo {
+  width: 44px; height: 44px; border-radius: 50%; border: 2px solid #fff; background: transparent;
+  color: #fff; font-size: 17px; cursor: pointer;
+}
+.circulo:hover { background-color: #fff; color: var(--navy); }
+
+.esp-hacer { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.esp-hacer > div { padding-top: 20px; border-top: 3px solid var(--navy); }
+.esp-hacer h3 { margin-bottom: 10px; font-size: 24px; line-height: 1.05; font-weight: 800; letter-spacing: -.02em; }
+.esp-hacer p { font-size: 15px; line-height: 1.6; color: var(--texto-2); }
+
+.esp-anios__cabecera { margin-bottom: 36px; }
+.esp-anios__tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-bottom: 2px solid var(--navy); }
+.esp-anio {
+  display: flex; align-items: baseline; gap: 14px; padding: 18px 22px 16px; border: 0; background: transparent;
+  color: var(--sobre-oscuro-2); text-align: left; cursor: pointer; transition: background-color var(--t-hover), color var(--t-hover);
+}
+.esp-anio:hover { color: var(--navy); background: var(--borde); }
+.esp-anio[aria-selected="true"] { background: var(--navy); color: #fff; cursor: default; }
+.esp-anio[aria-selected="true"] .esp-anio__n { color: var(--amarillo); }
+.esp-anio__n { font-size: 64px; line-height: .9; font-weight: 800; letter-spacing: -.05em; }
+.esp-anio__h { font-size: 13px; font-weight: 600; }
+.esp-anios__panel { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 48px; padding: 40px; background: #fff; }
+.esp-anios__panel[hidden] { display: none; }
+.esp-anios__eje { display: block; margin-bottom: 20px; font-size: 30px; line-height: 1; font-weight: 800; letter-spacing: -.03em; }
+.esp-materias { margin: 0; padding: 0; list-style: none; columns: 2; column-gap: 40px; }
+.esp-materias li { break-inside: avoid; padding: 12px 0; border-bottom: 1px solid var(--sobre-oscuro); font-size: 16px; }
+.esp-anios__taller { padding-left: 40px; border-left: 1px solid var(--sobre-oscuro); }
+.esp-anios__taller p { margin-top: 10px; font-size: 22px; line-height: 1.2; font-weight: 300; letter-spacing: -.01em; }
+
+.esp-titulo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; }
+.esp-titulo h3 { margin-bottom: 14px; }
+.esp-lista { margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--navy); }
+.esp-lista li { padding: 13px 0; border-bottom: 1px solid var(--sobre-oscuro); font-size: 17px; line-height: 1.35; }
+
+.esp-mas__cabecera { margin-bottom: 40px; }

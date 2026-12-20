@@ -95,7 +95,7 @@ $r->post('/admin/config', [Gestion::class, 'guardarConfig'], $admin);
 $recursos = require __DIR__ . '/recursos.php';
 foreach ($recursos as $nombre => $recurso) {
     $mw = ['rol:' . $recurso->rol->value];
-    $c = fn () => new RecursoController($recurso);
+    $c = fn () => new RecursoController($recurso, $nombre);
     $base = "/admin/$nombre";
     if ($recurso->puede('listar')) $r->get($base, fn () => $c()->listar(), $mw);
     if ($recurso->puede('crear'))  $r->post($base, fn () => $c()->crear(), $mw);

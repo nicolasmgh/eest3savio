@@ -15,31 +15,33 @@ use App\Support\Validator;
 /** Lo del panel que no es un ABM simple: resumen, galería, vacantes, config y exportaciones. */
 final class GestionController
 {
-    /** Resumen de AdminInicio: pendientes y últimos cambios. */
+    /** AdminInicio: accesos, borradores, próximos eventos, pendientes y últimos cambios. */
     public function inicio(): void
     {
         $pdo = Database::pdo();
-        $n = fn (string $sql): int => (int) $pdo->query($sql)->fetchColumn();
         $a = Auth::admin();
-
-        Response::datos([
+        $datos = [
             'usuario'    => ['nombre' => $a['nombre'], 'rol' => $a['rol']],
             'csrf'       => \App\Core\Csrf::token(),
-            'pendientes' => [
-                'inscripciones_nuevas' => $n("SELECT COUNT(*) FROM inscripcion WHERE estado = 'nueva'"),
-                'sugerencias_nuevas'   => $n("SELECT COUNT(*) FROM sugerencia WHERE estado = 'nueva'"),
-                'mensajes_sin_leer'    => $n('SELECT COUNT(*) FROM mensaje_contacto WHERE leido = 0'),
-                'paginas_sin_publicar' => $n("SELECT COUNT(*) FROM pagina WHERE estado = 'cambios_sin_publicar'"),
-                'noticias_borrador'    => $n("SELECT COUNT(*) FROM noticia WHERE estado = 'borrador'"),
-            ],
+            'pendientes' => \App\Admin\Menu::conteos(),
+            'borradores' => $pdo->query(
+                "SELECT id, titulo, actualizado_en FROM noticia WHERE estado = 'borrador' ORDER BY actualizado_en DESC LIMIT 3"
+            )->fetchAll(),
+            'eventos' => $pdo->query(
+                'SELECT id, titulo, inicio, lugar, publico FROM evento WHERE COALESCE(fin, inicio) >= CURDATE() ORDER BY inicio LIMIT 3'
+            )->fetchAll(),
             'ultimos_cambios' => $pdo->query(
-                "(SELECT 'noticia' AS tipo, id, titulo, actualizado_en FROM noticia)
-                 UNION ALL (SELECT 'evento', id, titulo, actualizado_en FROM evento)
-                 UNION ALL (SELECT 'tramite', id, titulo, actualizado_en FROM tramite)
-                 UNION ALL (SELECT 'pagina', id, titulo, editado_en FROM pagina WHERE editado_en IS NOT NULL)
+                "(SELECT 'noticia' AS tipo, id, slug, titulo, actualizado_en FROM noticia)
+                 UNION ALL (SELECT 'evento', id, slug, titulo, actualizado_en FROM evento)
+                 UNION ALL (SELECT 'tramite', id, slug, titulo, actualizado_en FROM tramite)
+                 UNION ALL (SELECT 'pagina', id, slug, titulo, editado_en FROM pagina WHERE editado_en IS NOT NULL)
                  ORDER BY actualizado_en DESC LIMIT 8"
             )->fetchAll(),
-        ]);
+        ];
+        if (str_contains($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json') || Request::query('formato') === 'json') {
+            Response::datos($datos);
+        }
+        Response::vista('admin/inicio', $datos);
     }
 
     // ------------------------------------------------------------ galería

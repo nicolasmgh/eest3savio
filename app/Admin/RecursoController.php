@@ -11,10 +11,15 @@ use App\Support\Upload;
 use App\Support\ValidationException;
 use App\Support\Validator;
 
-/** ABM genérico del panel. Responde JSON (placeholder hasta que estén las vistas). */
+/**
+ * ABM genérico del panel. Los GET renderizan la vista app/Views/admin/{nombre}.php (listado) o
+ * admin/{nombre}-ficha.php (ver / nueva) si existe; con Accept: application/json o ?formato=json
+ * devuelven los datos en JSON. Los POST responden siempre JSON (el panel los manda con fetch).
+ * Los datos extra de cada vista (categorías, conteos) están en config/panel.php.
+ */
 final class RecursoController
 {
-    public function __construct(private readonly Recurso $r)
+    public function __construct(private readonly Recurso $r, private readonly string $nombre = '')
     {
     }
 
@@ -36,16 +41,39 @@ final class RecursoController
         }
         $res = $this->r->tabla->listar(implode(' AND ', $where), $params, $this->r->orden, Request::pagina());
         $res['items'] = array_map($this->r->limpiar(...), $res['items']);
-        Response::datos($res);
+        $this->responder('', $res, ['res' => $res]);
     }
 
     public function ver(string $id): void
     {
+        // "nueva": el formulario vacío (solo si el recurso permite crear y tiene vista)
+        if ($id === 'nueva' && $this->r->puede('crear') && $this->vista('-ficha')) {
+            $this->responder('-ficha', null, ['fila' => null]);
+        }
         $fila = $this->buscar($id);
         if ($this->r->detalle) {
             $fila = ($this->r->detalle)($fila);
         }
-        Response::datos($this->r->limpiar($fila));
+        $fila = $this->r->limpiar($fila);
+        $this->responder('-ficha', $fila, ['fila' => $fila]);
+    }
+
+    /** Vista del panel si existe y el pedido no es JSON; si no, los datos en JSON. */
+    private function responder(string $sufijo, mixed $json, array $datos): never
+    {
+        $vista = $this->vista($sufijo);
+        $quiereJson = str_contains($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json') || Request::query('formato') === 'json';
+        if (!$vista || $quiereJson) {
+            Response::datos($json);
+        }
+        $extras = (require BASE_PATH . '/config/panel.php')[$this->nombre . $sufijo] ?? null;
+        Response::vista($vista, $datos + ['recurso' => $this->nombre] + ($extras ? $extras($datos) : []));
+    }
+
+    private function vista(string $sufijo): ?string
+    {
+        $vista = "admin/{$this->nombre}$sufijo";
+        return $this->nombre !== '' && is_file(BASE_PATH . "/app/Views/$vista.php") ? $vista : null;
     }
 
     public function crear(): void

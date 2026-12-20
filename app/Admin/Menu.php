@@ -1,0 +1,60 @@
+<?php
+declare(strict_types=1);
+
+namespace App\Admin;
+
+use App\Core\Database;
+use App\Core\Rol;
+
+/** Menú lateral del panel (AdminSide del canvas): ítems según el rol y sus conteos. */
+final class Menu
+{
+    /** Ítems del menú: [nombre, href, rol requerido, clave del conteo]. */
+    private const array ITEMS = [
+        ['Inicio', '/admin', null, null],
+        ['Noticias', '/admin/noticias', Rol::Editor, 'noticias'],
+        ['Agenda', '/admin/eventos', Rol::Editor, 'eventos_proximos'],
+        ['Galería', '/admin/albumes', Rol::Editor, null],
+        ['Trámites', '/admin/archivos', Rol::Editor, null],
+        ['Páginas', '/admin/paginas', Rol::Editor, 'paginas_sin_publicar'],
+        ['Inscripciones', '/admin/inscripciones', Rol::Admin, 'inscripciones_nuevas'],
+        ['Sugerencias', '/admin/sugerencias', Rol::Admin, 'sugerencias_nuevas'],
+        ['Usuarios', '/admin/usuarios', Rol::Admin, null],
+    ];
+
+    /** @return list<array{nombre:string, href:string, activo:bool, conteo:?int}> */
+    public static function items(string $activo, array $admin): array
+    {
+        $rol = Rol::from($admin['rol']);
+        $conteos = self::conteos();
+        $items = [];
+        foreach (self::ITEMS as [$nombre, $href, $requiere, $clave]) {
+            if ($requiere && !$rol->puede($requiere)) {
+                continue;
+            }
+            $n = $clave ? ($conteos[$clave] ?? 0) : null;
+            $items[] = ['nombre' => $nombre, 'href' => $href, 'activo' => $nombre === $activo, 'conteo' => $n ?: null];
+        }
+        return $items;
+    }
+
+    /** Pendientes y conteos (los usa también el Inicio del panel). */
+    public static function conteos(): array
+    {
+        static $c = null;
+        if ($c !== null) {
+            return $c;
+        }
+        $pdo = Database::pdo();
+        $n = fn (string $sql): int => (int) $pdo->query($sql)->fetchColumn();
+        return $c = [
+            'noticias'             => $n('SELECT COUNT(*) FROM noticia'),
+            'eventos_proximos'     => $n('SELECT COUNT(*) FROM evento WHERE COALESCE(fin, inicio) >= CURDATE()'),
+            'inscripciones_nuevas' => $n("SELECT COUNT(*) FROM inscripcion WHERE estado = 'nueva'"),
+            'sugerencias_nuevas'   => $n("SELECT COUNT(*) FROM sugerencia WHERE estado = 'nueva'"),
+            'mensajes_sin_leer'    => $n('SELECT COUNT(*) FROM mensaje_contacto WHERE leido = 0'),
+            'paginas_sin_publicar' => $n("SELECT COUNT(*) FROM pagina WHERE estado = 'cambios_sin_publicar'"),
+            'noticias_borrador'    => $n("SELECT COUNT(*) FROM noticia WHERE estado = 'borrador'"),
+        ];
+    }
+}

@@ -19,7 +19,7 @@ final class Menu
         ['Páginas', '/admin/paginas', Rol::Editor, 'paginas_sin_publicar'],
         ['Inscripciones', '/admin/inscripciones', Rol::Admin, 'inscripciones_nuevas'],
         ['Sugerencias', '/admin/sugerencias', Rol::Admin, 'sugerencias_nuevas'],
-        ['Usuarios', '/admin/usuarios', Rol::Admin, null],
+        ['Usuarios', '/admin/alumnos', Rol::Admin, null],
     ];
 
     /** @return list<array{nombre:string, href:string, activo:bool, conteo:?int}> */

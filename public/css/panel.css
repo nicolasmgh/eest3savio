@@ -158,3 +158,5 @@ a.pn-pdf:hover { background: var(--amarillo); color: var(--navy); }
 .pn-archivo-boton:focus-within { outline: 3px solid var(--amarillo); outline-offset: 2px; }
 .pn-estado--revision::before { background: var(--celeste); }
 .pn-estado--rechazo::before { background: var(--rojo); }
+.pn-estado--apagado::before { background: var(--borde); outline: 1px solid var(--sobre-oscuro); }
+.pn-estado--apagado { color: var(--texto-2); }

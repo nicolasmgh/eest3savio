@@ -16,6 +16,18 @@ $consulta = function (string $sql, array $params = []): array {
 };
 
 // Agenda: próximos (desde hoy, en orden) o pasados (?pasados=1, del más reciente)
+// Cursos (1º1 a 7º7) con su especialidad, para Usuarios · Alumnos
+$cursos = function () use ($consulta): array {
+    $lista = [];
+    foreach ($consulta('SELECT c.id, c.anio, c.division, e.nombre AS especialidad FROM curso c LEFT JOIN especialidad e ON e.id = c.especialidad_id ORDER BY c.anio, c.division') as $c) {
+        $lista[(int) $c['id']] = [
+            'nombre' => $c['anio'] . 'º' . $c['division'],
+            'especialidad' => $c['especialidad'] ?? ($c['anio'] <= 3 ? 'Ciclo Básico' : 'Sin especialidad'),
+        ];
+    }
+    return $lista;
+};
+
 $agenda = function () use ($consulta): array {
     $pasados = ($_GET['pasados'] ?? '') === '1';
     return [
@@ -103,4 +115,16 @@ return [
         'categorias' => array_column($consulta('SELECT id, nombre FROM categoria ORDER BY nombre'), 'nombre', 'id'),
         'albumes' => $consulta('SELECT id, titulo FROM album ORDER BY fecha DESC'),
     ],
+    // Sugerencias: Pendientes (nuevas y leídas) / Resueltas / Todas, como en el diseño
+    'sugerencias' => function () use ($consulta): array {
+        $ver = in_array($_GET['ver'] ?? '', ['resueltas', 'todas'], true) ? $_GET['ver'] : 'pendientes';
+        $donde = ['pendientes' => "WHERE estado <> 'resuelta'", 'resueltas' => "WHERE estado = 'resuelta'", 'todas' => ''][$ver];
+        return [
+            'ver' => $ver,
+            'lista' => $consulta("SELECT * FROM sugerencia $donde ORDER BY estado = 'resuelta', creada_en DESC LIMIT 200"),
+            'pendientes' => (int) ($consulta("SELECT COUNT(*) n FROM sugerencia WHERE estado <> 'resuelta'")[0]['n'] ?? 0),
+        ];
+    },
+    'alumnos' => fn (): array => ['cursos' => $cursos()],
+    'alumnos-ficha' => fn (): array => ['cursos' => $cursos()],
 ];

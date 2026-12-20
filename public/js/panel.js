@@ -81,6 +81,10 @@
   document.addEventListener('change', (e) => {
     if (e.target.matches('[data-enviar-al-elegir]') && e.target.files.length) e.target.form.requestSubmit();
   });
+  // Selects de filtro que aplican apenas se elige (curso en Usuarios)
+  document.addEventListener('change', (e) => {
+    if (e.target.matches('[data-enviar-al-cambiar]')) e.target.form.submit();
+  });
   // Nombre del PDF elegido
   document.addEventListener('change', (e) => {
     if (!e.target.matches('[data-pdf-input]') || !e.target.files.length) return;

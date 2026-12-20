@@ -15,6 +15,9 @@ foreach ($album['media'] as $m) {
     }
 }
 $videos = array_values(array_filter($album['media'], fn ($m) => $m['tipo'] === 'video'));
+// Videos subidos al sitio (se ven acá con reproductor) y links de YouTube/Vimeo (botón que abre el video)
+$subidos = array_values(array_filter($videos, fn ($m) => str_starts_with($m['url'], '/uploads/')));
+$links = array_values(array_filter($videos, fn ($m) => !str_starts_with($m['url'], '/uploads/')));
 $n = count($fotos);
 ?>
 <header class="arranque">
@@ -30,9 +33,19 @@ $n = count($fotos);
 
 <section class="seccion seccion--profundo oscuro ga ga--pegada">
   <div class="contenedor">
-    <?php if ($videos): ?>
+    <?php if ($subidos): ?>
+    <div class="al-reproductores">
+      <?php foreach ($subidos as $v): ?>
+      <figure>
+        <video src="<?= e($v['url']) ?>" controls preload="metadata" playsinline<?= $v['alt'] ? ' aria-label="' . e($v['alt']) . '"' : '' ?>></video>
+        <?php if ($v['alt']): ?><figcaption><?= e($v['alt']) ?></figcaption><?php endif ?>
+      </figure>
+      <?php endforeach ?>
+    </div>
+    <?php endif ?>
+    <?php if ($links): ?>
     <div class="al-videos">
-      <?php foreach ($videos as $v): ?>
+      <?php foreach ($links as $v): ?>
       <a class="bt bt--borde-claro" href="<?= e($v['url']) ?>" target="_blank" rel="noopener">▶ Ver el video<?= $v['alt'] ? ': ' . e($v['alt']) : '' ?></a>
       <?php endforeach ?>
     </div>

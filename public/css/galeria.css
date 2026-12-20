@@ -47,3 +47,9 @@
 .visor__ant { left: 40px; }
 .visor__sig { right: 40px; }
 .visor__cerrar { position: absolute; top: 24px; right: 40px; background: none; cursor: pointer; }
+
+/* Álbum: videos subidos al sitio */
+.al-reproductores { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr)); gap: 24px; margin-bottom: 48px; }
+.al-reproductores figure { margin: 0; }
+.al-reproductores video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }
+.al-reproductores figcaption { margin-top: 10px; font-size: 15px; font-weight: 600; }

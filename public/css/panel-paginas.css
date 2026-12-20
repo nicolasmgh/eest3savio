@@ -6,7 +6,7 @@
 .pg-nombre { font-weight: 400; text-align: left; }
 .pg-nombre strong { display: block; font-size: 24px; line-height: 1; letter-spacing: -.02em; }
 .pg-nombre span { display: block; margin-top: 4px; font-size: 13px; color: var(--texto-2); }
-.pg-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: var(--celeste-1); font-size: 13px; font-weight: 700; white-space: nowrap; }
+.pg-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: var(--borde); font-size: 13px; font-weight: 700; white-space: nowrap; }
 .pg-chip::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--azul); }
 .pg-chip--cambios { background: var(--amarillo); }
 .pg-chip--cambios::before { background: var(--navy); }
@@ -48,7 +48,7 @@
 .pg-agregar:hover { border-color: var(--navy); background: var(--gris-fondo); }
 .pg-lista { display: flex; flex-direction: column; }
 
-.pg-otra-seccion { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 20px 24px; border: 3px dotted var(--celeste-vivo, #0094E8); font-size: 14px; }
+.pg-otra-seccion { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 20px 24px; border: 3px dotted var(--celeste); font-size: 14px; }
 .pg-otra-seccion .pn-accion { text-decoration: underline; text-underline-offset: 3px; }
 
 .pg-lado { flex: 1 1 280px; display: flex; flex-direction: column; gap: 16px; position: sticky; top: 24px; }

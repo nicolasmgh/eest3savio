@@ -24,9 +24,9 @@ $cuenta = static function (int $n, string $uno, string $varios): string {
 <?php if ($todos): ?>
 <div class="ga-subir" data-subir>
   <label class="ga-subir__zona" data-subir-zona>
-    <input type="file" accept="image/jpeg,image/png,image/webp" multiple data-subir-input>
-    <strong class="d">Arrastrá fotos acá</strong>
-    <span>O hacé clic para elegirlas. JPG o PNG, hasta 5 MB cada una. Los videos se suman con el link de YouTube desde el álbum.</span>
+    <input type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm,video/quicktime" multiple data-subir-input>
+    <strong class="d">Arrastrá fotos o videos acá</strong>
+    <span>O hacé clic para elegirlos. Fotos JPG o PNG hasta 5 MB; videos MP4, WebM o MOV hasta <?= (int) round(\App\Support\Upload::limite('video') / 1048576) ?> MB. Los links de YouTube se suman desde el álbum.</span>
   </label>
   <div class="ga-subir__destino">
     <label class="lb" for="ga-destino">Se suben al álbum</label>

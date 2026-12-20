@@ -75,17 +75,27 @@ final class SitioController
 
     public function noticias(): void
     {
-        Response::datos([
-            'categorias' => $this->c->categorias(),
-            'categoria'  => Request::query('categoria') ?: null,
-            'noticias'   => $this->c->noticias(Request::query('categoria') ?: null, Request::pagina()),
-            'csrf'       => Csrf::token(), // para el formulario de suscripción
+        $categoria = Request::query('categoria') ?: null;
+        $importantes = Request::query('importantes') === '1';
+        Response::vista('sitio/noticias', [
+            'portada'     => $this->c->ultimasNoticias(5),
+            'notas'       => $this->c->noticias($categoria, Request::pagina(), 12, $importantes),
+            'categorias'  => $this->c->categorias(),
+            'categoria'   => $categoria,
+            'importantes' => $importantes,
+            'eventos'     => $this->c->proximosEventos(3),
+            'csrf'        => Csrf::token(),
+            'config'      => $this->c->config(),
         ]);
     }
 
     public function noticia(string $slug): void
     {
-        Response::datos($this->c->noticia($slug) ?? Response::noEncontrado());
+        Response::vista('sitio/noticia', [
+            'nota'   => $this->c->noticia($slug) ?? Response::noEncontrado(),
+            'url'    => $this->baseUrl() . '/noticias/' . rawurlencode($slug),
+            'config' => $this->c->config(),
+        ]);
     }
 
     // ------------------------------------------------------------ agenda

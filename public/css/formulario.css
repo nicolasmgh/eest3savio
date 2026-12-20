@@ -2,7 +2,6 @@
    Formularios (reglas): etiqueta arriba, campo de borde 2 #E3E9F1, foco navy,
    opciones en tarjetas con radio y errores. Lo usan Inscripción online y Sugerencias.
    ===================================================================== */
-.fi-trampa { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
 /* Formulario (reglas): etiqueta arriba, campo de borde 2 #E3E9F1, foco navy, ayuda en chico */
 .fi-campos { display: grid; gap: 22px; margin-bottom: 40px; }

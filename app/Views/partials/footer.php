@@ -51,17 +51,17 @@ if (!$mapaUrl && $direccion) {
       </div>
       <div class="footer__col">
         <strong>Alumnos</strong>
-        <a href="/alumnos">Mesas y previas</a>
-        <a href="/alumnos">Horarios</a>
-        <a href="/alumnos">Contraturnos</a>
+        <a href="/tramites?etiqueta=Mesas">Mesas y previas</a>
+        <a href="/alumnos#horario">Horarios</a>
+        <a href="/alumnos#horario">Contraturnos</a>
         <a href="/campus/ingresar">Ingresar al campus</a>
       </div>
       <div class="footer__col">
         <strong>Familias</strong>
         <a href="/inscripciones">Inscripciones</a>
-        <a href="/tramites">Autorizaciones</a>
+        <a href="/tramites?etiqueta=Salidas&amp;publico=familias">Autorizaciones</a>
         <a href="/formularios">Formularios</a>
-        <a href="/familias">Cooperadora</a>
+        <a href="/familias#cooperadora">Cooperadora</a>
       </div>
     </div>
     <div class="contenedor footer__base">

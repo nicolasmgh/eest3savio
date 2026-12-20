@@ -19,36 +19,36 @@ return [
         'columnas' => [
             ['titulo' => 'Empezar', 'estilo' => 'grande', 'links' => [
                 ['Ciclo Básico', '/ciclo-basico'],
-                ['Entro a 1º año', '/ciclo-basico'],
+                ['Entro a 1º año', '/inscripciones#camino-primero'],
                 ['Me cambio de secundaria', '/pases'],
                 ['Termino 3º y elijo', '/especialidades'],
             ]],
             ['titulo' => 'Especialidades · 4º a 7º', 'estilo' => 'lista', 'links' => 'especialidades'],
             ['titulo' => 'Información', 'estilo' => 'simple', 'links' => [
-                ['Diseño curricular', '/especialidades'],
+                ['Diseño curricular', '/institucional#documentos'],
                 ['Perfil del egresado', '/especialidades'],
                 ['Prácticas profesionalizantes', '/alumnos'],
                 ['Inscripciones', '/inscripciones'],
             ]],
         ],
-        'tarjeta' => ['eyebrow' => '¿Terminás 3º?', 'titulo' => 'Así se elige la especialidad', 'url' => '/especialidades', 'img' => '/img/especialidades/electromecanica.jpg'],
+        'tarjeta' => ['eyebrow' => '¿Terminás 3º?', 'titulo' => 'Así se elige la especialidad', 'url' => '/especialidades#como', 'img' => '/img/especialidades/electromecanica.jpg'],
     ],
     [
         'texto' => 'Alumnos', 'url' => '/alumnos',
         'columnas' => [
             ['titulo' => 'Cursada', 'estilo' => 'grande', 'links' => [
                 ['Todo para alumnos', '/alumnos'],
-                ['Mesas y previas', '/alumnos'],
-                ['Horarios', '/alumnos'],
-                ['Contraturnos', '/alumnos'],
+                ['Mesas y previas', '/tramites?etiqueta=Mesas'],
+                ['Horarios', '/alumnos#horario'],
+                ['Contraturnos', '/alumnos#horario'],
             ]],
             ['titulo' => 'Trámites', 'estilo' => 'simple', 'links' => [
-                ['Trámites para alumnos', '/tramites'],
+                ['Trámites para alumnos', '/alumnos#tramites'],
                 ['Formularios para descargar', '/formularios'],
                 ['Preguntas frecuentes', '/faq'],
             ]],
             ['titulo' => 'Ayuda', 'estilo' => 'simple', 'links' => [
-                ['Me olvidé la contraseña', '/faq'],
+                ['Me olvidé la contraseña', '/tramites?etiqueta=Campus'],
                 ['Sugerencias y errores', '/sugerencias'],
                 ['Contacto', '/contacto'],
             ]],
@@ -60,19 +60,19 @@ return [
         'columnas' => [
             ['titulo' => 'Inscripciones', 'estilo' => 'grande', 'links' => [
                 ['Inscripciones', '/inscripciones'],
-                ['Entro a 1º año', '/ciclo-basico'],
+                ['Entro a 1º año', '/inscripciones#camino-primero'],
                 ['Me cambio de secundaria', '/pases'],
                 ['Termino 3º y elijo', '/especialidades'],
             ]],
             ['titulo' => 'Trámites', 'estilo' => 'simple', 'links' => [
                 ['Todo para familias', '/familias'],
-                ['Autorizaciones', '/tramites'],
+                ['Autorizaciones', '/tramites?etiqueta=Salidas&publico=familias'],
                 ['Formularios para descargar', '/formularios'],
             ]],
             ['titulo' => 'Ayuda', 'estilo' => 'simple', 'links' => [
                 ['Preguntas frecuentes', '/faq'],
                 ['Contacto', '/contacto'],
-                ['Cooperadora', '/familias'],
+                ['Cooperadora', '/familias#cooperadora'],
             ]],
         ],
         'tarjeta' => ['eyebrow' => '¿Querés sumarte?', 'titulo' => 'Fechas, requisitos y vacantes', 'url' => '/inscripciones'],
@@ -82,9 +82,9 @@ return [
         'columnas' => [
             ['titulo' => 'La escuela', 'estilo' => 'grande', 'links' => [
                 ['Institucional', '/institucional'],
-                ['Historia y proyecto', '/institucional'],
-                ['Equipo directivo', '/institucional'],
-                ['Código de convivencia', '/institucional'],
+                ['Historia y proyecto', '/institucional#historia'],
+                ['Equipo directivo', '/institucional#equipo'],
+                ['Código de convivencia', '/institucional#documentos'],
             ]],
             ['titulo' => 'Propuesta', 'estilo' => 'simple', 'links' => [
                 ['Ciclo Básico', '/ciclo-basico'],
@@ -114,6 +114,6 @@ return [
                 ['Álbumes de fotos y videos', '/galeria'],
             ]],
         ],
-        'tarjeta' => ['eyebrow' => 'Suscribite', 'titulo' => 'Recibí las novedades por correo', 'url' => '/noticias'],
+        'tarjeta' => ['eyebrow' => 'Suscribite', 'titulo' => 'Recibí las novedades por correo', 'url' => '/noticias#suscribirse'],
     ],
 ];

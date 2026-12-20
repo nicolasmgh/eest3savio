@@ -10,16 +10,16 @@ declare(strict_types=1);
  */
 return [
     'mas_buscado' => [
-        ['Mesas y previas', '/alumnos'],
+        ['Mesas y previas', '/tramites?etiqueta=Mesas'],
         ['Inscripciones', '/inscripciones'],
         ['Horarios', '/alumnos#horario'],
         ['Calendario escolar', '/agenda'],
         ['Contacto', '/contacto'],
     ],
     'atajos' => [
-        ['Mesas y previas', '/alumnos'],
+        ['Mesas y previas', '/tramites?etiqueta=Mesas'],
         ['Inscripciones', '/inscripciones'],
-        ['Autorizaciones', '/formularios'],
+        ['Autorizaciones', '/tramites?etiqueta=Salidas&publico=familias'],
         ['Preguntar', '/contacto'],
     ],
     'paginas' => [
@@ -29,7 +29,6 @@ return [
         ['Ciclo Básico', '/ciclo-basico', '1º a 3º año', 'ciclo basico primero segundo tercero talleres'],
         ['Pases', '/pases', 'Me cambio de secundaria', 'pase pases cambio otra escuela secundaria'],
         ['Especialidades', '/especialidades', 'Ciclo Superior · 4º a 7º', 'especialidad especialidades ciclo superior carrera tecnico'],
-        ['Trámites', '/tramites', 'Todos los trámites de la escuela', 'tramite tramites constancia certificado'],
         ['Formularios', '/formularios', 'Planillas para descargar', 'formulario formularios planilla pdf descargar autorizacion'],
         ['Preguntas frecuentes', '/faq', 'Lo que más nos preguntan', 'preguntas frecuentes faq dudas'],
         ['Agenda', '/agenda', 'Calendario escolar', 'agenda calendario fechas eventos feriados'],

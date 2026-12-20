@@ -21,6 +21,13 @@
         if (e.key === 'End') { e.preventDefault(); elegir(tabs[tabs.length - 1], true); }
       });
     });
+    // Un link con #panel (ej. /inscripciones#camino-primero) abre esa pestaña.
+    const pedido = decodeURIComponent(location.hash.slice(1));
+    const delHash = pedido && tabs.find((t) => t.getAttribute('aria-controls') === pedido || t.id === pedido);
+    if (delHash) {
+      elegir(delHash, false);
+      lista.scrollIntoView({ block: 'start' });
+    }
   });
 
   // ---------- paso a paso desplegable ----------

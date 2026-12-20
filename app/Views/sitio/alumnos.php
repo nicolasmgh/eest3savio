@@ -77,7 +77,7 @@ $columnas = [array_slice($todo, 0, $mitad), array_slice($todo, $mitad)];
 </header>
 
 <!-- LO QUE VIENE: sale de la agenda -->
-<section class="seccion tras-ficha">
+<section class="seccion tras-ficha" id="lo-que-viene">
   <div class="contenedor">
     <div class="cabecera-col">
       <h2 class="d titulo-seccion">Lo que viene</h2>
@@ -155,7 +155,7 @@ $columnas = [array_slice($todo, 0, $mitad), array_slice($todo, $mitad)];
 </section>
 
 <!-- TODO PARA ALUMNOS -->
-<section class="seccion">
+<section class="seccion" id="tramites">
   <div class="contenedor">
     <div class="cabecera-col">
       <h2 class="d titulo-seccion">Todo para alumnos</h2>
@@ -174,7 +174,7 @@ $columnas = [array_slice($todo, 0, $mitad), array_slice($todo, $mitad)];
 </section>
 
 <!-- CIERRE profundo: tu cuenta -->
-<section class="seccion seccion--profundo oscuro">
+<section class="seccion seccion--profundo oscuro" id="cuenta">
   <div class="contenedor columnas columnas--abajo">
     <h2 class="d titulo-seccion">Tu cuenta</h2>
     <div class="cabecera-col__der">

@@ -206,6 +206,17 @@ final class SitioController
     public function tramites(): void
     {
         $publico = Request::query('publico');
+        if (!Request::pideJson()) {
+            // ?etiqueta=Mesas lleva directo al trámite con ese rótulo (lo usan el menú y el footer).
+            $etiqueta = Request::query('etiqueta');
+            foreach ($etiqueta !== '' ? $this->c->tramites() : [] as $t) {
+                if (strcasecmp((string) $t['etiqueta'], $etiqueta) === 0) {
+                    Response::redirect('/tramites/' . rawurlencode($t['slug']), 302);
+                }
+            }
+            // No hay pantalla de índice: los trámites se listan en Alumnos y en Familias.
+            Response::redirect($publico === 'familias' ? '/familias#tramites' : '/alumnos#tramites', 302);
+        }
         Response::datos(['tramites' => $this->c->tramites(in_array($publico, ['alumnos', 'familias'], true) ? $publico : null)]);
     }
 

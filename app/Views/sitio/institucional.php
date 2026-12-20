@@ -40,7 +40,7 @@ $iniciales = static function (string $nombre): string {
 <?php endif ?>
 
 <?php if ($proyecto = zona($zonas, 'proyecto', '')): ?>
-<section class="seccion">
+<section id="proyecto" class="seccion">
   <div class="contenedor columnas">
     <h2 class="d titulo-seccion">Proyecto institucional</h2>
     <div class="in-texto"><?= $proyecto /* HTML ya limpiado al guardar (Html::limpiar) */ ?></div>
@@ -49,7 +49,7 @@ $iniciales = static function (string $nombre): string {
 <?php endif ?>
 
 <?php if ($historia): ?>
-<section class="seccion seccion--profundo oscuro">
+<section id="historia" class="seccion seccion--profundo oscuro">
   <div class="contenedor">
     <h2 class="d titulo-seccion in-titulo">Historia</h2>
     <ol class="in-hitos">
@@ -62,7 +62,7 @@ $iniciales = static function (string $nombre): string {
 <?php endif ?>
 
 <?php if ($talleres): ?>
-<section class="seccion">
+<section id="talleres" class="seccion">
   <div class="contenedor">
     <h2 class="d titulo-seccion in-titulo">Talleres y laboratorios</h2>
     <ul class="in-talleres">
@@ -78,7 +78,7 @@ $iniciales = static function (string $nombre): string {
 <?php endif ?>
 
 <?php if ($equipo): ?>
-<section class="seccion<?= $talleres ? ' in-pegada' : '' ?>">
+<section id="equipo" class="seccion<?= $talleres ? ' in-pegada' : '' ?>">
   <div class="contenedor">
     <h2 class="d titulo-seccion in-titulo">Equipo directivo</h2>
     <ul class="in-equipo">
@@ -100,7 +100,7 @@ $iniciales = static function (string $nombre): string {
 <?php endif ?>
 
 <?php if ($docs): ?>
-<section class="seccion seccion--celeste">
+<section id="documentos" class="seccion seccion--celeste">
   <div class="contenedor columnas">
     <h2 class="d titulo-seccion">Documentos</h2>
     <ul class="filas">

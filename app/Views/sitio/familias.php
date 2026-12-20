@@ -59,7 +59,7 @@ $faq = $faq ?: [
 
 <!-- ¿QUÉ NECESITÁS HACER? pestañas + panel navy -->
 <?php if ($pestanas): ?>
-<section class="seccion seccion--celeste">
+<section class="seccion seccion--celeste" id="tramites">
   <div class="contenedor">
     <div class="cabecera-col">
       <h2 class="d titulo-seccion">¿Qué necesitás hacer?</h2>
@@ -101,7 +101,7 @@ $faq = $faq ?: [
 <?php endif ?>
 
 <!-- ¿CON QUIÉN HABLO? -->
-<section class="seccion">
+<section class="seccion" id="con-quien-hablo">
   <div class="contenedor columnas">
     <div>
       <h2 class="d titulo-seccion">¿Con quién hablo?</h2>
@@ -119,7 +119,7 @@ $faq = $faq ?: [
 </section>
 
 <!-- COOPERADORA: franja celeste -->
-<section class="fa-coop">
+<section class="fa-coop" id="cooperadora">
   <div class="contenedor fa-coop__fila">
     <h2 class="d titulo-seccion">Cooperadora</h2>
     <div class="cabecera-col__der fa-coop__der">
@@ -130,7 +130,7 @@ $faq = $faq ?: [
 </section>
 
 <!-- CIERRE profundo: preguntas de familias -->
-<section class="seccion seccion--profundo oscuro">
+<section class="seccion seccion--profundo oscuro" id="preguntas">
   <div class="contenedor columnas">
     <div>
       <h2 class="d titulo-seccion">Preguntas de familias</h2>

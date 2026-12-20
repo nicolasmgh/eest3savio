@@ -117,7 +117,7 @@ $siguiente = $notas['pagina'] < $notas['paginas'] ? '/noticias?' . http_build_qu
 </section>
 
 <!-- CIERRE profundo: suscripción -->
-<section class="seccion seccion--profundo oscuro">
+<section class="seccion seccion--profundo oscuro" id="suscribirse">
   <div class="contenedor columnas columnas--abajo">
     <h2 class="d titulo-seccion">Recibí las novedades</h2>
     <div>

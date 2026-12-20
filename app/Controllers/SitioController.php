@@ -280,13 +280,10 @@ final class SitioController
 
     public function contacto(): void
     {
-        $cfg = $this->c->config();
-        Response::datos([
-            'direccion' => $cfg['direccion'] ?? null,
-            'telefono'  => $cfg['contacto_telefono'] ?? null,
-            'email'     => $cfg['contacto_email'] ?? null,
-            'horario'   => $cfg['horario_atencion'] ?? null,
-            'csrf'      => Csrf::token(),
+        Response::vista('sitio/contacto', [
+            'zonas'  => $this->zonas('contacto'),
+            'csrf'   => Csrf::token(),
+            'config' => $this->c->config(),
         ]);
     }
 

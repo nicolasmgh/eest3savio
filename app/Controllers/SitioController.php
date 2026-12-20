@@ -142,12 +142,25 @@ final class SitioController
 
     public function galeria(): void
     {
-        Response::datos($this->c->albumes(Request::pagina()));
+        $categoria = Request::query('categoria') ?: null;
+        $videos = Request::query('videos') === '1';
+        Response::vista('sitio/galeria', [
+            // 9 por página: el mosaico repite su dibujo cada 9 fotos
+            'albumes'    => $this->c->albumes(Request::pagina(), $categoria, $videos, 9),
+            'categorias' => $this->c->categoriasGaleria(),
+            'categoria'  => $categoria,
+            'videos'     => $videos,
+            'config'     => $this->c->config(),
+        ]);
     }
 
     public function album(string $slug): void
     {
-        Response::datos($this->c->album($slug) ?? Response::noEncontrado());
+        $album = $this->c->album($slug);
+        if (!$album) {
+            Response::noEncontrado();
+        }
+        Response::vista('sitio/album', ['album' => $album, 'config' => $this->c->config()]);
     }
 
     // ------------------------------------------------------------ trámites

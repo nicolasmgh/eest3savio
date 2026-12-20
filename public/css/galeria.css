@@ -1,0 +1,49 @@
+/* ===================================================== Novedades · Galería y álbum */
+.ga { margin-top: 72px; }
+.ga-filtros { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 48px; }
+.ga-filtro { border-color: var(--sobre-oscuro-2); color: #fff; }
+.ga-filtro:hover { background-color: #fff; border-color: #fff; color: var(--navy); }
+.ga-filtro[aria-current] { background: var(--amarillo); border-color: var(--amarillo); color: var(--navy); }
+.ga-mas { margin-top: 48px; text-align: center; }
+
+/* Mosaico: el dibujo del diseño se repite cada 9 (una grande, una alta, dos anchas, dos inclinadas) */
+.mosaico { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 180px; grid-auto-flow: dense; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.mosaico > li { position: relative; min-width: 0; }
+.mosaico > li:nth-child(9n+1) { grid-column: span 2; grid-row: span 2; }
+.mosaico > li:nth-child(9n+2) { grid-row: span 2; transform: rotate(2deg); }
+/* en el diseño la 8 era chica y quedaba un hueco al final: con la 8 ancha, cada tanda de 9 cierra pareja */
+.mosaico > li:nth-child(9n+5), .mosaico > li:nth-child(9n+8), .mosaico > li:nth-child(9n+9) { grid-column: span 2; }
+.mosaico > li:nth-child(9n+6) { transform: rotate(-2deg); }
+.mosaico__item { display: block; height: 100%; }
+.mosaico__item img, .mosaico__item .falta-foto { display: flex; width: 100%; height: 100%; object-fit: cover; }
+.mosaico__item:focus-visible { outline: 3px solid var(--amarillo); outline-offset: 3px; }
+
+/* Placa con el nombre del álbum: siempre en la grande; en las demás aparece al pasar o al enfocar */
+.mosaico__placa { position: absolute; left: 16px; bottom: 16px; max-width: calc(100% - 32px); padding: 10px 14px; background: #fff; color: var(--navy); font-family: var(--f-display); font-weight: 800; font-size: 24px; line-height: 1; letter-spacing: -.02em; transition: background-color var(--t-hover), opacity var(--t-hover); }
+.mosaico__placa small { display: block; margin-top: 6px; font-family: var(--f-texto); font-size: 12px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; color: var(--texto-2); }
+.mosaico > li:not(:nth-child(9n+1)) .mosaico__placa { left: 10px; bottom: 10px; max-width: calc(100% - 20px); font-size: 18px; opacity: 0; }
+.mosaico__item:hover .mosaico__placa, .mosaico__item:focus-visible .mosaico__placa { opacity: 1; background: var(--amarillo); }
+.mosaico__item:hover .mosaico__placa small, .mosaico__item:focus-visible .mosaico__placa small { color: var(--navy); }
+.mosaico--fotos .mosaico__item { transition: opacity var(--t-hover); }
+.mosaico--fotos .mosaico__item:hover { opacity: .85; }
+
+/* Álbum */
+.al-titulo { max-width: 960px; }
+.ga--pegada { margin-top: 0; }
+.al-meta { margin-top: 24px; }
+.al-meta .tag:hover { background: var(--amarillo); }
+.al-videos { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 48px; }
+
+/* Visor */
+.visor { width: 100vw; max-width: none; height: 100vh; max-height: none; margin: 0; padding: 72px 120px; border: 0; background: var(--navy-noche); color: #fff; }
+.visor::backdrop { background: var(--navy-noche); }
+.visor[open] { display: flex; align-items: center; justify-content: center; }
+.visor__figura { display: flex; flex-direction: column; gap: 16px; max-width: 100%; max-height: 100%; margin: 0; }
+.visor__figura img { max-width: 100%; max-height: calc(100vh - 200px); object-fit: contain; }
+.visor__pie { display: flex; justify-content: space-between; gap: 24px; font-size: 14px; color: var(--sobre-oscuro); }
+.visor__n { flex: none; color: var(--sobre-oscuro-2); }
+.visor .flecha-circulo { position: absolute; top: 50%; border-color: #fff; color: #fff; background: none; cursor: pointer; }
+.visor .flecha-circulo:hover { background: #fff; color: var(--navy); }
+.visor__ant { left: 40px; }
+.visor__sig { right: 40px; }
+.visor__cerrar { position: absolute; top: 24px; right: 40px; background: none; cursor: pointer; }

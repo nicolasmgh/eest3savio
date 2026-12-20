@@ -3,8 +3,6 @@
 .ag__mes { flex: 999 1 560px; min-width: 0; }
 .ag__cabecera { display: flex; justify-content: space-between; align-items: center; margin-bottom: 48px; }
 .ag__flechas { display: flex; gap: 6px; }
-.flecha-circulo { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 2px solid var(--navy); border-radius: 50%; font-size: 18px; color: var(--navy); transition: background-color var(--t-hover), color var(--t-hover); }
-.flecha-circulo:hover { background: var(--navy); color: #fff; }
 
 .ag-cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
 .ag-cal__dia { padding: 6px 0; }

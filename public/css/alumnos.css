@@ -1,0 +1,19 @@
+/* ===================================================== Alumnos */
+.al-bajada { max-width: 420px; }
+.al-cuenta { max-width: 440px; }
+
+/* Mi horario: año + división eligen el curso */
+.al-elegir { display: flex; flex-wrap: wrap; align-items: center; gap: 40px; margin-bottom: 24px; }
+.al-elegir__lb { display: block; margin-bottom: 10px; }
+.al-horario { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 64px; padding: 56px; background: var(--navy); color: #fff; }
+.al-horario .etiqueta { color: var(--amarillo); }
+.al-horario__izq { display: flex; flex-direction: column; }
+.al-horario__curso { margin: 10px 0 14px; }
+.al-horario__turno { margin-bottom: 32px; color: var(--sobre-oscuro); }
+.al-horario__bt { display: flex; gap: 10px; margin-top: auto; }
+.al-horario__bt [hidden] { display: none; }
+.al-horario__sin { font-size: 14px; line-height: 1.5; color: var(--sobre-oscuro-2); }
+.al-horario__datos { margin: 0; border-top: 1px solid #23477A; }
+.al-horario__datos > div { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 20px; padding: 14px 0; border-bottom: 1px solid #23477A; font-size: 16px; color: var(--sobre-oscuro); }
+.al-horario__datos dt { padding-top: 2px; }
+.al-horario__datos dd { margin: 0; }

@@ -1,0 +1,38 @@
+/* ===================================================== Familias */
+.fa-arranque { display: grid; grid-template-columns: minmax(0, 1fr) 520px; gap: 64px; align-items: end; }
+.fa-arranque__bajada { max-width: 460px; margin-top: 28px; color: var(--texto-2); }
+.fa-arranque__foto { display: block; width: 100%; height: 400px; object-fit: cover; }
+.fa-arranque__foto--falta { display: flex; align-items: center; justify-content: center; background: var(--borde); color: var(--texto-2); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
+
+/* ¿Qué necesitás hacer? */
+.fa-panel { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 64px; }
+.fa-panel[hidden] { display: none; }
+.fa-panel__titulo { margin-bottom: 14px; }
+.fa-panel__bajada { max-width: 520px; }
+.fa-pasos { margin: 28px 0 0; padding: 0; list-style: none; border-top: 1px solid #23477A; }
+.fa-pasos li { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-bottom: 1px solid #23477A; font-size: 16px; line-height: 1.5; color: var(--sobre-oscuro); }
+.fa-pasos b { font-family: var(--f-display); font-weight: 800; font-size: 20px; line-height: 1.2; color: var(--amarillo); }
+.fa-panel__lado { display: flex; flex-direction: column; }
+.fa-datos { margin: 0 0 28px; border-top: 1px solid #23477A; }
+.fa-datos > div { padding: 14px 0; border-bottom: 1px solid #23477A; font-size: 16px; color: #fff; }
+.fa-datos dt { margin-bottom: 4px; }
+.fa-datos dd { margin: 0; }
+.fa-panel__bt { margin-top: auto; }
+
+/* ¿Con quién hablo? */
+.fa-quien__bajada { margin-top: 24px; }
+.fa-areas { margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--navy); }
+.fa-areas li { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 32px; align-items: center; padding: 22px 0; border-bottom: 1px solid var(--sobre-oscuro); }
+.fa-areas strong { display: block; font-family: var(--f-display); font-weight: 800; font-size: 24px; line-height: 1; letter-spacing: -.02em; }
+.fa-areas small { display: block; margin-top: 6px; font-size: 14px; line-height: 1.5; color: var(--texto-2); }
+.fa-areas__dato { font-size: 14px; line-height: 1.6; color: var(--texto-2); }
+.fa-areas__dato b { display: block; font-weight: 700; color: var(--navy); }
+
+/* Cooperadora: franja #E3E9F1 */
+.fa-coop { background: var(--borde); }
+.fa-coop__fila { display: grid; grid-template-columns: 400px minmax(0, 1fr); gap: 64px; align-items: center; padding-top: 72px; padding-bottom: 72px; }
+.fa-coop__der { align-items: center; gap: 32px; }
+.fa-coop__texto { max-width: 460px; }
+
+/* Cierre: preguntas de familias */
+.fa-preg__bajada { margin: 24px 0 32px; }

@@ -46,7 +46,13 @@ final class FormularioController
 
     public function sugerenciaForm(): void
     {
-        Response::datos(['tipos' => ['sugerencia', 'error'], 'csrf' => Csrf::token()]);
+        // ?desde=/ruta (o el Referer) completa "¿En qué página?".
+        $desde = Request::query('desde') ?: (string) parse_url($_SERVER['HTTP_REFERER'] ?? '', PHP_URL_PATH);
+        Response::vista('sitio/sugerencias', [
+            'csrf'   => Csrf::token(),
+            'desde'  => substr($desde, 0, 255),
+            'config' => (new ContenidoRepository())->config(),
+        ]);
     }
 
     /**

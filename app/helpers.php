@@ -62,3 +62,16 @@ function zona(array $zonas, string $clave, mixed $defecto = null): mixed
     $v = $zonas[$clave] ?? null;
     return $v === null || $v === '' || $v === [] ? $defecto : $v;
 }
+
+/** Primera letra en minúscula, para meter un texto en medio de una oración (sin mbstring). */
+function en_oracion(string $texto): string
+{
+    $acentos = ['Á' => 'á', 'É' => 'é', 'Í' => 'í', 'Ó' => 'ó', 'Ú' => 'ú', 'Ñ' => 'ñ'];
+    return preg_replace_callback('/^\p{Lu}/u', static fn (array $m): string => $acentos[$m[0]] ?? strtolower($m[0]), $texto) ?? $texto;
+}
+
+/** Cantidad de letras (no de bytes), sin mbstring. */
+function largo(string $texto): int
+{
+    return preg_match_all('/./su', $texto);
+}

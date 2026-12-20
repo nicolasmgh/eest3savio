@@ -1,0 +1,48 @@
+/* ===================================================== Trámite (paso a paso + formularios) */
+.tr { padding-top: 36px; padding-bottom: 104px; }
+.tr__titulo { max-width: 900px; margin-bottom: 40px; }
+
+.tr-ficha { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin: 0 0 104px; background: var(--navy); color: #fff; }
+.tr-ficha > div { padding: 24px 28px; border-right: 1px solid #23477A; }
+.tr-ficha > div:last-child { border-right: 0; }
+.tr-ficha dt { color: var(--amarillo); }
+.tr-ficha dd { margin: 8px 0 0; font-size: 24px; line-height: 1; font-weight: 800; letter-spacing: -.02em; }
+
+.tr__cuerpo { display: flex; flex-wrap: wrap; gap: 64px; }
+.tr__principal { flex: 999 1 560px; min-width: 0; }
+.tr__lado { flex: 1 1 300px; display: flex; flex-direction: column; gap: 10px; align-self: flex-start; }
+.tr__h2 { margin-bottom: 48px; }
+.tr__h2--sig { margin-top: 104px; }
+
+.tr-pasos { margin: 0; padding: 0; list-style: none; }
+.tr-paso { position: relative; padding: 0 0 32px 72px; }
+.tr-paso::before { content: ''; position: absolute; left: 21px; top: 44px; bottom: 0; width: 2px; background: var(--sobre-oscuro); }
+.tr-paso--fin { padding-bottom: 0; }
+.tr-paso--fin::before { display: none; }
+.tr-paso__marca { position: absolute; left: 0; top: 0; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; font-family: var(--f-display); font-weight: 800; font-size: 20px; background: var(--navy); color: #fff; }
+.tr-paso:nth-child(1) .tr-paso__marca { background: var(--borde); color: var(--navy); }
+.tr-paso:nth-child(2) .tr-paso__marca { background: var(--sobre-oscuro-2); color: var(--navy); }
+.tr-paso:nth-child(3) .tr-paso__marca { background: var(--azul); color: #fff; }
+.tr-paso--fin .tr-paso__marca, .tr-paso--fin:nth-child(n) .tr-paso__marca { background: var(--amarillo); color: var(--navy); }
+.tr-paso__titulo { margin: 0 0 6px; padding-top: 10px; font-size: 24px; line-height: 1; letter-spacing: -.02em; }
+.tr-paso p { max-width: 520px; font-size: 16px; line-height: 1.6; color: var(--texto-2); }
+
+/* Formularios del trámite: tarjeta clara que pasa a navy */
+.tr-form { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 10px; padding: 20px 24px; background: var(--gris-fondo); color: var(--navy); transition: background-color var(--t-hover), color var(--t-hover); }
+.tr-form strong { display: block; font-size: 16px; }
+.tr-form__peso { font-size: 13px; color: var(--texto-2); transition: color var(--t-hover); }
+.tr-form__bajar { color: var(--navy); transition: color var(--t-hover); }
+.tr-form:hover { background: var(--navy); color: #fff; }
+.tr-form:hover .tr-form__peso { color: var(--sobre-oscuro); }
+.tr-form:hover .tr-form__bajar { color: var(--amarillo); }
+
+/* Al costado: ayuda y relacionados */
+.tr-dudas { padding: 28px; background: var(--amarillo); color: var(--navy); }
+.tr-dudas__titulo { margin-bottom: 8px; font-size: 24px; line-height: 1; font-weight: 800; letter-spacing: -.02em; }
+.tr-dudas p { margin-bottom: 16px; font-size: 14px; line-height: 1.5; }
+.tr-dudas__link { color: var(--navy); }
+.tr-rel { padding: 28px; border: 2px solid var(--borde); }
+.tr-rel__titulo { margin-bottom: 12px; }
+.tr-rel a { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid var(--sobre-oscuro); font-size: 24px; line-height: 1; font-weight: 800; letter-spacing: -.02em; }
+.tr-rel .flecha { color: var(--azul); }
+.tr-rel a:hover .flecha { transform: translate(3px, 3px); }

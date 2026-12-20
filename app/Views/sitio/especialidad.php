@@ -17,7 +17,7 @@ $proyectos = [
 ];
 $anios = [4, 5, 6, 7];
 $materias = $e['materias_por_anio'] ?? [];
-$largo = mb_strlen($e['nombre']) > 16;
+$largo = largo($e['nombre']) > 16;
 ?>
 <!-- ARRANQUE: la vitrina, un proyecto de alumnos como portada -->
 <header class="arranque arranque--profundo">

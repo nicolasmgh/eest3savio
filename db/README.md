@@ -2,10 +2,24 @@
 
 Basada en el modelo v2 (UML + DER). El código viejo y su BD están en `legacy/` y no se tocan.
 
+Los archivos no eligen base: la elegís vos en el comando. **Nunca los corras contra la base del sitio viejo.**
+
+Instalación desde cero (borra y recrea las tablas de esa base):
+
 ```bash
-mysql -u root -p < db/schema.sql               # crea la base eest3savio (borra las tablas si existen)
-mysql -u root -p eest3savio < db/seed.sql      # datos de prueba
+mysql -u root -p -e "CREATE DATABASE eest3savio_nuevo CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci"
+mysql -u root -p eest3savio_nuevo < db/schema.sql
+mysql -u root -p eest3savio_nuevo < db/seed.sql     # datos de prueba (opcional)
 ```
+
+Actualizar una base que ya existe, sin perder datos (usa `DB_NAME` del `.env`):
+
+```bash
+php bin/migrar.php --estado   # muestra las pendientes
+php bin/migrar.php            # las aplica
+```
+
+Cada cambio de esquema va en `db/migraciones/NNN_nombre.sql` **y** en `schema.sql` (que siempre refleja el esquema completo y marca esa migración como aplicada en la tabla `migracion`). Las migraciones cambian estructura, no cargan datos de prueba.
 
 Probado en MySQL 8.4 y MariaDB 10.11.
 

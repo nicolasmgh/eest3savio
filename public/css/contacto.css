@@ -1,0 +1,29 @@
+/* ===================================================== Contacto */
+.co-grilla { grid-template-columns: minmax(0, 1fr) 400px; gap: 64px; }
+.co-intro { color: var(--sobre-oscuro); }
+.co-intro > * + * { margin-top: 12px; }
+.ficha--links strong { overflow-wrap: anywhere; }
+
+.co-bajada { margin: 24px 0 40px; color: var(--texto-2); }
+.co-recibe { padding: 32px; background: var(--gris-fondo); border-left: 6px solid var(--amarillo); }
+.co-recibe strong { display: block; margin: 10px 0 8px; font-family: var(--f-display); font-weight: 800; font-size: 32px; line-height: 1; letter-spacing: -.03em; }
+.co-recibe p { font-size: 16px; line-height: 1.6; color: var(--texto-2); }
+
+.co-form[hidden] { display: none; }
+.co-motivos { margin-bottom: 40px; }
+.co-ops { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.co-campos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 10px; }
+.co-campos__ancho { grid-column: 1 / -1; }
+.co-campos textarea.in { min-height: 160px; resize: vertical; }
+.co-pie { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-top: 32px; }
+.co-pie p { font-size: 14px; color: var(--texto-2); }
+.co-pie .bt { flex: none; }
+.co-listo { padding: 32px; background: var(--gris-fondo); border-top: 6px solid var(--amarillo); outline: none; }
+.co-listo .titulo-bloque { margin-bottom: 8px; }
+.co-listo .bajada { margin-bottom: 16px; }
+
+.co-dir { color: var(--texto-2); }
+.co-mapa { display: flex; width: 100%; height: 420px; border: 0; background: var(--borde); }
+.co-llegar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 64px; margin: 48px 0 0; padding: 28px 0 0; list-style: none; border-top: 2px solid var(--navy); }
+.co-llegar strong { display: block; margin: 10px 0; font-size: 24px; line-height: 1; letter-spacing: -.02em; }
+.co-llegar p { font-size: 16px; line-height: 1.6; color: var(--texto-2); }

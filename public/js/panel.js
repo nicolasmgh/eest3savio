@@ -77,6 +77,17 @@
     avisar(cuerpo.error || 'No se pudo guardar. Revisá la conexión y probá de nuevo.', true);
   }
 
+  // Inputs de archivo que mandan su formulario apenas se elige (Reemplazar PDF)
+  document.addEventListener('change', (e) => {
+    if (e.target.matches('[data-enviar-al-elegir]') && e.target.files.length) e.target.form.requestSubmit();
+  });
+  // Nombre del PDF elegido
+  document.addEventListener('change', (e) => {
+    if (!e.target.matches('[data-pdf-input]') || !e.target.files.length) return;
+    const n = e.target.closest('label').querySelector('[data-pdf-nombre]');
+    if (n) n.textContent = e.target.files[0].name;
+  });
+
   document.addEventListener('submit', (e) => {
     const form = e.target.closest('form[data-panel]');
     if (!form) return;

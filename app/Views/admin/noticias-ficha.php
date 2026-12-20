@@ -14,7 +14,7 @@ $titulo = $nueva ? 'Nueva noticia' : 'Editar noticia';
 $js = ['js/panel-editor.js'];
 $accion = $nueva ? '/admin/noticias' : '/admin/noticias/' . (int) $n['id'];
 $volver = $nueva ? '/admin/noticias/{id}' : '';
-$catActual = $categorias[$n['categoria_id']] ?? (reset($categorias) ?: '');
+$catActual = ($n['categoria_id'] !== null ? $categorias[$n['categoria_id']] ?? null : null) ?? (reset($categorias) ?: '');
 ?>
 <p class="pn-miga"><a href="/admin/noticias">Noticias</a> / <?= $nueva ? 'Nueva' : e($n['titulo']) ?></p>
 <h1 class="d pn-titulo pn-titulo--ficha"><?= $nueva ? 'Nueva noticia' : 'Editar noticia' ?></h1>

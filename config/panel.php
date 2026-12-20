@@ -32,7 +32,14 @@ $categoriasGaleria = fn (): array => array_column(
     'categoria'
 );
 
+$archivos = fn (): array => [
+    'grupos' => array_column($consulta('SELECT id, nombre FROM archivo_grupo ORDER BY orden, nombre'), 'nombre', 'id'),
+    'tipos' => ['formulario' => 'Formularios', 'anexo' => 'Anexos', 'horario' => 'Horarios', 'curricular' => 'Diseños curriculares', 'convivencia' => 'Convivencia'],
+];
+
 return [
+    'archivos' => $archivos,
+    'archivos-ficha' => $archivos,
     'albumes' => function (array $d) use ($consulta, $categoriasGaleria): array {
         $ids = array_map('intval', array_column($d['res']['items'], 'id'));
         $media = [];

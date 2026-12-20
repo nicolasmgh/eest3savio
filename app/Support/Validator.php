@@ -7,7 +7,7 @@ use App\Core\Database;
 
 /**
  * Validación por reglas, separadas con "|":
- *   required, string:200, text, html, int, min:1, max:7, bool, bool:1, date, datetime,
+ *   required, string:200, text, html, int, min:1, max:7, bool, bool:1, date, datetime, time,
  *   email:150, url, in:a,b,c, dni, exists:tabla
  * Los campos vacíos no obligatorios quedan en null.
  * bool: si no viene, vale 0 (o el valor por defecto de bool:1). En los formularios HTML
@@ -75,6 +75,7 @@ final class Validator
                 'max'      => $valor <= (int) $arg ? $valor : throw new \InvalidArgumentException("Máximo $arg."),
                 'date'     => self::fecha($valor, 'Y-m-d', ['Y-m-d']),
                 'datetime' => self::fecha($valor, 'Y-m-d H:i:s', ['Y-m-d\TH:i', 'Y-m-d H:i', 'Y-m-d H:i:s', 'Y-m-d\TH:i:s']),
+                'time'     => self::fecha($valor, 'H:i:s', ['H:i', 'H:i:s']),
                 'email'    => self::email($valor, (int) ($arg ?? 150)),
                 'url'      => self::url($valor),
                 'in'       => in_array($valor, explode(',', (string) $arg), true)

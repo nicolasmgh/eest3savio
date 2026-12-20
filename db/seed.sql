@@ -13,6 +13,11 @@ USE eest3savio;
 SET NAMES utf8mb4;
 
 -- ---------- Archivos ----------
+INSERT INTO archivo_grupo (id, nombre, descripcion, orden) VALUES
+ (1, 'Salidas educativas',      'Autorizaciones para viajes, visitas y salidas fuera de la escuela.', 1),
+ (2, 'Asistencia',              'Justificación de inasistencias y retiros anticipados.', 2),
+ (3, 'Inscripciones y pases',   'Formularios para inscribirse, pedir un pase o una constancia.', 3);
+
 INSERT INTO archivo (id, titulo, tipo, ruta) VALUES
  (1, 'Diseño curricular — Programación',          'curricular',  '/uploads/pdf/curricular-programacion.pdf'),
  (2, 'Diseño curricular — Informática',           'curricular',  '/uploads/pdf/curricular-informatica.pdf'),
@@ -24,7 +29,18 @@ INSERT INTO archivo (id, titulo, tipo, ruta) VALUES
  (8, 'Código de convivencia',                     'convivencia', '/uploads/pdf/codigo-convivencia.pdf'),
  (9, 'Formulario de pase',                        'formulario',  '/uploads/pdf/formulario-pase.pdf'),
  (10,'Constancia de alumno regular',              'formulario',  '/uploads/pdf/constancia-alumno-regular.pdf'),
- (11,'Anexo — Autorización de salida',            'anexo',       '/uploads/pdf/anexo-autorizacion-salida.pdf');
+ (11,'Anexo — Autorización de salida',            'anexo',       '/uploads/pdf/anexo-autorizacion-salida.pdf'),
+ (12,'Autorización de salida educativa',          'formulario',  '/uploads/pdf/autorizacion-salida-educativa.pdf'),
+ (13,'Justificación de inasistencias',            'formulario',  '/uploads/pdf/justificacion-inasistencias.pdf'),
+ (14,'Retiro anticipado',                         'formulario',  '/uploads/pdf/retiro-anticipado.pdf');
+
+-- Datos de la pantalla Formularios (descripción, grupo y si lleva aprobación de la escuela)
+UPDATE archivo SET grupo_id = 3, descripcion = 'Para pedir el pase a otra escuela. Lo firma la dirección.', requiere_aprobacion = 1 WHERE id = 9;
+UPDATE archivo SET grupo_id = 3, descripcion = 'Certifica que el alumno cursa en la escuela.' WHERE id = 10;
+UPDATE archivo SET grupo_id = 1, descripcion = 'Anexo con los datos del viaje y de contacto de la familia.' WHERE id = 11;
+UPDATE archivo SET grupo_id = 1, descripcion = 'La firma un adulto responsable y la aprueba la dirección antes de la salida.', requiere_aprobacion = 1 WHERE id = 12;
+UPDATE archivo SET grupo_id = 2, descripcion = 'Se entrega en preceptoría dentro de las 48 h, con el certificado si corresponde.' WHERE id = 13;
+UPDATE archivo SET grupo_id = 2, descripcion = 'Para retirar al alumno antes de hora. Solo adultos autorizados.', requiere_aprobacion = 1 WHERE id = 14;
 
 -- ---------- Especialidades ----------
 INSERT INTO especialidad (id, nombre, slug, descripcion, perfil_egresado, titulo_otorgado, imagen, diseno_archivo_id, orden) VALUES
@@ -50,16 +66,58 @@ INSERT INTO especialidad (id, nombre, slug, descripcion, perfil_egresado, titulo
      'Maestro Mayor de Obras', '/img/especialidades/mmo.jpg', 5, 5);
 
 -- ---------- Cursos (Ciclo Básico sin especialidad) ----------
-INSERT INTO curso (id, anio, division, turno, especialidad_id, horario_archivo_id) VALUES
- (1, 1, 1, 'manana', NULL, 6),
- (2, 1, 2, 'tarde',  NULL, NULL),
- (3, 2, 1, 'manana', NULL, NULL),
- (4, 3, 1, 'tarde',  NULL, NULL),
- (5, 4, 1, 'manana', 1, 7),
- (6, 4, 2, 'tarde',  4, NULL),
- (7, 5, 1, 'manana', 2, NULL),
- (8, 6, 1, 'tarde',  3, NULL),
- (9, 7, 1, 'vespertino', 5, NULL);
+-- 1º1 a 7º7 (TENTATIVO: falta la lista real de la escuela). Cada curso tiene un solo turno.
+-- id = (año - 1) * 7 + división. Especialidad desde 4º.
+INSERT INTO curso (id, anio, division, turno, entrada, salida, contraturno, taller, preceptor, especialidad_id, horario_archivo_id) VALUES
+ (1, 1, 1, 'manana', '07:30:00', '12:10:00', 'Martes y jueves, 13:30 a 16:30', 'Taller rotativo de Ciclo Básico', 'Graciela Benítez', NULL, 6),
+ (2, 1, 2, 'tarde', '13:00:00', '17:40:00', 'Lunes y miércoles, 8:00 a 11:00', 'Taller rotativo de Ciclo Básico', 'Marcelo Ríos', NULL, NULL),
+ (3, 1, 3, 'manana', '07:30:00', '12:10:00', 'Martes y jueves, 13:30 a 16:30', 'Taller rotativo de Ciclo Básico', 'Silvia Acosta', NULL, NULL),
+ (4, 1, 4, 'tarde', '13:00:00', '17:40:00', 'Lunes y miércoles, 8:00 a 11:00', 'Taller rotativo de Ciclo Básico', 'Daniel Ferreyra', NULL, NULL),
+ (5, 1, 5, 'manana', '07:30:00', '12:10:00', 'Martes y jueves, 13:30 a 16:30', 'Taller rotativo de Ciclo Básico', 'Patricia Molina', NULL, NULL),
+ (6, 1, 6, 'tarde', '13:00:00', '17:40:00', 'Lunes y miércoles, 8:00 a 11:00', 'Taller rotativo de Ciclo Básico', 'Hernán Godoy', NULL, NULL),
+ (7, 1, 7, 'manana', '07:30:00', '12:10:00', 'Martes y jueves, 13:30 a 16:30', 'Taller rotativo de Ciclo Básico', 'Laura Ibáñez', NULL, NULL),
+ (8, 2, 1, 'manana', '07:30:00', '12:10:00', 'Martes y jueves, 13:30 a 16:30', 'Taller rotativo de Ciclo Básico', 'Graciela Benítez', NULL, NULL),
+ (9, 2, 2, 'tarde', '13:00:00', '17:40:00', 'Lunes y miércoles, 8:00 a 11:00', 'Taller rotativo de Ciclo Básico', 'Marcelo Ríos', NULL, NULL),
+ (10, 2, 3, 'manana', '07:30:00', '12:10:00', 'Martes y jueves, 13:30 a 16:30', 'Taller rotativo de Ciclo Básico', 'Silvia Acosta', NULL, NULL),
+ (11, 2, 4, 'tarde', '13:00:00', '17:40:00', 'Lunes y miércoles, 8:00 a 11:00', 'Taller rotativo de Ciclo Básico', 'Daniel Ferreyra', NULL, NULL),
+ (12, 2, 5, 'manana', '07:30:00', '12:10:00', 'Martes y jueves, 13:30 a 16:30', 'Taller rotativo de Ciclo Básico', 'Patricia Molina', NULL, NULL),
+ (13, 2, 6, 'tarde', '13:00:00', '17:40:00', 'Lunes y miércoles, 8:00 a 11:00', 'Taller rotativo de Ciclo Básico', 'Hernán Godoy', NULL, NULL),
+ (14, 2, 7, 'manana', '07:30:00', '12:10:00', 'Martes y jueves, 13:30 a 16:30', 'Taller rotativo de Ciclo Básico', 'Laura Ibáñez', NULL, NULL),
+ (15, 3, 1, 'manana', '07:30:00', '12:10:00', 'Martes y jueves, 13:30 a 16:30', 'Taller rotativo de Ciclo Básico', 'Graciela Benítez', NULL, NULL),
+ (16, 3, 2, 'tarde', '13:00:00', '17:40:00', 'Lunes y miércoles, 8:00 a 11:00', 'Taller rotativo de Ciclo Básico', 'Marcelo Ríos', NULL, NULL),
+ (17, 3, 3, 'manana', '07:30:00', '12:10:00', 'Martes y jueves, 13:30 a 16:30', 'Taller rotativo de Ciclo Básico', 'Silvia Acosta', NULL, NULL),
+ (18, 3, 4, 'tarde', '13:00:00', '17:40:00', 'Lunes y miércoles, 8:00 a 11:00', 'Taller rotativo de Ciclo Básico', 'Daniel Ferreyra', NULL, NULL),
+ (19, 3, 5, 'manana', '07:30:00', '12:10:00', 'Martes y jueves, 13:30 a 16:30', 'Taller rotativo de Ciclo Básico', 'Patricia Molina', NULL, NULL),
+ (20, 3, 6, 'tarde', '13:00:00', '17:40:00', 'Lunes y miércoles, 8:00 a 11:00', 'Taller rotativo de Ciclo Básico', 'Hernán Godoy', NULL, NULL),
+ (21, 3, 7, 'manana', '07:30:00', '12:10:00', 'Martes y jueves, 13:30 a 16:30', 'Taller rotativo de Ciclo Básico', 'Laura Ibáñez', NULL, NULL),
+ (22, 4, 1, 'manana', '07:30:00', '12:10:00', 'Martes y jueves, 13:30 a 16:30', 'Taller de Programación', 'Graciela Benítez', 1, 7),
+ (23, 4, 2, 'tarde', '13:00:00', '17:40:00', 'Lunes y miércoles, 8:00 a 11:00', 'Taller de Electromecánica', 'Marcelo Ríos', 4, NULL),
+ (24, 4, 3, 'manana', '07:30:00', '12:10:00', 'Martes y jueves, 13:30 a 16:30', 'Taller de Informática', 'Silvia Acosta', 2, NULL),
+ (25, 4, 4, 'tarde', '13:00:00', '17:40:00', 'Lunes y miércoles, 8:00 a 11:00', 'Taller de Alimentos', 'Daniel Ferreyra', 3, NULL),
+ (26, 4, 5, 'manana', '07:30:00', '12:10:00', 'Martes y jueves, 13:30 a 16:30', 'Taller de Maestro Mayor de Obras', 'Patricia Molina', 5, NULL),
+ (27, 4, 6, 'tarde', '13:00:00', '17:40:00', 'Lunes y miércoles, 8:00 a 11:00', 'Taller de Programación', 'Hernán Godoy', 1, NULL),
+ (28, 4, 7, 'manana', '07:30:00', '12:10:00', 'Martes y jueves, 13:30 a 16:30', 'Taller de Electromecánica', 'Laura Ibáñez', 4, NULL),
+ (29, 5, 1, 'manana', '07:30:00', '12:10:00', 'Martes y jueves, 13:30 a 16:30', 'Taller de Programación', 'Graciela Benítez', 1, NULL),
+ (30, 5, 2, 'tarde', '13:00:00', '17:40:00', 'Lunes y miércoles, 8:00 a 11:00', 'Taller de Electromecánica', 'Marcelo Ríos', 4, NULL),
+ (31, 5, 3, 'manana', '07:30:00', '12:10:00', 'Martes y jueves, 13:30 a 16:30', 'Taller de Informática', 'Silvia Acosta', 2, NULL),
+ (32, 5, 4, 'tarde', '13:00:00', '17:40:00', 'Lunes y miércoles, 8:00 a 11:00', 'Taller de Alimentos', 'Daniel Ferreyra', 3, NULL),
+ (33, 5, 5, 'manana', '07:30:00', '12:10:00', 'Martes y jueves, 13:30 a 16:30', 'Taller de Maestro Mayor de Obras', 'Patricia Molina', 5, NULL),
+ (34, 5, 6, 'tarde', '13:00:00', '17:40:00', 'Lunes y miércoles, 8:00 a 11:00', 'Taller de Programación', 'Hernán Godoy', 1, NULL),
+ (35, 5, 7, 'manana', '07:30:00', '12:10:00', 'Martes y jueves, 13:30 a 16:30', 'Taller de Electromecánica', 'Laura Ibáñez', 4, NULL),
+ (36, 6, 1, 'manana', '07:30:00', '12:10:00', 'Martes y jueves, 13:30 a 16:30', 'Taller de Programación', 'Graciela Benítez', 1, NULL),
+ (37, 6, 2, 'tarde', '13:00:00', '17:40:00', 'Lunes y miércoles, 8:00 a 11:00', 'Taller de Electromecánica', 'Marcelo Ríos', 4, NULL),
+ (38, 6, 3, 'manana', '07:30:00', '12:10:00', 'Martes y jueves, 13:30 a 16:30', 'Taller de Informática', 'Silvia Acosta', 2, NULL),
+ (39, 6, 4, 'tarde', '13:00:00', '17:40:00', 'Lunes y miércoles, 8:00 a 11:00', 'Taller de Alimentos', 'Daniel Ferreyra', 3, NULL),
+ (40, 6, 5, 'manana', '07:30:00', '12:10:00', 'Martes y jueves, 13:30 a 16:30', 'Taller de Maestro Mayor de Obras', 'Patricia Molina', 5, NULL),
+ (41, 6, 6, 'tarde', '13:00:00', '17:40:00', 'Lunes y miércoles, 8:00 a 11:00', 'Taller de Programación', 'Hernán Godoy', 1, NULL),
+ (42, 6, 7, 'manana', '07:30:00', '12:10:00', 'Martes y jueves, 13:30 a 16:30', 'Taller de Electromecánica', 'Laura Ibáñez', 4, NULL),
+ (43, 7, 1, 'manana', '07:30:00', '12:10:00', 'Martes y jueves, 13:30 a 16:30', 'Taller de Programación', 'Graciela Benítez', 1, NULL),
+ (44, 7, 2, 'tarde', '13:00:00', '17:40:00', 'Lunes y miércoles, 8:00 a 11:00', 'Taller de Electromecánica', 'Marcelo Ríos', 4, NULL),
+ (45, 7, 3, 'manana', '07:30:00', '12:10:00', 'Martes y jueves, 13:30 a 16:30', 'Taller de Informática', 'Silvia Acosta', 2, NULL),
+ (46, 7, 4, 'tarde', '13:00:00', '17:40:00', 'Lunes y miércoles, 8:00 a 11:00', 'Taller de Alimentos', 'Daniel Ferreyra', 3, NULL),
+ (47, 7, 5, 'manana', '07:30:00', '12:10:00', 'Martes y jueves, 13:30 a 16:30', 'Taller de Maestro Mayor de Obras', 'Patricia Molina', 5, NULL),
+ (48, 7, 6, 'tarde', '13:00:00', '17:40:00', 'Lunes y miércoles, 8:00 a 11:00', 'Taller de Programación', 'Hernán Godoy', 1, NULL),
+ (49, 7, 7, 'manana', '07:30:00', '12:10:00', 'Martes y jueves, 13:30 a 16:30', 'Taller de Electromecánica', 'Laura Ibáñez', 4, NULL);
 
 -- ---------- Materias (muestra) ----------
 INSERT INTO materia (nombre, anio, especialidad_id) VALUES
@@ -80,10 +138,10 @@ INSERT INTO admin (id, nombre, email, password_hash, rol) VALUES
 -- ---------- Alumnos (contraseña = DNI) ----------
 INSERT INTO alumno (legajo, dni, nombre, apellido, email, curso_id, password_hash, debe_cambiar_pass, activo, ultimo_ingreso) VALUES
  ('A-0001', '47111222', 'Martina', 'Gómez',    NULL,                 1, '$2y$10$fIicsY.FIElJg/fjmMGuZuyQHnUDsWOVhJs5PteF/nZsBCbYKr.x2', 1, 1, NULL),
- ('A-0002', '47333444', 'Thiago',  'Fernández','thiago@mail.test',   3, '$2y$10$M24mfItiiVF64fRSja7hhOSBZzDfgNjMQmTm68Jrr9kUzMx5zFHri', 1, 1, NULL),
- ('A-0003', '46555666', 'Valentina','López',   NULL,                 5, '$2y$10$KTJ5ejXp/JS7EOAYO.Ph5OMLe3DigpZJ7teXpS9tR2c3DcTLwqsl.', 1, 1, NULL),
- ('A-0004', '46777888', 'Bautista','Rodríguez',NULL,                 6, '$2y$10$PsjSoI7.QHcJbenKmLjQjuHMGAihaz8Mdb9A4oYMu8rsShG9RSSvu', 1, 0, NULL),
- ('A-0005', '45999000', 'Lucía',   'Martínez', 'lucia@mail.test',    9, '$2y$10$BMBbpyIYxmwwuIp1i5LftuKhMV8QCh8UZBh2e7GBbDb8xJM3fRfVu', 0, 1, '2026-12-10 18:30:00');
+ ('A-0002', '47333444', 'Thiago',  'Fernández','thiago@mail.test',   8, '$2y$10$M24mfItiiVF64fRSja7hhOSBZzDfgNjMQmTm68Jrr9kUzMx5zFHri', 1, 1, NULL),
+ ('A-0003', '46555666', 'Valentina','López',   NULL,                22, '$2y$10$KTJ5ejXp/JS7EOAYO.Ph5OMLe3DigpZJ7teXpS9tR2c3DcTLwqsl.', 1, 1, NULL),
+ ('A-0004', '46777888', 'Bautista','Rodríguez',NULL,                23, '$2y$10$PsjSoI7.QHcJbenKmLjQjuHMGAihaz8Mdb9A4oYMu8rsShG9RSSvu', 1, 0, NULL),
+ ('A-0005', '45999000', 'Lucía',   'Martínez', 'lucia@mail.test',   43, '$2y$10$BMBbpyIYxmwwuIp1i5LftuKhMV8QCh8UZBh2e7GBbDb8xJM3fRfVu', 0, 1, '2026-12-10 18:30:00');
 
 -- ---------- Categorías ----------
 INSERT INTO categoria (id, nombre, slug) VALUES
@@ -141,7 +199,25 @@ INSERT INTO evento (titulo, slug, descripcion, inicio, fin, todo_el_dia, lugar, 
  ('Charla: ¿qué especialidad elijo?', 'charla-especialidades-2027', 'Para alumnos de 3º y sus familias.',
   '2027-02-18 18:00:00', '2027-02-18 19:30:00', 0, 'SUM', NULL, 2),
  ('Inicio de clases', 'inicio-clases-2027', NULL,
-  '2027-03-02 00:00:00', NULL, 1, NULL, NULL, 1);
+  '2027-03-02 00:00:00', NULL, 1, NULL, NULL, 1),
+ ('Inscripción a mesas de febrero', 'inscripcion-mesas-febrero-2027', 'Anotate a las mesas de examen de previas en preceptoría o por el campus.',
+  '2027-02-01 00:00:00', '2027-02-12 23:59:00', 1, 'Preceptoría', NULL, 1),
+ ('Mesas de examen de febrero', 'mesas-examen-febrero-2027', 'Mesas de previas y regulares. Traer DNI y libreta.',
+  '2027-02-22 00:00:00', '2027-02-26 23:59:00', 1, 'Edificio principal', NULL, 1),
+ ('Feriado de Carnaval', 'feriado-carnaval-2027', 'No hay clases.',
+  '2027-02-08 00:00:00', '2027-02-09 23:59:00', 1, NULL, NULL, 2),
+ ('Reunión de familias de 1º año', 'reunion-familias-primero-2027', 'Presentación del Ciclo Básico, preceptores y normas de convivencia.',
+  '2027-03-05 18:00:00', '2027-03-05 19:30:00', 0, 'SUM', NULL, 2),
+ ('Cierre del primer trimestre', 'cierre-primer-trimestre-2027', 'Último día para cargar notas del trimestre.',
+  '2027-05-28 00:00:00', NULL, 1, NULL, NULL, 1);
+
+-- Público ("Lo que viene" filtra por alumnos / familias) y etiqueta de cada evento
+UPDATE evento SET publico = 'familias' WHERE slug IN ('charla-especialidades-2027', 'reunion-familias-primero-2027');
+UPDATE evento SET publico = 'alumnos', etiqueta = 'Mesas' WHERE slug IN ('inscripcion-mesas-febrero-2027', 'mesas-examen-febrero-2027');
+UPDATE evento SET etiqueta = 'Feriado' WHERE slug IN ('feriado-carnaval-2027', 'receso-verano-2027');
+UPDATE evento SET publico = 'alumnos', etiqueta = 'Trimestre' WHERE slug = 'cierre-primer-trimestre-2027';
+UPDATE evento SET etiqueta = 'Inscripciones' WHERE slug = 'apertura-inscripciones-2027';
+UPDATE evento SET etiqueta = 'Institucional' WHERE slug IN ('muestra-anual-2026', 'acto-egresados-2026', 'inicio-clases-2027');
 
 -- ---------- Trámites ----------
 INSERT INTO tramite (id, titulo, slug, publico, pasos, requisitos, donde_ir, destacado) VALUES
@@ -156,7 +232,30 @@ INSERT INTO tramite (id, titulo, slug, publico, pasos, requisitos, donde_ir, des
  (4, 'Reset de contraseña del campus', 'reset-contrasena', 'alumnos',
   '<ol><li>Acercate a secretaría con tu DNI.</li></ol>', '<ul><li>DNI</li></ul>', 'Secretaría', 1);
 
-INSERT INTO tramite_archivo (tramite_id, archivo_id) VALUES (1, 10), (2, 9), (3, 11);
+INSERT INTO tramite (id, titulo, slug, publico, pasos, requisitos, donde_ir, destacado) VALUES
+ (5, 'Justificar una inasistencia', 'justificar-inasistencia', 'familias',
+  '<ol><li>Descargá el formulario de justificación.</li><li>Completalo y adjuntá el certificado si es por salud.</li><li>Entregalo en preceptoría dentro de las 48 h.</li></ol>',
+  '<ul><li>Certificado médico (si corresponde)</li></ul>', 'Preceptoría del turno', 1),
+ (6, 'Anotarse a mesas de examen', 'anotarse-mesas', 'alumnos',
+  '<ol><li>Revisá qué materias tenés previas.</li><li>Anotate en preceptoría o desde el campus.</li><li>Presentate el día de la mesa con DNI.</li></ol>',
+  '<ul><li>DNI</li><li>Libreta</li></ul>', 'Preceptoría', 1);
+
+-- Datos de la pantalla Trámite (rótulo, quién, plazo, por dónde, orden)
+UPDATE tramite SET etiqueta = 'Constancias', bajada = 'Para presentar en otra institución, en ANSES o en el trabajo.',
+  quien = 'El alumno o un adulto responsable', plazo = 'Se entrega en 48 h hábiles', como = 'Presencial en secretaría', orden = 1 WHERE id = 1;
+UPDATE tramite SET etiqueta = 'Pases', bajada = 'Si el alumno se cambia a otra escuela.',
+  quien = 'Un adulto responsable', plazo = 'Hasta 10 días hábiles', como = 'Presencial en dirección', orden = 2 WHERE id = 2;
+UPDATE tramite SET etiqueta = 'Salidas', bajada = 'Autorización para salidas educativas y viajes.',
+  quien = 'Un adulto responsable', plazo = 'Hasta 3 días antes de la salida', como = 'En papel, al preceptor', orden = 3 WHERE id = 3;
+UPDATE tramite SET etiqueta = 'Campus', bajada = 'Si no podés entrar al campus.',
+  quien = 'El alumno', plazo = 'En el momento', como = 'Presencial en secretaría', orden = 4 WHERE id = 4;
+UPDATE tramite SET etiqueta = 'Asistencia', bajada = 'Cuando el alumno faltó a clase.',
+  quien = 'Un adulto responsable', plazo = 'Dentro de las 48 h', como = 'En papel, en preceptoría', orden = 5 WHERE id = 5;
+UPDATE tramite SET etiqueta = 'Mesas', bajada = 'Para rendir materias previas o pendientes.',
+  quien = 'El alumno', plazo = 'Hasta la fecha de cierre de inscripción', como = 'Preceptoría o campus',
+  enlace = '/campus', orden = 6 WHERE id = 6;
+
+INSERT INTO tramite_archivo (tramite_id, archivo_id) VALUES (1, 10), (2, 9), (3, 11), (3, 12), (5, 13);
 
 -- ---------- FAQ ----------
 INSERT INTO faq (pregunta, respuesta, categoria, orden) VALUES
@@ -164,14 +263,22 @@ INSERT INTO faq (pregunta, respuesta, categoria, orden) VALUES
  ('¿Hay vacantes para pases?', 'Depende del año. Las vacantes vigentes se muestran en la página de Pases.', 'inscripciones', 2),
  ('¿Cómo entro al campus?', 'Con tu legajo. La primera vez, la contraseña es tu DNI y te pide cambiarla.', 'alumnos', 1),
  ('Me olvidé la contraseña', 'Pedí el reset en secretaría: vuelve a ser tu DNI.', 'alumnos', 2),
- ('¿En qué año se elige la especialidad?', 'Al terminar 3º, para cursar 4º.', 'especialidades', 1);
+ ('¿En qué año se elige la especialidad?', 'Al terminar 3º, para cursar 4º.', 'especialidades', 1),
+ ('¿Cómo me comunico con el preceptor?', 'Por el cuaderno de comunicaciones o en preceptoría, en el horario del turno.', 'familias', 1),
+ ('¿Quién puede retirar al alumno antes de hora?', 'Solo los adultos autorizados en la ficha, con DNI y el formulario de retiro anticipado.', 'familias', 2),
+ ('¿Qué es el contraturno?', 'Son las horas de taller o educación física en el turno opuesto. Cada curso tiene sus días.', 'cursada', 1),
+ ('¿Cuántas faltas puedo tener?', 'El régimen de asistencia fija el máximo por año. Consultá tu situación en preceptoría.', 'cursada', 2),
+ ('¿Cuánto tarda una constancia?', 'Se entrega en 48 h hábiles desde el pedido en secretaría.', 'tramites', 1),
+ ('¿Puedo hacer los trámites online?', 'Algunos sí: los formularios se descargan de la web. La entrega es presencial.', 'tramites', 2);
 
 -- ---------- Páginas y zonas editables (claves tentativas) ----------
 INSERT INTO pagina (id, slug, titulo, estado, editado_por, editado_en, publicado_en) VALUES
  (1, 'institucional',  'Institucional',  'cambios_sin_publicar', 2, '2026-12-18 11:00:00', '2026-12-01 10:00:00'),
  (2, 'ciclo-basico',   'Ciclo Básico',   'publicada', 1, '2026-12-01 10:00:00', '2026-12-01 10:00:00'),
  (3, 'pases',          'Pases',          'publicada', 1, '2026-12-01 10:00:00', '2026-12-01 10:00:00'),
- (4, 'inscripciones',  'Inscripciones',  'publicada', 1, '2026-12-01 10:00:00', '2026-12-01 10:00:00');
+ (4, 'inscripciones',  'Inscripciones',  'publicada', 1, '2026-12-01 10:00:00', '2026-12-01 10:00:00'),
+ (5, 'alumnos',        'Alumnos',        'publicada', 1, '2026-12-20 10:00:00', '2026-12-20 10:00:00'),
+ (6, 'familias',       'Familias',       'publicada', 1, '2026-12-20 10:00:00', '2026-12-20 10:00:00');
 
 INSERT INTO pagina_zona (pagina_id, clave, tipo, valor_borrador, valor_publicado, orden) VALUES
  -- Institucional (6). "historia" tiene un cambio sin publicar.
@@ -205,7 +312,18 @@ INSERT INTO pagina_zona (pagina_id, clave, tipo, valor_borrador, valor_publicado
                            '[{"texto":"Completá el formulario online"},{"texto":"Guardá tu código"},{"texto":"Esperá la confirmación"}]', 2),
  (4, 'imagen',    'imagen', '{"url":"/img/inscripciones.jpg","alt":"Familias en secretaría"}', '{"url":"/img/inscripciones.jpg","alt":"Familias en secretaría"}', 3),
  (4, 'aclaracion','texto', '"La inscripción no garantiza la vacante hasta que la escuela la confirme."',
-                           '"La inscripción no garantiza la vacante hasta que la escuela la confirme."', 4);
+                           '"La inscripción no garantiza la vacante hasta que la escuela la confirme."', 4),
+ -- Alumnos y Familias
+ (5, 'intro', 'texto_formato', '"<p>Horarios, mesas, trámites y el campus: todo lo que necesitás para tu cursada.</p>"',
+                     '"<p>Horarios, mesas, trámites y el campus: todo lo que necesitás para tu cursada.</p>"', 1),
+ (6, 'intro', 'texto_formato', '"<p>Lo que las familias necesitan saber: con quién hablar, cómo justificar faltas y qué autorizaciones firmar.</p>"',
+                     '"<p>Lo que las familias necesitan saber: con quién hablar, cómo justificar faltas y qué autorizaciones firmar.</p>"', 1),
+ (6, 'imagen', 'imagen', '{"url": "/img/familias.jpg", "alt": "Familias en la entrada de la escuela"}',
+                     '{"url": "/img/familias.jpg", "alt": "Familias en la entrada de la escuela"}', 2),
+ (6, 'areas', 'lista', '[{"titulo": "Preceptoría", "texto": "Asistencia, retiros y comunicaciones del día a día.", "telefono": "(0348) 000-0001", "horario": "Lunes a viernes, 7:15 a 18"}, {"titulo": "Secretaría", "texto": "Constancias, pases, inscripciones y documentación.", "telefono": "(0348) 000-0002", "horario": "Lunes a viernes, 8 a 12 y 13 a 17"}, {"titulo": "Dirección", "texto": "Reuniones con el equipo directivo, con turno previo.", "telefono": "(0348) 000-0003", "horario": "Lunes a viernes, 9 a 12"}, {"titulo": "Equipo de Orientación Escolar", "texto": "Acompañamiento a alumnos y familias.", "telefono": "(0348) 000-0004", "horario": "Martes y jueves, 9 a 15"}]',
+                     '[{"titulo": "Preceptoría", "texto": "Asistencia, retiros y comunicaciones del día a día.", "telefono": "(0348) 000-0001", "horario": "Lunes a viernes, 7:15 a 18"}, {"titulo": "Secretaría", "texto": "Constancias, pases, inscripciones y documentación.", "telefono": "(0348) 000-0002", "horario": "Lunes a viernes, 8 a 12 y 13 a 17"}, {"titulo": "Dirección", "texto": "Reuniones con el equipo directivo, con turno previo.", "telefono": "(0348) 000-0003", "horario": "Lunes a viernes, 9 a 12"}, {"titulo": "Equipo de Orientación Escolar", "texto": "Acompañamiento a alumnos y familias.", "telefono": "(0348) 000-0004", "horario": "Martes y jueves, 9 a 15"}]', 3),
+ (6, 'cooperadora', 'texto_formato', '"<p>La cooperadora ayuda a mantener talleres y equipamiento. Podés asociarte en secretaría; la cuota es voluntaria.</p>"',
+                     '"<p>La cooperadora ayuda a mantener talleres y equipamiento. Podés asociarte en secretaría; la cuota es voluntaria.</p>"', 4);
 
 -- ---------- Períodos de inscripción y vacantes ----------
 INSERT INTO periodo_inscripcion (id, tipo, ciclo_lectivo, apertura, cierre) VALUES
@@ -236,10 +354,11 @@ INSERT INTO responsable (inscripcion_id, nombre, dni, telefono, email, vinculo) 
  (4, 'Mónica Romero', '31888999', '11 5555-0005', 'monica@mail.test','tutora');
 
 -- ---------- Formularios públicos ----------
-INSERT INTO sugerencia (tipo, texto, url_origen, estado, creada_en) VALUES
- ('sugerencia', 'Estaría bueno ver el menú del comedor en la web.', '/', 'nueva', '2026-12-17 13:20:00'),
- ('error', 'El PDF de horarios de 4º 1ª no abre en el celular.', '/alumnos/horarios', 'leida', '2026-12-14 21:05:00'),
- ('sugerencia', 'Agregar fotos de los talleres.', '/institucional', 'resuelta', '2026-11-30 09:10:00');
+INSERT INTO sugerencia (tipo, texto, email, url_origen, estado, creada_en) VALUES
+ ('sugerencia', 'Estaría bueno ver el menú del comedor en la web.', NULL, '/', 'nueva', '2026-12-17 13:20:00'),
+ ('error', 'El PDF de horarios de 4º 1ª no abre en el celular.', NULL, '/alumnos/horarios', 'leida', '2026-12-14 21:05:00'),
+ ('sugerencia', 'Agregar fotos de los talleres.', NULL, '/institucional', 'resuelta', '2026-11-30 09:10:00'),
+ ('sugerencia', 'Podrían publicar el cronograma de mesas con más anticipación.', 'familia3@mail.test', '/alumnos', 'nueva', '2026-12-19 08:00:00');
 
 INSERT INTO suscripcion (email, noticias, eventos, confirmada, token) VALUES
  ('familia1@mail.test', 1, 1, 1, SHA2('seed-token-1', 256)),

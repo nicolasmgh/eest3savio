@@ -115,10 +115,11 @@ return [
             'titulo'    => 'required|string:150',
             'slug'      => 'string:170',
             'fecha'     => 'required|date',
+            'categoria' => 'string:40',
             'publicado' => 'bool',
         ],
         orden: 'fecha DESC',
-        filtros: ['publicado' => 'publicado'],
+        filtros: ['publicado' => 'publicado', 'categoria' => 'categoria'],
         busqueda: ['titulo'],
         slugDesde: 'titulo',
         antesDeBorrar: function (array $album) use ($consulta): void {

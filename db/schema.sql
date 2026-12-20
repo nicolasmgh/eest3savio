@@ -160,12 +160,14 @@ CREATE TABLE album (
   titulo          VARCHAR(150) NOT NULL,
   slug            VARCHAR(170) NOT NULL,
   fecha           DATE NOT NULL,
+  categoria       VARCHAR(40) NULL,     -- Salidas, Talleres, Laboratorios, Actos...
   publicado       BOOLEAN NOT NULL DEFAULT FALSE,
   creado_en       DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   actualizado_en  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (id),
   UNIQUE KEY uk_album_slug (slug),
-  KEY idx_album_fecha (publicado, fecha)
+  KEY idx_album_fecha (publicado, fecha),
+  KEY idx_album_categoria (publicado, categoria)
 ) ENGINE=InnoDB;
 
 CREATE TABLE media (
@@ -443,4 +445,5 @@ CREATE TABLE migracion (
 ) ENGINE=InnoDB;
 
 INSERT INTO migracion (nombre) VALUES
- ('001_datos_tramites');
+ ('001_datos_tramites'),
+ ('002_novedades_institucional');

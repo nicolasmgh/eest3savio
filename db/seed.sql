@@ -151,18 +151,39 @@ INSERT INTO categoria (id, nombre, slug) VALUES
  (4, 'Anuncios',        'anuncios');
 
 -- ---------- Galería ----------
-INSERT INTO album (id, titulo, slug, fecha, publicado) VALUES
- (1, 'Muestra anual 2026',        'muestra-anual-2026',   '2026-11-14', 1),
- (2, 'Acto de egresados 2026',    'egresados-2026',       '2026-12-12', 1),
- (3, 'Visita a planta (borrador)','visita-planta-2026',   '2026-10-03', 0);
+INSERT INTO album (id, titulo, slug, fecha, categoria, publicado) VALUES
+ (1, 'Muestra anual 2026', 'muestra-anual-2026', '2026-11-14', 'Talleres', 1),
+ (2, 'Acto de egresados 2026', 'egresados-2026', '2026-12-12', 'Actos', 1),
+ (3, 'Visita a planta (borrador)', 'visita-planta-2026', '2026-10-03', 'Salidas', 0),
+ (4, 'Viaje de estudios a Córdoba', 'viaje-estudios-cordoba-2026', '2026-09-20', 'Salidas', 1),
+ (5, 'Laboratorio de Alimentos: elaboración de dulces', 'laboratorio-alimentos-dulces', '2026-08-27', 'Laboratorios', 1),
+ (6, 'Taller de Electromecánica: tornería', 'taller-electromecanica-torneria', '2026-07-15', 'Talleres', 1),
+ (7, 'Acto del 9 de Julio', 'acto-9-de-julio-2026', '2026-07-09', 'Actos', 1),
+ (8, 'Olimpíada de programación en La Plata', 'olimpiada-programacion-la-plata', '2026-10-18', 'Salidas', 1),
+ (9, 'Laboratorio de química: primeras prácticas', 'laboratorio-quimica-primeras-practicas', '2026-05-12', 'Laboratorios', 1);
 
 INSERT INTO media (album_id, tipo, url, alt, orden) VALUES
- (1, 'foto',  '/uploads/galeria/muestra-01.jpg', 'Stand de Programación en la muestra', 1),
- (1, 'foto',  '/uploads/galeria/muestra-02.jpg', 'Maqueta de Maestro Mayor de Obras', 2),
+ (1, 'foto', '/uploads/galeria/muestra-01.jpg', 'Stand de Programación en la muestra', 1),
+ (1, 'foto', '/uploads/galeria/muestra-02.jpg', 'Maqueta de Maestro Mayor de Obras', 2),
  (1, 'video', 'https://www.youtube.com/watch?v=XXXXXXXXXXX', 'Recorrido por la muestra', 3),
- (2, 'foto',  '/uploads/galeria/egresados-01.jpg', 'Egresados con sus diplomas', 1),
- (2, 'foto',  '/uploads/galeria/egresados-02.jpg', 'Bandera de ceremonias', 2),
- (3, 'foto',  '/uploads/galeria/planta-01.jpg', 'Alumnos de Alimentos en la planta', 1);
+ (2, 'foto', '/uploads/galeria/egresados-01.jpg', 'Egresados con sus diplomas', 1),
+ (2, 'foto', '/uploads/galeria/egresados-02.jpg', 'Bandera de ceremonias', 2),
+ (3, 'foto', '/uploads/galeria/planta-01.jpg', 'Alumnos de Alimentos en la planta', 1),
+ (4, 'foto', '/uploads/galeria/cordoba-01.jpg', 'Grupo de 6º en las sierras', 1),
+ (4, 'foto', '/uploads/galeria/cordoba-02.jpg', 'Visita al observatorio', 2),
+ (4, 'foto', '/uploads/galeria/cordoba-03.jpg', 'Fogón en el camping', 3),
+ (4, 'video', 'https://www.youtube.com/watch?v=YYYYYYYYYYY', 'Resumen del viaje', 4),
+ (5, 'foto', '/uploads/galeria/dulces-01.jpg', 'Alumnas preparando dulce de leche', 1),
+ (5, 'foto', '/uploads/galeria/dulces-02.jpg', 'Frascos etiquetados', 2),
+ (6, 'foto', '/uploads/galeria/torneria-01.jpg', 'Alumno trabajando en el torno', 1),
+ (6, 'foto', '/uploads/galeria/torneria-02.jpg', 'Piezas terminadas', 2),
+ (6, 'foto', '/uploads/galeria/torneria-03.jpg', 'Profesor explicando medidas', 3),
+ (7, 'foto', '/uploads/galeria/9julio-01.jpg', 'Abanderados en el acto', 1),
+ (7, 'foto', '/uploads/galeria/9julio-02.jpg', 'Número de folclore de 2º año', 2),
+ (8, 'foto', '/uploads/galeria/olimpiada-01.jpg', 'Equipo de 6º en la olimpíada', 1),
+ (8, 'foto', '/uploads/galeria/olimpiada-02.jpg', 'Entrega de medallas', 2),
+ (9, 'foto', '/uploads/galeria/quimica-01.jpg', 'Prácticas con tubos de ensayo', 1),
+ (9, 'foto', '/uploads/galeria/quimica-02.jpg', 'Alumnos con guardapolvo y antiparras', 2);
 
 -- ---------- Noticias ----------
 INSERT INTO noticia (titulo, slug, bajada, cuerpo, portada, categoria_id, importante, estado, publicada_en, autor_id, album_id) VALUES
@@ -278,10 +299,12 @@ INSERT INTO pagina (id, slug, titulo, estado, editado_por, editado_en, publicado
  (3, 'pases',          'Pases',          'publicada', 1, '2026-12-01 10:00:00', '2026-12-01 10:00:00'),
  (4, 'inscripciones',  'Inscripciones',  'publicada', 1, '2026-12-01 10:00:00', '2026-12-01 10:00:00'),
  (5, 'alumnos',        'Alumnos',        'publicada', 1, '2026-12-20 10:00:00', '2026-12-20 10:00:00'),
- (6, 'familias',       'Familias',       'publicada', 1, '2026-12-20 10:00:00', '2026-12-20 10:00:00');
+ (6, 'familias',       'Familias',       'publicada', 1, '2026-12-20 10:00:00', '2026-12-20 10:00:00'),
+ (7, 'contacto',       'Contacto',       'publicada', 1, '2026-12-20 10:00:00', '2026-12-20 10:00:00');
 
 INSERT INTO pagina_zona (pagina_id, clave, tipo, valor_borrador, valor_publicado, orden) VALUES
- -- Institucional (6). "historia" tiene un cambio sin publicar.
+ -- Institucional (7). "historia" tiene un cambio sin publicar.
+ (1, 'titular',   'texto', '"Una escuela técnica en Maquinista Savio desde 1960."', '"Una escuela técnica en Maquinista Savio desde 1960."', 0),
  (1, 'portada',   'imagen', '{"url":"/img/institucional/fachada.jpg","alt":"Fachada de la escuela"}',
                             '{"url":"/img/institucional/fachada.jpg","alt":"Fachada de la escuela"}', 1),
  (1, 'historia',  'lista',  '[{"anio":1960,"texto":"Se funda la escuela."},{"anio":1995,"texto":"Pasa a ser EEST Nº 3."},{"anio":2026,"texto":"Estrenamos web."}]',
@@ -290,8 +313,8 @@ INSERT INTO pagina_zona (pagina_id, clave, tipo, valor_borrador, valor_publicado
                                    '"<p>Formamos técnicos con compromiso comunitario.</p>"', 3),
  (1, 'talleres',  'lista',  '[{"foto":"/img/talleres/electro.jpg","nombre":"Taller de Electromecánica"},{"foto":"/img/talleres/lab.jpg","nombre":"Laboratorio de Alimentos"}]',
                             '[{"foto":"/img/talleres/electro.jpg","nombre":"Taller de Electromecánica"},{"foto":"/img/talleres/lab.jpg","nombre":"Laboratorio de Alimentos"}]', 4),
- (1, 'equipo',    'lista',  '[{"cargo":"Directora","nombre":"Nombre de prueba","perfil":"Docente desde 1998."},{"cargo":"Vicedirector","nombre":"Nombre de prueba","perfil":""}]',
-                            '[{"cargo":"Directora","nombre":"Nombre de prueba","perfil":"Docente desde 1998."},{"cargo":"Vicedirector","nombre":"Nombre de prueba","perfil":""}]', 5),
+ (1, 'equipo',    'lista',  '[{"cargo":"Directora","nombre":"Nombre de prueba","perfil":"Docente desde 1998.","foto":"/img/equipo/directora.jpg"},{"cargo":"Vicedirector","nombre":"Nombre de prueba","perfil":"","foto":""},{"cargo":"Secretaria","nombre":"Nombre de prueba","perfil":"A cargo de trámites e inscripciones.","foto":"/img/equipo/secretaria.jpg"}]',
+                            '[{"cargo":"Directora","nombre":"Nombre de prueba","perfil":"Docente desde 1998.","foto":"/img/equipo/directora.jpg"},{"cargo":"Vicedirector","nombre":"Nombre de prueba","perfil":"","foto":""},{"cargo":"Secretaria","nombre":"Nombre de prueba","perfil":"A cargo de trámites e inscripciones.","foto":"/img/equipo/secretaria.jpg"}]', 5),
  (1, 'convivencia','pdf',   '{"archivo_id":8}', '{"archivo_id":8}', 6),
  -- Ciclo Básico (3)
  (2, 'intro',     'texto_formato', '"<p>De 1º a 3º año, la base común antes de elegir especialidad.</p>"',
@@ -323,7 +346,14 @@ INSERT INTO pagina_zona (pagina_id, clave, tipo, valor_borrador, valor_publicado
  (6, 'areas', 'lista', '[{"titulo": "Preceptoría", "texto": "Asistencia, retiros y comunicaciones del día a día.", "telefono": "(0348) 000-0001", "horario": "Lunes a viernes, 7:15 a 18"}, {"titulo": "Secretaría", "texto": "Constancias, pases, inscripciones y documentación.", "telefono": "(0348) 000-0002", "horario": "Lunes a viernes, 8 a 12 y 13 a 17"}, {"titulo": "Dirección", "texto": "Reuniones con el equipo directivo, con turno previo.", "telefono": "(0348) 000-0003", "horario": "Lunes a viernes, 9 a 12"}, {"titulo": "Equipo de Orientación Escolar", "texto": "Acompañamiento a alumnos y familias.", "telefono": "(0348) 000-0004", "horario": "Martes y jueves, 9 a 15"}]',
                      '[{"titulo": "Preceptoría", "texto": "Asistencia, retiros y comunicaciones del día a día.", "telefono": "(0348) 000-0001", "horario": "Lunes a viernes, 7:15 a 18"}, {"titulo": "Secretaría", "texto": "Constancias, pases, inscripciones y documentación.", "telefono": "(0348) 000-0002", "horario": "Lunes a viernes, 8 a 12 y 13 a 17"}, {"titulo": "Dirección", "texto": "Reuniones con el equipo directivo, con turno previo.", "telefono": "(0348) 000-0003", "horario": "Lunes a viernes, 9 a 12"}, {"titulo": "Equipo de Orientación Escolar", "texto": "Acompañamiento a alumnos y familias.", "telefono": "(0348) 000-0004", "horario": "Martes y jueves, 9 a 15"}]', 3),
  (6, 'cooperadora', 'texto_formato', '"<p>La cooperadora ayuda a mantener talleres y equipamiento. Podés asociarte en secretaría; la cuota es voluntaria.</p>"',
-                     '"<p>La cooperadora ayuda a mantener talleres y equipamiento. Podés asociarte en secretaría; la cuota es voluntaria.</p>"', 4);
+                     '"<p>La cooperadora ayuda a mantener talleres y equipamiento. Podés asociarte en secretaría; la cuota es voluntaria.</p>"', 4),
+ -- Contacto
+ (7, 'intro', 'texto_formato', '"<p>Escribinos o acercate a la escuela. Te respondemos en horario de atención.</p>"',
+                    '"<p>Escribinos o acercate a la escuela. Te respondemos en horario de atención.</p>"', 1),
+ (7, 'mapa', 'texto', '"https://www.google.com/maps?q=Maquinista+Savio,+Escobar,+Buenos+Aires&output=embed"',
+                    '"https://www.google.com/maps?q=Maquinista+Savio,+Escobar,+Buenos+Aires&output=embed"', 2),
+ (7, 'llegar', 'lista', '[{"etiqueta": "Colectivo", "titulo": "Líneas 194 y 503", "texto": "Bajás en la parada de la plaza y caminás dos cuadras."}, {"etiqueta": "Tren", "titulo": "Estación Maquinista Savio", "texto": "Línea Belgrano Norte. La escuela queda a 5 cuadras de la estación."}, {"etiqueta": "Atención", "titulo": "Lunes a viernes, 8 a 12 y 13 a 17", "texto": "Secretaría y preceptoría atienden en ese horario."}]',
+                    '[{"etiqueta": "Colectivo", "titulo": "Líneas 194 y 503", "texto": "Bajás en la parada de la plaza y caminás dos cuadras."}, {"etiqueta": "Tren", "titulo": "Estación Maquinista Savio", "texto": "Línea Belgrano Norte. La escuela queda a 5 cuadras de la estación."}, {"etiqueta": "Atención", "titulo": "Lunes a viernes, 8 a 12 y 13 a 17", "texto": "Secretaría y preceptoría atienden en ese horario."}]', 3);
 
 -- ---------- Períodos de inscripción y vacantes ----------
 INSERT INTO periodo_inscripcion (id, tipo, ciclo_lectivo, apertura, cierre) VALUES

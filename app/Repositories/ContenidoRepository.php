@@ -34,13 +34,17 @@ final class ContenidoRepository
         );
     }
 
-    public function noticias(?string $categoriaSlug, int $pagina, int $porPagina = 12): array
+    /** @param bool $soloImportantes chip "Importante" */
+    public function noticias(?string $categoriaSlug, int $pagina, int $porPagina = 12, bool $soloImportantes = false): array
     {
         $where = 'n.estado = \'publicada\'';
         $params = [];
         if ($categoriaSlug) {
             $where .= ' AND c.slug = ?';
             $params[] = $categoriaSlug;
+        }
+        if ($soloImportantes) {
+            $where .= ' AND n.importante = 1';
         }
         return Tabla::paginar(
             "FROM noticia n JOIN categoria c ON c.id = n.categoria_id WHERE $where",
@@ -109,6 +113,21 @@ final class ContenidoRepository
             : Tabla::paginar('FROM evento WHERE COALESCE(fin, inicio) >= NOW()', [], 'inicio', $pagina, 20, self::EVENTO_COLS);
     }
 
+    /**
+     * Calendario: eventos que tocan ese mes (también los de varios días que empiezan
+     * antes o terminan después), con descripción.
+     */
+    public function eventosDelMes(int $anio, int $mes): array
+    {
+        $desde = sprintf('%04d-%02d-01 00:00:00', $anio, $mes);
+        $hasta = (new \DateTimeImmutable($desde))->modify('first day of next month')->format('Y-m-d H:i:s');
+        return $this->filas(
+            'SELECT ' . self::EVENTO_COLS . ', descripcion FROM evento
+              WHERE inicio < ? AND COALESCE(fin, inicio) >= ? ORDER BY inicio',
+            [$hasta, $desde]
+        );
+    }
+
     public function evento(string $slug): ?array
     {
         $e = $this->fila('SELECT * FROM evento WHERE slug = ?', [$slug]);
@@ -127,19 +146,46 @@ final class ContenidoRepository
 
     // ------------------------------------------------------------ galería
 
-    public function albumes(int $pagina): array
+    /**
+     * @param ?string $categoria Salidas, Talleres... (null = todas)
+     * @param bool $soloConVideo chip "Videos"
+     */
+    public function albumes(int $pagina = 1, ?string $categoria = null, bool $soloConVideo = false, int $porPagina = 12): array
     {
-        return Tabla::paginar(
-            'FROM album a WHERE a.publicado = 1', [], 'a.fecha DESC', $pagina, 12,
-            'a.id, a.titulo, a.slug, a.fecha,
+        $where = 'a.publicado = 1';
+        $params = [];
+        if ($categoria) {
+            $where .= ' AND a.categoria = ?';
+            $params[] = $categoria;
+        }
+        if ($soloConVideo) {
+            $where .= ' AND EXISTS (SELECT 1 FROM media v WHERE v.album_id = a.id AND v.tipo = \'video\')';
+        }
+        $res = Tabla::paginar(
+            "FROM album a WHERE $where", $params, 'a.fecha DESC', $pagina, $porPagina,
+            'a.id, a.titulo, a.slug, a.fecha, a.categoria,
              (SELECT url FROM media m WHERE m.album_id = a.id AND m.tipo = \'foto\' ORDER BY m.orden, m.id LIMIT 1) AS portada,
-             (SELECT COUNT(*) FROM media m WHERE m.album_id = a.id) AS cantidad'
+             (SELECT COUNT(*) FROM media m WHERE m.album_id = a.id) AS cantidad,
+             (SELECT COUNT(*) FROM media m WHERE m.album_id = a.id AND m.tipo = \'video\') AS videos'
+        );
+        foreach ($res['items'] as &$a) {
+            $a['tiene_video'] = $a['videos'] > 0;
+        }
+        return $res;
+    }
+
+    /** Categorías de los álbumes publicados, con cuántos hay de cada una. */
+    public function categoriasGaleria(): array
+    {
+        return $this->filas(
+            'SELECT categoria, COUNT(*) AS cantidad FROM album
+              WHERE publicado = 1 AND categoria IS NOT NULL GROUP BY categoria ORDER BY categoria'
         );
     }
 
     public function album(string $slug): ?array
     {
-        $a = $this->fila('SELECT id, titulo, slug, fecha FROM album WHERE slug = ? AND publicado = 1', [$slug]);
+        $a = $this->fila('SELECT id, titulo, slug, fecha, categoria FROM album WHERE slug = ? AND publicado = 1', [$slug]);
         if ($a) {
             $a['media'] = $this->mediaPublica((int) $a['id']);
         }

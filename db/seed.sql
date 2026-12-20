@@ -1,6 +1,7 @@
 -- =====================================================================
 -- EEST Nº 3 — datos de PRUEBA (no usar en producción)
--- Correr después de schema.sql:  mysql -u root -p eest3savio < db/seed.sql
+-- Correr después de schema.sql, sobre la misma base:
+--   mysql -u root -p eest3savio_nuevo < db/seed.sql
 --
 -- Accesos de prueba
 --   Admin:   admin@eest3.test  / admin123   (rol admin)
@@ -9,7 +10,6 @@
 --            A-0005 ya cambió su contraseña: es "45999000" igual, pero
 --            con debe_cambiar_pass = 0 para probar el login normal.
 -- =====================================================================
-USE eest3savio;
 SET NAMES utf8mb4;
 
 -- ---------- Archivos ----------

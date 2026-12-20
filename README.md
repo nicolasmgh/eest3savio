@@ -17,7 +17,8 @@ app/Views/         vistas PHP: layouts/, partials/ (nav, footer), sitio/
 public/css/        tokens.css, base.css, components.css + uno por pantalla
 public/js/         sitio.js (común) + uno por pantalla
 config/            app.php (lee .env) y routes.php
-db/                schema.sql y seed.sql
+db/                schema.sql, seed.sql y migraciones/ (ver db/README.md)
+bin/               migrar.php
 storage/           logs y caché (no se versionan)
 ```
 
@@ -26,7 +27,9 @@ storage/           logs y caché (no se versionan)
 ```bash
 composer install                     # solo genera el autoload
 cp .env.example .env                 # completar datos de la BD
-mysql -u root -p < db/schema.sql && mysql -u root -p eest3savio < db/seed.sql
+mysql -u root -p -e "CREATE DATABASE eest3savio_nuevo CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci"
+mysql -u root -p eest3savio_nuevo < db/schema.sql && mysql -u root -p eest3savio_nuevo < db/seed.sql
+php bin/migrar.php                   # después de cada git pull: aplica cambios de la base sin borrar datos
 php -S localhost:8000 -t public public/index.php
 ```
 

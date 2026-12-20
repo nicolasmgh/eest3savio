@@ -1,13 +1,15 @@
 -- =====================================================================
 -- EEST Nº 3 "Eva Perón" — esquema de base de datos (rediseño)
 -- Basado en modelo-datos-v2 (UML + DER acordados el 19/12/2026).
--- MySQL 8.0+ / MariaDB 10.5+. Crea todo desde cero: BORRA las tablas.
---   mysql -u root -p < db/schema.sql
+-- MySQL 8.0+ / MariaDB 10.5+.
+--
+-- INSTALACIÓN DESDE CERO: BORRA y recrea las tablas de la base que elijas
+-- en el comando. El archivo no elige base a propósito: nunca lo corras
+-- contra la base del sitio viejo.
+--   mysql -u root -p eest3savio_nuevo < db/schema.sql
+-- Para actualizar una base que ya tiene datos, usá las migraciones:
+--   php bin/migrar.php
 -- =====================================================================
-
-CREATE DATABASE IF NOT EXISTS eest3savio
-  CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE eest3savio;
 
 SET NAMES utf8mb4;
 SET FOREIGN_KEY_CHECKS = 0;
@@ -16,7 +18,7 @@ DROP TABLE IF EXISTS config, mensaje_contacto, suscripcion, sugerencia,
   responsable, inscripcion, vacante, periodo_inscripcion,
   pagina_zona, pagina, faq, tramite_archivo, tramite,
   evento, noticia, media, album, categoria,
-  alumno, admin, materia, curso, especialidad, archivo, archivo_grupo;
+  alumno, admin, materia, curso, especialidad, archivo, archivo_grupo, migracion;
 
 SET FOREIGN_KEY_CHECKS = 1;
 
@@ -429,3 +431,16 @@ CREATE TABLE config (
   valor  TEXT NULL,
   PRIMARY KEY (clave)
 ) ENGINE=InnoDB;
+
+-- ---------------------------------------------------------------------
+-- 7. Migraciones aplicadas (bin/migrar.php). Este esquema ya incluye
+--    todas las de db/migraciones/, así que se marcan como aplicadas.
+-- ---------------------------------------------------------------------
+CREATE TABLE migracion (
+  nombre       VARCHAR(150) NOT NULL,
+  aplicada_en  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (nombre)
+) ENGINE=InnoDB;
+
+INSERT INTO migracion (nombre) VALUES
+ ('001_datos_tramites');

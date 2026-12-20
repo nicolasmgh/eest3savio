@@ -111,6 +111,7 @@ final class Auth
         return match (true) {
             $nueva !== $confirmacion   => 'Las contraseñas no coinciden.',
             preg_match_all("/./su", $nueva) < $min => "La contraseña tiene que tener al menos $min caracteres.",
+            !preg_match('/\pL/u', $nueva) || !preg_match('/\d/', $nueva) => 'La contraseña tiene que tener al menos una letra y un número.',
             $nueva === $dni            => 'La contraseña no puede ser tu DNI.',
             default                    => null,
         };

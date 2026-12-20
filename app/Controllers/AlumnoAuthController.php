@@ -65,17 +65,17 @@ final class AlumnoAuthController
         Response::redirect($alumno['debe_cambiar_pass'] ? '/campus/cambiar-clave' : '/campus');
     }
 
+    /** Cambiar contraseña: obligatoria en el primer ingreso (sin pedir la actual, que es el DNI) o desde el Perfil. */
     public function cambiarForm(): void
     {
         $a = Auth::alumno();
-        $obligatorio = $a['debe_cambiar_pass']
-            ? '<p>Es tu primer ingreso (o te resetearon la contraseña): tenés que elegir una nueva.</p>' : '';
-        // PLACEHOLDER
-        Response::placeholder('Campus — cambiar contraseña', $obligatorio . '<form method="post">' . Csrf::field()
-            . '<p>Contraseña actual <input name="actual" type="password" required autocomplete="current-password"></p>'
-            . '<p>Nueva <input name="nueva" type="password" required autocomplete="new-password"></p>'
-            . '<p>Repetir nueva <input name="confirmacion" type="password" required autocomplete="new-password"></p>'
-            . '<button>Guardar</button></form>');
+        Response::vista('campus/cambiar-clave', [
+            'nombre'      => $a['nombre'],
+            'obligatorio' => (bool) $a['debe_cambiar_pass'],
+            'error'       => Session::flash('error'),
+            'min'         => (require BASE_PATH . '/config/app.php')['auth']['min_password_length'],
+            'csrf'        => Csrf::token(),
+        ]);
     }
 
     public function cambiar(): void
@@ -84,7 +84,8 @@ final class AlumnoAuthController
         $actual = (string) ($_POST['actual'] ?? '');
         $nueva = (string) ($_POST['nueva'] ?? '');
 
-        if (!Password::verify($actual, $a['password_hash'])) {
+        // En el primer ingreso acaba de entrar con su DNI: no se le vuelve a pedir.
+        if (!$a['debe_cambiar_pass'] && !Password::verify($actual, $a['password_hash'])) {
             Session::flash('error', 'La contraseña actual no es correcta.');
             Response::redirect('/campus/cambiar-clave');
         }

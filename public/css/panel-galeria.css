@@ -5,7 +5,7 @@
 .ga-subir--ficha .ga-subir__zona { padding: 28px; border: 2px dashed var(--sobre-oscuro); }
 .ga-subir__zona strong { font-size: 24px; line-height: 1; letter-spacing: -.02em; color: var(--navy); }
 .ga-subir__zona:hover, .ga-subir__zona--encima { background: var(--gris-fondo); }
-.ga-subir__zona:focus-within { outline: 3px solid var(--amarillo); outline-offset: 2px; }
+.ga-subir__zona:focus-within { outline: 3px solid var(--foco, var(--celeste)); outline-offset: 3px; }
 .ga-subir__zona input { position: absolute; width: 1px; height: 1px; opacity: 0; }
 .ga-subir__estado { grid-column: 1 / -1; font-size: 14px; font-weight: 600; }
 .ga-subir__estado:empty { display: none; }

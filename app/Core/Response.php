@@ -45,9 +45,24 @@ final class Response
         exit;
     }
 
+    /** 404: página "No encontramos esta página" si la pide un navegador; JSON si no. */
     public static function noEncontrado(string $que = 'No encontrado'): never
     {
+        if (self::pideHtml()) {
+            try {
+                $config = (new \App\Repositories\ContenidoRepository())->config();
+            } catch (\Throwable) {
+                $config = [];
+            }
+            self::vista('sitio/404', ['config' => $config], 404);
+        }
         self::json(['error' => $que], 404);
+    }
+
+    private static function pideHtml(): bool
+    {
+        return in_array($_SERVER['REQUEST_METHOD'] ?? 'GET', ['GET', 'HEAD'], true)
+            && !Request::pideJson();
     }
 
     public static function archivo(string $contenido, string $tipo, string $nombre): never

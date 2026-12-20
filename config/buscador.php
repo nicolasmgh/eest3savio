@@ -1,0 +1,43 @@
+<?php
+declare(strict_types=1);
+
+/**
+ * Buscador y 404.
+ * - mas_buscado: lista "Lo más buscado" de la 404.
+ * - atajos: píldoras cuando la búsqueda no encuentra nada (diseño Estados).
+ * - paginas: páginas fijas que también aparecen en los resultados. Se buscan por
+ *   título, descripción y palabras (sin tildes ni mayúsculas).
+ */
+return [
+    'mas_buscado' => [
+        ['Mesas y previas', '/alumnos'],
+        ['Inscripciones', '/inscripciones'],
+        ['Horarios', '/alumnos#horario'],
+        ['Calendario escolar', '/agenda'],
+        ['Contacto', '/contacto'],
+    ],
+    'atajos' => [
+        ['Mesas y previas', '/alumnos'],
+        ['Inscripciones', '/inscripciones'],
+        ['Autorizaciones', '/formularios'],
+        ['Preguntar', '/contacto'],
+    ],
+    'paginas' => [
+        ['Alumnos', '/alumnos', 'Todo sobre trámites, horarios y mesas', 'alumno horario horarios mesas previas examen campus legajo'],
+        ['Familias', '/familias', 'Trámites, autorizaciones y cooperadora', 'familia padres madres tutor responsable cooperadora autorizacion'],
+        ['Inscripciones', '/inscripciones', 'Cómo entrar a la escuela', 'inscripcion inscribirse vacantes primer 1 ingreso anotarse'],
+        ['Ciclo Básico', '/ciclo-basico', '1º a 3º año', 'ciclo basico primero segundo tercero talleres'],
+        ['Pases', '/pases', 'Me cambio de secundaria', 'pase pases cambio otra escuela secundaria'],
+        ['Especialidades', '/especialidades', 'Ciclo Superior · 4º a 7º', 'especialidad especialidades ciclo superior carrera tecnico'],
+        ['Trámites', '/tramites', 'Todos los trámites de la escuela', 'tramite tramites constancia certificado'],
+        ['Formularios', '/formularios', 'Planillas para descargar', 'formulario formularios planilla pdf descargar autorizacion'],
+        ['Preguntas frecuentes', '/faq', 'Lo que más nos preguntan', 'preguntas frecuentes faq dudas'],
+        ['Agenda', '/agenda', 'Calendario escolar', 'agenda calendario fechas eventos feriados'],
+        ['Noticias', '/noticias', 'Lo que pasa en la escuela', 'noticias novedades'],
+        ['Galería', '/galeria', 'Fotos y videos', 'galeria fotos videos albumes'],
+        ['Institucional', '/institucional', 'Historia, equipo y documentos', 'institucional historia equipo directivos convivencia documentos'],
+        ['Contacto', '/contacto', 'Teléfono, correo y cómo llegar', 'contacto telefono correo mail direccion mapa'],
+        ['Sugerencias', '/sugerencias', 'Contanos, también sin dar tu nombre', 'sugerencias anonima buzon'],
+        ['Campus', '/campus', 'Tu horario y lo que viene', 'campus ingresar login alumnos'],
+    ],
+];

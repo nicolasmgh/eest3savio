@@ -12,7 +12,12 @@ img, video { display: block; max-width: 100%; }
 h1, h2, h3, p { margin: 0; }
 button { font: inherit; }
 
-:focus-visible { outline: 3px solid var(--amarillo); outline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--foco, var(--celeste)); outline-offset: 3px; }
+/* Foco de teclado (Estados): celeste sobre fondos claros, amarillo sobre azul. */
+.nav-wrap--sobre:not(.is-fija):not(.is-mega), .hero, .home-novedades, .footer__cuerpo, .mega__tarjeta,
+.arranque--navy, .arranque--profundo, .seccion--navy, .seccion--profundo, .panel, .ficha,
+.visor, .fi-barra, .tr-ficha, .tr-form, .ag-form,
+.cp-h, .cp-arranque, .ci__lado, .ai__lado, .pn-lado { --foco: var(--amarillo); }
 
 .visually-hidden {
   position: absolute; width: 1px; height: 1px; overflow: hidden;

@@ -50,7 +50,7 @@ final class AlumnoAuthController
 
         if (!$ok || !$alumno['activo']) {
             $throttle->registrar();
-            Session::flash('error', 'Legajo o contraseña incorrectos.');
+            Session::flash('error', 'El legajo o la contraseña no coinciden. Revisalos y probá de nuevo.');
             Response::redirect('/campus/ingresar');
         }
 

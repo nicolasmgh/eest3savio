@@ -12,6 +12,12 @@ final class Request
         return is_string($v) ? trim($v) : $default;
     }
 
+    /** El cliente pide JSON (Accept o ?formato=json) en vez de la pantalla. */
+    public static function pideJson(): bool
+    {
+        return str_contains($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json') || ($_GET['formato'] ?? '') === 'json';
+    }
+
     public static function query(string $key, string $default = ''): string
     {
         $v = $_GET[$key] ?? $default;

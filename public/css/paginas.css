@@ -243,7 +243,7 @@
 }
 .chip:hover { border-color: var(--navy); }
 .chip[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
-.chip:focus-visible { outline: 3px solid var(--amarillo); outline-offset: 2px; }
+.chip:focus-visible { outline-offset: 3px; }
 
 /* Preguntas en tamaño de tarjeta (24), como piden las reglas */
 .faq--tarjeta summary { align-items: center; gap: 24px; font-size: 24px; line-height: 1.05; letter-spacing: -.02em; }

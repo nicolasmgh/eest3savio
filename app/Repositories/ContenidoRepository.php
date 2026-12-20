@@ -366,7 +366,7 @@ final class ContenidoRepository
                 [$like, $like, $like]
             ),
             'tramites' => $this->filas(
-                'SELECT titulo, slug, bajada, publico FROM tramite WHERE titulo LIKE ? OR bajada LIKE ? OR pasos LIKE ? OR requisitos LIKE ? ORDER BY titulo LIMIT 10',
+                'SELECT titulo, slug, bajada, etiqueta, publico FROM tramite WHERE titulo LIKE ? OR bajada LIKE ? OR pasos LIKE ? OR requisitos LIKE ? ORDER BY titulo LIMIT 10',
                 [$like, $like, $like, $like]
             ),
             'especialidades' => $this->filas(
@@ -378,7 +378,7 @@ final class ContenidoRepository
                 [$like, $like]
             ),
             'eventos' => $this->filas(
-                'SELECT titulo, slug, inicio FROM evento WHERE titulo LIKE ? OR descripcion LIKE ? ORDER BY inicio DESC LIMIT 10',
+                'SELECT titulo, slug, inicio, etiqueta FROM evento WHERE titulo LIKE ? OR descripcion LIKE ? ORDER BY inicio DESC LIMIT 10',
                 [$like, $like]
             ),
         ];

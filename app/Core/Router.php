@@ -74,7 +74,10 @@ final class Router
             return;
         }
 
-        Response::text($allowed ? 'Método no permitido' : 'No encontrado', $allowed ? 405 : 404);
+        if ($allowed) {
+            Response::text('Método no permitido', 405);
+        }
+        Response::noEncontrado();
     }
 
     private function runMiddleware(string $mw): void

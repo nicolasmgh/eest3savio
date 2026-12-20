@@ -105,9 +105,13 @@ $motivos = [
       </form>
 
       <div class="co-listo" data-listo hidden tabindex="-1">
-        <h2 class="d titulo-bloque">¡Gracias!</h2>
-        <p class="bajada" data-listo-texto>Recibimos tu consulta.</p>
-        <button type="button" class="link" data-otra>Escribir otra consulta</button>
+        <span class="d co-listo__ok" aria-hidden="true">✓</span>
+        <h2 class="d titulo-seccion">¡Listo! Recibimos tu mensaje.</h2>
+        <p class="co-listo__texto">Te respondemos a <strong data-listo-correo></strong> lo antes posible.<?php if ($tel): ?> Si es urgente, llamá al <?= e($tel) ?>.<?php endif ?></p>
+        <div class="co-listo__acciones">
+          <a href="/" class="bt bt--navy">Volver al inicio</a>
+          <button type="button" class="link" data-otra>Escribir otra consulta</button>
+        </div>
       </div>
     </div>
   </div>

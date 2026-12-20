@@ -91,7 +91,7 @@ button.pn-accion { padding: 0; border: 0; background: none; cursor: pointer; }
 .pn-switch__pista::after { content: ''; position: absolute; left: 3px; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform var(--t-hover), background-color var(--t-hover); }
 .pn-switch input:checked + .pn-switch__pista { background: var(--navy); }
 .pn-switch input:checked + .pn-switch__pista::after { transform: translateX(18px); background: var(--amarillo); }
-.pn-switch input:focus-visible + .pn-switch__pista { outline: 3px solid var(--amarillo); outline-offset: 2px; }
+.pn-switch input:focus-visible + .pn-switch__pista { outline: 3px solid var(--foco, var(--celeste)); outline-offset: 3px; }
 .pn-check { display: flex; gap: 10px; align-items: center; font-size: 14px; cursor: pointer; }
 .pn-check input { width: 20px; height: 20px; accent-color: var(--navy); }
 
@@ -124,7 +124,7 @@ button.pn-accion { padding: 0; border: 0; background: none; cursor: pointer; }
 /* Zona para soltar imágenes */
 .pn-soltar { display: flex; align-items: center; gap: 20px; padding: 28px; border: 2px dashed var(--sobre-oscuro); font-size: 14px; line-height: 1.5; color: var(--texto-2); cursor: pointer; transition: border-color var(--t-hover), background-color var(--t-hover); }
 .pn-soltar:hover, .pn-soltar--encima { border-color: var(--navy); background: var(--gris-fondo); }
-.pn-soltar:focus-within { outline: 3px solid var(--amarillo); outline-offset: 2px; }
+.pn-soltar:focus-within { outline: 3px solid var(--foco, var(--celeste)); outline-offset: 3px; }
 .pn-soltar input { position: absolute; width: 1px; height: 1px; opacity: 0; }
 .pn-soltar img { flex: none; width: 140px; height: 90px; object-fit: cover; }
 .pn-soltar u { color: var(--azul); font-weight: 600; text-underline-offset: 3px; }
@@ -155,7 +155,7 @@ button.pn-accion { padding: 0; border: 0; background: none; cursor: pointer; }
 a.pn-pdf:hover { background: var(--amarillo); color: var(--navy); }
 .pn-archivo-boton { position: relative; cursor: pointer; }
 .pn-archivo-boton input { position: absolute; width: 1px; height: 1px; opacity: 0; }
-.pn-archivo-boton:focus-within { outline: 3px solid var(--amarillo); outline-offset: 2px; }
+.pn-archivo-boton:focus-within { outline: 3px solid var(--foco, var(--celeste)); outline-offset: 3px; }
 .pn-estado--revision::before { background: var(--celeste); }
 .pn-estado--rechazo::before { background: var(--rojo); }
 .pn-estado--apagado::before { background: var(--borde); outline: 1px solid var(--sobre-oscuro); }

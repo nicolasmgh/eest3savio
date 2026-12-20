@@ -1,0 +1,61 @@
+/* Buscador (/buscar) y 404 "Buscador primero" */
+
+/* ---------- buscador: arranque navy con el campo como título ---------- */
+.bu-form { display: flex; align-items: center; gap: 16px; padding-bottom: 12px; border-bottom: 2px solid var(--amarillo); }
+.bu-form input {
+  flex: 1; min-width: 0; padding: 0; border: 0; outline: 0; background: transparent; color: #fff;
+  font-size: 88px; line-height: .88; font-weight: 800; letter-spacing: -.045em;
+}
+.bu-form input::placeholder { color: var(--sobre-oscuro-2); opacity: 1; }
+.bu-form input::-webkit-search-cancel-button { display: none; }
+.bu-form:focus-within { border-bottom-color: #fff; }
+.bu-form__ir {
+  display: flex; flex: none; align-items: center; justify-content: center; width: 44px; height: 44px;
+  border: 0; border-radius: 50%; background: var(--amarillo); color: var(--navy); cursor: pointer;
+  transition: background-color var(--t-hover);
+}
+.bu-form__ir:hover { background: var(--amarillo-hover); }
+.bu-cuenta { margin-top: 16px; font-size: 14px; color: var(--sobre-oscuro-2); }
+
+/* ---------- resultados ---------- */
+.bu-grupos { display: flex; flex-direction: column; gap: 48px; }
+.bu-grupo__titulo { margin-bottom: 12px; }
+.bu-lista { margin: 0; padding: 0; list-style: none; }
+.bu-lista a {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 24px;
+  padding: 20px 0; border-bottom: 2px solid var(--borde); transition: color var(--t-hover);
+}
+.bu-lista strong { display: block; font-size: 24px; line-height: 1; letter-spacing: -.02em; }
+.bu-lista strong + span { display: block; margin-top: 4px; font-size: 14px; color: var(--texto-2); }
+.bu-lista__ar { font-family: var(--f-display); font-weight: 800; font-size: 24px; color: var(--azul); transition: transform var(--t-hover); }
+.bu-lista a:hover { color: var(--azul); }
+.bu-lista a:hover .bu-lista__ar { transform: translate(3px, 3px); }
+
+.bu-nada .titulo-bloque { margin-bottom: 8px; }
+.bu-nada .bajada { margin-bottom: 20px; font-size: 16px; }
+.bu-atajos { display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* ---------- 404 ---------- */
+.e4 { padding: 104px 0; }
+.e4__grilla { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 64px; }
+.e4__k { margin-bottom: 20px; }
+.e4__k--chica { margin-bottom: 14px; }
+.e4__titulo { margin-bottom: 28px; }
+.e4__bajada { max-width: 520px; margin-bottom: 40px; }
+.e4-buscar { display: flex; align-items: center; gap: 10px; padding: 6px 6px 6px 24px; border: 2px solid var(--navy); background: #fff; }
+.e4-buscar input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: 400 20px var(--f-texto); color: var(--navy); }
+.e4-buscar input::placeholder { color: var(--texto-2); }
+.e4-buscar:focus-within { outline: 3px solid var(--celeste); outline-offset: 3px; }
+.e4__inicio { margin-top: 28px; font-size: 14px; color: var(--texto-2); }
+.e4__inicio .link-en-texto { font-size: 14px; }
+
+/* La lista de la 404 lleva filete navy arriba y líneas finas */
+.bu-lista--fuerte { border-top: 2px solid var(--navy); }
+.bu-lista--fuerte a { align-items: center; border-bottom: 1px solid var(--sobre-oscuro); }
+.bu-lista--fuerte .bu-lista__ar { color: inherit; }
+
+@media (max-width: 900px) {
+  .bu-form input { font-size: 52px; }
+  .e4 { padding: 64px 0; }
+  .e4__grilla { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+}

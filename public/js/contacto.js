@@ -62,7 +62,7 @@
 
     if (r && r.ok) {
       form.hidden = true;
-      listo.querySelector('[data-listo-texto]').textContent = cuerpo.mensaje || 'Recibimos tu consulta.';
+      listo.querySelector('[data-listo-correo]').textContent = form.email.value.trim();
       listo.hidden = false;
       listo.focus();
       return;

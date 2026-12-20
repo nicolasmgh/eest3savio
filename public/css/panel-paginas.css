@@ -43,7 +43,7 @@
 .pg-foto input[type="file"] { position: absolute; width: 1px; height: 1px; opacity: 0; }
 .pg-foto__boton { display: flex; align-items: center; height: 48px; padding: 0 14px; border: 2px solid var(--borde); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; white-space: nowrap; transition: border-color var(--t-hover); }
 .pg-foto:hover .pg-foto__boton { border-color: var(--navy); }
-.pg-foto:focus-within .pg-foto__boton { outline: 3px solid var(--amarillo); outline-offset: 2px; }
+.pg-foto:focus-within .pg-foto__boton { outline: 3px solid var(--foco, var(--celeste)); outline-offset: 3px; }
 .pg-agregar { align-self: flex-start; display: inline-flex; align-items: center; height: 36px; margin-top: 8px; padding: 0 16px; border: 2px dashed var(--sobre-oscuro); border-radius: 999px; background: none; font: 700 12px/1 var(--f-texto); text-transform: uppercase; letter-spacing: .04em; color: var(--navy); cursor: pointer; transition: border-color var(--t-hover), background-color var(--t-hover); }
 .pg-agregar:hover { border-color: var(--navy); background: var(--gris-fondo); }
 .pg-lista { display: flex; flex-direction: column; }

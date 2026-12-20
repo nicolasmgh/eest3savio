@@ -271,11 +271,63 @@ final class SitioController
 
     public function buscar(): void
     {
-        $q = Request::query('q');
-        if (preg_match_all('/./su', $q) < 3) {
-            Response::datos(['q' => $q, 'resultados' => null, 'aviso' => 'Escribí al menos 3 letras.']);
+        $q = trim(Request::query('q'));
+        $corta = preg_match_all('/./su', $q) < 3;
+        $r = $corta ? null : $this->c->buscar(substr($q, 0, 100));
+        if (Request::pideJson()) {
+            Response::datos($corta
+                ? ['q' => $q, 'resultados' => null, 'aviso' => 'Escribí al menos 3 letras.']
+                : ['q' => $q, 'resultados' => $r]);
         }
-        Response::datos(['q' => $q, 'resultados' => $this->c->buscar(substr($q, 0, 100))]);
+        $cfg = require BASE_PATH . '/config/buscador.php';
+        $grupos = [];
+        if ($r !== null) {
+            $publico = ['alumnos' => 'Alumnos', 'familias' => 'Familias', 'ambos' => 'Alumnos y familias'];
+            $grupos['Trámites'] = array_map(fn ($t) => [
+                't' => $t['titulo'], 'url' => '/tramites/' . $t['slug'],
+                'd' => implode(' · ', array_filter([$publico[$t['publico']] ?? null, $t['etiqueta'] ?: $t['bajada']])),
+            ], $r['tramites']);
+            $grupos['Páginas'] = array_merge(
+                $this->paginasQueCoinciden($q, $cfg['paginas']),
+                array_map(fn ($e) => ['t' => $e['nombre'], 'url' => '/especialidades/' . $e['slug'], 'd' => 'Especialidad'], $r['especialidades']),
+                array_map(fn ($f) => ['t' => $f['pregunta'], 'url' => '/faq?q=' . rawurlencode($q), 'd' => 'Preguntas frecuentes'], $r['faq']),
+            );
+            $grupos['Noticias y agenda'] = array_merge(
+                array_map(fn ($n) => ['t' => $n['titulo'], 'url' => '/noticias/' . $n['slug'], 'd' => 'Noticia · ' . fecha($n['publicada_en'], 'd/m/Y')], $r['noticias']),
+                array_map(fn ($e) => ['t' => $e['titulo'], 'url' => '/agenda/' . $e['slug'], 'd' => 'Agenda · ' . fecha($e['inicio'], 'j') . ' ' . mes_corto((int) fecha($e['inicio'], 'n'))], $r['eventos']),
+            );
+            $grupos = array_filter($grupos);
+        }
+        Response::vista('sitio/buscar', [
+            'q'      => $q,
+            'corta'  => $corta,
+            'grupos' => $grupos,
+            'total'  => array_sum(array_map('count', $grupos)),
+            'atajos' => $cfg['atajos'],
+            'config' => $this->c->config(),
+        ]);
+    }
+
+    /** Páginas fijas (config/buscador.php) cuyo título, descripción o palabras contienen todas las palabras buscadas. */
+    private function paginasQueCoinciden(string $q, array $paginas): array
+    {
+        $plano = static fn (string $s): string => strtolower(strtr($s, [
+            'á' => 'a', 'é' => 'e', 'í' => 'i', 'ó' => 'o', 'ú' => 'u', 'ü' => 'u', 'ñ' => 'n',
+            'Á' => 'a', 'É' => 'e', 'Í' => 'i', 'Ó' => 'o', 'Ú' => 'u', 'Ü' => 'u', 'Ñ' => 'n', 'º' => '',
+        ]));
+        $palabras = array_filter(preg_split('/\s+/', $plano($q)), fn ($p) => strlen($p) >= 3);
+        $salida = [];
+        foreach ($paginas as [$titulo, $url, $desc, $claves]) {
+            $texto = $plano("$titulo $desc $claves");
+            $ok = $palabras !== [];
+            foreach ($palabras as $p) {
+                $ok = $ok && str_contains($texto, $p);
+            }
+            if ($ok) {
+                $salida[] = ['t' => $titulo, 'url' => $url, 'd' => $desc];
+            }
+        }
+        return $salida;
     }
 
     public function contacto(): void

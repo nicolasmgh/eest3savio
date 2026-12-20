@@ -49,7 +49,7 @@ final class AdminAuthController
 
         if (!$ok || !$admin['activo']) {
             $throttle->registrar();
-            Session::flash('error', 'Correo o contraseña incorrectos.');
+            Session::flash('error', 'El correo o la contraseña no coinciden. Revisalos y probá de nuevo.');
             Response::redirect('/admin/ingresar');
         }
 

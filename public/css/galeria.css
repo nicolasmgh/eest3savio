@@ -16,7 +16,7 @@
 .mosaico > li:nth-child(9n+6) { transform: rotate(-2deg); }
 .mosaico__item { display: block; height: 100%; }
 .mosaico__item img, .mosaico__item .falta-foto { display: flex; width: 100%; height: 100%; object-fit: cover; }
-.mosaico__item:focus-visible { outline: 3px solid var(--amarillo); outline-offset: 3px; }
+.mosaico__item:focus-visible { outline-offset: 3px; }
 
 /* Placa con el nombre del álbum: siempre en la grande; en las demás aparece al pasar o al enfocar */
 .mosaico__placa { position: absolute; left: 16px; bottom: 16px; max-width: calc(100% - 32px); padding: 10px 14px; background: #fff; color: var(--navy); font-family: var(--f-display); font-weight: 800; font-size: 24px; line-height: 1; letter-spacing: -.02em; transition: background-color var(--t-hover), opacity var(--t-hover); }

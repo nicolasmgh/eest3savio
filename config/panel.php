@@ -37,7 +37,36 @@ $archivos = fn (): array => [
     'tipos' => ['formulario' => 'Formularios', 'anexo' => 'Anexos', 'horario' => 'Horarios', 'curricular' => 'Diseños curriculares', 'convivencia' => 'Convivencia'],
 ];
 
+$especialidades = fn (): array => array_column($consulta('SELECT id, nombre FROM especialidad ORDER BY orden, nombre'), 'nombre', 'id');
+
 return [
+    'inscripciones' => function () use ($consulta, $especialidades): array {
+        $ciclo = $consulta('SELECT MAX(ciclo_lectivo) AS c FROM periodo_inscripcion')[0]['c'] ?? null;
+        $libres = null;
+        if ($ciclo !== null) {
+            $v = $consulta(
+                "SELECT (SELECT COALESCE(SUM(v.cantidad), 0) FROM vacante v JOIN periodo_inscripcion p ON p.id = v.periodo_id WHERE p.ciclo_lectivo = ?)
+                      - (SELECT COUNT(*) FROM inscripcion i JOIN periodo_inscripcion p ON p.id = i.periodo_id WHERE p.ciclo_lectivo = ? AND i.estado = 'aceptada') AS libres",
+                [$ciclo, $ciclo]
+            );
+            $libres = max(0, (int) $v[0]['libres']);
+        }
+        $periodos = [];
+        foreach ($consulta('SELECT id, tipo, ciclo_lectivo FROM periodo_inscripcion') as $p) {
+            $periodos[(int) $p['id']] = $p;
+        }
+        return [
+            'ciclo' => $ciclo !== null ? (int) $ciclo : null,
+            'vacantesLibres' => $libres,
+            'periodos' => $periodos,
+            'especialidades' => $especialidades(),
+            'conteos' => $consulta(
+                "SELECT COALESCE(SUM(estado = 'nueva'), 0) AS nueva, COALESCE(SUM(estado = 'en_revision'), 0) AS en_revision,
+                        COALESCE(SUM(estado = 'aceptada'), 0) AS aceptada, COALESCE(SUM(estado = 'rechazada'), 0) AS rechazada FROM inscripcion"
+            )[0],
+        ];
+    },
+    'inscripciones-ficha' => fn (): array => ['especialidades' => $especialidades()],
     'archivos' => $archivos,
     'archivos-ficha' => $archivos,
     'albumes' => function (array $d) use ($consulta, $categoriasGaleria): array {

@@ -7,7 +7,7 @@
  * @var string $resultado  el ✓ final ("Empezás 4º")
  */
 ?>
-<div class="pasos" data-pasos>
+<div class="pasos<?= !empty($grande) ? ' pasos--fin-grande' : '' ?>" data-pasos>
   <div class="pasos__cabecera">
     <p><?= e($intro) ?></p>
     <button type="button" class="link" data-pasos-todos>Ocultar todos los pasos</button>

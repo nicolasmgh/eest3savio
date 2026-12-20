@@ -50,7 +50,7 @@ $pasos = [
 <section class="seccion pa-q1" id="q1">
   <div class="contenedor columnas">
     <h2 class="d titulo-pregunta fijo">¿Cómo es el trámite?</h2>
-    <?= \App\Core\View::partial('paso-a-paso', ['id' => 'pase', 'intro' => 'Cuatro pasos, entre tu escuela y la nuestra.', 'pasos' => $pasos, 'resultado' => 'Empezás a cursar']) ?>
+    <?= \App\Core\View::partial('paso-a-paso', ['id' => 'pase', 'intro' => 'Cuatro pasos, entre tu escuela y la nuestra.', 'pasos' => $pasos, 'resultado' => 'Empezás a cursar', 'grande' => true]) ?>
   </div>
 </section>
 

@@ -42,6 +42,58 @@ final class FormularioController
         Response::json(['ok' => true, 'mensaje' => 'Recibimos tu consulta. Te respondemos por mail.'], 201);
     }
 
+    // ------------------------------------------------------------ empresas (la carta de /empresas)
+
+    /** Qué quiere hacer la empresa: [texto en la carta, nexo antes de la especialidad, frase antes del detalle]. */
+    public const EMPRESA_MOTIVOS = [
+        'visita'   => ['recibir una visita', 'para estudiantes de', 'Nos queda bien'],
+        'practica' => ['recibir practicantes', 'de 7º, de', 'Harían'],
+        'charla'   => ['dar una charla o demostración', 'para estudiantes de', 'El tema sería'],
+        'dona'     => ['donar materiales o equipos', 'para', 'Se trata de'],
+    ];
+
+    /**
+     * La carta se arma con los huecos completados y se guarda como un mensaje de contacto
+     * (asunto "Empresas: …"), así llega al mismo lugar que las consultas.
+     */
+    public function empresas(): void
+    {
+        $spam = $this->antiSpam('empresas');
+        $d = Validator::validar($_POST, [
+            'empresa'      => 'required|string:120',
+            'localidad'    => 'required|string:80',
+            'rubro'        => 'required|string:150',
+            'motivo'       => 'required|in:' . implode(',', array_keys(self::EMPRESA_MOTIVOS)),
+            'especialidad' => 'required|string:80',
+            'detalle'      => 'string:300',
+            'nombre'       => 'required|string:120',
+            'email'        => 'required|email:150',
+            'telefono'     => 'string:40',
+        ]);
+        [$quieren, $nexo, $antes] = self::EMPRESA_MOTIVOS[$d['motivo']];
+
+        $carta = "Hola, somos {$d['empresa']} de {$d['localidad']} y nos dedicamos a {$d['rubro']}.\n\n"
+            . "Queremos $quieren $nexo {$d['especialidad']}."
+            . ($d['detalle'] ? " $antes {$d['detalle']}." : '') . "\n\n"
+            . "Pueden escribirle a {$d['nombre']} a {$d['email']}"
+            . ($d['telefono'] ? " o llamar al {$d['telefono']}" : '') . '.';
+        $asunto = 'Empresas: ' . $quieren;
+
+        (new Tabla('mensaje_contacto'))->insert([
+            'nombre' => $d['nombre'] . ' (' . $d['empresa'] . ')',
+            'email' => $d['email'],
+            'asunto' => $asunto,
+            'mensaje' => $carta,
+        ]);
+        $spam->registrar();
+
+        $destino = (new ContenidoRepository())->config()['contacto_email'] ?? null;
+        if ($destino) {
+            Mailer::enviar($destino, $asunto . ' (' . $d['empresa'] . ')', $carta);
+        }
+        Response::json(['ok' => true, 'mensaje' => 'Nos llegó tu carta.'], 201);
+    }
+
     // ------------------------------------------------------------ sugerencias (anónimas)
 
     public function sugerenciaForm(): void

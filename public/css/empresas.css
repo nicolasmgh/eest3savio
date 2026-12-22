@@ -1,0 +1,67 @@
+/* Empresas e instituciones */
+.em-cabeza { display: flex; justify-content: space-between; align-items: flex-end; gap: 64px; margin-bottom: 72px; }
+.em-cabeza .bajada { flex: none; width: 340px; }
+.em-cabeza--seccion { margin-bottom: 0; }
+.em-bajada { max-width: 340px; margin-top: 24px; }
+
+/* Cuatro vías: la visita grande, las otras tres apiladas */
+.em-vias { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.em-vias__chicas { display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.em-via { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 24px; align-content: center; padding: 24px 32px; background: var(--gris-fondo); color: var(--navy); transition: background-color var(--t-hover); }
+.em-via p { font-size: 16px; line-height: 1.6; color: var(--texto-2); }
+.em-via:hover { background: var(--borde); }
+.em-via--grande { display: flex; flex-direction: column; min-height: 420px; padding: 40px; background: var(--navy); color: #fff; }
+.em-via--grande:hover { background: var(--azul); }
+.em-via--grande .bajada-grande { max-width: 400px; margin-top: 20px; color: var(--sobre-oscuro); }
+.em-flecha { display: inline-block; font-size: 20px; font-weight: 700; transition: transform var(--t-hover); }
+.em-via .em-flecha { grid-row: span 2; align-self: end; }
+.em-via--grande .em-flecha { margin-top: auto; align-self: flex-end; color: var(--amarillo); }
+.em-via:hover .em-flecha { transform: translate(3px, 3px); }
+
+/* Qué nos sirve ver */
+.em-ideas { border-top: 2px solid var(--navy); }
+.em-ideas > div { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 32px; align-items: baseline; padding: 20px 0 22px; border-bottom: 1px solid var(--sobre-oscuro); }
+.em-ideas p { font-size: 16px; line-height: 1.6; color: var(--texto-2); }
+
+/* La línea crece con la distancia */
+.em-ruta { display: grid; grid-template-columns: 240px 340px minmax(0, 1fr); margin-top: 72px; }
+.em-ruta > div { position: relative; padding: 40px 24px 0 0; }
+.em-ruta > div::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 6px; background: var(--c); }
+.em-ruta > div::after { content: ''; position: absolute; right: 0; top: -9px; width: 24px; height: 24px; background: var(--c); }
+.em-ruta p { max-width: 340px; margin-top: 12px; font-size: 16px; line-height: 1.6; color: var(--texto-2); }
+.em-nota { margin-top: 48px; font-size: 14px; line-height: 1.5; color: var(--texto-2); }
+
+/* Quién se ocupa de qué */
+.em-pone { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; }
+.em-pone ul { margin: 20px 0 0; padding: 0; list-style: none; border-top: 2px solid var(--amarillo); }
+.em-pone li { padding: 16px 0; border-bottom: 1px solid var(--linea-oscura); font-size: 16px; line-height: 1.5; color: var(--sobre-oscuro); }
+
+/* La carta */
+.em-carta { background: var(--amarillo); }
+.em-carta .bajada { color: var(--navy); }
+.em-hoja { padding: 48px 48px 40px; background: #fff; }
+.em-fr { font-family: var(--f-display); font-weight: 300; font-size: 24px; line-height: 60px; letter-spacing: -.01em; }
+.em-fr + .em-fr { margin-top: 20px; }
+.em-fr input, .em-fr select {
+  box-sizing: border-box; max-width: 100%; height: 44px; padding: 0 10px; border: 0; border-bottom: 2px solid var(--sobre-oscuro-2); border-radius: 0;
+  background: var(--gris-fondo); font: 600 18px var(--f-texto); color: var(--navy); vertical-align: middle; transition: border-color var(--t-hover);
+}
+.em-fr input::placeholder { color: var(--texto-2); opacity: 1; font-weight: 400; }
+.em-fr input:focus, .em-fr select:focus { border-color: var(--navy); }
+.em-fr select { cursor: pointer; background: var(--borde); border-color: var(--navy); }
+.em-fr [aria-invalid="true"] { border-bottom-color: var(--navy); background: #FBF3D2; }
+.em-error { display: flex; gap: 10px; align-items: baseline; margin-top: 28px; font-size: 14px; font-weight: 700; line-height: 1.45; color: var(--navy); }
+.em-error::before { content: ''; flex: none; width: 10px; height: 10px; background: var(--amarillo); box-shadow: 0 0 0 2px var(--navy); transform: translateY(1px); }
+.em-error[hidden] { display: none; }
+.em-enviar { margin-top: 36px; }
+.em-listo .bajada { margin: 16px 0 28px; }
+.em-listo:focus { outline: none; }
+
+@media (max-width: 900px) {
+  .em-cabeza { flex-direction: column; align-items: flex-start; gap: 24px; }
+  .em-vias, .em-ruta, .em-pone, .em-ideas > div { grid-template-columns: minmax(0, 1fr); }
+  .em-ruta { gap: 32px; }
+  .em-hoja { padding: 28px 20px; }
+  .em-fr { font-size: 20px; line-height: 52px; }
+  .em-fr input, .em-fr select { width: 100% !important; }
+}

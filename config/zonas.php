@@ -48,6 +48,13 @@ return [
         'reglas'    => ['nombre' => 'Qué tenés que saber', 'item' => 'regla', 'columnas' => ['titulo' => ['Título', 'corto'], 'texto' => ['Texto', 'texto']]],
         'referente' => ['nombre' => 'Con quién hablar', 'etiqueta' => 'Nombre o área', 'ayuda' => 'Completa "¿Te quedó otra duda? Hablá con …". Las preguntas se editan en Preguntas frecuentes (categoría practicas).', 'max' => 80],
     ],
+    'empresas' => [
+        'ideas'       => ['nombre' => 'Qué nos sirve ver', 'item' => 'idea', 'columnas' => ['especialidad' => ['Especialidad', 'corto'], 'texto' => ['Qué les sirve ver', 'texto']]],
+        'plazos_nota' => ['nombre' => 'Nota de los plazos', 'etiqueta' => 'Texto', 'ayuda' => 'Va debajo de "Cuanto más lejos, antes avisamos".', 'max' => 300],
+        'seguro'      => ['nombre' => 'La escuela: salida y seguro', 'etiqueta' => 'Texto', 'ayuda' => 'Último punto de lo que pone la escuela.', 'max' => 200],
+        'recibe'      => ['nombre' => 'Quién recibe la carta', 'etiqueta' => 'Nombre o área', 'ayuda' => 'Completa "Completá la carta y la recibe …". Las cartas llegan al correo de contacto y se guardan con los mensajes de contacto.', 'max' => 80],
+        'plazo'       => ['nombre' => 'En cuánto contestan', 'etiqueta' => 'Plazo', 'ayuda' => 'Completa "Te contestamos en …" (por ejemplo: una semana).', 'max' => 60],
+    ],
     'ciclo-basico' => [
         'intro'  => ['nombre' => 'Bajada', 'ayuda' => 'El párrafo debajo del título.'],
         'imagen' => ['nombre' => 'Foto', 'ayuda' => 'Horizontal, de al menos 1600 px de ancho.'],

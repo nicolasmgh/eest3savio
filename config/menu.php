@@ -94,6 +94,7 @@ return [
                 ['Galería', '/galeria'],
             ]],
             ['titulo' => 'Participá', 'estilo' => 'simple', 'links' => [
+                ['Empresas e instituciones', '/empresas'],
                 ['Sugerencias y errores', '/sugerencias'],
                 ['Contacto', '/contacto'],
             ]],

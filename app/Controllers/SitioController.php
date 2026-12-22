@@ -68,12 +68,14 @@ final class SitioController
             'especialidades' => array_map($this->conExtras(...), $this->c->especialidades()),
             'faq'            => $this->c->faq()[$slug] ?? [],
             'config'         => $this->c->config(),
+            'csrf'           => Csrf::token(),
         ]);
     }
 
     public function institucional(): void { $this->pagina('institucional'); }
     public function perfilEgresado(): void { $this->pagina('perfil-egresado'); }
     public function practicas(): void      { $this->pagina('practicas'); }
+    public function empresas(): void       { $this->pagina('empresas'); }
     public function cicloBasico(): void   { $this->pagina('ciclo-basico'); }
     public function pases(): void         { $this->pagina('pases'); }
     public function inscripciones(): void { $this->pagina('inscripciones'); }

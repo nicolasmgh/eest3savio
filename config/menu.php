@@ -83,6 +83,8 @@ return [
             ['titulo' => 'La escuela', 'estilo' => 'grande', 'links' => [
                 ['Institucional', '/institucional'],
                 ['Historia y proyecto', '/institucional#historia'],
+                ['Infraestructura', '/institucional#infraestructura'],
+                ['Eva Perón', '/institucional#eva-peron'],
                 ['Equipo directivo', '/institucional#equipo'],
                 ['Código de convivencia', '/institucional#documentos'],
             ]],

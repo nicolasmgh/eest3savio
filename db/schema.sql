@@ -467,4 +467,5 @@ INSERT INTO migracion (nombre) VALUES
  ('003_horario_bloque'),
  ('004_categorias_noticias'),
  ('005_perfil_egresado'),
- ('006_practicas');
+ ('006_practicas'),
+ ('007_infraestructura_eva_peron');

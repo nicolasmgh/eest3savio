@@ -16,9 +16,60 @@
 .in-hitos span { display: block; font-weight: 800; font-size: 52px; line-height: .95; letter-spacing: -.035em; color: var(--amarillo); }
 .in-hitos p { margin-top: 12px; font-size: 16px; line-height: 1.6; color: var(--sobre-oscuro); }
 
-.in-talleres, .in-equipo { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
-.in-talleres img, .in-talleres .falta-foto { display: flex; width: 100%; height: 220px; object-fit: cover; }
-.in-talleres strong { display: block; margin-top: 16px; font-size: 24px; line-height: 1; letter-spacing: -.02em; }
+.in-equipo { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+
+/* Falta foto (sobre fondos azules) */
+.in-falta { display: flex; align-items: flex-end; box-sizing: border-box; padding: 24px; background: #23477A; color: #fff; font-size: 14px; line-height: 1.5; }
+
+/* Eva Perón, dentro de Historia */
+.in-eva { display: grid; grid-template-columns: 400px minmax(0, 1fr); margin-top: 104px; background: var(--navy); }
+.in-eva__foto { width: 100%; height: 100%; min-height: 400px; object-fit: cover; }
+.in-eva__texto { padding: 56px; }
+.in-eva__texto .titulo-seccion { margin-bottom: 16px; }
+.in-eva__bajada { margin-bottom: 32px; color: var(--sobre-oscuro); }
+.in-eva__cuerpo { font-size: 16px; line-height: 1.6; color: #fff; }
+.in-eva__cuerpo > * + * { margin-top: 16px; }
+.in-eva__cuerpo a { text-decoration: underline; text-underline-offset: 3px; }
+.in-eva__porque { margin-top: 32px; padding-top: 24px; border-top: 1px solid #23477A; }
+.in-eva__porque p { margin-top: 8px; font-size: 16px; line-height: 1.6; color: var(--sobre-oscuro); }
+
+/* Infraestructura: lista de espacios unida al panel */
+.in-infra__cabeza { margin-bottom: 48px; }
+.in-infra__intro { max-width: 420px; font-size: 17px; line-height: 1.6; color: var(--texto-2); }
+.in-espacios { display: grid; grid-template-columns: 400px minmax(0, 1fr); }
+.in-espacios__lista { padding-bottom: 16px; background: var(--gris-fondo); }
+.in-espacios__grupo { padding: 24px 24px 8px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--azul); }
+.in-espacio {
+  display: block; width: 100%; padding: 16px 24px; border: 0; background: transparent; cursor: pointer; text-align: left;
+  font-size: 24px; line-height: 1; letter-spacing: -.02em; color: var(--navy);
+  transition: background-color var(--t-hover), color var(--t-hover);
+}
+.in-espacio:hover { background: var(--sobre-oscuro); }
+.in-espacio[aria-pressed="true"] { background: var(--navy); color: #fff; }
+.in-espacio:focus-visible { outline-offset: -3px; }
+.in-espacios__panel { display: flex; flex-direction: column; height: 100%; background: var(--navy); color: #fff; }
+.in-espacios__panel[hidden] { display: none; }
+.in-espacios__panel > img, .in-espacios__panel > .in-falta { width: 100%; height: 400px; object-fit: cover; }
+.in-espacios__texto { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 32px; padding: 32px; font-size: 16px; line-height: 1.6; }
+.in-espacios__texto span { display: block; margin-bottom: 4px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--amarillo); }
+
+/* Biblioteca */
+.in-biblio { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 64px; margin-top: 104px; }
+.in-biblio .titulo-bloque { margin-bottom: 16px; }
+.in-biblio__texto { margin-bottom: 32px; font-size: 16px; line-height: 1.6; color: var(--texto-2); }
+.in-biblio__datos { margin: 0; border-top: 2px solid var(--navy); }
+.in-biblio__datos div { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 24px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid var(--sobre-oscuro); }
+.in-biblio__datos dt { font-size: 24px; line-height: 1; letter-spacing: -.02em; color: var(--navy); }
+.in-biblio__datos dd { margin: 0; font-size: 16px; line-height: 1.6; color: var(--texto-2); }
+.in-biblio__foto { width: 100%; height: 100%; min-height: 360px; object-fit: cover; }
+.in-biblio .in-falta { background: var(--navy); }
+.in-tambien { margin-top: 48px; font-size: 16px; line-height: 1.6; color: var(--texto-2); }
+.in-tambien strong { color: var(--navy); }
+
+@media (max-width: 900px) {
+  .in-eva, .in-espacios, .in-biblio, .in-espacios__texto { grid-template-columns: minmax(0, 1fr); }
+  .in-eva__texto { padding: 32px 24px; }
+}
 
 .in-pegada { padding-top: 0; }
 .in-equipo li { display: flex; flex-direction: column; gap: 8px; padding: 24px; background: var(--gris-fondo); }

@@ -52,8 +52,7 @@ if (!$mapaUrl && $direccion) {
       <div class="footer__col">
         <strong>Alumnos</strong>
         <a href="/tramites?etiqueta=Mesas">Mesas y previas</a>
-        <a href="/alumnos#horario">Horarios</a>
-        <a href="/alumnos#horario">Contraturnos</a>
+        <a href="/alumnos#horario">Horarios y contraturnos</a>
         <a href="/campus/ingresar">Ingresar al campus</a>
       </div>
       <div class="footer__col">

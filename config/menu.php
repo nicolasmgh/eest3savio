@@ -39,8 +39,7 @@ return [
             ['titulo' => 'Cursada', 'estilo' => 'grande', 'links' => [
                 ['Todo para alumnos', '/alumnos'],
                 ['Mesas y previas', '/tramites?etiqueta=Mesas'],
-                ['Horarios', '/alumnos#horario'],
-                ['Contraturnos', '/alumnos#horario'],
+                ['Horarios y contraturnos', '/alumnos#horario'],
             ]],
             ['titulo' => 'Trámites', 'estilo' => 'simple', 'links' => [
                 ['Trámites para alumnos', '/alumnos#tramites'],

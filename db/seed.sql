@@ -165,10 +165,11 @@ INSERT INTO alumno (legajo, dni, nombre, apellido, email, curso_id, password_has
 
 -- ---------- Categorías ----------
 INSERT INTO categoria (id, nombre, slug) VALUES
- (1, 'Interés general', 'interes-general'),
- (2, 'Escuela',         'escuela'),
- (3, 'Técnica',         'tecnica'),
- (4, 'Anuncios',        'anuncios');
+ (1, 'Escuela',           'escuela'),
+ (2, 'Anuncios',          'anuncios'),
+ (3, 'Proyectos',         'proyectos'),
+ (4, 'Egresados',         'egresados'),
+ (5, 'Salidas y torneos', 'salidas-y-torneos');
 
 -- ---------- Galería ----------
 INSERT INTO album (id, titulo, slug, fecha, categoria, publicado) VALUES
@@ -210,22 +211,22 @@ INSERT INTO noticia (titulo, slug, bajada, cuerpo, portada, categoria_id, import
  ('Abren las inscripciones a 1º año 2027', 'inscripciones-primer-anio-2027',
   'Del 1 al 28 de febrero, online y en la escuela.',
   '<p>Las familias pueden completar la preinscripción desde la web.</p>', '/uploads/noticias/inscripciones.jpg',
-  4, 1, 'publicada', '2026-12-15 09:00:00', 1, NULL),
+  2, 1, 'publicada', '2026-12-15 09:00:00', 1, NULL),
  ('Así fue la muestra anual', 'asi-fue-la-muestra-anual',
   'Más de 40 proyectos de las cinco especialidades.',
   '<p>Recorrimos los stands de cada taller.</p>', '/uploads/noticias/muestra.jpg',
-  2, 0, 'publicada', '2026-11-16 12:00:00', 2, 1),
+  1, 0, 'publicada', '2026-11-16 12:00:00', 2, 1),
  ('Egresó la promoción 2026', 'egreso-promocion-2026',
   'Acto de colación en el SUM.',
   '<p>Felicitaciones a todos los egresados.</p>', '/uploads/noticias/egresados.jpg',
-  2, 0, 'publicada', '2026-12-13 10:00:00', 2, 2),
+  1, 0, 'publicada', '2026-12-13 10:00:00', 2, 2),
  ('Olimpíada de programación: quedamos terceros', 'olimpiada-programacion-2026',
   'El equipo de 6º viajó a La Plata.',
   '<p>Resultados y fotos del certamen.</p>', NULL,
-  3, 0, 'publicada', '2026-10-20 15:00:00', 1, NULL),
+  5, 0, 'publicada', '2026-10-20 15:00:00', 1, NULL),
  ('Cronograma de mesas de diciembre (borrador)', 'mesas-diciembre-2026',
   NULL, '<p>Pendiente de confirmar con secretaría.</p>', NULL,
-  4, 0, 'borrador', NULL, 2, NULL);
+  2, 0, 'borrador', NULL, 2, NULL);
 
 -- ---------- Eventos ----------
 INSERT INTO evento (titulo, slug, descripcion, inicio, fin, todo_el_dia, lugar, album_id, autor_id) VALUES

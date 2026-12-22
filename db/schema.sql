@@ -464,4 +464,5 @@ CREATE TABLE migracion (
 INSERT INTO migracion (nombre) VALUES
  ('001_datos_tramites'),
  ('002_novedades_institucional'),
- ('003_horario_bloque');
+ ('003_horario_bloque'),
+ ('004_categorias_noticias');

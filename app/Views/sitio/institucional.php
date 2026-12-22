@@ -3,7 +3,7 @@
  * Institucional (/institucional): titular con escudo, foto, proyecto, historia con Eva Perón, infraestructura
  * (espacios + biblioteca), equipo directivo y documentos. Todo sale de las zonas editables de la página.
  * @var array $zonas  titular, portada{url,alt}, proyecto (html), historia[{anio,texto}],
- *                    eva_foto{url,alt}, eva_bajada, eva_texto (html), eva_porque,
+ *                    eva_foto{url,alt}, eva_credito, eva_bajada, eva_texto (html), eva_porque,
  *                    infra_intro, espacios[{grupo,nombre,foto,texto,quienes}],
  *                    biblioteca_texto, biblioteca_datos[{dato,texto}], biblioteca_foto{url,alt}, tambien,
  *                    equipo[{cargo,nombre,perfil,foto}], convivencia (archivo)
@@ -74,7 +74,10 @@ $iniciales = static function (string $nombre): string {
     <?php if ($evaTexto): ?>
     <article id="eva-peron" class="in-eva">
       <?php if ($img = imagen($evaFoto['url'] ?? null)): ?>
-      <img class="in-eva__foto" src="<?= e($img) ?>" alt="<?= e($evaFoto['alt'] ?? '') ?>" loading="lazy">
+      <figure class="in-eva__figura">
+        <img class="in-eva__retrato" src="<?= e($img) ?>" alt="<?= e($evaFoto['alt'] ?? '') ?>" loading="lazy">
+        <?php if ($credito = zona($zonas, 'eva_credito', '')): ?><figcaption><?= e($credito) ?></figcaption><?php endif ?>
+      </figure>
       <?php else: ?>
       <div class="in-eva__foto in-falta">[Retrato de Eva Perón, vertical, con el crédito del archivo]</div>
       <?php endif ?>

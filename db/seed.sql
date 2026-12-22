@@ -503,3 +503,11 @@ INSERT IGNORE INTO pagina_zona (pagina_id, clave, tipo, valor_borrador, valor_pu
   SELECT id, 'ediciones', 'lista', '[{"foto": "/img/expotecnica/robots.svg", "edicion": "Expotécnica 2021", "titulo": "Fútbol de robots", "texto": "4º año de Electromecánica armó un torneo de robótica. Fue lo más visitado."}, {"foto": "/img/expotecnica/web.svg", "edicion": "Expotécnica 2022", "titulo": "Esta web", "texto": "Empezó como un proyecto de tres estudiantes de 7º de Programación."}, {"foto": "/img/expotecnica/yogur.svg", "edicion": "Expo Escobar 2023", "titulo": "Yogur propio", "texto": "Lo produjeron los estudiantes, de principio a fin, y lo llevaron a la muestra del distrito."}]', '[{"foto": "/img/expotecnica/robots.svg", "edicion": "Expotécnica 2021", "titulo": "Fútbol de robots", "texto": "4º año de Electromecánica armó un torneo de robótica. Fue lo más visitado."}, {"foto": "/img/expotecnica/web.svg", "edicion": "Expotécnica 2022", "titulo": "Esta web", "texto": "Empezó como un proyecto de tres estudiantes de 7º de Programación."}, {"foto": "/img/expotecnica/yogur.svg", "edicion": "Expo Escobar 2023", "titulo": "Yogur propio", "texto": "Lo produjeron los estudiantes, de principio a fin, y lo llevaron a la muestra del distrito."}]', 4 FROM pagina WHERE slug = 'expotecnica';
 INSERT IGNORE INTO pagina_zona (pagina_id, clave, tipo, valor_borrador, valor_publicado, orden)
   SELECT id, 'con_curso', 'texto', '"[Cómo avisa una escuela que quiere venir con un grupo.]"', '"[Cómo avisa una escuela que quiere venir con un grupo.]"', 5 FROM pagina WHERE slug = 'expotecnica';
+
+-- Retrato de Eva Perón (010)
+UPDATE pagina_zona z JOIN pagina p ON p.id = z.pagina_id
+  SET z.valor_borrador = '{"url": "/img/eva-peron.jpg", "alt": "Retrato oficial de Eva Perón, de 1948"}', z.valor_publicado = '{"url": "/img/eva-peron.jpg", "alt": "Retrato oficial de Eva Perón, de 1948"}'
+  WHERE p.slug = 'institucional' AND z.clave = 'eva_foto'
+    AND JSON_UNQUOTE(JSON_EXTRACT(z.valor_publicado, '$.url')) = '';
+INSERT IGNORE INTO pagina_zona (pagina_id, clave, tipo, valor_borrador, valor_publicado, orden)
+  SELECT id, 'eva_credito', 'texto', '"Retrato de Numa Ayrinhac, 1948. Museo del Bicentenario, vía Wikimedia Commons."', '"Retrato de Numa Ayrinhac, 1948. Museo del Bicentenario, vía Wikimedia Commons."', 11 FROM pagina WHERE slug = 'institucional';

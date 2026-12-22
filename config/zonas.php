@@ -55,6 +55,21 @@ return [
         'recibe'      => ['nombre' => 'Quién recibe la carta', 'etiqueta' => 'Nombre o área', 'ayuda' => 'Completa "Completá la carta y la recibe …". Las cartas llegan al correo de contacto y se guardan con los mensajes de contacto.', 'max' => 80],
         'plazo'       => ['nombre' => 'En cuánto contestan', 'etiqueta' => 'Plazo', 'ayuda' => 'Completa "Te contestamos en …" (por ejemplo: una semana).', 'max' => 60],
     ],
+    'expotecnica' => [
+        'ficha'       => ['nombre' => 'Cuándo, dónde y entrada', 'item' => 'dato', 'ayuda' => 'Los tres cuadros a caballo debajo del título. Cada uno tiene dos líneas.', 'columnas' => [
+            'titulo' => ['Título', 'corto'], 'linea1' => ['Primera línea', 'corto'], 'linea2' => ['Segunda línea', 'corto'],
+        ]],
+        'calle_intro' => ['nombre' => 'La calle · Bajada', 'etiqueta' => 'Texto', 'max' => 240],
+        'puestos'     => ['nombre' => 'La calle · Puestos', 'item' => 'puesto', 'ayuda' => 'Se reparten en dos filas, en el orden de la lista. El proyecto va en la placa sobre la foto.', 'columnas' => [
+            'nombre' => ['Puesto', 'corto'], 'foto' => ['Foto', 'foto'], 'que' => ['Qué hay', 'texto'], 'dato' => ['Qué muestran este año', 'texto'],
+            'curso' => ['Placa: curso y año', 'corto'], 'proyecto' => ['Placa: proyecto', 'corto'], 'proyecto_texto' => ['Placa: qué hace', 'texto'],
+            'enlace_texto' => ['Texto del botón', 'corto'], 'enlace' => ['Enlace del botón', 'corto'],
+        ]],
+        'ediciones'   => ['nombre' => 'Lo que ya mostramos', 'item' => 'proyecto', 'columnas' => [
+            'foto' => ['Foto', 'foto'], 'edicion' => ['Edición', 'corto'], 'titulo' => ['Proyecto', 'corto'], 'texto' => ['Texto', 'texto'],
+        ]],
+        'con_curso'   => ['nombre' => 'Venís con un curso', 'etiqueta' => 'Texto', 'ayuda' => 'Cómo avisa una escuela que quiere venir con un grupo.', 'max' => 300],
+    ],
     'ciclo-basico' => [
         'intro'  => ['nombre' => 'Bajada', 'ayuda' => 'El párrafo debajo del título.'],
         'imagen' => ['nombre' => 'Foto', 'ayuda' => 'Horizontal, de al menos 1600 px de ancho.'],

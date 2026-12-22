@@ -23,6 +23,7 @@ $r->get('/institucional', [Sitio::class, 'institucional']);
 $r->get('/perfil-egresado', [Sitio::class, 'perfilEgresado']);
 $r->get('/practicas', [Sitio::class, 'practicas']);
 $r->get('/empresas', [Sitio::class, 'empresas']);
+$r->get('/expotecnica', [Sitio::class, 'expotecnica']);
 $r->post('/empresas', [Form::class, 'empresas']);
 $r->get('/ciclo-basico', [Sitio::class, 'cicloBasico']);
 $r->get('/pases', [Sitio::class, 'pases']);

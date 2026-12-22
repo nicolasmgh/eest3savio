@@ -110,6 +110,7 @@ return [
                 ['Próximos eventos', '/agenda'],
                 ['Eventos pasados', '/agenda?pasados=1'],
                 ['Sumar la agenda a mi calendario', '/agenda.ics'],
+                ['Expotécnica', '/expotecnica'],
             ]],
             ['titulo' => 'Galería', 'estilo' => 'simple', 'links' => [
                 ['Álbumes de fotos y videos', '/galeria'],

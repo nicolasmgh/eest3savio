@@ -31,6 +31,7 @@ return [
         ['Especialidades', '/especialidades', 'Ciclo Superior · 4º a 7º', 'especialidad especialidades ciclo superior carrera tecnico'],
         ['Perfil del egresado', '/perfil-egresado', 'Qué sabés hacer y dónde trabajás', 'perfil egresado egresados titulo trabajo salida laboral'],
         ['Empresas e instituciones', '/empresas', 'Visitas, prácticas, charlas y donaciones', 'empresas instituciones visitas practicantes donaciones donar charla'],
+        ['Expotécnica', '/expotecnica', 'La muestra de los talleres en la calle', 'expotecnica expo muestra feria proyectos talleres'],
         ['Prácticas profesionalizantes', '/practicas', '200 horas en 7º', 'practicas profesionalizantes pasantias 7 septimo empresa horas'],
         ['Formularios', '/formularios', 'Planillas para descargar', 'formulario formularios planilla pdf descargar autorizacion'],
         ['Preguntas frecuentes', '/faq', 'Lo que más nos preguntan', 'preguntas frecuentes faq dudas'],

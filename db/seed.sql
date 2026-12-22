@@ -438,7 +438,13 @@ INSERT INTO config (clave, valor) VALUES
  ('mapa_url',         NULL),
  ('instagram_url',    NULL),
  ('facebook_url',     NULL),
- ('youtube_url',      NULL);
+ ('youtube_url',      NULL),
+ ('reinscripcion_hasta_anio', '6'),
+ ('reinscripcion_segunda_opcion', '1'),
+ ('reinscripcion_firma_adulto', '0'),
+ ('reinscripcion_papeles', NULL),
+ ('inscripcion_papeles', NULL),
+ ('pase_hasta_anio', '7');
 
 -- ---------- Páginas nuevas (mismo contenido que sus migraciones) ----------
 -- 005 · Perfil del egresado

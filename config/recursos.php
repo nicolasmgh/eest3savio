@@ -459,14 +459,27 @@ return [
         tabla: 'inscripcion',
         rol: Rol::Admin,
         reglas: [
-            'estado'       => 'required|in:nueva,en_revision,aceptada,rechazada',
-            'nota_interna' => 'text',
+            'estado'        => 'required|in:nueva,en_revision,falta_papel,aceptada,rechazada',
+            'falta_detalle' => 'string:500',   // qué papel falta: lo ve la familia en el correo y en la consulta
+            'falta_hasta'   => 'date',
+            'nota_interna'  => 'text',
         ],
         orden: 'creada_en DESC',
-        filtros: ['estado' => 'estado', 'periodo' => 'periodo_id', 'anio' => 'anio'],
+        filtros: ['estado' => 'estado', 'periodo' => 'periodo_id', 'anio' => 'anio', 'turno' => 'turno_preferido'],
         busqueda: ['codigo', 'aspirante_dni', 'aspirante_apellido', 'aspirante_nombre'],
-        acciones: ['listar', 'ver', 'editar'],
-        antesDeGuardar: fn (array $d): array => $d + ['revisada_por' => $adminId()],
+        ocultos: ['avisado_estado'],
+        // borrar: la página de Privacidad promete poder borrar los datos (los responsables se borran en cascada)
+        acciones: ['listar', 'ver', 'editar', 'borrar'],
+        antesDeGuardar: function (array $d) use ($adminId): array {
+            if ($d['estado'] === 'falta_papel' && !$d['falta_detalle']) {
+                throw ValidationException::campo('falta_detalle', 'Escribí qué papel falta: lo ve la familia.');
+            }
+            if ($d['estado'] !== 'falta_papel') {
+                $d['falta_detalle'] = $d['falta_hasta'] = null;
+            }
+            return $d + ['revisada_por' => $adminId()];
+        },
+        despuesDeGuardar: fn (int $id) => (new App\Services\InscripcionService())->avisarEstado($id),
         detalle: fn (array $i): array => $i + [
             'responsables' => $consulta('SELECT * FROM responsable WHERE inscripcion_id = ? ORDER BY id', [$i['id']]),
             'periodo' => $consulta('SELECT * FROM periodo_inscripcion WHERE id = ?', [$i['periodo_id']])[0] ?? null,

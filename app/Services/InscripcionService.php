@@ -20,8 +20,11 @@ final class InscripcionService
 {
     private const array PREFIJO = ['primero' => 'I', 'pase' => 'P', 'cuarto' => 'C'];
 
-    /** @return array{codigo: string, id: int} */
-    public function crear(array $entrada): array
+    /**
+     * @param ?array $periodo  solo para cargas internas (datos de prueba): usa ese período aunque no esté abierto
+     * @return array{codigo: string, id: int}
+     */
+    public function crear(array $entrada, ?array $periodo = null): array
     {
         $d = Validator::validar($entrada, [
             'tipo'                 => 'required|in:primero,pase,cuarto',
@@ -32,13 +35,18 @@ final class InscripcionService
             'aspirante_dni'        => 'required|dni',
             'aspirante_nacimiento' => 'required|date',
             'escuela_procedencia'  => 'string:150',
+            'turno_preferido'      => 'in:manana,tarde,indistinto',
         ]);
         $responsables = $this->responsables($entrada['responsables'] ?? null);
 
-        $periodo = $this->periodoAbierto($d['tipo'])
+        $periodo ??= $this->periodoAbierto($d['tipo'])
             ?? throw ValidationException::campo('tipo', 'La inscripción para este trámite no está abierta.');
 
         [$d['anio'], $d['especialidad_id']] = $this->anioYEspecialidad($d['tipo'], $d['anio'], $d['especialidad_id']);
+        $hasta = ReglasInscripcion::int('pase_hasta_anio');
+        if ($d['tipo'] === 'pase' && $d['anio'] > $hasta) {
+            throw ValidationException::campo('anio', "Por ahora los pases se piden hasta {$hasta}º año. Consultá en secretaría.");
+        }
 
         $nac = new \DateTimeImmutable($d['aspirante_nacimiento']);
         $edad = $nac->diff(new \DateTimeImmutable('today'))->y;
@@ -59,7 +67,7 @@ final class InscripcionService
 
         $pdo = Database::pdo();
         for ($intento = 0; ; $intento++) {
-            $d['codigo'] = $this->codigo($tipo, (int) $periodo['ciclo_lectivo']);
+            $d['codigo'] = self::codigoAleatorio(self::PREFIJO[$tipo], (int) $periodo['ciclo_lectivo']);
             try {
                 $pdo->beginTransaction();
                 $cols = array_keys($d);
@@ -90,16 +98,104 @@ final class InscripcionService
         return ['codigo' => $d['codigo'], 'id' => $id];
     }
 
-    /** Consulta pública del estado: hace falta el código y el DNI del aspirante. */
+    /** Estado para mostrar en la consulta pública, a partir del estado interno. */
+    public const array ESTADO_PUBLICO = [
+        'nueva' => 'revision', 'en_revision' => 'revision', 'enviada' => 'revision',
+        'falta_papel' => 'falta_papel',
+        'aceptada' => 'confirmada', 'confirmada' => 'confirmada',
+        'rechazada' => 'sin_vacante',
+        'no_sigue' => 'no_sigue',
+    ];
+
+    /**
+     * Consulta pública del estado ("¿Cómo va mi inscripción?"): número de trámite + DNI del
+     * estudiante. Sirve para inscripciones (I/P/C…) y reinscripciones (R…).
+     * estado: revision | falta_papel | confirmada | sin_vacante | no_sigue.
+     * Del estudiante solo se muestra el nombre y la inicial del apellido.
+     */
     public function estado(string $codigo, string $dni): ?array
     {
-        $st = Database::pdo()->prepare(
-            'SELECT i.codigo, i.anio, i.estado, i.creada_en, p.tipo, p.ciclo_lectivo
-               FROM inscripcion i JOIN periodo_inscripcion p ON p.id = i.periodo_id
-              WHERE i.codigo = ? AND i.aspirante_dni = ?'
-        );
-        $st->execute([strtoupper(trim($codigo)), str_replace('.', '', trim($dni))]);
-        return $st->fetch() ?: null;
+        $codigo = strtoupper(trim($codigo));
+        $dni = str_replace(['.', ' '], '', trim($dni));
+        if ($codigo === '' || $dni === '') {
+            return null;
+        }
+        if (str_starts_with($codigo, 'R')) {
+            $st = Database::pdo()->prepare(
+                "SELECT 'reinscripcion' AS tramite, r.codigo, r.estado, r.anio_siguiente AS anio, r.creada_en, r.falta_detalle, r.falta_hasta,
+                        a.nombre, a.apellido, p.tipo, p.ciclo_lectivo,
+                        IF(r.estado = 'confirmada', COALESCE(ea.nombre, e.nombre), e.nombre) AS especialidad
+                   FROM reinscripcion r
+                   JOIN alumno a ON a.id = r.alumno_id
+                   JOIN periodo_inscripcion p ON p.id = r.periodo_id
+                   LEFT JOIN especialidad e ON e.id = r.especialidad_id
+                   LEFT JOIN especialidad ea ON ea.id = r.especialidad_asignada_id
+                  WHERE r.codigo = ? AND a.dni = ?"
+            );
+        } else {
+            $st = Database::pdo()->prepare(
+                "SELECT 'inscripcion' AS tramite, i.codigo, i.estado, i.anio, i.creada_en, i.falta_detalle, i.falta_hasta,
+                        i.aspirante_nombre AS nombre, i.aspirante_apellido AS apellido, p.tipo, p.ciclo_lectivo, e.nombre AS especialidad
+                   FROM inscripcion i
+                   JOIN periodo_inscripcion p ON p.id = i.periodo_id
+                   LEFT JOIN especialidad e ON e.id = i.especialidad_id
+                  WHERE i.codigo = ? AND i.aspirante_dni = ?"
+            );
+        }
+        $st->execute([$codigo, $dni]);
+        $f = $st->fetch();
+        if (!$f) {
+            return null;
+        }
+        $publico = self::ESTADO_PUBLICO[$f['estado']] ?? 'revision';
+        return [
+            'tramite'       => $f['tramite'],
+            'tipo'          => $f['tipo'],
+            'codigo'        => $f['codigo'],
+            'ciclo_lectivo' => (int) $f['ciclo_lectivo'],
+            'estado'        => $publico,
+            'estudiante'    => trim($f['nombre'] . ' ' . substr($f['apellido'], 0, 1) . '.'),
+            'anio'          => $f['anio'] !== null ? (int) $f['anio'] : null,
+            'especialidad'  => $f['especialidad'],
+            'enviada'       => $f['creada_en'],
+            'falta_detalle' => $publico === 'falta_papel' ? $f['falta_detalle'] : null,
+            'falta_hasta'   => $publico === 'falta_papel' ? $f['falta_hasta'] : null,
+        ];
+    }
+
+    /**
+     * Correo a los responsables cuando secretaría pide un papel, acepta o rechaza
+     * (una vez por cambio de estado). Lo llama el panel después de guardar.
+     */
+    public function avisarEstado(int $id): void
+    {
+        $pdo = Database::pdo();
+        $st = $pdo->prepare('SELECT i.*, p.ciclo_lectivo FROM inscripcion i JOIN periodo_inscripcion p ON p.id = i.periodo_id WHERE i.id = ?');
+        $st->execute([$id]);
+        $i = $st->fetch();
+        if (!$i || !in_array($i['estado'], ['falta_papel', 'aceptada', 'rechazada'], true) || $i['avisado_estado'] === $i['estado']) {
+            return;
+        }
+        $quien = "{$i['aspirante_nombre']} {$i['aspirante_apellido']}";
+        $consulta = 'Podés ver cómo va con el número y el DNI del estudiante: ' . url_sitio('/inscripcion/estado');
+        [$asunto, $texto] = match ($i['estado']) {
+            'aceptada' => ["Inscripción confirmada — {$i['codigo']}",
+                "La inscripción de $quien a {$i['anio']}º año para el ciclo {$i['ciclo_lectivo']} está confirmada.\n\n"
+                . "Número de trámite: {$i['codigo']}\n\nSecretaría te va a avisar el curso y el turno."],
+            'rechazada' => ["Inscripción — {$i['codigo']}",
+                "Lamentablemente no hay vacante para $quien en {$i['anio']}º año para el ciclo {$i['ciclo_lectivo']}.\n\n"
+                . "Número de trámite: {$i['codigo']}\nSi querés consultar algo, comunicate con secretaría."],
+            'falta_papel' => ["Inscripción: falta un papel — {$i['codigo']}",
+                "La inscripción de $quien sigue en pie, pero falta un papel:\n\n{$i['falta_detalle']}\n\n"
+                . ($i['falta_hasta'] ? 'Queda esperando hasta el ' . fecha($i['falta_hasta'], 'd/m') . ".\n" : '')
+                . "Llevalo a secretaría. No se manda por internet.\n\n$consulta"],
+        };
+        $r = $pdo->prepare('SELECT DISTINCT email FROM responsable WHERE inscripcion_id = ? AND email IS NOT NULL');
+        $r->execute([$id]);
+        foreach ($r->fetchAll(\PDO::FETCH_COLUMN) as $email) {
+            Mailer::enviar($email, $asunto, $texto . "\n\nEEST Nº 3 \"Eva Perón\"");
+        }
+        $pdo->prepare('UPDATE inscripcion SET avisado_estado = ? WHERE id = ?')->execute([$i['estado'], $id]);
     }
 
     public function periodoAbierto(string $tipo): ?array
@@ -156,21 +252,22 @@ final class InscripcionService
         return $limpios;
     }
 
-    private function codigo(string $tipo, int $ciclo): string
+    /** P. ej. I27-K7M2QX. Sin 0/O ni 1/I para que no se confundan. */
+    public static function codigoAleatorio(string $prefijo, int $ciclo): string
     {
         $alfabeto = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // sin 0/O ni 1/I para que no se confundan
         $s = '';
         for ($i = 0; $i < 6; $i++) {
             $s .= $alfabeto[random_int(0, strlen($alfabeto) - 1)];
         }
-        return self::PREFIJO[$tipo] . substr((string) $ciclo, -2) . '-' . $s;
+        return $prefijo . substr((string) $ciclo, -2) . '-' . $s;
     }
 
     private function avisar(array $d, array $responsables): void
     {
         $texto = "Recibimos la inscripción de {$d['aspirante_nombre']} {$d['aspirante_apellido']} a {$d['anio']}º año.\n\n"
             . "Código de inscripción: {$d['codigo']}\n"
-            . "Con ese código y el DNI del aspirante podés consultar el estado en la web.\n\n"
+            . "Con ese código y el DNI del aspirante podés consultar el estado acá: " . url_sitio('/inscripcion/estado') . "\n\n"
             . "La inscripción no garantiza la vacante hasta que la escuela la confirme.\n\nEEST Nº 3 \"Eva Perón\"";
         foreach ($responsables as $r) {
             if ($r['email']) {

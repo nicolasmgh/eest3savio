@@ -230,6 +230,18 @@ final class FormularioController
             'especialidades' => $c->especialidades(),
             'csrf'           => Csrf::token(),
             'config'         => $c->config(),
+            'reglas'         => ['pase_hasta_anio' => \App\Services\ReglasInscripcion::int('pase_hasta_anio'),
+                                 'papeles' => \App\Services\ReglasInscripcion::lista('inscripcion_papeles')],
+        ]);
+    }
+
+    /** ¿Cómo va mi inscripción?: el formulario (número + DNI) manda a POST /inscripcion/consultar. */
+    public function estadoForm(): void
+    {
+        \App\Controllers\ReinscripcionController::mostrar('sitio/inscripcion-estado', [
+            'codigo' => substr(Request::query('codigo'), 0, 12),
+            'csrf'   => Csrf::token(),
+            'config' => (new ContenidoRepository())->config(),
         ]);
     }
 

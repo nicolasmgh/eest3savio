@@ -41,6 +41,9 @@ final class Auth
     {
         $a = self::alumno();
         if (!$a) {
+            if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET') {
+                self::recordarVolver($_SERVER['REQUEST_URI'] ?? '');
+            }
             Response::redirect('/campus/ingresar');
         }
         // Con la contraseña inicial (DNI) solo puede cambiarla o salir.
@@ -48,6 +51,23 @@ final class Auth
         if ($a['debe_cambiar_pass'] && !in_array($path, ['/campus/cambiar-clave', '/campus/salir'], true)) {
             Response::redirect('/campus/cambiar-clave');
         }
+    }
+
+    /** A dónde volver después de ingresar (solo rutas internas del sitio). */
+    public static function recordarVolver(string $ruta): void
+    {
+        $ruta = parse_url($ruta, PHP_URL_PATH) ?: '';
+        if (preg_match('#^/[a-z0-9/_-]*$#', $ruta) && !str_starts_with($ruta, '//')) {
+            Session::set('volver', $ruta);
+        }
+    }
+
+    /** Devuelve (y olvida) la ruta guardada, o la que se pasa por defecto. */
+    public static function volver(string $defecto = '/campus'): string
+    {
+        $v = Session::get('volver');
+        Session::forget('volver');
+        return is_string($v) && $v !== '' ? $v : $defecto;
     }
 
     public static function logoutAlumno(): void

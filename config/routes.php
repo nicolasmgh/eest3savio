@@ -14,6 +14,8 @@ use App\Controllers\Admin\ConfigController as AdminConfig;
 use App\Controllers\Admin\ListasController as AdminListas;
 use App\Controllers\Admin\MensajesController as AdminMensajes;
 use App\Controllers\Admin\MesasController as AdminMesas;
+use App\Controllers\Admin\ReinscripcionesController as AdminRein;
+use App\Controllers\ReinscripcionController as Rein;
 use App\Controllers\SitioController as Sitio;
 use App\Core\Router;
 
@@ -64,6 +66,9 @@ $r->post('/suscripcion/baja/{token}', [Form::class, 'baja']);
 $r->get('/inscripcion', [Form::class, 'inscripcionForm']);
 $r->post('/inscripcion', [Form::class, 'inscribir']);
 $r->post('/inscripcion/consultar', [Form::class, 'consultarInscripcion']);
+$r->get('/inscripcion/estado', [Form::class, 'estadoForm']);   // ¿Cómo va mi inscripción? (inscripción y reinscripción)
+$r->get('/reinscripcion', [Rein::class, 'form']);                // sin sesión: el ingreso con legajo
+$r->post('/reinscripcion', [Rein::class, 'enviar'], ['alumno']);
 
 // Mesas de examen (el trámite es /tramites/anotarse-mesas)
 $r->get('/mesas/anotarse', [Mesas::class, 'form']);
@@ -125,6 +130,20 @@ $r->post('/admin/configuracion', [AdminConfig::class, 'guardarConfiguracion'], $
 $r->get('/admin/fechas', [AdminConfig::class, 'fechas'], $admin);
 $r->post('/admin/fechas', [AdminConfig::class, 'guardarFechas'], $admin);
 $r->get('/admin/config', [Gestion::class, 'config'], $admin);
+$r->get('/admin/reinscripciones', [AdminRein::class, 'listar'], $admin);
+$r->get('/admin/reinscripciones/cuarto', [AdminRein::class, 'cuarto'], $admin);
+$r->get('/admin/reinscripciones/no-siguen', [AdminRein::class, 'noSiguen'], $admin);
+$r->get('/admin/reinscripciones/exportar', [AdminRein::class, 'exportar'], $admin);
+$r->get('/admin/reinscripciones/papel/{alumno}', [AdminRein::class, 'papelForm'], $admin);
+$r->post('/admin/reinscripciones/papel/{alumno}', [AdminRein::class, 'papel'], $admin);
+$r->post('/admin/reinscripciones/confirmar-sin-cambios', [AdminRein::class, 'confirmarSinCambios'], $admin);
+$r->post('/admin/reinscripciones/asignaciones', [AdminRein::class, 'asignar'], $admin);
+$r->post('/admin/reinscripciones/avisar', [AdminRein::class, 'avisar'], $admin);
+$r->post('/admin/reinscripciones/lugares', [AdminRein::class, 'lugares'], $admin);
+$r->post('/admin/reinscripciones/reglas', [AdminRein::class, 'reglas'], $admin);
+$r->get('/admin/reinscripciones/{id}', [AdminRein::class, 'ver'], $admin);
+$r->post('/admin/reinscripciones/{id}', [AdminRein::class, 'guardar'], $admin);
+$r->post('/admin/reinscripciones/{id}/borrar', [AdminRein::class, 'borrar'], $admin);
 $r->post('/admin/config', [Gestion::class, 'guardarConfig'], $admin);
 
 // ABMs genéricos (config/recursos.php)

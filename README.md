@@ -57,13 +57,19 @@ php -S localhost:8000 -t public public/index.php
 | `GET /buscar?q=` | Noticias, trámites, especialidades, FAQ y eventos |
 | `GET/POST /contacto`, `GET/POST /sugerencias` | Formularios (sugerencias: anónimas, sin IP) |
 | `POST /suscripcion`, `GET /suscripcion/confirmar/{token}`, `GET/POST /suscripcion/baja/{token}` | Suscripción con doble opt-in |
-| `GET/POST /inscripcion`, `POST /inscripcion/consultar` | Inscripción online (devuelve código) y consulta de estado con código + DNI |
+| `GET/POST /inscripcion`, `POST /inscripcion/consultar` | Inscripción online (devuelve código) y consulta de estado con código + DNI (también reinscripciones R…) |
+| `GET /inscripcion/estado` | ¿Cómo va mi inscripción? (formulario de la consulta) |
+| `GET /reinscripcion`, `POST /reinscripcion` | Reinscripción anual con legajo. Sin sesión, el GET muestra el ingreso (form a `/campus/ingresar` con `volver=/reinscripcion`) |
 
 Avisos: al publicar una noticia por primera vez o cargar un evento futuro, se manda un mail a los suscriptores confirmados de ese tipo (con link de baja).
 
 Formularios públicos: límite de envíos por IP y campo trampa `sitio_web` contra bots.
 
-Inscripción: `primero` → 1º, `cuarto` → 4º con especialidad, `pase` → 1º a 7º (especialidad desde 4º). Solo con el período abierto; si la escuela cargó 0 vacantes para ese año, se rechaza. Uno o dos responsables. No crea alumno.
+Inscripción: `primero` → 1º, `cuarto` → 4º con especialidad, `pase` → 1º a `pase_hasta_anio` (especialidad desde 4º). Solo con el período abierto; si la escuela cargó 0 vacantes para ese año, se rechaza. Uno o dos responsables. Guarda el turno preferido. No crea alumno. Al pasar a `falta_papel`, `aceptada` o `rechazada` desde el panel se avisa por correo a los responsables (una vez por estado).
+
+Reinscripción (período `reinscripcion`): cada alumno de 1º a `reinscripcion_hasta_anio` confirma que sigue (o que se cambia de escuela), repasa sus datos y los del adulto responsable y, si pasa a 4º, elige especialidad (y segunda opción). Lo que manda queda en la reinscripción; pasa al alumno recién cuando secretaría confirma. Estados: `enviada` (para confirmar), `falta_papel`, `confirmada`, `no_sigue`. Las reglas sin confirmar con la escuela están en `config` (ver `App\Services\ReglasInscripcion`) y se cambian desde el panel.
+
+Datos de prueba: `php bin/demo.php cargar | sacar | estado`. Carga alumnos DEMO-0001…, reinscripciones en todos los estados e inscripciones a 1º y pase; anota cada fila en `dato_demo` y `sacar` borra solo esas. Sus correos (@demo.invalid) nunca salen: van a `storage/logs/mail.log`.
 
 ### Campus
 
@@ -94,6 +100,10 @@ Además:
 | `POST /admin/periodos/{id}/vacantes` | admin | `vacantes[año]=cantidad` |
 | `GET/POST /admin/config` | admin | Datos de contacto, video de la home, etc. |
 | `GET /admin/inscripciones/exportar`, `/admin/suscripciones/exportar` | admin | CSV para Excel |
+| `GET /admin/reinscripciones` (`?anio=`, `?curso=`, `?ciclo=`), `/cuarto`, `/no-siguen`, `/exportar`, `/{id}` | admin | Reinscripciones: cifras y tabla por curso, pasan a 4º, no siguen, planilla, ficha |
+| `POST /admin/reinscripciones/{id}` (`accion=confirmar\|falta_papel\|no_sigue\|reabrir`), `/{id}/borrar` | admin | Decide secretaría (año, especialidad, curso, papeles, nota) |
+| `GET/POST /admin/reinscripciones/papel/{alumno}` | admin | Cargar una en papel |
+| `POST /admin/reinscripciones/confirmar-sin-cambios`, `/asignaciones`, `/avisar`, `/lugares`, `/reglas` | admin | Confirmar juntas, asignar especialidades, correo a los que faltan, lugares en 4º, reglas |
 
 ### Seguridad
 

@@ -33,10 +33,16 @@ final class AlumnoAuthController
         $password = (string) ($_POST['password'] ?? '');
         $throttle = Throttle::login('alumno', $legajo);
         Session::flash('legajo', substr($legajo, 0, 20)); // para no tener que escribirlo de nuevo si falla
+        // Ingreso desde otra pantalla (p. ej. /reinscripcion): si falla, vuelve ahí con el error.
+        $desde = (string) ($_POST['volver'] ?? '');
+        if ($desde !== '') {
+            Auth::recordarVolver($desde);
+        }
+        $volverSiFalla = $desde !== '' && Session::get('volver') === $desde ? $desde : '/campus/ingresar';
 
         if ($throttle->bloqueado()) {
             Session::flash('error', 'Demasiados intentos. Probá de nuevo en unos minutos.');
-            Response::redirect('/campus/ingresar');
+            Response::redirect($volverSiFalla);
         }
 
         $repo = new AlumnoRepository();
@@ -51,7 +57,7 @@ final class AlumnoAuthController
         if (!$ok || !$alumno['activo']) {
             $throttle->registrar();
             Session::flash('error', 'El legajo o la contraseña no coinciden. Revisalos y probá de nuevo.');
-            Response::redirect('/campus/ingresar');
+            Response::redirect($volverSiFalla);
         }
 
         $throttle->limpiar();
@@ -62,7 +68,8 @@ final class AlumnoAuthController
         $repo->registrarIngreso((int) $alumno['id']);
         Auth::loginAlumno($alumno);
 
-        Response::redirect($alumno['debe_cambiar_pass'] ? '/campus/cambiar-clave' : '/campus');
+        // Con la contraseña inicial pasa primero por el cambio; la ruta a la que iba queda guardada.
+        Response::redirect($alumno['debe_cambiar_pass'] ? '/campus/cambiar-clave' : Auth::volver());
     }
 
     /** Cambiar contraseña: obligatoria en el primer ingreso (sin pedir la actual, que es el DNI) o desde el Perfil. */
@@ -98,7 +105,7 @@ final class AlumnoAuthController
         (new AlumnoRepository())->cambiarPassword((int) $a['id'], $nueva);
         Auth::loginAlumno($a); // nuevo id de sesión tras cambiar la contraseña
         Session::flash('ok', 'Contraseña actualizada.');
-        Response::redirect('/campus');
+        Response::redirect(Auth::volver());
     }
 
     /** Perfil del campus: datos del alumno, su curso, horario semanal y próximos eventos. */

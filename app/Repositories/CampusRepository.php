@@ -28,6 +28,8 @@ final class CampusRepository
             'curso'   => $curso,
             'horario' => $this->horario((int) $alumno['curso_id'], $ahora),
             'eventos' => $c->proximosEventos(4, 'alumnos'),
+            // franja de la reinscripción: null si no hay nada que mostrar
+            'reinscripcion' => (new \App\Services\ReinscripcionService())->paraCampus($alumno),
         ];
     }
 

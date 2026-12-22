@@ -33,8 +33,10 @@ final class Mailer
             return false;
         }
 
+        // Direcciones de prueba (datos de demo): nunca salen, van al log.
+        $driver = preg_match('/\.(invalid|test|example)$|@example\.(com|org|net)$/i', $para) ? 'log' : Env::get('MAIL_DRIVER', 'log');
         try {
-            return match (Env::get('MAIL_DRIVER', 'log')) {
+            return match ($driver) {
                 'smtp' => self::porSmtp($desde, $para, self::armar($desde, $nombre, $para, $asunto, $texto, $responderA)),
                 'mail' => self::porMail($desde, $nombre, $para, $asunto, $texto, $responderA),
                 default => self::aLog($para, $asunto, $texto, $responderA),

@@ -434,16 +434,21 @@ CREATE TABLE suscripcion (
   UNIQUE KEY uk_suscripcion_token (token)
 ) ENGINE=InnoDB;
 
+-- Contacto y cartas de /empresas. destino: direccion | secretaria | preceptoria | cooperadora.
 CREATE TABLE mensaje_contacto (
-  id         INT UNSIGNED NOT NULL AUTO_INCREMENT,
-  nombre     VARCHAR(120) NOT NULL,
-  email      VARCHAR(150) NOT NULL,
-  asunto     VARCHAR(150) NOT NULL,
-  mensaje    TEXT NOT NULL,
-  leido      BOOLEAN NOT NULL DEFAULT FALSE,
-  creado_en  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  id             INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  nombre         VARCHAR(120) NOT NULL,
+  empresa        VARCHAR(120) NULL,
+  email          VARCHAR(150) NOT NULL,
+  asunto         VARCHAR(150) NOT NULL,
+  mensaje        TEXT NOT NULL,
+  destino        VARCHAR(20) NOT NULL DEFAULT 'secretaria',
+  leido          BOOLEAN NOT NULL DEFAULT FALSE,
+  respondido_en  DATETIME NULL,
+  creado_en      DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (id),
-  KEY idx_contacto_leido (leido, creado_en)
+  KEY idx_contacto_leido (leido, creado_en),
+  KEY idx_contacto_destino (destino, creado_en)
 ) ENGINE=InnoDB;
 
 CREATE TABLE config (
@@ -532,4 +537,5 @@ INSERT INTO migracion (nombre) VALUES
  ('009_expotecnica'),
  ('010_retrato_eva_peron'),
  ('011_mesas'),
- ('012_tramite_mesas');
+ ('012_tramite_mesas'),
+ ('013_mensajes');

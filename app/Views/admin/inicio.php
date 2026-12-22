@@ -38,7 +38,7 @@ $p = $pendientes;
 $avisos = array_filter([
     $esAdmin && $p['inscripciones_nuevas'] ? [$p['inscripciones_nuevas'], $p['inscripciones_nuevas'] > 1 ? 'inscripciones nuevas' : 'inscripción nueva', '/admin/inscripciones?estado=nueva'] : null,
     $esAdmin && $p['sugerencias_nuevas'] ? [$p['sugerencias_nuevas'], $p['sugerencias_nuevas'] > 1 ? 'sugerencias sin leer' : 'sugerencia sin leer', '/admin/sugerencias?estado=nueva'] : null,
-    $esAdmin && $p['mensajes_sin_leer'] ? [$p['mensajes_sin_leer'], $p['mensajes_sin_leer'] > 1 ? 'mensajes de contacto sin leer' : 'mensaje de contacto sin leer', '/admin/mensajes?leido=0'] : null,
+    $esAdmin && $p['mensajes_sin_leer'] ? [$p['mensajes_sin_leer'], $p['mensajes_sin_leer'] > 1 ? 'mensajes de contacto sin leer' : 'mensaje de contacto sin leer', '/admin/mensajes?ver=todos'] : null,
     $p['paginas_sin_publicar'] ? [$p['paginas_sin_publicar'], $p['paginas_sin_publicar'] > 1 ? 'páginas con cambios sin publicar' : 'página con cambios sin publicar', '/admin/paginas'] : null,
 ]);
 ?>

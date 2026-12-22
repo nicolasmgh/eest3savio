@@ -12,7 +12,7 @@ $titulo = $nuevo ? 'Nuevo administrador' : $u['nombre'];
 $yo = !$nuevo && (int) $u['id'] === (int) (\App\Core\Auth::admin()['id'] ?? 0);
 $roles = [
     'editor' => ['Contenidos', 'Noticias, agenda, galería, trámites y páginas.'],
-    'admin'  => ['Administración', 'Todo lo anterior, más inscripciones, sugerencias y usuarios.'],
+    'admin'  => ['Administración', 'Todo lo anterior, más inscripciones, mensajes y usuarios.'],
 ];
 ?>
 <p class="pn-miga"><a href="/admin/usuarios">Usuarios</a> / <?= $nuevo ? 'Nuevo administrador' : e($u['nombre']) ?></p>

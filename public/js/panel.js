@@ -81,9 +81,13 @@
   document.addEventListener('change', (e) => {
     if (e.target.matches('[data-enviar-al-elegir]') && e.target.files.length) e.target.form.requestSubmit();
   });
-  // Selects de filtro que aplican apenas se elige (curso en Usuarios)
+  // Selects que aplican apenas se elige (curso en Usuarios, área de un mensaje)
   document.addEventListener('change', (e) => {
-    if (e.target.matches('[data-enviar-al-cambiar]')) e.target.form.submit();
+    // (los formularios data-panel pasan por fetch, así que se piden con requestSubmit)
+    if (e.target.matches('[data-enviar-al-cambiar]')) {
+      const f = e.target.form;
+      if (f.matches('[data-panel]')) f.requestSubmit(); else f.submit();
+    }
   });
   // Nombre del PDF elegido
   document.addEventListener('change', (e) => {

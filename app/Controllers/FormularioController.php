@@ -23,6 +23,19 @@ final class FormularioController
 {
     // ------------------------------------------------------------ contacto
 
+    /**
+     * A qué área llega cada motivo de Contacto (el motivo se guarda como asunto). Tiene que
+     * coincidir con lo que la vista de Contacto le dice a quien escribe. Sin motivo conocido: Secretaría.
+     */
+    public const CONTACTO_DESTINOS = [
+        'Inscripciones' => 'secretaria',
+        'Alumnos y cursada' => 'preceptoria',
+        'Certificados y trámites' => 'secretaria',
+        'Cooperadora' => 'cooperadora',
+        'Prensa e instituciones' => 'direccion',
+        'Otro tema' => 'secretaria',
+    ];
+
     public function contacto(): void
     {
         $spam = $this->antiSpam('contacto');
@@ -32,7 +45,7 @@ final class FormularioController
             'asunto'  => 'required|string:150',
             'mensaje' => 'required|string:5000',
         ]);
-        (new Tabla('mensaje_contacto'))->insert($d);
+        (new Tabla('mensaje_contacto'))->insert($d + ['destino' => self::CONTACTO_DESTINOS[$d['asunto']] ?? 'secretaria']);
         $spam->registrar();
 
         $destino = (new ContenidoRepository())->config()['contacto_email'] ?? null;
@@ -54,7 +67,7 @@ final class FormularioController
 
     /**
      * La carta se arma con los huecos completados y se guarda como un mensaje de contacto
-     * (asunto "Empresas: …"), así llega al mismo lugar que las consultas.
+     * (asunto "Empresas: …") para Dirección, así llega a la misma bandeja que las consultas.
      */
     public function empresas(): void
     {
@@ -80,10 +93,12 @@ final class FormularioController
         $asunto = 'Empresas: ' . $quieren;
 
         (new Tabla('mensaje_contacto'))->insert([
-            'nombre' => $d['nombre'] . ' (' . $d['empresa'] . ')',
+            'nombre' => $d['nombre'],
+            'empresa' => $d['empresa'],
             'email' => $d['email'],
             'asunto' => $asunto,
             'mensaje' => $carta,
+            'destino' => 'direccion',
         ]);
         $spam->registrar();
 

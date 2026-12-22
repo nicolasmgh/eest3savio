@@ -10,6 +10,7 @@ use App\Controllers\AdminAuthController as AdminAuth;
 use App\Controllers\AlumnoAuthController as AlumnoAuth;
 use App\Controllers\FormularioController as Form;
 use App\Controllers\MesasController as Mesas;
+use App\Controllers\Admin\MensajesController as AdminMensajes;
 use App\Controllers\Admin\MesasController as AdminMesas;
 use App\Controllers\SitioController as Sitio;
 use App\Core\Router;
@@ -101,6 +102,9 @@ $r->post('/admin/alumnos/{id}/reset-clave', [AdminAlumno::class, 'resetPassword'
 $r->post('/admin/periodos/{id}/vacantes', [Gestion::class, 'guardarVacantes'], $admin);
 $r->get('/admin/inscripciones/exportar', [Gestion::class, 'exportarInscripciones'], $admin);
 $r->get('/admin/suscripciones/exportar', [Gestion::class, 'exportarSuscripciones'], $admin);
+$r->get('/admin/mensajes', [AdminMensajes::class, 'listar'], $admin);
+$r->post('/admin/mensajes/{id}', [AdminMensajes::class, 'accion'], $admin);
+$r->post('/admin/mensajes/{id}/borrar', [AdminMensajes::class, 'borrar'], $admin);
 $r->get('/admin/mesas', [AdminMesas::class, 'listar'], $admin);
 $r->get('/admin/mesas/exportar', [AdminMesas::class, 'exportar'], $admin);
 $r->post('/admin/mesas/turnos', [AdminMesas::class, 'guardarTurno'], $admin);

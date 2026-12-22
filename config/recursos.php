@@ -442,15 +442,7 @@ return [
         acciones: ['listar', 'ver', 'editar', 'borrar'],
     ),
 
-    'mensajes' => new Recurso(
-        tabla: 'mensaje_contacto',
-        rol: Rol::Admin,
-        reglas: ['leido' => 'bool'],
-        orden: 'creado_en DESC',
-        filtros: ['leido' => 'leido'],
-        busqueda: ['nombre', 'email', 'asunto', 'mensaje'],
-        acciones: ['listar', 'ver', 'editar', 'borrar'],
-    ),
+    // Mensajes de contacto: pantalla propia (Admin\MensajesController).
 
     'suscripciones' => new Recurso(
         tabla: 'suscripcion',

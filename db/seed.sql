@@ -416,9 +416,11 @@ INSERT INTO suscripcion (email, noticias, eventos, confirmada, token) VALUES
  ('familia2@mail.test', 1, 0, 1, SHA2('seed-token-2', 256)),
  ('pendiente@mail.test', 0, 1, 0, SHA2('seed-token-3', 256));
 
-INSERT INTO mensaje_contacto (nombre, email, asunto, mensaje, leido, creado_en) VALUES
- ('Roberto Gil', 'roberto@mail.test', 'Consulta por vacantes', '¿Hay lugar en 2º año para marzo?', 0, '2026-12-18 19:40:00'),
- ('Paula Vera',  'paula@mail.test',   'Horario de secretaría', '¿Atienden en enero?', 1, '2026-12-10 11:00:00');
+INSERT INTO mensaje_contacto (nombre, empresa, email, asunto, mensaje, destino, leido, respondido_en, creado_en) VALUES
+ ('Roberto Gil', NULL, 'roberto@mail.test', 'Inscripciones', '¿Hay lugar en 2º año para marzo? Nos mudamos a Savio en febrero.', 'secretaria', 0, NULL, '2026-12-18 19:40:00'),
+ ('Paula Vera', NULL, 'paula@mail.test', 'Certificados y trámites', '¿Atienden en enero? Necesito una constancia de alumno regular.', 'secretaria', 1, NULL, '2026-12-10 11:00:00'),
+ ('Marcelo Ríos', NULL, 'marcelo@mail.test', 'Alumnos y cursada', 'Mi hijo va a faltar el jueves por un turno médico. ¿El certificado lo lleva cuando vuelve?', 'preceptoria', 1, '2026-12-12 09:15:00', '2026-12-11 21:05:00'),
+ ('Lucía Benítez', 'Talleres Benítez', 'lucia@benitez.test', 'Empresas: recibir una visita', 'Hola, somos Talleres Benítez de Maquinista Savio y nos dedicamos a la reparación de motores.\n\nQueremos recibir una visita para estudiantes de Electromecánica. Nos queda bien un martes a la mañana.\n\nPueden escribirle a Lucía Benítez a lucia@benitez.test.', 'direccion', 0, NULL, '2026-12-20 10:30:00');
 
 -- ---------- Configuración ----------
 INSERT INTO config (clave, valor) VALUES
@@ -526,3 +528,5 @@ WHERE slug = 'anotarse-mesas';
 -- Turno de prueba: inscripción abierta desde hace una semana y por dos semanas más.
 INSERT INTO mesa_turno (nombre, inscripcion_desde, inscripcion_hasta, rinde_desde, rinde_hasta) VALUES
   ('Turno de prueba', CURDATE() - INTERVAL 7 DAY, CURDATE() + INTERVAL 14 DAY, CURDATE() + INTERVAL 21 DAY, CURDATE() + INTERVAL 25 DAY);
+
+-- 013 · Mensajes: no hace falta nada (el esquema ya trae las columnas).

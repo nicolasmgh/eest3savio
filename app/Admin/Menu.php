@@ -18,7 +18,8 @@ final class Menu
         ['Trámites', '/admin/archivos', Rol::Editor, null],
         ['Páginas', '/admin/paginas', Rol::Editor, 'paginas_sin_publicar'],
         ['Inscripciones', '/admin/inscripciones', Rol::Admin, 'inscripciones_nuevas'],
-        ['Sugerencias', '/admin/sugerencias', Rol::Admin, 'sugerencias_nuevas'],
+        // Mensajes = Contacto y empresas + Sugerencias y errores (dos solapas)
+        ['Mensajes', '/admin/mensajes', Rol::Admin, 'mensajes_pendientes'],
         ['Usuarios', '/admin/alumnos', Rol::Admin, null],
     ];
 
@@ -47,14 +48,18 @@ final class Menu
         }
         $pdo = Database::pdo();
         $n = fn (string $sql): int => (int) $pdo->query($sql)->fetchColumn();
-        return $c = [
+        $c = [
             'noticias'             => $n('SELECT COUNT(*) FROM noticia'),
             'eventos_proximos'     => $n('SELECT COUNT(*) FROM evento WHERE COALESCE(fin, inicio) >= CURDATE()'),
             'inscripciones_nuevas' => $n("SELECT COUNT(*) FROM inscripcion WHERE estado = 'nueva'"),
             'sugerencias_nuevas'   => $n("SELECT COUNT(*) FROM sugerencia WHERE estado = 'nueva'"),
             'mensajes_sin_leer'    => $n('SELECT COUNT(*) FROM mensaje_contacto WHERE leido = 0'),
+            'mensajes_sin_responder' => $n('SELECT COUNT(*) FROM mensaje_contacto WHERE respondido_en IS NULL'),
+            'sugerencias_pendientes' => $n("SELECT COUNT(*) FROM sugerencia WHERE estado <> 'resuelta'"),
             'paginas_sin_publicar' => $n("SELECT COUNT(*) FROM pagina WHERE estado = 'cambios_sin_publicar'"),
             'noticias_borrador'    => $n("SELECT COUNT(*) FROM noticia WHERE estado = 'borrador'"),
         ];
+        $c['mensajes_pendientes'] = $c['mensajes_sin_responder'] + $c['sugerencias_pendientes'];
+        return $c;
     }
 }

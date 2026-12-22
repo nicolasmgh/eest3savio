@@ -15,7 +15,7 @@ $yo = (int) (\App\Core\Auth::admin()['id'] ?? 0);
   <a href="/admin/usuarios/nueva" class="bt bt--amarillo">+ Nuevo administrador</a>
 </div>
 <?= \App\Core\View::partial('panel-usuarios', ['actual' => 'usuarios']) ?>
-<p class="us-ayuda">Quiénes entran al panel. «Contenidos» edita noticias, agenda, galería, trámites y páginas; «Administración» además ve inscripciones, sugerencias y usuarios.</p>
+<p class="us-ayuda">Quiénes entran al panel. «Contenidos» edita noticias, agenda, galería, trámites y páginas; «Administración» además ve inscripciones, mensajes y usuarios.</p>
 
 <div class="pn-caja pn-caja--tabla">
   <table class="pn-tabla">

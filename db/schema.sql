@@ -531,4 +531,5 @@ INSERT INTO migracion (nombre) VALUES
  ('008_empresas'),
  ('009_expotecnica'),
  ('010_retrato_eva_peron'),
- ('011_mesas');
+ ('011_mesas'),
+ ('012_tramite_mesas');

@@ -2,7 +2,7 @@
 // - Éxito: va a data-volver (si hay) o recarga, y muestra el aviso data-ok.
 // - 422: marca cada campo con su error (busca [data-campo="nombre"] o el input con ese name).
 // - Sesión vencida: el backend redirige al login; se lleva ahí a la persona.
-// - data-confirmar="¿Seguro…?": pide confirmación antes de mandar (borrar).
+// - data-confirmar="¿Seguro…?": pide confirmación antes de mandar (borrar). Vale en el form o en el botón.
 (() => {
   const aviso = document.querySelector('.pn-aviso');
   const avisar = (texto, error = false) => {
@@ -38,7 +38,8 @@
   };
 
   async function enviar(form, submitter) {
-    if (form.dataset.confirmar && !window.confirm(form.dataset.confirmar)) return;
+    const confirmar = submitter?.dataset.confirmar || form.dataset.confirmar;
+    if (confirmar && !window.confirm(confirmar)) return;
     limpiar(form);
     const datos = new FormData(form, submitter);
     if (!datos.has('_csrf')) datos.append('_csrf', document.querySelector('[data-csrf]')?.dataset.csrf || '');
@@ -47,7 +48,7 @@
     let r = null;
     let cuerpo = {};
     try {
-      r = await fetch(form.action, { method: 'POST', body: datos, headers: { Accept: 'application/json' } });
+      r = await fetch(submitter?.getAttribute('formaction') || form.action, { method: 'POST', body: datos, headers: { Accept: 'application/json' } });
       if (r.redirected && r.url.includes('/admin/ingresar')) { window.location.href = r.url; return; }
       cuerpo = await r.json().catch(() => ({}));
     } catch { r = null; }

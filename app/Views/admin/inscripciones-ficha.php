@@ -18,6 +18,7 @@ $datos = [
     'Ingresa a' => $i['anio'] . 'º año' . ($esp ? ' · ' . $esp : ''),
     'Trámite' => ($tipos[$i['periodo']['tipo'] ?? ''] ?? '') . ($i['periodo'] ? ' ' . $i['periodo']['ciclo_lectivo'] : ''),
     'Escuela de procedencia' => $i['escuela_procedencia'] ?: '—',
+    'Turno que prefiere' => ['manana' => 'Mañana', 'tarde' => 'Tarde', 'indistinto' => 'Cualquiera'][$i['turno_preferido'] ?? ''] ?? ($i['turno_preferido'] ?: '—'),
     'Recibida' => fecha($i['creada_en'], 'd/m/Y H:i'),
 ];
 ?>
@@ -53,11 +54,26 @@ $datos = [
         <label class="op is-op"><input type="radio" class="op__input" name="estado" value="<?= $v ?>"<?= $i['estado'] === $v ? ' checked' : '' ?>><span class="op__radio" aria-hidden="true"></span><strong><?= e($texto) ?></strong></label>
         <?php endforeach ?>
       </fieldset>
+      <div class="is-falta" data-is-falta>
+        <div class="campo" data-campo="falta_detalle">
+          <label class="lb" for="is-falta">Qué papel falta</label>
+          <textarea id="is-falta" class="in" name="falta_detalle" rows="3" placeholder="Lo ve la familia en el correo y al consultar el estado."><?= e($i['falta_detalle'] ?? '') ?></textarea>
+        </div>
+        <div class="campo" data-campo="falta_hasta">
+          <label class="lb" for="is-falta-hasta">Hasta cuándo lo pueden traer</label>
+          <input id="is-falta-hasta" type="date" class="in" name="falta_hasta" value="<?= e($i['falta_hasta'] ?? '') ?>">
+        </div>
+      </div>
       <div class="campo" data-campo="nota_interna">
         <label class="lb" for="is-nota">Nota interna</label>
         <textarea id="is-nota" class="in" name="nota_interna" rows="4" placeholder="Solo la ve el equipo. Ej: falta el boletín."><?= e($i['nota_interna'] ?? '') ?></textarea>
       </div>
       <button type="submit" class="bt bt--amarillo pn-bt-ancho">Guardar</button>
+      <p class="pn-tenue is-aviso">Con “Falta un papel”, “Aceptada” o “Rechazada”, a los responsables les llega un correo.</p>
+    </div>
+    <div class="is-borrar">
+      <button type="submit" formaction="/admin/inscripciones/<?= (int) $i['id'] ?>/borrar" class="pn-accion pn-accion--rojo"
+              data-confirmar="¿Borramos esta inscripción y los datos de sus responsables? No se puede deshacer." data-ok="Inscripción borrada." data-volver="/admin/inscripciones">Borrar inscripción</button>
     </div>
   </form>
 </div>

@@ -34,7 +34,7 @@ final class Menu
         'Noticias' => [['Noticias', '/admin/noticias', Rol::Editor, null], ['Categorías', '/admin/categorias', Rol::Editor, null]],
         'Trámites' => [['Trámites', '/admin/tramites', Rol::Editor, null], ['Formularios', '/admin/archivos', Rol::Editor, null], ['Preguntas frecuentes', '/admin/faq', Rol::Editor, null]],
         'Escuela' => [['Especialidades', '/admin/especialidades', Rol::Editor, null], ['Materias', '/admin/materias', Rol::Editor, null], ['Cursos y horarios', '/admin/cursos', Rol::Admin, null]],
-        'Inscripciones' => [['A la escuela', '/admin/inscripciones', Rol::Admin, null], ['A mesas', '/admin/mesas', Rol::Admin, null], ['Fechas y vacantes', '/admin/fechas', Rol::Admin, null]],
+        'Inscripciones' => [['A la escuela', '/admin/inscripciones', Rol::Admin, null], ['Reinscripciones', '/admin/reinscripciones', Rol::Admin, null], ['A mesas', '/admin/mesas', Rol::Admin, null], ['Fechas y vacantes', '/admin/fechas', Rol::Admin, null]],
         'Mensajes' => [['Contacto y empresas', '/admin/mensajes', Rol::Admin, 'mensajes_sin_responder'], ['Sugerencias y errores', '/admin/sugerencias', Rol::Admin, 'sugerencias_pendientes'], ['Suscripciones', '/admin/suscripciones', Rol::Admin, null]],
     ];
 

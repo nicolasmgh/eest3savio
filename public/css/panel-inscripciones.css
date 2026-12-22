@@ -18,3 +18,10 @@ a.is-dato--amarillo:hover { background: var(--amarillo-hover); color: var(--navy
 .is-op { padding: 12px 16px; }
 .is-op strong { font-size: 16px; }
 .fi-ops { margin-bottom: 0; }
+
+/* Falta un papel: qué falta y hasta cuándo, solo con ese estado elegido */
+.is-falta { display: none; flex-direction: column; gap: 14px; padding: 14px; background: var(--gris-fondo); }
+.pn-form:has(input[name="estado"][value="falta_papel"]:checked) .is-falta { display: flex; }
+.is-aviso { margin: 0; font-size: 13px; line-height: 1.45; }
+.is-borrar { padding: 14px 22px !important; text-align: center; }
+.is-borrar button { background: none; border: 0; cursor: pointer; font-family: inherit; }

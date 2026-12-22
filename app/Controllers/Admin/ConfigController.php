@@ -6,6 +6,7 @@ namespace App\Controllers\Admin;
 use App\Core\Database;
 use App\Core\Request;
 use App\Core\Response;
+use App\Services\ReinscripcionService;
 use App\Support\Slug;
 use App\Support\Upload;
 use App\Support\ValidationException;
@@ -88,7 +89,9 @@ final class ConfigController
     /** Los tres períodos del formulario online y qué años tienen vacantes. */
     public const array TIPOS = [
         'primero' => ['1º año', 'Para los que terminan la primaria.', [1]],
-        'cuarto'  => ['Pase a 4º', 'Los de 3º que eligen especialidad.', [4]],
+        // Desde la reinscripción, 'cuarto' ya no se carga acá (sigue en la base para no romper lo viejo).
+        // Sus lugares son por especialidad (vacante_especialidad), no por año.
+        'reinscripcion' => ['Reinscripción', 'Los que ya son alumnos, de 2º a 7º. Los que pasan a 4º eligen especialidad acá mismo.', []],
         'pase'    => ['Pases', 'Los que vienen de otra escuela.', [1, 2, 3, 4, 5, 6, 7]],
     ];
 
@@ -111,10 +114,14 @@ final class ConfigController
             $v->execute([$p['id']]);
             $periodos[$p['tipo']] = $p + ['vacantes' => $v->fetchAll(\PDO::FETCH_KEY_PAIR)];
         }
-        Response::vista('admin/fechas', ['ciclo' => $ciclo, 'ciclos' => $ciclos, 'periodos' => $periodos]);
+        if (isset($periodos['reinscripcion'])) {
+            $periodos['reinscripcion']['lugares'] = (new ReinscripcionService())->lugares((int) $periodos['reinscripcion']['id']);
+        }
+        $especialidades = $pdo->query('SELECT id, nombre FROM especialidad ORDER BY orden, nombre')->fetchAll();
+        Response::vista('admin/fechas', ['ciclo' => $ciclo, 'ciclos' => $ciclos, 'periodos' => $periodos, 'especialidades' => $especialidades]);
     }
 
-    /** ciclo, tipos[tipo][apertura|cierre], vacantes[tipo][anio]. */
+    /** ciclo, tipos[tipo][apertura|cierre], vacantes[tipo][anio], lugares[especialidad_id] (reinscripción). */
     public function guardarFechas(): void
     {
         $ciclo = filter_var($_POST['ciclo'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 2000, 'max_range' => 2100]]);
@@ -124,6 +131,7 @@ final class ConfigController
         $pdo = Database::pdo();
         $tipos = is_array($_POST['tipos'] ?? null) ? $_POST['tipos'] : [];
         $vacantes = is_array($_POST['vacantes'] ?? null) ? $_POST['vacantes'] : [];
+        $lugares = is_array($_POST['lugares'] ?? null) ? $_POST['lugares'] : [];
         $fecha = static function (mixed $v): ?string {
             $v = is_string($v) ? trim($v) : '';
             $d = \DateTimeImmutable::createFromFormat('!Y-m-d', $v);
@@ -137,7 +145,9 @@ final class ConfigController
             $c = $tipos[$tipo]['cierre'] ?? '';
             $ap = $fecha($a);
             $ci = $fecha($c);
-            $st = $pdo->prepare('SELECT p.id, (SELECT COUNT(*) FROM inscripcion i WHERE i.periodo_id = p.id) AS insc FROM periodo_inscripcion p WHERE tipo = ? AND ciclo_lectivo = ?');
+            $st = $pdo->prepare('SELECT p.id, (SELECT COUNT(*) FROM inscripcion i WHERE i.periodo_id = p.id)
+                                        + (SELECT COUNT(*) FROM reinscripcion r WHERE r.periodo_id = p.id) AS insc
+                                   FROM periodo_inscripcion p WHERE tipo = ? AND ciclo_lectivo = ?');
             $st->execute([$tipo, $ciclo]);
             $actual = $st->fetch() ?: null;
 
@@ -169,6 +179,14 @@ final class ConfigController
                 }
                 $limpias[$anio] = (int) $v;
             }
+            if ($tipo === 'reinscripcion') {
+                foreach ($lugares as $esp => $v) {
+                    $v = trim((string) $v);
+                    if ($v !== '' && (!ctype_digit($v) || (int) $v > 999)) {
+                        $errores["lugares[$esp]"] = 'Los lugares van en número (0 a 999).';
+                    }
+                }
+            }
             $planes[$tipo] = ['id' => $actual['id'] ?? null, 'apertura' => $ap, 'cierre' => $ci, 'vacantes' => $limpias];
         }
         if ($errores) {
@@ -195,6 +213,9 @@ final class ConfigController
             $ins = $pdo->prepare('INSERT INTO vacante (periodo_id, anio, cantidad) VALUES (?, ?, ?)');
             foreach ($p['vacantes'] as $anio => $cant) {
                 $ins->execute([$id, $anio, $cant]);
+            }
+            if ($tipo === 'reinscripcion') {
+                (new ReinscripcionService())->guardarLugares($id, $lugares);
             }
         }
         $pdo->commit();

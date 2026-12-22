@@ -1,0 +1,69 @@
+/* Panel · Reinscripciones (AdminReinscripciones, AdminRein-Cuarto, AdminRein-Ficha) */
+.rn-botones { display: flex; gap: 10px; }
+.rn-franja { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 10px; padding: 18px 24px; background: #fff; }
+.rn-franja p { margin: 0; font-size: 15px; }
+.rn-sub { margin-bottom: 16px; }
+.pn-estado--falta::before { background: var(--celeste-claro, #9fb6d6); }
+
+.rn-caja { padding-top: 20px; }
+.rn-anios { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.rn-anios .pn-k { color: var(--azul); }
+.rn-anios__lista { display: flex; gap: 6px; }
+.rn-anio { display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 34px; border: 2px solid var(--navy); border-radius: var(--pill); font-size: 13px; font-weight: 700; transition: background-color var(--t-hover), color var(--t-hover); }
+.rn-anio:hover, .rn-anio[aria-current] { background: var(--navy); color: #fff; }
+.rn-avisar { margin-left: auto; }
+.rn-avisar button, .rn-en-linea button { background: none; border: 0; padding: 0; cursor: pointer; font-family: inherit; }
+.rn-en-linea { display: inline; }
+
+.rn-cursos th.d { font-size: 20px; font-weight: 800; letter-spacing: -.03em; text-align: left; }
+.rn-cursos tbody.is-abierto .rn-curso > * { border-bottom: 0; }
+.rn-detalle > td { padding: 0 0 18px !important; }
+.rn-alumnos { width: 100%; border-collapse: collapse; background: var(--gris-fondo); font-size: 14px; }
+.rn-alumnos td { padding: 10px 12px; border-bottom: 1px solid #fff; vertical-align: middle; }
+.rn-alumnos td:first-child { width: 22%; }
+.rn-alumnos td:last-child { text-align: right; white-space: nowrap; }
+.rn-juntas { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 14px; }
+.rn-juntas p { margin: 0; font-size: 14px; color: var(--texto-2); }
+
+/* Pasan a 4º */
+.rn-chip { display: inline-block; padding: 2px 8px; border-radius: var(--pill); background: var(--amarillo); font-size: 12px; font-weight: 700; white-space: nowrap; }
+.rn-alumnos select { min-width: 230px; height: 38px; padding: 0 10px; }
+.rn-criterio { margin: 12px 0 0; font-size: 14px; color: var(--texto-2); }
+.rn-guardar { display: flex; align-items: center; gap: 20px; margin-top: 20px; font-size: 14px; color: var(--texto-2); }
+
+/* Reglas */
+.rn-reglas { margin-top: 24px; }
+.rn-reglas summary { cursor: pointer; font-size: 20px; font-weight: 800; letter-spacing: -.03em; }
+.rn-reglas .pn-bajada { margin: 8px 0 18px; }
+.rn-reglas__form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 28px; align-items: end; }
+.rn-reglas__ancho { grid-column: span 1; }
+
+/* Ficha */
+.rn-volver { display: inline-block; margin-bottom: 10px; font-size: 14px; font-weight: 700; color: var(--azul); text-decoration: underline; text-underline-offset: 3px; }
+.rn-titulo { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; }
+.rn-sub-titulo { margin: 6px 0 24px; color: var(--texto-2); font-size: 15px; }
+.rn-datos { width: 100%; border-collapse: collapse; font-size: 14px; }
+.rn-datos th { padding: 10px 12px; border-bottom: 2px solid var(--navy); text-align: left; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--azul); }
+.rn-datos td { padding: 12px; border-bottom: 1px solid var(--borde); }
+.rn-datos td:first-child { width: 24%; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--azul); }
+.rn-datos tr.cambio { background: var(--gris-fondo); }
+.rn-datos td:last-child { text-align: right; width: 80px; }
+.rn-igual { color: var(--texto-2); }
+.rn-papeles { display: flex; flex-direction: column; gap: 10px; }
+.rn-lado h2 { margin: 0 0 4px; }
+.rn-lado .campo p.pn-tenue { margin: 6px 0 0; font-size: 13px; line-height: 1.45; }
+.rn-acciones { display: flex; flex-direction: column; gap: 10px; padding-top: 18px; border-top: 1px solid var(--borde); }
+.rn-acciones .bt { width: 100%; }
+.rn-acciones .pn-accion { align-self: center; background: none; border: 0; cursor: pointer; padding: 8px; font-family: inherit; }
+.rn-falta { display: flex; flex-direction: column; gap: 12px; padding: 16px; background: var(--gris-fondo); }
+.rn-nota { margin: 0; font-size: 13px; line-height: 1.45; color: var(--texto-2); }
+.rn-estado-falta { margin: 0; padding: 12px 14px; background: var(--gris-fondo); font-size: 14px; }
+.rn-borrar { margin-top: 4px; text-align: center; }
+.rn-borrar button { background: none; border: 0; cursor: pointer; font-family: inherit; }
+
+/* Cargar en papel */
+.rn-papel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; }
+.rn-papel .rn-ancho { grid-column: 1 / -1; }
+.rn-papel h2 { grid-column: 1 / -1; margin: 10px 0 0; }
+.rn-radios { display: flex; gap: 24px; }
+.rn-alumnos select.in { width: auto; }

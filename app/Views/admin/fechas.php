@@ -1,10 +1,11 @@
 <?php
 /**
- * Panel · Inscripciones → Fechas y vacantes (AdminFechas): los tres períodos del formulario online
+ * Panel · Inscripciones → Fechas y vacantes (AdminFechas, AdminFechas-Reinscripcion): 1º año, reinscripción y pases
  * de un ciclo lectivo, con sus vacantes por año.
  * @var int $ciclo
  * @var list<int> $ciclos
- * @var array<string, array> $periodos  tipo => periodo_inscripcion + vacantes [anio => cantidad]
+ * @var array<string, array> $periodos  tipo => periodo_inscripcion + vacantes [anio => cantidad] (+ lugares [especialidad_id => cantidad] en reinscripción)
+ * @var list<array{id:int, nombre:string}> $especialidades
  */
 use App\Controllers\Admin\ConfigController;
 
@@ -16,7 +17,8 @@ $js = ['js/panel-config.js'];
 $hoy = date('Y-m-d');
 $anio = (int) date('Y');
 $nombreCiclo = static fn (int $c): string => $c . ($c === $anio + 1 ? " · el que viene" : ($c === $anio ? " · este año" : ""));
-$notas = ['pase' => 'En la página de Inscripciones los pases figuran “Todo el año”. El formulario online anda solo entre estas fechas.'];
+$corto = ['Maestro Mayor de Obras' => 'MMO', 'Electromecánica' => 'Electrom.', 'Programación' => 'Program.', 'Informática' => 'Inform.'];
+$notas = ['reinscripcion' => 'Los lugares son por especialidad y cuentan solo para los que pasan a 4º. [Confirmar con la escuela si hay cupo.]', 'pase' => 'En la página de Inscripciones los pases figuran “Todo el año”. El formulario online anda solo entre estas fechas.'];
 ?>
 <?= \App\Core\View::partial('panel-solapas', ['grupo' => 'Inscripciones', 'activa' => 'Fechas y vacantes']) ?>
 <div class="pn-cabecera">
@@ -61,6 +63,19 @@ $notas = ['pase' => 'En la página de Inscripciones los pases figuran “Todo el
           <div class="campo" data-campo="tipos[<?= $tipo ?>][apertura]"><label class="lb" for="fa-<?= $tipo ?>">Abre</label><input id="fa-<?= $tipo ?>" type="date" class="in" name="tipos[<?= $tipo ?>][apertura]" value="<?= e($a) ?>"></div>
           <div class="campo" data-campo="tipos[<?= $tipo ?>][cierre]"><label class="lb" for="fc-<?= $tipo ?>">Cierra</label><input id="fc-<?= $tipo ?>" type="date" class="in" name="tipos[<?= $tipo ?>][cierre]" value="<?= e($c) ?>"></div>
         </div>
+        <?php if ($tipo === 'reinscripcion'): ?>
+        <div class="campo" data-campo="lugares">
+          <span class="lb">Vacantes</span>
+          <div class="pc-vacantes">
+            <?php foreach ($especialidades as $esp): $lug = $p['lugares'][$esp['id']] ?? null; $nom = $corto[$esp['nombre']] ?? $esp['nombre']; ?>
+            <label title="<?= e($esp['nombre']) ?>">
+              <input class="in" inputmode="numeric" pattern="[0-9]*" maxlength="3" name="lugares[<?= (int) $esp['id'] ?>]" value="<?= $lug === null ? '' : (int) $lug ?>" placeholder="–" aria-label="Lugares en 4º de <?= e($esp['nombre']) ?>" data-vacante>
+              <span<?= $lug === 0 ? ' class="sin-lugar"' : '' ?> data-vacante-texto="<?= e($nom) ?>"><?= $lug === 0 ? 'Sin lugar' : e($nom) ?></span>
+            </label>
+            <?php endforeach ?>
+          </div>
+        </div>
+        <?php else: ?>
         <div class="campo" data-campo="vacantes[<?= $tipo ?>]">
           <span class="lb">Vacantes</span>
           <div class="pc-vacantes">
@@ -72,6 +87,7 @@ $notas = ['pase' => 'En la página de Inscripciones los pases figuran “Todo el
             <?php endforeach ?>
           </div>
         </div>
+        <?php endif ?>
         <?php if (isset($notas[$tipo])): ?><p class="pc-ayuda"><?= e($notas[$tipo]) ?></p><?php endif ?>
       </div>
     </section>

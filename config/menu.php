@@ -12,7 +12,9 @@ declare(strict_types=1);
  *  - 'simple': links de 15px
  * Si 'links' === 'especialidades', se llena con las especialidades de la base;
  * si es 'noticias', con Todas, Importantes y las categorías de noticias con notas.
- * Tarjeta: ['eyebrow', 'titulo', 'url', 'img' (opcional)].
+ * Tarjeta: ['eyebrow', 'titulo', 'url', 'img' (opcional), 'texto' (opcional)].
+ * Si 'tarjeta' === 'inscripciones', Menu la arma con las fechas de los períodos de inscripción.
+ * El ítem con 'boton' => true es el botón amarillo de la derecha (Inscripciones), no un link de la barra.
  */
 return [
     [
@@ -20,8 +22,6 @@ return [
         'columnas' => [
             ['titulo' => 'Empezar', 'estilo' => 'grande', 'links' => [
                 ['Ciclo Básico', '/ciclo-basico'],
-                ['Entro a 1º año', '/inscripciones#camino-primero'],
-                ['Me cambio de secundaria', '/pases'],
                 ['Termino 3º y elijo', '/especialidades'],
             ]],
             ['titulo' => 'Especialidades · 4º a 7º', 'estilo' => 'lista', 'links' => 'especialidades'],
@@ -29,7 +29,6 @@ return [
                 ['Diseño curricular', '/institucional#documentos'],
                 ['Perfil del egresado', '/perfil-egresado'],
                 ['Prácticas profesionalizantes', '/practicas'],
-                ['Inscripciones', '/inscripciones'],
             ]],
         ],
         'tarjeta' => ['eyebrow' => '¿Terminás 3º?', 'titulo' => 'Así se elige la especialidad', 'url' => '/especialidades#como', 'img' => '/img/especialidades/electromecanica.jpg'],
@@ -58,24 +57,23 @@ return [
     [
         'texto' => 'Familias', 'url' => '/familias',
         'columnas' => [
-            ['titulo' => 'Inscripciones', 'estilo' => 'grande', 'links' => [
-                ['Inscripciones', '/inscripciones'],
-                ['Entro a 1º año', '/inscripciones#camino-primero'],
-                ['Me cambio de secundaria', '/pases'],
-                ['Termino 3º y elijo', '/especialidades'],
-            ]],
-            ['titulo' => 'Trámites', 'estilo' => 'simple', 'links' => [
+            ['titulo' => 'Trámites', 'estilo' => 'grande', 'links' => [
                 ['Todo para familias', '/familias'],
                 ['Autorizaciones', '/tramites?etiqueta=Salidas&publico=familias'],
                 ['Formularios para descargar', '/formularios'],
             ]],
             ['titulo' => 'Ayuda', 'estilo' => 'simple', 'links' => [
+                ['¿Con quién hablo?', '/familias#con-quien-hablo'],
                 ['Preguntas frecuentes', '/faq'],
                 ['Contacto', '/contacto'],
+            ]],
+            ['titulo' => 'Participá', 'estilo' => 'simple', 'links' => [
                 ['Cooperadora', '/familias#cooperadora'],
+                ['Sugerencias y errores', '/sugerencias'],
             ]],
         ],
-        'tarjeta' => ['eyebrow' => '¿Querés sumarte?', 'titulo' => 'Fechas, requisitos y vacantes', 'url' => '/inscripciones'],
+        // "¿Querés sumarte?" + Inscripciones {año}
+        'tarjeta' => 'inscripciones',
     ],
     [
         'texto' => 'Institucional', 'url' => '/institucional',
@@ -117,5 +115,28 @@ return [
             ]],
         ],
         'tarjeta' => ['eyebrow' => 'Suscribite', 'titulo' => 'Recibí las novedades por correo', 'url' => '/noticias#suscribirse'],
+    ],
+    [
+        // Botón amarillo: el clic sigue yendo a /inscripciones; al pasar, abre los tres casos.
+        'texto' => 'Inscripciones', 'url' => '/inscripciones', 'boton' => true,
+        'columnas' => [
+            ['titulo' => 'Termino la primaria', 'estilo' => 'grande', 'links' => [
+                ['Entro a 1º año', '/inscripciones#camino-primero'],
+                ['Cómo es el Ciclo Básico', '/ciclo-basico'],
+                ['Preguntas frecuentes', '/faq#faq-inscripciones'],
+            ]],
+            ['titulo' => 'Estoy en otra escuela', 'estilo' => 'grande', 'links' => [
+                ['Me cambio de secundaria', '/pases'],
+                ['¿Hay lugar?', '/pases#q2'],
+                ['Qué llevo a secretaría', '/pases#q3'],
+            ]],
+            ['titulo' => 'Termino 3º', 'estilo' => 'grande', 'links' => [
+                ['Elijo especialidad', '/especialidades'],
+                ['Cómo se elige', '/especialidades#como'],
+                ['Fechas y papeles', '/inscripciones#camino-cuarto'],
+            ]],
+        ],
+        // Inscripciones {año} + "Abierta hasta el {cierre}"
+        'tarjeta' => 'inscripciones',
     ],
 ];

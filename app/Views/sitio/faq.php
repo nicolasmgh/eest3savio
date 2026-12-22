@@ -36,7 +36,7 @@ $q = trim((string) ($_GET['q'] ?? ''));
 <section class="contenedor fq-cuerpo">
   <div class="fq-grupos">
     <?php foreach ($grupos as $cat => $preguntas): ?>
-    <div class="fq-grupo" data-faq-grupo>
+    <div class="fq-grupo" id="faq-<?= e($cat) ?>" data-faq-grupo>
       <h2 class="etiqueta fq-grupo__titulo"><?= e($nombres[$cat] ?? ucfirst($cat)) ?></h2>
       <?= \App\Core\View::partial('faq', ['preguntas' => $preguntas]) ?>
     </div>

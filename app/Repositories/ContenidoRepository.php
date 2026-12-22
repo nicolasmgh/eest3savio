@@ -345,6 +345,15 @@ final class ContenidoRepository
         return $periodos;
     }
 
+    /** Lo mismo, sin vacantes: para la tarjeta del menú (se arma en cada página). */
+    public function periodosParaMenu(): array
+    {
+        return array_map(fn ($p) => ['abierto' => (bool) $p['abierto']] + $p, $this->filas(
+            'SELECT ciclo_lectivo, apertura, cierre, (CURDATE() BETWEEN apertura AND cierre) AS abierto
+               FROM periodo_inscripcion WHERE cierre >= CURDATE() ORDER BY apertura'
+        ));
+    }
+
     /** @return array<int, int> año => cantidad */
     public function vacantes(int $periodoId): array
     {

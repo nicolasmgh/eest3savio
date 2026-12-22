@@ -29,12 +29,12 @@
     }
     abierto = li;
     li.classList.add('is-abierto');
-    li.querySelector('.nav__link').setAttribute('aria-expanded', 'true');
+    li.querySelector('[aria-controls]').setAttribute('aria-expanded', 'true');
     nav.classList.add('is-mega');
   };
   const cerrar = (li) => {
     li.classList.remove('is-abierto');
-    li.querySelector('.nav__link').setAttribute('aria-expanded', 'false');
+    li.querySelector('[aria-controls]').setAttribute('aria-expanded', 'false');
     if (abierto === li) { abierto = null; nav.classList.remove('is-mega'); }
   };
   // Margen para cruzar del link al panel sin que se cierre.
@@ -48,7 +48,7 @@
   });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && abierto) {
-      const link = abierto.querySelector('.nav__link');
+      const link = abierto.querySelector('[aria-controls]');
       cerrar(abierto);
       sinReabrir = true;
       link.focus({ preventScroll: true });

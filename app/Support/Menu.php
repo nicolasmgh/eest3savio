@@ -27,6 +27,9 @@ final class Menu
             }
         }
         foreach ($menu as $i => $item) {
+            if (($item['tarjeta'] ?? null) === 'inscripciones') {
+                $menu[$i]['tarjeta'] = self::tarjetaInscripciones(!empty($item['boton']));
+            }
             foreach ($item['columnas'] ?? [] as $j => $col) {
                 if ($col['links'] === 'especialidades') {
                     $menu[$i]['columnas'][$j]['links'] = array_map(
@@ -39,6 +42,39 @@ final class Menu
             }
         }
         return $menu;
+    }
+
+    /**
+     * Tarjeta navy de Inscripciones con el año y el estado del período que corresponde.
+     * En el botón amarillo: "Inscripciones 2027 / Abierta hasta el 20/02"; en Familias:
+     * "¿Querés sumarte? / Inscripciones 2027". Con varios períodos abiertos, muestra el
+     * cierre más cercano.
+     */
+    private static function tarjetaInscripciones(bool $estado): array
+    {
+        static $periodos = null;
+        try {
+            $periodos ??= (new ContenidoRepository())->periodosParaMenu();
+        } catch (\Throwable $e) {
+            error_log('Menú sin períodos de inscripción: ' . $e->getMessage());
+            $periodos = [];
+        }
+        $abiertos = array_values(array_filter($periodos, fn ($p) => $p['abierto']));
+        $proximo = $abiertos[0] ?? $periodos[0] ?? null;
+        $anio = $proximo['ciclo_lectivo'] ?? null;
+        $tarjeta = ['url' => '/inscripciones', 'texto' => 'Fechas, requisitos y papeles'];
+        if (!$estado) {
+            return $tarjeta + ['eyebrow' => '¿Querés sumarte?', 'titulo' => 'Inscripciones' . ($anio ? ' ' . $anio : '')];
+        }
+        if ($abiertos) {
+            $cierre = min(array_column($abiertos, 'cierre'));
+            $titulo = 'Abierta hasta el ' . fecha($cierre, 'd/m');
+        } elseif ($proximo) {
+            $titulo = 'Abre el ' . fecha($proximo['apertura'], 'd/m');
+        } else {
+            $titulo = 'Todavía sin fechas';
+        }
+        return $tarjeta + ['eyebrow' => 'Inscripciones' . ($anio ? ' ' . $anio : ''), 'titulo' => $titulo];
     }
 
     /** Mismos filtros que la lista de Noticias: Todas, Importantes y categorías con notas. */

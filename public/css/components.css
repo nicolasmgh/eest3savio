@@ -98,6 +98,10 @@
 .mega__tarjeta .eyebrow { color: var(--amarillo); }
 .mega__tarjeta strong { font-size: 22px; line-height: 1; font-weight: 800; letter-spacing: -.03em; }
 .mega__tarjeta .ar { margin-top: auto; align-self: flex-end; color: var(--amarillo); }
+.mega__tarjeta-texto { font-size: 14px; line-height: 1.4; color: var(--sobre-oscuro); }
+.mega__tarjeta:hover .mega__tarjeta-texto { color: var(--navy); }
+/* Botón amarillo con mega menú (Inscripciones): abierto queda en el amarillo del hover */
+.nav__item--boton.is-abierto > .nav__inscripciones { background-color: var(--amarillo-hover); }
 
 /* Variante sobre el video de la home: transparente, blanca y más alta */
 .nav-wrap--sobre {

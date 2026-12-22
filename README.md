@@ -41,7 +41,7 @@ php -S localhost:8000 -t public public/index.php
 - Lógica en `app/Services` y `app/Repositories`; validación en `app/Support/Validator`.
 - El HTML del editor (noticias, trámites, zonas) se limpia con lista blanca (`app/Support/Html`).
 - Subidas: se valida el tipo real del archivo, nombre aleatorio, en `public/uploads/` (no se versiona, sin ejecución de PHP).
-- Mails: `MAIL_DRIVER=log` los escribe en `storage/logs/mail.log` hasta que haya SMTP.
+- Mails: `MAIL_DRIVER=log` los escribe en `storage/logs/mail.log`; `MAIL_DRIVER=smtp` los manda de verdad con `MAIL_HOST/PORT/ENCRYPTION/USERNAME/PASSWORD` (ver `.env.example`). Los enlaces de los mails salen de `APP_URL`, que tiene que ser la dirección con la que se abre el sitio. Si un envío falla, queda anotado en `storage/logs/php-error.log` y el formulario sigue andando.
 
 ### Sitio público
 

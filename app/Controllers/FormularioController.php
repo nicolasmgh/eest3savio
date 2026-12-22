@@ -50,7 +50,7 @@ final class FormularioController
 
         $destino = (new ContenidoRepository())->config()['contacto_email'] ?? null;
         if ($destino) {
-            Mailer::enviar($destino, 'Consulta web: ' . $d['asunto'], "De: {$d['nombre']} <{$d['email']}>\n\n{$d['mensaje']}");
+            Mailer::enviar($destino, 'Consulta web: ' . $d['asunto'], "De: {$d['nombre']} <{$d['email']}>\n\n{$d['mensaje']}", $d['email']);
         }
         Response::json(['ok' => true, 'mensaje' => 'Recibimos tu consulta. Te respondemos por mail.'], 201);
     }
@@ -104,7 +104,7 @@ final class FormularioController
 
         $destino = (new ContenidoRepository())->config()['contacto_email'] ?? null;
         if ($destino) {
-            Mailer::enviar($destino, $asunto . ' (' . $d['empresa'] . ')', $carta);
+            Mailer::enviar($destino, $asunto . ' (' . $d['empresa'] . ')', $carta, $d['email']);
         }
         Response::json(['ok' => true, 'mensaje' => 'Nos llegó tu carta.'], 201);
     }
@@ -280,7 +280,7 @@ final class FormularioController
 
     private function mailYaSuscripto(string $email, string $token): void
     {
-        $base = rtrim((require BASE_PATH . '/config/app.php')['url'] ?: 'http://localhost:8000', '/');
+        $base = url_sitio();
         Mailer::enviar($email, 'Ya estás suscripto — EEST Nº 3',
             "Este correo ya recibe las novedades de la escuela, así que no hace falta confirmar nada.\n\n"
             . "Si no fuiste vos, ignorá este mail.\nPara darte de baja en cualquier momento: $base/suscripcion/baja/$token");
@@ -288,7 +288,7 @@ final class FormularioController
 
     private function mailConfirmacion(string $email, string $token): void
     {
-        $base = rtrim((require BASE_PATH . '/config/app.php')['url'] ?: 'http://localhost:8000', '/');
+        $base = url_sitio();
         Mailer::enviar($email, 'Confirmá tu suscripción — EEST Nº 3',
             "Para recibir novedades de la escuela, confirmá acá:\n$base/suscripcion/confirmar/$token\n\n"
             . "Si no fuiste vos, ignorá este mail.\nPara darte de baja en cualquier momento: $base/suscripcion/baja/$token");

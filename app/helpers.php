@@ -93,3 +93,23 @@ function imagen(?string $url): ?string
     }
     return $url;
 }
+
+/**
+ * URL absoluta del sitio (para mails, .ics y enlaces para compartir), a partir de APP_URL.
+ * Sin APP_URL, fuera de producción usa el host del pedido; en producción no se confía
+ * en el Host (alguien podría falsearlo para que los mails apunten a otro sitio).
+ */
+function url_sitio(string $ruta = ''): string
+{
+    $base = rtrim((string) \App\Core\Env::get('APP_URL', ''), '/');
+    if ($base === '') {
+        if (\App\Core\Env::get('APP_ENV', 'production') === 'production') {
+            error_log('Falta APP_URL en el .env: los enlaces de los mails no van a andar.');
+            $base = 'https://localhost';
+        } else {
+            $host = preg_replace('/[^A-Za-z0-9.\-:\[\]]/', '', $_SERVER['HTTP_HOST'] ?? '') ?: 'localhost:8000';
+            $base = 'http://' . $host;
+        }
+    }
+    return $base . ($ruta === '' ? '' : '/' . ltrim($ruta, '/'));
+}

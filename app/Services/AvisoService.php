@@ -58,6 +58,6 @@ final class AvisoService
 
     private function base(): string
     {
-        return rtrim((require BASE_PATH . '/config/app.php')['url'] ?: 'http://localhost:8000', '/');
+        return url_sitio();
     }
 }

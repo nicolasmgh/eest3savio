@@ -365,7 +365,6 @@ final class SitioController
 
     private function baseUrl(): string
     {
-        $url = (require BASE_PATH . '/config/app.php')['url'];
-        return $url ?: 'http://' . ($_SERVER['HTTP_HOST'] ?? 'localhost');
+        return url_sitio();
     }
 }

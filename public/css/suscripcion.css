@@ -1,0 +1,8 @@
+/* Suscripción por correo: página del enlace del mail (navy, título + texto a la derecha) */
+.su > .contenedor { padding-bottom: 104px; }
+.su__grilla { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 64px; align-items: end; }
+.su__texto { margin-bottom: 24px; font-size: 17px; line-height: 1.6; color: var(--sobre-oscuro); }
+.su__texto strong { color: #fff; }
+.su__acciones { display: flex; align-items: center; gap: 24px; }
+.su__link { color: #fff; }
+.su__link:hover { color: var(--amarillo); }

@@ -60,10 +60,13 @@ $foto = imagen($ev['portada']) ?? (array_values(array_filter($ev['fotos'], fn ($
         <a href="/agenda/<?= e($ev['slug']) ?>.ics" class="bt bt--borde">Outlook / Apple (.ics)</a>
       </div>
     </div>
-    <div class="ev-avisos">
-      <h2 class="d ev-lado__titulo ev-avisos__titulo">Avisame de los próximos</h2>
-      <p>Te mandamos un correo cuando se publiquen eventos o noticias.</p>
-      <?= \App\Core\View::partial('suscripcion', ['csrf' => $csrf, 'id' => 'ev-sus', 'apilado' => true, 'boton' => 'bt--navy']) ?>
+    <div class="ev-avisos" data-sus-bloque>
+      <h2 class="d ev-lado__titulo ev-avisos__titulo"><span data-sus-antes>Avisame de los próximos</span><span data-sus-despues hidden>Revisá tu correo</span></h2>
+      <div data-sus-antes>
+        <p>Te mandamos un correo cuando se publiquen eventos o noticias.</p>
+        <?= \App\Core\View::partial('suscripcion', ['csrf' => $csrf, 'id' => 'ev-sus', 'apilado' => true, 'boton' => 'bt--navy']) ?>
+      </div>
+      <?= \App\Core\View::partial('suscripcion-revisa', ['clase' => 'sus-revisa--chico']) ?>
     </div>
   </aside>
 </section>

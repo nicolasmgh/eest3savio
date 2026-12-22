@@ -72,3 +72,4 @@
   .ex-ficha > div + div { border-left: 0; border-top: 1px solid var(--linea-oscura); }
   .ex-placa { left: 12px; }
 }
+.ex-revisa { width: 460px; max-width: 100%; }

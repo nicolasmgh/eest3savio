@@ -294,3 +294,15 @@
 /* ---------- flecha en círculo (agenda, visor de fotos) ---------- */
 .flecha-circulo { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 2px solid var(--navy); border-radius: 50%; font-size: 18px; color: var(--navy); transition: background-color var(--t-hover), color var(--t-hover); }
 .flecha-circulo:hover { background: var(--navy); color: #fff; }
+
+/* ---------- "Revisá tu correo" (después de suscribirse; diseño Suscripcion-Avisos) ---------- */
+[data-sus-antes][hidden], [data-sus-despues][hidden] { display: none; }
+.sus-revisa:focus { outline: none; }
+.sus-revisa__titulo { margin-bottom: 8px; font-size: 24px; line-height: 1; letter-spacing: -.02em; }
+.sus-revisa__texto { margin-bottom: 8px; font-size: 17px; line-height: 1.6; max-width: 480px; }
+.sus-revisa__ayuda { font-size: 14px; line-height: 1.5; }
+.sus-revisa .link { font-size: 14px; color: inherit; }
+.oscuro .sus-revisa__texto, .oscuro .sus-revisa__ayuda { color: var(--sobre-oscuro); }
+.oscuro .sus-revisa strong { color: #fff; }
+.sus-revisa--chico .sus-revisa__texto { margin-bottom: 16px; font-size: 14px; line-height: 1.5; color: var(--texto-2); }
+.sus-revisa--chico .sus-revisa__ayuda { color: var(--texto-2); }

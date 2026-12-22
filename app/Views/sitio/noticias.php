@@ -117,12 +117,15 @@ $siguiente = $notas['pagina'] < $notas['paginas'] ? '/noticias?' . http_build_qu
 </section>
 
 <!-- CIERRE profundo: suscripción -->
-<section class="seccion seccion--profundo oscuro" id="suscribirse">
+<section class="seccion seccion--profundo oscuro" id="suscribirse" data-sus-bloque>
   <div class="contenedor columnas columnas--abajo">
-    <h2 class="d titulo-seccion">Recibí las novedades</h2>
-    <div>
-      <p class="bajada no-sus__bajada">Noticias y eventos nuevos en tu correo. Te podés dar de baja cuando quieras.</p>
-      <?= \App\Core\View::partial('suscripcion', ['csrf' => $csrf, 'id' => 'no-sus']) ?>
+    <h2 class="d titulo-seccion"><span data-sus-antes>Recibí las novedades</span><span data-sus-despues hidden>Revisá<br>tu correo</span></h2>
+    <div class="no-sus">
+      <div data-sus-antes>
+        <p class="bajada no-sus__bajada">Noticias y eventos nuevos en tu correo. Te podés dar de baja cuando quieras.</p>
+        <?= \App\Core\View::partial('suscripcion', ['csrf' => $csrf, 'id' => 'no-sus']) ?>
+      </div>
+      <?= \App\Core\View::partial('suscripcion-revisa') ?>
     </div>
   </div>
 </section>

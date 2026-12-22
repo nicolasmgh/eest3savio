@@ -124,10 +124,11 @@ $toldo = '<svg class="ex-toldo" viewBox="0 0 104 104" aria-hidden="true"><path f
   </div>
 </section>
 
-<section class="cierre" id="avisarme">
+<section class="cierre" id="avisarme" data-sus-bloque>
   <div class="contenedor">
-    <h2 class="d titulo-seccion">Te avisamos cuando<br>haya fecha</h2>
-    <form class="ex-avisar" method="post" action="/suscripcion" novalidate data-suscripcion>
+    <h2 class="d titulo-seccion"><span data-sus-antes>Te avisamos cuando<br>haya fecha</span><span data-sus-despues hidden>Revisá<br>tu correo</span></h2>
+    <?= \App\Core\View::partial('suscripcion-revisa', ['clase' => 'ex-revisa']) ?>
+    <form data-sus-antes class="ex-avisar" method="post" action="/suscripcion" novalidate data-suscripcion>
       <input type="hidden" name="_csrf" value="<?= e($csrf) ?>">
       <input type="hidden" name="noticias" value="0"><input type="hidden" name="eventos" value="1">
       <div class="fi-trampa" aria-hidden="true"><label for="ex-web">No completar</label><input id="ex-web" name="sitio_web" tabindex="-1" autocomplete="off"></div>

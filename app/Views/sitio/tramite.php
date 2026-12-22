@@ -61,15 +61,16 @@ $peso = static function (string $ruta): string {
   <?php else: ?>
   <div class="tr-mesas-cabeza">
     <h1 class="d titulo-pagina"><?= e($t['titulo']) ?></h1>
-    <div class="tr-mesas-estado">
+    <div class="tr-mesas-estado" data-sus-bloque>
       <?php if ($estadoMesas === 'abierta'): ?>
       <p class="estado">Abierta hasta el <?= e(fecha($vigente['inscripcion_hasta'], 'd/m')) ?></p>
       <p class="bajada">Elegís las materias, te anotás y te queda el comprobante con el día de cada mesa.</p>
       <a href="/mesas/anotarse" class="bt bt--amarillo">Anotarme online</a>
       <?php else: ?>
       <p class="estado estado--prox"><?= $estadoMesas === 'proxima' ? 'Abre el ' . e(fecha($vigente['inscripcion_desde'], 'd/m')) : 'Todavía sin fecha' ?></p>
-      <p class="bajada">Todavía no te podés anotar. Dejanos tu correo y te avisamos cuando abra.</p>
-      <form class="tr-avisar" method="post" action="/suscripcion" novalidate data-suscripcion>
+      <?= \App\Core\View::partial('suscripcion-revisa', ['titulo' => 'Revisá tu correo', 'clase' => 'tr-revisa']) ?>
+      <p class="bajada" data-sus-antes>Todavía no te podés anotar. Dejanos tu correo y te avisamos cuando abra.</p>
+      <form data-sus-antes class="tr-avisar" method="post" action="/suscripcion" novalidate data-suscripcion>
         <input type="hidden" name="_csrf" value="<?= e($csrf) ?>">
         <input type="hidden" name="noticias" value="0"><input type="hidden" name="eventos" value="1">
         <div class="fi-trampa" aria-hidden="true"><label for="tm-web">No completar</label><input id="tm-web" name="sitio_web" tabindex="-1" autocomplete="off"></div>

@@ -170,31 +170,54 @@ final class FormularioController
         } elseif (!$existente['confirmada']) {
             (new Tabla('suscripcion'))->update((int) $existente['id'], ['noticias' => $d['noticias'], 'eventos' => $d['eventos']]);
             $this->mailConfirmacion($d['email'], $existente['token']);
+        } else {
+            // Ya confirmada: suma lo nuevo (ej. tenía solo eventos y ahora pide noticias) y le avisa por
+            // correo, así el "Revisá tu correo" de la pantalla no queda sin mail.
+            (new Tabla('suscripcion'))->update((int) $existente['id'], [
+                'noticias' => max((int) $existente['noticias'], $d['noticias']),
+                'eventos' => max((int) $existente['eventos'], $d['eventos']),
+            ]);
+            $this->mailYaSuscripto($d['email'], $existente['token']);
         }
         $spam->registrar();
         // Misma respuesta siempre: no revela si el mail ya estaba suscripto.
         Response::json(['ok' => true, 'mensaje' => 'Te mandamos un mail para confirmar la suscripción.']);
     }
 
+    // Las tres pantallas del enlace del mail (diseño "Suscripcion"). Un token que no existe
+    // (incompleto o de alguien que ya se dio de baja) muestra "Este enlace ya no sirve".
+
     public function confirmar(string $token): void
     {
-        $s = $this->porToken($token);
+        $s = $this->porToken($token) ?? $this->suscripcionVista('vencido', null, 404);
         (new Tabla('suscripcion'))->update((int) $s['id'], ['confirmada' => 1]);
-        Response::datos(['ok' => true, 'mensaje' => 'Suscripción confirmada.']);
+        $this->suscripcionVista('confirmada', $s);
     }
 
-    /** GET: pantalla "¿Confirmás la baja?" (los lectores de mail abren links solos). */
+    /** GET: "¿Dejamos de escribirte?" (no da de baja solo: algunos lectores de mail abren los enlaces). */
     public function bajaForm(string $token): void
     {
-        $s = $this->porToken($token);
-        Response::datos(['email' => $s['email'], 'csrf' => Csrf::token()]);
+        $s = $this->porToken($token) ?? $this->suscripcionVista('vencido', null, 404);
+        $this->suscripcionVista('baja', $s);
     }
 
     public function baja(string $token): void
     {
-        $s = $this->porToken($token);
+        $s = $this->porToken($token) ?? $this->suscripcionVista('vencido', null, 404);
         (new Tabla('suscripcion'))->delete((int) $s['id']);
-        Response::datos(['ok' => true, 'mensaje' => 'Listo, ya no vas a recibir mails.']);
+        $this->suscripcionVista('bajaLista', $s);
+    }
+
+    private function suscripcionVista(string $caso, ?array $s, int $status = 200): never
+    {
+        Response::vista('sitio/suscripcion', [
+            'caso' => $caso,
+            'email' => $s['email'] ?? null,
+            'token' => $s['token'] ?? null,
+            'csrf' => Csrf::token(),
+            'soloEventos' => $s && !$s['noticias'],
+            'config' => (new ContenidoRepository())->config(),
+        ], $status);
     }
 
     // ------------------------------------------------------------ inscripción online
@@ -245,14 +268,22 @@ final class FormularioController
         return $t;
     }
 
-    private function porToken(string $token): array
+    private function porToken(string $token): ?array
     {
         if (!preg_match('/^[a-f0-9]{64}$/', $token)) {
-            Response::noEncontrado();
+            return null;
         }
         $st = Database::pdo()->prepare('SELECT * FROM suscripcion WHERE token = ?');
         $st->execute([$token]);
-        return $st->fetch() ?: Response::noEncontrado('El link no es válido o ya se usó.');
+        return $st->fetch() ?: null;
+    }
+
+    private function mailYaSuscripto(string $email, string $token): void
+    {
+        $base = rtrim((require BASE_PATH . '/config/app.php')['url'] ?: 'http://localhost:8000', '/');
+        Mailer::enviar($email, 'Ya estás suscripto — EEST Nº 3',
+            "Este correo ya recibe las novedades de la escuela, así que no hace falta confirmar nada.\n\n"
+            . "Si no fuiste vos, ignorá este mail.\nPara darte de baja en cualquier momento: $base/suscripcion/baja/$token");
     }
 
     private function mailConfirmacion(string $email, string $token): void

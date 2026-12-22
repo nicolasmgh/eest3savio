@@ -68,3 +68,4 @@
 @media (max-width: 900px) {
   .tr-mesas-cabeza, .tr-quien { grid-template-columns: minmax(0, 1fr); gap: 32px; }
 }
+.tr-revisa .sus-revisa__texto { margin-bottom: 20px; color: var(--texto-2); } .tr-revisa .sus-revisa__ayuda { color: var(--texto-2); }

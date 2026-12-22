@@ -28,7 +28,7 @@ return [
             ['titulo' => 'Información', 'estilo' => 'simple', 'links' => [
                 ['Diseño curricular', '/institucional#documentos'],
                 ['Perfil del egresado', '/perfil-egresado'],
-                ['Prácticas profesionalizantes', '/alumnos'],
+                ['Prácticas profesionalizantes', '/practicas'],
                 ['Inscripciones', '/inscripciones'],
             ]],
         ],

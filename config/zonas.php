@@ -28,6 +28,15 @@ return [
             'foto' => ['Foto', 'foto'], 'nombre' => ['Nombre y apellido', 'corto'], 'especialidad' => ['Especialidad', 'corto'], 'anio' => ['Año de egreso', 'corto'], 'texto' => ['Qué hace hoy', 'texto'],
         ]],
     ],
+    'practicas' => [
+        'intro'     => ['nombre' => 'Bajada', 'ayuda' => 'El párrafo debajo del título.'],
+        'horario'   => ['nombre' => 'Días y horarios', 'etiqueta' => 'Texto', 'ayuda' => 'Va al final del calendario de 200 horas: días y horarios de las prácticas en la escuela.', 'max' => 200],
+        'lugares'   => ['nombre' => 'Dónde se hacen', 'item' => 'lugar', 'columnas' => [
+            'titulo' => ['Título', 'corto'], 'frase' => ['Frase', 'texto'], 'texto' => ['Ejemplo o detalle', 'texto'],
+        ]],
+        'reglas'    => ['nombre' => 'Qué tenés que saber', 'item' => 'regla', 'columnas' => ['titulo' => ['Título', 'corto'], 'texto' => ['Texto', 'texto']]],
+        'referente' => ['nombre' => 'Con quién hablar', 'etiqueta' => 'Nombre o área', 'ayuda' => 'Completa "¿Te quedó otra duda? Hablá con …". Las preguntas se editan en Preguntas frecuentes (categoría practicas).', 'max' => 80],
+    ],
     'ciclo-basico' => [
         'intro'  => ['nombre' => 'Bajada', 'ayuda' => 'El párrafo debajo del título.'],
         'imagen' => ['nombre' => 'Foto', 'ayuda' => 'Horizontal, de al menos 1600 px de ancho.'],

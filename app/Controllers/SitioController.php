@@ -73,6 +73,7 @@ final class SitioController
 
     public function institucional(): void { $this->pagina('institucional'); }
     public function perfilEgresado(): void { $this->pagina('perfil-egresado'); }
+    public function practicas(): void      { $this->pagina('practicas'); }
     public function cicloBasico(): void   { $this->pagina('ciclo-basico'); }
     public function pases(): void         { $this->pagina('pases'); }
     public function inscripciones(): void { $this->pagina('inscripciones'); }

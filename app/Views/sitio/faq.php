@@ -11,7 +11,7 @@ $cierre = false;
 // Orden y nombre de cada categoría; las que no estén acá van después, con su nombre tal cual.
 $nombres = [
     'inscripciones' => 'Inscripciones', 'cursada' => 'Cursada', 'tramites' => 'Trámites',
-    'familias' => 'Familias', 'alumnos' => 'Alumnos', 'especialidades' => 'Especialidades', 'general' => 'Generales',
+    'familias' => 'Familias', 'alumnos' => 'Alumnos', 'especialidades' => 'Especialidades', 'practicas' => 'Prácticas', 'general' => 'Generales',
 ];
 uksort($grupos, static function (string $a, string $b) use ($nombres): int {
     $orden = array_flip(array_keys($nombres));

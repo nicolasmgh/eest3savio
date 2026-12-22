@@ -11,6 +11,7 @@ $titulo = 'Noticias';
 $estado = $_GET['estado'] ?? '';
 $filtros = [['Todas', '', $conteos['todas']], ['Publicadas', 'publicada', $conteos['publicada']], ['Borradores', 'borrador', $conteos['borrador']]];
 ?>
+<?= \App\Core\View::partial('panel-solapas', ['grupo' => 'Noticias', 'activa' => 'Noticias']) ?>
 <div class="pn-cabecera">
   <h1 class="d pn-titulo">Noticias</h1>
   <a href="/admin/noticias/nueva" class="bt bt--amarillo">+ Nueva noticia</a>

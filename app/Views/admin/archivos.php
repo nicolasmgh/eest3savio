@@ -10,6 +10,7 @@ $panel = 'Trámites';
 $titulo = 'Formularios y anexos';
 $actual = $_GET['tipo'] ?? '';
 ?>
+<?= \App\Core\View::partial('panel-solapas', ['grupo' => 'Trámites', 'activa' => 'Formularios']) ?>
 <div class="pn-cabecera">
   <h1 class="d pn-titulo">Formularios y anexos</h1>
   <a href="/admin/archivos/nueva" class="bt bt--amarillo">+ Subir formulario</a>

@@ -1,5 +1,4 @@
 /* Panel · Mensajes (AdminMensajes): lista a la izquierda, mensaje abierto a la derecha */
-.ms-solapas { margin-bottom: 24px; }
 .ms-titulo { margin-bottom: 24px; }
 .ms-barra { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
 .ms-filtros { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }

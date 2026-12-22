@@ -1,5 +1,4 @@
 /* Panel · A mesas */
-.pm-tabs { margin-bottom: 24px; }
 .pm-cabecera-der { display: flex; align-items: center; gap: 10px; }
 .pm-elegir .in { width: 220px; padding-top: 10px; padding-bottom: 10px; }
 .pm-estado { margin-bottom: 10px; background: #fff; }

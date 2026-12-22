@@ -21,10 +21,7 @@ $seccion = function (?string $url) use ($secciones): ?string {
     return $secciones[$tramo] ?? ucfirst(str_replace('-', ' ', $tramo));
 };
 ?>
-<nav class="pn-pildoras" aria-label="Mensajes" style="margin-bottom: 24px">
-  <a href="/admin/mensajes" class="bt bt--borde">Contacto y empresas · <?= (int) $conteos['mensajes_sin_responder'] ?></a>
-  <a href="/admin/sugerencias" class="bt bt--borde" aria-current="true">Sugerencias y errores · <?= (int) $conteos['sugerencias_pendientes'] ?></a>
-</nav>
+<?= \App\Core\View::partial('panel-solapas', ['grupo' => 'Mensajes', 'activa' => 'Sugerencias y errores']) ?>
 
 <h1 class="d pn-titulo sg-titulo">Sugerencias y errores</h1>
 

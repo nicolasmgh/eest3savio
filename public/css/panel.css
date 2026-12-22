@@ -162,3 +162,4 @@ a.pn-pdf:hover { background: var(--amarillo); color: var(--navy); }
 .pn-estado--rechazo::before { background: var(--rojo); }
 .pn-estado--apagado::before { background: var(--borde); outline: 1px solid var(--sobre-oscuro); }
 .pn-estado--apagado { color: var(--texto-2); }
+.pn-solapas { margin-bottom: 24px; }

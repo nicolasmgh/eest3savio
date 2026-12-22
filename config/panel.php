@@ -125,6 +125,16 @@ return [
             'pendientes' => (int) ($consulta("SELECT COUNT(*) n FROM sugerencia WHERE estado <> 'resuelta'")[0]['n'] ?? 0),
         ];
     },
+    'suscripciones' => fn (): array => ['conteos' => $consulta(
+        'SELECT COALESCE(SUM(confirmada), 0) AS confirmadas, COALESCE(SUM(confirmada AND noticias), 0) AS noticias,
+                COALESCE(SUM(confirmada AND eventos), 0) AS eventos FROM suscripcion'
+    )[0]],
+    // Categorías: todas juntas (no paginadas), con cuántas noticias tiene cada una
+    'categorias' => fn (): array => [
+        'todas' => $consulta('SELECT id, nombre FROM categoria ORDER BY id'),
+        'cantidades' => array_map('intval', array_column($consulta('SELECT categoria_id, COUNT(*) n FROM noticia GROUP BY categoria_id'), 'n', 'categoria_id')),
+        'publicadas' => array_map('intval', array_column($consulta("SELECT categoria_id, COUNT(*) n FROM noticia WHERE estado = 'publicada' GROUP BY categoria_id"), 'n', 'categoria_id')),
+    ],
     'alumnos' => fn (): array => ['cursos' => $cursos()],
     'alumnos-ficha' => fn (): array => ['cursos' => $cursos()],
 ];

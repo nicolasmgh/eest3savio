@@ -28,10 +28,7 @@ $url = static function (array $cambios = []) use ($ver, $destino, $tema): string
 };
 $filtros = ['pendientes' => 'Sin responder', 'respondidos' => 'Respondidos', 'todos' => 'Todos'];
 ?>
-<nav class="pn-pildoras ms-solapas" aria-label="Mensajes">
-  <a href="/admin/mensajes" class="bt bt--borde" aria-current="true">Contacto y empresas · <?= (int) $conteos['mensajes_sin_responder'] ?></a>
-  <a href="/admin/sugerencias" class="bt bt--borde">Sugerencias y errores · <?= (int) $conteos['sugerencias_pendientes'] ?></a>
-</nav>
+<?= \App\Core\View::partial('panel-solapas', ['grupo' => 'Mensajes', 'activa' => 'Contacto y empresas']) ?>
 
 <h1 class="d pn-titulo ms-titulo">Mensajes</h1>
 

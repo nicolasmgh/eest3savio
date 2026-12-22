@@ -429,7 +429,12 @@ INSERT INTO config (clave, valor) VALUES
  ('contacto_telefono','(0348) 000-0000'),
  ('direccion',        'Maquinista Savio, Escobar, Buenos Aires'),
  ('horario_atencion', 'Lunes a viernes de 8 a 12 y de 13 a 17'),
- ('home_video_url',   '/video/home.mp4');
+ ('home_video_url',   '/video/home.mp4'),
+ ('home_video_poster', NULL),
+ ('mapa_url',         NULL),
+ ('instagram_url',    NULL),
+ ('facebook_url',     NULL),
+ ('youtube_url',      NULL);
 
 -- ---------- Páginas nuevas (mismo contenido que sus migraciones) ----------
 -- 005 · Perfil del egresado

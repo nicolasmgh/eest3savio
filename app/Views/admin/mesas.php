@@ -37,10 +37,7 @@ $formTurno = static function (?array $t) use ($q): string {
     <?php return (string) ob_get_clean();
 };
 ?>
-<nav class="pn-pildoras pm-tabs" aria-label="Inscripciones">
-  <a href="/admin/inscripciones" class="bt bt--borde">A la escuela</a>
-  <a href="/admin/mesas" class="bt bt--borde" aria-current="true">A mesas</a>
-</nav>
+<?= \App\Core\View::partial('panel-solapas', ['grupo' => 'Inscripciones', 'activa' => 'A mesas']) ?>
 
 <?php if (!$turno): ?>
 <div class="pn-cabecera"><h1 class="d pn-titulo">Mesas de examen</h1></div>

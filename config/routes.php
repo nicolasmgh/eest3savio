@@ -10,6 +10,7 @@ use App\Controllers\AdminAuthController as AdminAuth;
 use App\Controllers\AlumnoAuthController as AlumnoAuth;
 use App\Controllers\FormularioController as Form;
 use App\Controllers\MesasController as Mesas;
+use App\Controllers\Admin\ConfigController as AdminConfig;
 use App\Controllers\Admin\MensajesController as AdminMensajes;
 use App\Controllers\Admin\MesasController as AdminMesas;
 use App\Controllers\SitioController as Sitio;
@@ -92,6 +93,7 @@ $r->get('/admin/paginas/{slug}/previa', [AdminPagina::class, 'previa'], $editor)
 $r->post('/admin/paginas/{slug}/zonas/{clave}', [AdminPagina::class, 'guardarZona'], $editor);
 $r->post('/admin/paginas/{slug}/publicar', [AdminPagina::class, 'publicar'], $editor);
 $r->post('/admin/paginas/{slug}/descartar', [AdminPagina::class, 'descartar'], $editor);
+$r->post('/admin/categorias/lote', [AdminConfig::class, 'guardarCategorias'], $editor);
 $r->post('/admin/albumes/{id}/media', [Gestion::class, 'agregarMedia'], $editor);
 $r->post('/admin/media/{id}', [Gestion::class, 'editarMedia'], $editor);
 $r->post('/admin/media/{id}/borrar', [Gestion::class, 'borrarMedia'], $editor);
@@ -112,6 +114,10 @@ $r->post('/admin/mesas/turnos/{id}', [AdminMesas::class, 'guardarTurno'], $admin
 $r->post('/admin/mesas/{id}/fecha', [AdminMesas::class, 'fecha'], $admin);
 $r->post('/admin/mesas/{mesa}/baja/{inscripcion}', [AdminMesas::class, 'baja'], $admin);
 $r->get('/admin/mesas/{id}/lista', [AdminMesas::class, 'lista'], $admin);
+$r->get('/admin/configuracion', [AdminConfig::class, 'configuracion'], $admin);
+$r->post('/admin/configuracion', [AdminConfig::class, 'guardarConfiguracion'], $admin);
+$r->get('/admin/fechas', [AdminConfig::class, 'fechas'], $admin);
+$r->post('/admin/fechas', [AdminConfig::class, 'guardarFechas'], $admin);
 $r->get('/admin/config', [Gestion::class, 'config'], $admin);
 $r->post('/admin/config', [Gestion::class, 'guardarConfig'], $admin);
 

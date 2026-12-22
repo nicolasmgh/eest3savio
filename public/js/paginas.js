@@ -30,6 +30,20 @@
     }
   });
 
+  // ---------- acordeón de a una (data-acordeon): abrir una fila cierra la otra ----------
+  document.querySelectorAll('[data-acordeon]').forEach((lista) => {
+    const botones = [...lista.querySelectorAll('[aria-controls]')];
+    const poner = (b, abierto) => {
+      b.setAttribute('aria-expanded', String(abierto));
+      document.getElementById(b.getAttribute('aria-controls')).hidden = !abierto;
+      b.parentElement.classList.toggle('is-abierta', abierto);
+    };
+    botones.forEach((b) => b.addEventListener('click', () => {
+      const abrir = b.getAttribute('aria-expanded') !== 'true';
+      botones.forEach((o) => poner(o, o === b && abrir));
+    }));
+  });
+
   // ---------- paso a paso desplegable ----------
   document.querySelectorAll('[data-pasos]').forEach((caja) => {
     const botones = [...caja.querySelectorAll('.paso__boton')];

@@ -65,13 +65,14 @@ final class SitioController
             'zonas'          => $p['zonas'],
             'periodos'       => $p['periodos'] ?? [],
             'documentos'     => $p['documentos'] ?? [],
-            'especialidades' => $this->c->especialidades(),
+            'especialidades' => array_map($this->conExtras(...), $this->c->especialidades()),
             'faq'            => $this->c->faq()[$slug] ?? [],
             'config'         => $this->c->config(),
         ]);
     }
 
     public function institucional(): void { $this->pagina('institucional'); }
+    public function perfilEgresado(): void { $this->pagina('perfil-egresado'); }
     public function cicloBasico(): void   { $this->pagina('ciclo-basico'); }
     public function pases(): void         { $this->pagina('pases'); }
     public function inscripciones(): void { $this->pagina('inscripciones'); }

@@ -27,7 +27,7 @@ return [
             ['titulo' => 'Especialidades · 4º a 7º', 'estilo' => 'lista', 'links' => 'especialidades'],
             ['titulo' => 'Información', 'estilo' => 'simple', 'links' => [
                 ['Diseño curricular', '/institucional#documentos'],
-                ['Perfil del egresado', '/especialidades'],
+                ['Perfil del egresado', '/perfil-egresado'],
                 ['Prácticas profesionalizantes', '/alumnos'],
                 ['Inscripciones', '/inscripciones'],
             ]],

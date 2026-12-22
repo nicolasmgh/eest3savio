@@ -1,0 +1,56 @@
+/* Perfil del egresado */
+.pe-arranque { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 56px; align-items: end; }
+.pe-arranque .bajada p { margin: 0; }
+.pe-titulo { margin-bottom: 48px; }
+
+/* Cuando egresás, sabés… (acordeón de a una) */
+.pe-sabe { margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--navy); }
+.pe-sabe > li { border-bottom: 1px solid var(--sobre-oscuro); }
+.pe-fila {
+  display: grid; grid-template-columns: 304px minmax(0, 1fr) 44px; gap: 32px; align-items: center;
+  width: 100%; min-height: 104px; padding: 20px 0; border: 0; background: none; cursor: pointer; text-align: left;
+  font-family: var(--f-texto); color: var(--navy);
+  transition: background-color var(--t-hover), color var(--t-hover), padding var(--t-hover);
+}
+.pe-fila:hover { color: var(--azul); }
+.pe-fila__esp { font-size: 17px; font-weight: 600; line-height: 1.3; }
+.pe-fila__sabe { font-weight: 800; font-size: 32px; line-height: 1; letter-spacing: -.03em; }
+.pe-fila__mas { font-size: 30px; text-align: center; transition: transform var(--t-hover); }
+.is-abierta .pe-fila { grid-template-columns: 248px minmax(0, 1fr) 44px; padding: 32px 24px 20px 56px; background: var(--navy); color: #fff; }
+.is-abierta .pe-fila__esp { color: var(--sobre-oscuro); }
+.is-abierta .pe-fila__mas { transform: rotate(45deg); color: var(--amarillo); }
+.pe-detalle { display: grid; grid-template-columns: 248px minmax(0, 1fr) 248px; gap: 32px; padding: 20px 56px 56px; background: var(--navy); color: #fff; --foco: var(--amarillo); }
+.pe-detalle[hidden] { display: none; }
+.pe-detalle > img, .pe-detalle > .falta-foto { grid-row: 1 / 3; width: 100%; height: 100%; min-height: 260px; object-fit: cover; }
+.pe-detalle ul { margin: 0; padding: 0; list-style: none; border-top: 1px solid #23477A; }
+.pe-detalle li { padding: 12px 0; border-bottom: 1px solid #23477A; font-size: 16px; line-height: 1.45; color: var(--sobre-oscuro); }
+.pe-detalle .etiqueta { display: block; margin-bottom: 12px; color: var(--amarillo); }
+.pe-detalle__pie { grid-column: 2 / 4; display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-top: 4px; font-size: 14px; line-height: 1.5; color: var(--sobre-oscuro); }
+.pe-detalle__pie b { color: #fff; }
+
+/* Salgas de la que salgas */
+.pe-tres { border-top: 2px solid var(--navy); }
+.pe-tres > div { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 32px; padding: 24px 0; border-bottom: 1px solid var(--sobre-oscuro); }
+.pe-tres p { font-size: 16px; line-height: 1.6; color: var(--texto-2); }
+
+/* Egresaron acá */
+.pe-contar { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; }
+.pe-contar .bajada { max-width: 320px; }
+.pe-hoy { margin: 48px 0 0; padding: 0; list-style: none; border-top: 2px solid var(--amarillo); }
+.pe-hoy li { display: grid; grid-template-columns: 120px 304px minmax(0, 1fr); gap: 32px; align-items: center; padding: 24px 0; border-bottom: 1px solid var(--linea-oscura); }
+.pe-hoy img, .pe-hoy__foto { width: 120px; height: 120px; object-fit: cover; }
+.pe-hoy__foto { display: flex; align-items: center; justify-content: center; background: var(--linea-oscura); color: var(--sobre-oscuro-2); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
+.pe-hoy small { display: block; margin-top: 8px; font-size: 14px; line-height: 1.5; color: var(--sobre-oscuro-2); }
+.pe-hoy p { font-family: var(--f-display); font-weight: 300; font-size: 24px; line-height: 1.25; letter-spacing: -.01em; color: #fff; }
+
+@media (max-width: 900px) {
+  .pe-arranque, .pe-tres > div, .pe-contar { grid-template-columns: minmax(0, 1fr); display: grid; }
+  .pe-fila, .is-abierta .pe-fila { grid-template-columns: minmax(0, 1fr) 44px; padding-left: 16px; padding-right: 0; }
+  .pe-fila__esp { grid-column: 1 / -1; }
+  .pe-detalle { grid-template-columns: minmax(0, 1fr); padding: 20px 16px 32px; }
+  .pe-detalle > img, .pe-detalle > .falta-foto { grid-row: auto; min-height: 180px; }
+  .pe-detalle__pie { grid-column: auto; flex-wrap: wrap; }
+  .pe-hoy li { grid-template-columns: 80px minmax(0, 1fr); }
+  .pe-hoy img, .pe-hoy__foto { width: 80px; height: 80px; }
+  .pe-hoy p { grid-column: 1 / -1; font-size: 20px; }
+}

@@ -20,6 +20,7 @@ $r->get('/', [Sitio::class, 'home']);
 $r->get('/buscar', [Sitio::class, 'buscar']);
 
 $r->get('/institucional', [Sitio::class, 'institucional']);
+$r->get('/perfil-egresado', [Sitio::class, 'perfilEgresado']);
 $r->get('/ciclo-basico', [Sitio::class, 'cicloBasico']);
 $r->get('/pases', [Sitio::class, 'pases']);
 $r->get('/inscripciones', [Sitio::class, 'inscripciones']);

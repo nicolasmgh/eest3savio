@@ -19,6 +19,15 @@ return [
             'foto' => ['Foto', 'foto'], 'cargo' => ['Cargo', 'corto'], 'nombre' => ['Nombre', 'texto'], 'perfil' => ['Perfil', 'texto'],
         ]],
     ],
+    'perfil-egresado' => [
+        'intro'     => ['nombre' => 'Bajada', 'ayuda' => 'El párrafo al lado del título.'],
+        'salidas'   => ['nombre' => 'Salgas de la que salgas', 'item' => 'punto', 'columnas' => [
+            'titulo' => ['Título', 'corto'], 'texto' => ['Texto', 'texto'], 'enlace_texto' => ['Texto del enlace (opcional)', 'corto'], 'enlace' => ['Enlace (opcional)', 'corto'],
+        ]],
+        'egresados' => ['nombre' => 'Egresaron acá. Hoy hacen esto.', 'item' => 'egresado', 'columnas' => [
+            'foto' => ['Foto', 'foto'], 'nombre' => ['Nombre y apellido', 'corto'], 'especialidad' => ['Especialidad', 'corto'], 'anio' => ['Año de egreso', 'corto'], 'texto' => ['Qué hace hoy', 'texto'],
+        ]],
+    ],
     'ciclo-basico' => [
         'intro'  => ['nombre' => 'Bajada', 'ayuda' => 'El párrafo debajo del título.'],
         'imagen' => ['nombre' => 'Foto', 'ayuda' => 'Horizontal, de al menos 1600 px de ancho.'],

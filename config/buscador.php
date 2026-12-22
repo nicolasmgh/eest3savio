@@ -29,6 +29,7 @@ return [
         ['Ciclo Básico', '/ciclo-basico', '1º a 3º año', 'ciclo basico primero segundo tercero talleres'],
         ['Pases', '/pases', 'Me cambio de secundaria', 'pase pases cambio otra escuela secundaria'],
         ['Especialidades', '/especialidades', 'Ciclo Superior · 4º a 7º', 'especialidad especialidades ciclo superior carrera tecnico'],
+        ['Perfil del egresado', '/perfil-egresado', 'Qué sabés hacer y dónde trabajás', 'perfil egresado egresados titulo trabajo salida laboral'],
         ['Formularios', '/formularios', 'Planillas para descargar', 'formulario formularios planilla pdf descargar autorizacion'],
         ['Preguntas frecuentes', '/faq', 'Lo que más nos preguntan', 'preguntas frecuentes faq dudas'],
         ['Agenda', '/agenda', 'Calendario escolar', 'agenda calendario fechas eventos feriados'],

@@ -43,6 +43,7 @@
 .titulo-pagina { font-size: 88px; line-height: .88; font-weight: 800; letter-spacing: -.045em; }
 .titulo-pregunta { font-size: 64px; line-height: .92; font-weight: 800; letter-spacing: -.04em; }
 .titulo-bloque { font-size: 32px; line-height: 1; font-weight: 800; letter-spacing: -.03em; }
+.titulo-tarjeta { font-size: 24px; line-height: 1.05; font-weight: 800; letter-spacing: -.02em; }
 .bajada-grande { font-family: var(--f-display); font-weight: 300; font-size: 24px; line-height: 1.25; letter-spacing: -.01em; }
 .bajada { font-size: 17px; line-height: 1.6; color: var(--texto-2); }
 .oscuro .bajada, .arranque--navy .bajada, .arranque--profundo .bajada { color: var(--sobre-oscuro); }

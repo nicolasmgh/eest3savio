@@ -36,3 +36,4 @@
 .in-online__titulo { margin-bottom: 10px; }
 .in-online__estado { flex: none; padding: 10px 18px; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
 .in-online__boton { flex: none; }
+.in-panel .bt, .in-panel .in-online__estado { margin-top: 36px; }

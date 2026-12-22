@@ -125,3 +125,15 @@
 .cc-pie .bt { flex: none; }
 @media (max-width: 720px) { .cc { padding: 48px 20px 64px; } .cc-titulo { font-size: 44px; } .cc-paso { display: none; } .cc-pie { flex-direction: column; align-items: stretch; } }
 .ci__pie a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Franja de la reinscripción */
+.cp-rein--pendiente { background: var(--amarillo); color: var(--navy); }
+.cp-rein--enviada { background: var(--navy-noche); color: #fff; }
+.cp-rein__fila { display: flex; justify-content: space-between; align-items: center; gap: 48px; padding-top: 28px; padding-bottom: 28px; }
+.cp-rein--enviada .cp-rein__fila { padding-top: 18px; padding-bottom: 18px; }
+.cp-rein h2 { font-size: 32px; line-height: 1; letter-spacing: -.03em; }
+.cp-rein h2 + p { margin-top: 8px; font-size: 17px; line-height: 1.5; }
+.cp-rein .bt { flex: none; }
+.cp-rein--enviada p { font-size: 16px; line-height: 1.5; color: var(--sobre-oscuro); }
+.cp-rein--enviada strong { color: var(--amarillo); }
+.cp-rein__link { flex: none; font-size: 14px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }

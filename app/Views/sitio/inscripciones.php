@@ -15,15 +15,15 @@ $horario = en_oracion($horario); // va en medio de una oración
 $dm = fn (?array $p, string $campo) => $p ? fecha($p[$campo], 'd/m') : '[DD/MM]';
 
 $primero = periodo($periodos, 'primero');
-$cuarto = periodo($periodos, 'cuarto');
+$rein = periodo($periodos, 'reinscripcion');
 $pase = periodo($periodos, 'pase');
 // La píldora habla de la inscripción a 1º (la de todos los años); 4º y pases tienen sus fechas en su pestaña
 [$estado, $hayAbierta] = estado_periodo($primero);
 // Inscripción online (/inscripcion): abierta si alguno de los tres períodos lo está.
 $abiertoOnline = fn (?array $p) => $p && $p['abierto'];
-$online = array_filter([$primero, $cuarto, $pase], $abiertoOnline);
-$abreOnline = array_filter([$primero, $cuarto, $pase], fn ($p) => $p && !$p['abierto']);
-$abreOnline = $abreOnline ? min(array_column($abreOnline, 'apertura')) : null;
+// Cada camino lleva su botón si su período está abierto; si no, cuándo abre.
+$boton = fn (?array $p, string $texto, string $url) => ['texto' => $texto, 'url' => $url, 'abierto' => $abiertoOnline($p),
+    'abre' => $p && date('Y-m-d') < substr((string) $p['apertura'], 0, 10) ? 'Abre el ' . fecha($p['apertura'], 'd/m') : ($p ? 'Cerrada' : 'Todavía sin fecha')];
 $anotate = fn (?array $p) => $abiertoOnline($p) ? 'Online, desde esta página, o en secretaría, de ' . $horario . '.' : 'En secretaría, de ' . $horario . '. Online, cuando abra la inscripción.';
 
 $caminos = [
@@ -33,26 +33,29 @@ $caminos = [
      'pasos' => [['Revisá los requisitos', 'Tener [edad] y terminar 6º grado en ' . ($ciclo - 1) . '.'], ['Juntá los papeles', 'Los de la lista de al lado.'],
                  ['Anotate', $anotate($primero)], ['Esperá la confirmación', 'Te avisamos si hay vacante y en qué turno.']],
      'docs' => ['DNI del estudiante y del adulto responsable', 'Partida de nacimiento', 'Certificado de 6º grado [o constancia de cursada]', '[Otro documento]'],
-     'link' => '/ciclo-basico', 'linkT' => 'Cómo es el Ciclo Básico'],
-    ['id' => 'cuarto', 'etiqueta' => 'Termino 3º', 'nombre' => '4º año',
-     'intro' => 'Elegís una de las cinco especialidades. Si venís del Ciclo Básico de la escuela, solo tenés que elegir.',
-     'abre' => $dm($cuarto, 'apertura'), 'cierra' => $dm($cuarto, 'cierre'),
-     'pasos' => [['Conocé las especialidades', 'Mirá qué se hace en cada una y qué salidas tiene.'], ['Elegí y anotate', 'En secretaría o con tu preceptor, hasta el ' . $dm($cuarto, 'cierre') . '.'],
-                 ['Asignación', 'Si una especialidad tiene más pedidos que lugares: [criterio].'], ['Confirmación', 'Te avisamos en qué especialidad quedaste.']],
-     'docs' => ['Boletín de 3º año', '[Formulario de elección]', 'DNI del estudiante', '[Otro documento]'],
-     'link' => '/especialidades', 'linkT' => 'Cómo elegir especialidad'],
+     'link' => '/ciclo-basico', 'linkT' => 'Cómo es el Ciclo Básico',
+     'boton' => $boton($primero, 'Inscribirme online', '/inscripcion')],
+    ['id' => 'reinscripcion', 'etiqueta' => 'Ya estudio acá', 'nombre' => 'Reinscripción, 2º a 7º',
+     'intro' => 'Se hace todos los años, aunque sigas en el mismo turno. Entrás con tu legajo, repasás tus datos y confirmás.',
+     'abre' => $dm($rein, 'apertura'), 'cierra' => $dm($rein, 'cierre'),
+     'pasos' => [['Entrá con tu legajo', 'Es el mismo usuario del Campus.'], ['Repasá tus datos', 'Ya están cargados: cambiás solo lo que cambió.'],
+                 ['Si pasás a 4º, elegí especialidad', 'Es una pregunta más de la reinscripción. No hay otro trámite.'], ['Esperá la confirmación', 'Te avisamos por correo y lo ves en el Campus.']],
+     'docs' => ['[Papeles que pide secretaría: a definir]', '[Qué pasa si repetís o debés materias: a definir]'],
+     'link' => '/especialidades', 'linkT' => 'Paso a 4º: conocer las especialidades',
+     'boton' => $boton($rein, 'Reinscribirme', '/reinscripcion')],
     ['id' => 'pase', 'etiqueta' => 'Vengo de otra escuela', 'nombre' => 'Pase',
      'intro' => 'Podés entrar en cualquier año, si hay vacante. Lo que no cursaste se resuelve con equivalencias.',
      'abre' => 'Todo el año', 'cierra' => 'Si hay vacante',
      'pasos' => [['Consultá la vacante', 'Llamá o pasá por secretaría.'], ['Pedí el pase', 'En tu escuela actual: constancia y analítico parcial.'],
                  ['Presentá los papeles', 'En secretaría, con un adulto responsable.'], ['Equivalencias', 'Te decimos qué te falta y cómo ponerte al día.']],
      'docs' => ['DNI del estudiante y del adulto responsable', 'Constancia de pase', 'Analítico parcial / boletín', '[Otro documento]'],
-     'link' => '/pases', 'linkT' => 'Todo sobre los pases'],
+     'link' => '/pases', 'linkT' => 'Todo sobre los pases',
+     'boton' => $boton($pase, 'Pedir el pase online', '/inscripcion')],
 ];
 $faq = $faq ?: [
     ['pregunta' => '¿Hay vacantes para todos?', 'respuesta' => '[Respuesta de la escuela]'],
     ['pregunta' => '¿Puedo elegir el turno?', 'respuesta' => '[Respuesta de la escuela]'],
-    ['pregunta' => '¿Cuándo se elige la especialidad?', 'respuesta' => 'Al terminar el Ciclo Básico, en 3º año.'],
+    ['pregunta' => '¿Cuándo se elige la especialidad?', 'respuesta' => 'Al reinscribirte para 4º. Es una pregunta más del mismo trámite.'],
     ['pregunta' => '¿Qué pasa si me inscribo fuera de fecha?', 'respuesta' => '[Respuesta de la escuela]'],
 ];
 ?>
@@ -85,6 +88,11 @@ $faq = $faq ?: [
           <li><b class="in-pasos__n in-pasos__n--<?= $k + 1 ?>"><?= $k + 1 ?></b><div><strong><?= e($t) ?></strong><span><?= e($d) ?></span></div></li>
           <?php endforeach ?>
         </ol>
+        <?php if ($c['boton']['abierto']): ?>
+        <a class="bt bt--amarillo" href="<?= e($c['boton']['url']) ?>"><?= e($c['boton']['texto']) ?></a>
+        <?php else: ?>
+        <span class="estado estado--prox in-online__estado"><?= e($c['boton']['texto']) ?>: <?= e(lcfirst($c['boton']['abre'])) ?></span>
+        <?php endif ?>
       </div>
       <div>
         <div class="in-fechas">
@@ -111,21 +119,13 @@ $faq = $faq ?: [
   </div>
 </section>
 
-<!-- INSCRIPCIÓN ONLINE: botón al formulario si hay un período abierto; si no, cuándo abre -->
-<section class="seccion--celeste" id="online">
+<!-- YA LA MANDASTE: consulta de estado con número y DNI -->
+<section class="seccion--celeste" id="estado">
   <div class="contenedor in-online">
     <div>
-      <h2 class="d titulo-seccion in-online__titulo">Inscripción online</h2>
-      <?php if ($online): ?>
-      <p class="bajada">Completala desde acá en unos 5 minutos y guardá el código que te damos para seguir el estado. Si preferís, acercate a la escuela de <?= e($horario) ?>.</p>
-      <?php else: ?>
-      <p class="bajada">Vas a poder hacerla desde acá cuando abra la inscripción. Mientras tanto, acercate a la escuela de <?= e($horario) ?>.</p>
-      <?php endif ?>
+      <h2 class="d titulo-seccion in-online__titulo">¿Ya la mandaste?</h2>
+      <p class="bajada">Con el número de trámite y el DNI ves en qué está y si te falta algún papel.</p>
     </div>
-    <?php if ($online): ?>
-    <a class="bt bt--amarillo in-online__boton" href="/inscripcion">Inscribirme online</a>
-    <?php else: ?>
-    <span class="estado estado--prox in-online__estado"><?= $abreOnline ? 'Abre el ' . e(fecha($abreOnline, 'd/m')) : 'Todavía sin fecha' ?></span>
-    <?php endif ?>
+    <a class="bt bt--navy in-online__boton" href="/inscripcion/estado">Ver cómo va</a>
   </div>
 </section>

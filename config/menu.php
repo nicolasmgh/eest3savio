@@ -120,18 +120,21 @@ return [
             ['titulo' => 'Termino la primaria', 'estilo' => 'grande', 'links' => [
                 ['Entro a 1º año', '/inscripciones#camino-primero'],
                 ['Cómo es el Ciclo Básico', '/ciclo-basico'],
+                ['Preguntas frecuentes', '/faq'],
+            ]],
+            ['titulo' => 'Ya estudio acá', 'estilo' => 'grande', 'links' => [
+                ['Me reinscribo', '/reinscripcion'],
+                ['Fechas y papeles, de 2º a 7º', '/inscripciones#camino-reinscripcion'],
+                ['Paso a 4º: qué especialidad elijo', '/especialidades'],
             ]],
             ['titulo' => 'Estoy en otra escuela', 'estilo' => 'grande', 'links' => [
                 ['Me cambio de secundaria', '/pases'],
                 ['¿Hay lugar?', '/pases#q2'],
                 ['Qué llevo a secretaría', '/pases#q3'],
             ]],
-            ['titulo' => 'Termino 3º', 'estilo' => 'grande', 'links' => [
-                ['Elijo especialidad', '/especialidades'],
-                ['Cómo se elige', '/especialidades#como'],
-                ['Fechas y papeles', '/inscripciones#camino-cuarto'],
-            ]],
         ],
+        // Línea al pie del panel: consulta de estado con número y DNI
+        'pie' => ['¿Ya la mandaste?', 'Ver cómo va mi inscripción', '/inscripcion/estado'],
         // Inscripciones {año} + "Abierta hasta el {cierre}"
         'tarjeta' => 'inscripciones',
     ],

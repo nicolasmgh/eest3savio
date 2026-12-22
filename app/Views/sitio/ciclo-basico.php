@@ -11,7 +11,7 @@ $cierre = false;
 $intro = zona($zonas, 'intro', '<p>Los tres primeros años son iguales para todos. Cursás las materias de la secundaria y además pasás por los talleres de todas las especialidades.</p>');
 $imagen = zona($zonas, 'imagen');
 $primero = periodo($periodos, 'primero');
-$cuarto = periodo($periodos, 'cuarto');
+$cuarto = periodo($periodos, 'reinscripcion'); // la especialidad se elige al reinscribirse para 4º
 $cursada = [
     ['A la mañana o a la tarde,', 'Aula', 'Las materias de toda secundaria: Lengua, Matemática, Ciencias, Historia y más.'],
     ['con las manos,', 'Taller', 'Rotás por los talleres: carpintería, electricidad, informática y más. [Ajustar a los talleres reales.]'],

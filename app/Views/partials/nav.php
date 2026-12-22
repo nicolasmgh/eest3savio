@@ -41,6 +41,9 @@ $mega = static function (array $item, string $id): string {
             </a>
             <?php endif ?>
           </div>
+          <?php if (!empty($item['pie'])): [$pre, $texto, $url] = $item['pie']; ?>
+          <div class="mega__pie"><p class="contenedor"><?= e($pre) ?> <a href="<?= e($url) ?>"><?= e($texto) ?></a></p></div>
+          <?php endif ?>
         </div>
     <?php return (string) ob_get_clean();
 };

@@ -2,7 +2,7 @@
 /**
  * Termino 3º y elijo especialidad (/especialidades).
  * @var list<array> $especialidades  con 'extra' (config/especialidades.php)
- * @var ?array $periodo  período "cuarto" vigente
+ * @var ?array $periodo  período de reinscripción vigente (ahí se elige la especialidad)
  * @var list<array> $faq  categoría especialidades
  */
 $titulo = 'Termino 3º y elijo especialidad';
@@ -15,9 +15,9 @@ $periodoTexto = $periodo ? 'Del ' . fecha($periodo['apertura'], 'd/m') . ' al ' 
 
 $pasos = [
     ['Conocé las cinco', '<p>Pasá por los talleres, mirá los proyectos y preguntá a los profes. [Charlas o talleres abiertos: fechas.]</p>'],
-    ['Elegí y completá el formulario', '<p>En preceptoría, hasta el ' . e($periodo ? fecha($periodo['cierre'], 'd/m') : '[DD/MM]') . '. Lo firma un adulto responsable.</p>'],
+    ['Elegí al reinscribirte', '<p>Es una pregunta más de la <a href="/reinscripcion">reinscripción online</a>, hasta el ' . e($periodo ? fecha($periodo['cierre'], 'd/m') : '[DD/MM]') . '. No hay otro trámite.</p>'],
     ['Asignación', '<p>Si una especialidad tiene más pedidos que lugares: [criterio de la escuela].</p>'],
-    ['Confirmación', '<p>Publicamos en qué especialidad quedó cada uno el [DD/MM].</p>'],
+    ['Confirmación', '<p>Te avisamos por correo en qué especialidad quedaste, y lo ves en el Campus.</p>'],
 ];
 // Preguntas del diseño mientras la escuela no cargue las suyas
 $faq = $faq ?: [

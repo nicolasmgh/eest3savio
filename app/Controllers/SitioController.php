@@ -270,7 +270,7 @@ final class SitioController
         $periodos = $this->c->periodosVigentes();
         Response::vista('sitio/especialidades', [
             'especialidades' => array_map($this->conExtras(...), $this->c->especialidades()),
-            'periodo'        => array_values(array_filter($periodos, fn ($p) => $p['tipo'] === 'cuarto'))[0] ?? null,
+            'periodo'        => array_values(array_filter($periodos, fn ($p) => $p['tipo'] === 'reinscripcion'))[0] ?? null,
             'faq'            => $this->c->faq()['especialidades'] ?? [],
             'config'         => $this->c->config(),
         ]);

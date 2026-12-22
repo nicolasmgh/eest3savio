@@ -1,0 +1,36 @@
+/* ¿Cómo va mi inscripción? */
+.ie-buscar > .contenedor { padding-top: 36px; padding-bottom: 104px; }
+.ie-buscar .miga { color: var(--texto-2); }
+.ie-titulo { margin: 96px 0 72px; }
+.ie-panel { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 64px; padding: 56px; background: var(--navy); color: #fff; }
+.ie-bajada { max-width: 520px; margin-bottom: 32px; font-family: var(--f-display); font-weight: 300; font-size: 24px; line-height: 1.25; letter-spacing: -.01em; }
+.ie-campos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin-bottom: 28px; }
+.ie-panel .lb, .ie-panel .hint { color: var(--sobre-oscuro); }
+.ie-panel .in { border-color: #fff; }
+.ie-panel .error { color: var(--amarillo); }
+.ie-mal { margin-bottom: 28px; padding: 16px 18px; background: #fff; color: var(--navy); font-size: 16px; line-height: 1.5; }
+.ie-mal[hidden] { display: none; }
+.ie-lado h2 { margin-bottom: 12px; font-size: 24px; line-height: 1; letter-spacing: -.02em; }
+.ie-lado h2 + p { margin-bottom: 20px; font-size: 16px; line-height: 1.6; color: var(--sobre-oscuro); }
+.ie-lado .bt + h2 { margin-top: 40px; }
+.ie-lado__link { font-weight: 700; color: var(--amarillo); text-decoration: underline; text-underline-offset: 4px; }
+
+[data-respuesta][hidden], [data-buscar][hidden] { display: none; }
+.ie-resp > .contenedor { padding-top: 36px; padding-bottom: 56px; }
+.ie-resp__grilla { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 64px; align-items: end; margin: 96px 0 72px; }
+.ie-resp h1:focus { outline: none; }
+.ie-pildora { display: inline-flex; margin-bottom: 16px; padding: 7px 14px; border-radius: var(--pill); background: var(--amarillo); color: var(--navy); font-size: 13px; font-weight: 700; }
+.ie-resp__d { font-size: 17px; line-height: 1.6; color: var(--sobre-oscuro); }
+.ie-pasos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ie-detalle { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 64px; align-items: start; }
+.ie-detalle .titulo-seccion { margin-bottom: 32px; }
+.ie-lista { margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--navy); }
+.ie-lista li { padding: 20px 0; border-bottom: 1px solid var(--sobre-oscuro); }
+.ie-lista strong { display: block; font-family: var(--f-display); font-weight: 800; font-size: 24px; line-height: 1; letter-spacing: -.02em; }
+.ie-lista span { display: block; margin-top: 8px; font-size: 16px; line-height: 1.6; color: var(--texto-2); }
+.ie-ficha { padding: 28px; background: var(--gris-fondo); }
+.ie-ficha h2 { margin-bottom: 20px; font-size: 24px; line-height: 1; letter-spacing: -.02em; }
+.ie-ficha dl { margin: 0 0 24px; border-top: 2px solid var(--navy); }
+.ie-ficha dl > div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 16px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--sobre-oscuro); }
+.ie-ficha dt { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--azul); }
+.ie-ficha dd { margin: 0; font-size: 17px; }

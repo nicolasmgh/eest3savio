@@ -1,0 +1,53 @@
+/* Reinscripción (sitio): el formulario de a una usa inscripcion.css; acá lo propio */
+.re-progreso { grid-template-columns: repeat(var(--partes, 5), minmax(0, 1fr)); }
+.re-cuerpo--ancho { grid-template-columns: minmax(0, 1fr); }
+.re-hoy { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 28px; background: var(--navy-noche); color: #fff; }
+.re-hoy > div { padding: 22px 24px; }
+.re-hoy > div + div { border-left: 1px solid var(--linea-oscura); }
+.re-hoy .etiqueta { display: block; margin-bottom: 8px; color: var(--sobre-oscuro-2); }
+.re-hoy > div + div .etiqueta { color: var(--amarillo); }
+.re-hoy strong { display: block; font-size: 32px; line-height: 1; letter-spacing: -.03em; }
+.re-hoy small { display: block; margin-top: 8px; font-size: 14px; color: var(--sobre-oscuro); }
+.re-pend { margin: -12px 0 28px; font-size: 14px; line-height: 1.6; color: var(--texto-2); }
+.re-datos { margin: 0 0 28px; border-top: 2px solid var(--navy); }
+.re-datos[hidden] { display: none; }
+.re-datos > div { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 24px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--sobre-oscuro); }
+.re-datos dt { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--azul); }
+.re-datos dd { margin: 0; font-size: 17px; }
+.fi-campos[hidden] { display: none; }
+.re-dos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.re-check { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 28px; font-size: 16px; line-height: 1.5; cursor: pointer; }
+.re-check input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--navy); }
+.re-resumen__valor { white-space: pre-line; line-height: 1.6; }
+.re-cambio { display: inline-block; margin-left: 10px; padding: 3px 9px; border-radius: var(--pill); background: var(--amarillo); font-size: 12px; font-weight: 700; white-space: nowrap; }
+
+/* Ya la mandó */
+.re-hecha[hidden], .fi-form[hidden] { display: none; }
+.re-ok { padding: 56px; background: var(--navy); color: #fff; }
+.re-ok h1 { margin-bottom: 16px; font-size: 52px; line-height: .95; letter-spacing: -.035em; }
+.re-ok h1:focus { outline: none; }
+.re-ok__cab { display: flex; justify-content: space-between; align-items: flex-start; gap: 48px; margin-bottom: 40px; }
+.re-ok__cab p { font-size: 17px; line-height: 1.6; color: var(--sobre-oscuro); }
+.re-ok__codigo { padding: 14px 22px; background: var(--navy-noche); font-size: 28px; letter-spacing: -.01em; color: var(--amarillo); white-space: nowrap; }
+.re-ok__datos { margin-bottom: 32px; border-top: 1px solid #23477A; }
+.re-ok__datos > div { display: grid; grid-template-columns: 150px minmax(0, 1fr) auto; gap: 24px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid #23477A; }
+.re-ok__datos .etiqueta { font-size: 16px; text-transform: none; letter-spacing: 0; color: var(--amarillo); }
+.re-ok__datos strong { font-family: var(--f-display); font-weight: 800; font-size: 24px; line-height: 1; letter-spacing: -.02em; }
+.re-ok__datos small { font-size: 14px; color: var(--sobre-oscuro); }
+.re-ok__falta { margin: -8px 0 32px; padding: 16px 20px; background: var(--amarillo); color: var(--navy); font-size: 16px; line-height: 1.5; }
+.re-botones { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.re-ok .re-ok__cambiar { color: #fff; }
+.re-despues { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+.re-despues > div, .re-caja { padding: 28px; background: var(--gris-fondo); }
+.re-despues h2, .re-caja h2 { margin-bottom: 10px; font-size: 24px; line-height: 1; letter-spacing: -.02em; }
+.re-despues p, .re-caja p { font-size: 16px; line-height: 1.6; color: var(--texto-2); }
+.re-caja { margin-bottom: 40px; }
+
+/* Entrar con el legajo */
+.re-entrar { display: grid; gap: 22px; margin-bottom: 36px; }
+.re-entrar__acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; }
+
+@media print {
+  .nav, .footer, .fi-barra, .re-botones, .re-despues { display: none !important; }
+  .re-ok { padding: 24px; }
+}

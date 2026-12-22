@@ -8,6 +8,7 @@
  * @var list<array> $eventos
  * @var string $csrf
  * @var ?string $ok
+ * @var ?array $reinscripcion  null o {ciclo, cierre, abierto, estado (null|enviada|falta_papel|confirmada|no_sigue), reinscripcion}
  */
 $layout = false;
 $dias = [1 => 'Lun', 2 => 'Mar', 3 => 'Mié', 4 => 'Jue', 5 => 'Vie'];
@@ -75,6 +76,33 @@ $especialidad = $curso ? ($curso['especialidad'] ?? ($curso['anio'] <= 3 ? 'Cicl
 </header>
 
 <main id="contenido">
+<?php $re = $reinscripcion ?? null; if ($re): $rr = $re['reinscripcion'] ?? []; ?>
+<!-- Reinscripción: aviso mientras está abierta, y cómo va la que mandó -->
+<?php if ($re['estado'] === null || $re['estado'] === 'falta_papel'):
+  $falta = $re['estado'] === 'falta_papel'; ?>
+<section class="cp-rein cp-rein--pendiente" aria-label="Reinscripción <?= (int) $re['ciclo'] ?>">
+  <div class="contenedor cp-rein__fila">
+    <div>
+      <h2 class="d"><?= $falta ? 'Falta un papel para tu reinscripción' : 'Reinscribite para ' . (int) $re['ciclo'] ?></h2>
+      <p><?= $falta
+        ? e(rtrim((string) ($rr['falta_detalle'] ?? 'Lo que te pidió secretaría'), '.')) . '. Traelo a secretaría' . (!empty($rr['falta_hasta']) ? ' antes del ' . e(fecha($rr['falta_hasta'], 'd/m')) : '') . '.'
+        : 'Hasta el ' . e(fecha($re['cierre'], 'd/m')) . '. Repasás tus datos, confirmás y listo: son unos 2 minutos.' ?></p>
+    </div>
+    <a href="/reinscripcion" class="bt bt--navy"><?= $falta ? 'Ver comprobante' : 'Reinscribirme' ?></a>
+  </div>
+</section>
+<?php else:
+  $txt = ['enviada' => ['en revisión.', 'La mandaste el ' . (!empty($rr['enviada']) ? fecha($rr['enviada'], 'd/m') : '') . '. Te avisamos por correo cuando secretaría la confirme.'],
+          'confirmada' => ['confirmada.', 'Ya está todo. El curso y el turno los ves acá cuando se publiquen.'],
+          'no_sigue' => ['avisaste que no seguís.', 'Si es un error, avisá en secretaría.']][$re['estado']] ?? ['', '']; ?>
+<section class="cp-rein cp-rein--enviada" aria-label="Reinscripción <?= (int) $re['ciclo'] ?>">
+  <div class="contenedor cp-rein__fila">
+    <p><strong>Reinscripción <?= (int) $re['ciclo'] ?>: <?= e($txt[0]) ?></strong> <?= e($txt[1]) ?></p>
+    <a href="/reinscripcion" class="cp-rein__link">Ver comprobante</a>
+  </div>
+</section>
+<?php endif ?>
+<?php endif ?>
 <section class="cp-arranque">
   <div class="contenedor">
     <?php if ($ok): ?><p class="cp-ok" role="status"><?= e($ok) ?></p><?php endif ?>

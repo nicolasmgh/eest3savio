@@ -109,8 +109,8 @@
   });
 
   // ---------- guardar lo que quedó sin guardar (antes de publicar o de la vista previa)
-  const csrf = document.querySelector('[data-csrf]')?.dataset.csrf || '';
   async function guardarSucias() {
+    const csrf = document.querySelector('[data-csrf]')?.dataset.csrf || '';
     for (const form of zonas.filter((z) => z.dataset.sucia !== undefined)) {
       if (!form.reportValidity()) return false;
       const datos = new FormData(form);

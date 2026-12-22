@@ -1,6 +1,6 @@
 // Galería del panel: sube varias fotos y videos (uno por uno) al álbum elegido, con progreso.
 (() => {
-  const csrf = document.querySelector('[data-csrf]')?.dataset.csrf || '';
+  const csrf = () => document.querySelector('[data-csrf]')?.dataset.csrf || '';
   const esVideo = (f) => f.type.startsWith('video/') || /\.(mp4|webm|mov)$/i.test(f.name);
 
   // XHR y no fetch: los videos pesan y conviene mostrar el porcentaje
@@ -35,7 +35,7 @@
         const paso = `Subiendo ${i + 1} de ${lista.length}`;
         estado.textContent = `${paso}…`;
         const datos = new FormData();
-        datos.append('_csrf', csrf);
+        datos.append('_csrf', csrf());
         datos.append('tipo', que);
         datos.append('archivo', f);
         datos.append('alt', '');
@@ -43,6 +43,8 @@
           if (que === 'video') estado.textContent = `${paso} (video, ${pct}%)…`;
         });
         if (r.url && r.url.includes('/admin/ingresar')) { window.location.href = r.url; return; }
+        // Sesión vencida: queda el token nuevo para el próximo intento (sesion.js no ve los XHR)
+        if (r.status === 419 && r.cuerpo.csrf) document.querySelectorAll('[data-csrf]').forEach((el) => { el.dataset.csrf = r.cuerpo.csrf; });
         if (r.ok) { ok += 1; continue; }
         const motivo = r.cuerpo.errores ? Object.values(r.cuerpo.errores).join(' ')
           : r.status === 413 ? 'es demasiado pesado.'

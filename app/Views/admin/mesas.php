@@ -6,6 +6,10 @@
  * @var list<array> $mesas  con anotados: id, nombre, anio, especialidad, fecha, aula, anotados, lista[]
  * @var list<array> $inscripciones  del turno, con materias[]
  * @var bool $porEstudiante
+ * @var list<array> $sinAsociar  materia escrita a mano, pendiente de asociar
+ * @var list<array> $paraRevisar  llegadas en tanda desde una misma conexión: no cuentan hasta confirmarlas
+ * @var int $revisarPorHora
+ * @var list<array> $materias  todas (id, nombre, anio, especialidad_id, especialidad), para asociar
  */
 $layout = 'panel';
 $panel = 'Inscripciones';
@@ -21,6 +25,15 @@ $situacion = static fn (array $a): string => $a['curso_anio'] !== null
     ? 'Cursa ' . $a['curso_anio'] . 'º' . $a['curso_division']
     : 'Terminó' . ($a['ultimo_anio'] ? ' en ' . $a['ultimo_anio'] : '');
 $dni = static fn (string $d): string => number_format((int) $d, 0, ',', '.');
+$sinAsociar ??= [];
+$paraRevisar ??= [];
+$materias ??= [];
+// Materias agrupadas para el selector: "1º año", ..., "4º · Programación"
+$grupos = [];
+foreach ($materias as $m) {
+    $grupos[$m['anio'] . 'º' . ($m['especialidad'] ? ' · ' . $m['especialidad'] : ' año')][] = $m;
+}
+$minus = static fn (string $t): string => strtolower(strtr(trim($t), 'ÁÉÍÓÚÑÜ', 'áéíóúñü'));
 
 /** Formulario de un turno (nuevo o existente). */
 $formTurno = static function (?array $t) use ($q): string {
@@ -83,12 +96,82 @@ $formTurno = static function (?array $t) use ($q): string {
   <?= $formTurno(null) ?>
 </details>
 
+<details class="pm-estado pm-estado--nuevo">
+  <summary><p>Si llegan más de <strong><?= (int) $revisarPorHora ?> inscripciones en una hora</strong> desde una misma conexión, quedan para revisar.</p><span class="pn-accion">Cambiar</span></summary>
+  <form class="pm-turno-form" method="post" action="/admin/mesas/ajustes" data-panel data-ok="Listo, cambiamos el límite.">
+    <div class="campo"><label class="lb" for="pm-por-hora">Por hora, desde una misma conexión</label><input class="in" id="pm-por-hora" type="number" min="1" max="5000" name="revisar_por_hora" value="<?= (int) $revisarPorHora ?>" required></div>
+    <button type="submit" class="bt bt--navy bt--chico">Guardar</button>
+  </form>
+</details>
+
 <div class="is-resumen">
   <div class="is-dato is-dato--amarillo"><span class="d"><?= $sinFecha ?></span><span class="pn-k">Mesas sin fecha</span></div>
   <div class="is-dato is-dato--navy"><span class="d"><?= count($inscripciones) ?></span><span class="pn-k">Anotados</span></div>
   <div class="is-dato"><span class="d"><?= count($mesas) ?></span><span class="pn-k">Materias</span></div>
   <div class="is-dato"><span class="d"><?= $dias === null ? '—' : $dias ?></span><span class="pn-k">Días para el cierre</span></div>
 </div>
+
+<?php if ($sinAsociar): ?>
+<section class="pn-caja pm-resolver" aria-labelledby="pm-a-mano">
+  <h2 class="d pn-caja__titulo" id="pm-a-mano">Materias escritas a mano · <?= count($sinAsociar) ?></h2>
+  <p class="pn-bajada">No encontraron su materia en la lista y la escribieron. Elegí cuál es: queda anotado en esa mesa y le llega un correo. Si no corresponde, descartala.</p>
+  <table class="pn-tabla pm-tabla-resolver">
+    <tbody>
+      <?php foreach ($sinAsociar as $a): $sugerida = null;
+          foreach ($materias as $m) { if ($minus($m['nombre']) === $minus($a['otra_materia'])) { $sugerida = (int) $m['id']; break; } } ?>
+      <tr>
+        <td><strong><?= e($a['apellido'] . ', ' . $a['nombre']) ?></strong><br><span class="pn-tenue"><?= e($situacion($a)) ?><?= $a['especialidad'] ? ' · ' . e($a['especialidad']) : '' ?><?= $a['otras_materias'] ? ' · ' . (int) $a['otras_materias'] . ' materia' . ($a['otras_materias'] > 1 ? 's' : '') . ' más' : '' ?></span></td>
+        <td><span class="pm-otra">Escribió: <?= e($a['otra_materia']) ?></span></td>
+        <td class="pn-acciones">
+          <form method="post" action="/admin/mesas/inscripciones/<?= (int) $a['id'] ?>/otra-materia" class="pm-asociar" data-panel data-ok="Lo anotamos en esa mesa y le avisamos.">
+            <label class="visually-hidden" for="pm-mat-<?= (int) $a['id'] ?>">Materia para <?= e($a['apellido']) ?></label>
+            <span class="campo pm-asociar__campo" data-campo="materia_id">
+            <select class="in" id="pm-mat-<?= (int) $a['id'] ?>" name="materia_id">
+              <option value="">Elegí la materia</option>
+              <?php foreach ($grupos as $g => $lista): ?>
+              <optgroup label="<?= e($g) ?>">
+                <?php foreach ($lista as $m): ?><option value="<?= (int) $m['id'] ?>"<?= $sugerida === (int) $m['id'] ? ' selected' : '' ?>><?= e($m['nombre']) ?></option><?php endforeach ?>
+              </optgroup>
+              <?php endforeach ?>
+            </select>
+            </span>
+            <button type="submit" name="accion" value="asociar" class="bt bt--navy bt--chico">Asociar</button>
+            <button type="submit" name="accion" value="descartar" class="pn-accion" data-ok="Descartada." data-confirmar="¿Descartamos la materia que escribió <?= e($a['nombre']) ?>? Sus otras materias siguen.">Descartar</button>
+          </form>
+        </td>
+      </tr>
+      <?php endforeach ?>
+    </tbody>
+  </table>
+</section>
+<?php endif ?>
+
+<?php if ($paraRevisar): ?>
+<section class="pn-caja pm-resolver" aria-labelledby="pm-revisar">
+  <h2 class="d pn-caja__titulo" id="pm-revisar">Para revisar · <?= count($paraRevisar) ?></h2>
+  <p class="pn-bajada">Llegaron muchas seguidas desde una misma conexión y no tienen cuenta del Campus. No cuentan hasta que las confirmes.</p>
+  <form method="post" action="/admin/mesas/revisar" data-panel data-pm-revisar>
+    <table class="pn-tabla pm-tabla-resolver">
+      <thead><tr><th><label class="pn-check"><input type="checkbox" data-pm-todas aria-label="Elegir todas"></label></th><th>Estudiante</th><th>Materias</th><th>Contacto</th><th>Llegó</th></tr></thead>
+      <tbody>
+        <?php foreach ($paraRevisar as $i): ?>
+        <tr>
+          <td><label class="pn-check"><input type="checkbox" name="ids[]" value="<?= (int) $i['id'] ?>" aria-label="Elegir a <?= e($i['apellido'] . ', ' . $i['nombre']) ?>"></label></td>
+          <td><strong><?= e($i['apellido'] . ', ' . $i['nombre']) ?></strong><br><span class="pn-tenue">DNI <?= e($dni($i['dni'])) ?><?= $i['especialidad'] ? ' · ' . e($i['especialidad']) : '' ?></span></td>
+          <td><?= e($i['materias'] ?: '—') ?><?= $i['otra_materia'] ? '<br><span class="pm-otra">Escribió: ' . e($i['otra_materia']) . '</span>' : '' ?></td>
+          <td><?= e($i['telefono']) ?><br><span class="pn-tenue"><?= e($i['email']) ?></span></td>
+          <td class="pn-tenue"><?= e(fecha($i['creada_en'], 'd/m · H:i')) ?></td>
+        </tr>
+        <?php endforeach ?>
+      </tbody>
+    </table>
+    <div class="pm-revisar-pie">
+      <button type="submit" name="accion" value="confirmar" class="bt bt--amarillo bt--chico">Confirmar las elegidas</button>
+      <button type="submit" name="accion" value="borrar" class="bt bt--borde bt--chico" data-confirmar="¿Borramos las elegidas? No se puede deshacer.">Borrar las elegidas</button>
+    </div>
+  </form>
+</section>
+<?php endif ?>
 
 <nav class="pn-pildoras pm-vistas" aria-label="Ver">
   <a href="/admin/mesas<?= $q ?>" class="bt bt--borde"<?= $porEstudiante ? '' : ' aria-current="true"' ?>>Por materia</a>
@@ -118,7 +201,7 @@ $formTurno = static function (?array $t) use ($q): string {
       </tr>
       <tr class="pm-sub" id="pm-fecha-<?= $id ?>" hidden>
         <td colspan="5">
-          <form class="pm-fecha" method="post" action="/admin/mesas/<?= $id ?>/fecha" data-panel data-ok="Fecha guardada.">
+          <form class="pm-fecha" method="post" action="/admin/mesas/<?= $id ?>/fecha" data-panel data-ok="Fecha guardada." data-pm-fecha>
             <div class="campo"><label class="lb" for="pm-dia-<?= $id ?>">Día</label><input class="in" type="date" id="pm-dia-<?= $id ?>" name="dia" value="<?= e($m['fecha'] ? substr($m['fecha'], 0, 10) : ($turno['rinde_desde'] ?? '')) ?>"></div>
             <div class="campo"><label class="lb" for="pm-hora-<?= $id ?>">Hora</label><input class="in" type="time" id="pm-hora-<?= $id ?>" name="hora" value="<?= e($m['fecha'] ? substr($m['fecha'], 11, 5) : '') ?>"></div>
             <div class="campo"><label class="lb" for="pm-aula-<?= $id ?>">Aula</label><input class="in" id="pm-aula-<?= $id ?>" name="aula" maxlength="40" value="<?= e($m['aula'] ?? '') ?>"></div>
@@ -170,7 +253,13 @@ $formTurno = static function (?array $t) use ($q): string {
           <?php if ($i['otra_materia']): ?><span class="pm-otra">Escribió: <?= e($i['otra_materia']) ?></span><?php endif ?>
         </td>
         <td><?= e($i['telefono']) ?><br><a href="mailto:<?= e($i['email']) ?>" class="pn-tenue"><?= e($i['email']) ?></a></td>
-        <td class="pn-acciones"><a href="/mesas/comprobante/<?= e($i['codigo']) ?>" class="pn-accion" target="_blank" rel="noopener"><?= e($i['codigo']) ?></a></td>
+        <td class="pn-acciones">
+          <a href="/mesas/comprobante/<?= e($i['codigo']) ?>" class="pn-accion" target="_blank" rel="noopener"><?= e($i['codigo']) ?></a>
+          <form method="post" action="/admin/mesas/inscripciones/<?= (int) $i['id'] ?>/borrar" class="pm-borrar" data-panel data-ok="Inscripción borrada."
+                data-confirmar="¿Borramos la inscripción de <?= e($i['nombre'] . ' ' . $i['apellido']) ?> a todas sus mesas? No se puede deshacer.">
+            <button type="submit" class="pn-accion pn-accion--rojo">Borrar</button>
+          </form>
+        </td>
       </tr>
       <?php endforeach ?>
     </tbody>

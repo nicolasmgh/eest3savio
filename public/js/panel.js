@@ -1,7 +1,7 @@
 // Panel de gestión: los formularios con data-panel se mandan con fetch (el backend responde JSON).
 // - Éxito: va a data-volver (si hay) o recarga, y muestra el aviso data-ok.
 // - 422: marca cada campo con su error (busca [data-campo="nombre"] o el input con ese name).
-// - Sesión vencida: el backend redirige al login; se lleva ahí a la persona.
+// - Sesión vencida (419) o sin sesión (401): avisa sin tocar lo escrito (el token nuevo lo pone sesion.js).
 // - data-confirmar="¿Seguro…?": pide confirmación antes de mandar (borrar). Vale en el form o en el botón.
 (() => {
   const aviso = document.querySelector('.pn-aviso');
@@ -73,7 +73,8 @@
       form.querySelector('.tiene-error input:not([type="hidden"]), .tiene-error textarea, .tiene-error select')?.focus();
       return;
     }
-    if (r && r.status === 419) { avisar('La sesión se renovó: recargá la página y probá de nuevo.', true); return; }
+    // 419: sesion.js ya cambió el token; 401: entró en otra pestaña. En los dos casos lo escrito queda.
+    if (r && (r.status === 419 || r.status === 401)) { avisar(cuerpo.error || 'Volvé a tocar el botón para guardarlo: lo que escribiste sigue acá.', true); return; }
     if (r && r.status === 403) { avisar('No tenés permiso para esto.', true); return; }
     avisar(cuerpo.error || 'No se pudo guardar. Revisá la conexión y probá de nuevo.', true);
   }

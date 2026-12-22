@@ -28,3 +28,15 @@
 .pm-materias span { display: block; }
 .pm-materias .pn-tenue { display: inline; }
 .pm-otra { font-size: 13px; color: var(--azul); }
+
+/* Para resolver: materias escritas a mano y envíos para revisar */
+.pm-resolver { margin-bottom: 24px; }
+.pm-resolver .pn-bajada { margin: 6px 0 14px; font-size: 14px; }
+.pm-tabla-resolver td { vertical-align: middle; }
+.pm-asociar { display: flex; align-items: center; justify-content: flex-end; gap: 10px; }
+.pm-asociar select.in { width: 260px; height: 38px; padding: 0 10px; }
+.pm-asociar .pn-accion, .pm-borrar .pn-accion { background: none; border: 0; padding: 0; cursor: pointer; font-family: inherit; }
+.pm-borrar { display: inline; margin-left: 12px; }
+.pm-revisar-pie { display: flex; gap: 10px; padding-top: 14px; }
+.pm-asociar__campo { display: flex; flex-direction: column; gap: 4px; }
+.pm-asociar__campo .error { margin: 0; font-size: 12px; }

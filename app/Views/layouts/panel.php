@@ -52,6 +52,7 @@ $roles = ['admin' => 'Administración', 'editor' => 'Edición'];
 <?= $contenido ?>
 </main>
 <div class="pn-aviso" role="status" aria-live="polite" hidden></div>
+<script src="<?= e(asset('js/sesion.js')) ?>" defer></script>
 <script src="<?= e(asset('js/panel.js')) ?>" defer></script>
 <?php foreach ($js ?? [] as $script): ?>
 <script src="<?= e(asset($script)) ?>" defer></script>

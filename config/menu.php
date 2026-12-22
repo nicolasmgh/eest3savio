@@ -10,7 +10,8 @@ declare(strict_types=1);
  *  - 'grande': primer link en Archivo 20px y el resto chicos (columna "Empezar")
  *  - 'lista' : links en Archivo con ↘ y línea divisoria (columna de especialidades)
  *  - 'simple': links de 15px
- * Si 'links' === 'especialidades', se llena con las especialidades de la base.
+ * Si 'links' === 'especialidades', se llena con las especialidades de la base;
+ * si es 'noticias', con Todas, Importantes y las categorías de noticias con notas.
  * Tarjeta: ['eyebrow', 'titulo', 'url', 'img' (opcional)].
  */
 return [
@@ -100,10 +101,8 @@ return [
     [
         'texto' => 'Novedades', 'url' => '/noticias',
         'columnas' => [
-            ['titulo' => 'Noticias', 'estilo' => 'grande', 'links' => [
-                ['Noticias', '/noticias'],
-                ['Todas las noticias', '/noticias'],
-            ]],
+            // Todas, Importantes y las categorías que tienen notas (salen de la base)
+            ['titulo' => 'Noticias', 'estilo' => 'grande', 'links' => 'noticias'],
             ['titulo' => 'Agenda', 'estilo' => 'simple', 'links' => [
                 ['Próximos eventos', '/agenda'],
                 ['Eventos pasados', '/agenda?pasados=1'],

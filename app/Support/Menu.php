@@ -33,9 +33,27 @@ final class Menu
                         fn ($e) => [$e['nombre'], '/especialidades/' . $e['slug']],
                         $especialidades ?? []
                     );
+                } elseif ($col['links'] === 'noticias') {
+                    $menu[$i]['columnas'][$j]['links'] = self::noticias();
                 }
             }
         }
         return $menu;
+    }
+
+    /** Mismos filtros que la lista de Noticias: Todas, Importantes y categorías con notas. */
+    private static function noticias(): array
+    {
+        $links = [['Todas', '/noticias'], ['Importantes', '/noticias?importantes=1#notas']];
+        try {
+            foreach ((new ContenidoRepository())->categorias() as $c) {
+                if ($c['cantidad'] > 0) {
+                    $links[] = [$c['nombre'], '/noticias?categoria=' . rawurlencode($c['slug']) . '#notas'];
+                }
+            }
+        } catch (\Throwable $e) {
+            error_log('Menú sin categorías de noticias: ' . $e->getMessage());
+        }
+        return $links;
     }
 }

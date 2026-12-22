@@ -21,7 +21,7 @@ php bin/migrar.php            # las aplica
 
 Cada cambio de esquema va en `db/migraciones/NNN_nombre.sql` **y** en `schema.sql` (que siempre refleja el esquema completo y marca esa migración como aplicada en la tabla `migracion`). Las migraciones cambian estructura, no cargan datos de prueba.
 
-Probado en MySQL 8.4 y MariaDB 10.11.
+Probado en MySQL 8.0, MySQL 8.4 y MariaDB 10.11. Las migraciones tienen que andar en los dos motores: nada exclusivo de MariaDB, como `ADD COLUMN IF NOT EXISTS` o `DROP COLUMN IF EXISTS` (MySQL 8 los rechaza). Si un cambio tiene que ser condicional, se mira `information_schema` y se arma con `PREPARE` (ejemplo en `015_panel_temas_especialidades.sql`). Antes de subir una migración: instalación limpia y base vieja + `bin/migrar.php` en ambos, y comparar las estructuras.
 
 Accesos de prueba: `admin@eest3.test` / `admin123`, `editor@eest3.test` / `editor123`.
 Alumnos: entran con legajo (`A-0001` … `A-0005`) y su DNI como contraseña (ver `seed.sql`).

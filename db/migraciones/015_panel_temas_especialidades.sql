@@ -24,4 +24,11 @@ INSERT IGNORE INTO faq_tema (clave, nombre, orden)
 
 -- Contenido de la especialidad que antes estaba fijo en config/especialidades.php (JSON).
 -- NULL = todavía se usa el de config/especialidades.php.
-ALTER TABLE especialidad ADD COLUMN IF NOT EXISTS extra LONGTEXT NULL AFTER imagen;
+-- (Sin "ADD COLUMN IF NOT EXISTS", que es solo de MariaDB: en MySQL 8 falla. Se agrega
+-- la columna solo si falta, así también anda en las bases donde se aplicó a mano.)
+SET @falta_extra = (SELECT COUNT(*) = 0 FROM information_schema.COLUMNS
+                     WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'especialidad' AND COLUMN_NAME = 'extra');
+SET @sql_extra = IF(@falta_extra, 'ALTER TABLE especialidad ADD COLUMN extra LONGTEXT NULL AFTER imagen', 'DO 0');
+PREPARE agregar_extra FROM @sql_extra;
+EXECUTE agregar_extra;
+DEALLOCATE PREPARE agregar_extra;

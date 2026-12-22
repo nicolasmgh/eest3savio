@@ -13,7 +13,7 @@ $actual = $_GET['tipo'] ?? '';
 <?= \App\Core\View::partial('panel-solapas', ['grupo' => 'Trámites', 'activa' => 'Formularios']) ?>
 <div class="pn-cabecera">
   <h1 class="d pn-titulo">Formularios y anexos</h1>
-  <a href="/admin/archivos/nueva" class="bt bt--amarillo">+ Subir formulario</a>
+  <span class="pt-cab-botones"><a href="/admin/grupos-archivos" class="bt bt--borde">Ordenar grupos</a><a href="/admin/archivos/nueva" class="bt bt--amarillo">+ Subir formulario</a></span>
 </div>
 <p class="pn-bajada">Los PDF que familias y alumnos descargan desde <a href="/formularios" target="_blank" rel="noopener">Formularios</a> y desde cada trámite. Al reemplazar un PDF, las páginas que lo muestran se actualizan solas.</p>
 

@@ -300,6 +300,10 @@ UPDATE tramite SET etiqueta = 'Mesas', bajada = 'Para rendir materias previas o 
 INSERT INTO tramite_archivo (tramite_id, archivo_id) VALUES (1, 10), (2, 9), (3, 11), (3, 12), (5, 13);
 
 -- ---------- FAQ ----------
+INSERT INTO faq_tema (clave, nombre, orden) VALUES
+ ('inscripciones', 'Inscripciones', 1), ('cursada', 'Cursada', 2), ('tramites', 'Trámites', 3), ('familias', 'Familias', 4),
+ ('alumnos', 'Alumnos', 5), ('especialidades', 'Especialidades', 6), ('practicas', 'Prácticas', 7);
+
 INSERT INTO faq (pregunta, respuesta, categoria, orden) VALUES
  ('¿Cuándo son las inscripciones a 1º año?', 'En febrero. Las fechas exactas están en la página de Inscripciones.', 'inscripciones', 1),
  ('¿Hay vacantes para pases?', 'Depende del año. Las vacantes vigentes se muestran en la página de Pases.', 'inscripciones', 2),

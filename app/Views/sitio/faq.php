@@ -2,14 +2,15 @@
 /**
  * Preguntas frecuentes (/faq): agrupadas por categoría, con buscador.
  * @var array<string, list<array{pregunta:string, respuesta:string}>> $grupos  categoría => preguntas
+ * @var array<string, string> $temas  clave => nombre, en orden
  */
 $titulo = 'Preguntas frecuentes';
 $css = ['css/paginas.css', 'css/faq.css'];
 $js = ['js/faq.js'];
 $cierre = false;
 
-// Orden y nombre de cada categoría; las que no estén acá van después, con su nombre tal cual.
-$nombres = [
+// Orden y nombre de cada tema (tabla faq_tema, se edita en el panel); si la base no la tiene, los de siempre.
+$nombres = ($temas ?? []) ?: [
     'inscripciones' => 'Inscripciones', 'cursada' => 'Cursada', 'tramites' => 'Trámites',
     'familias' => 'Familias', 'alumnos' => 'Alumnos', 'especialidades' => 'Especialidades', 'practicas' => 'Prácticas', 'general' => 'Generales',
 ];

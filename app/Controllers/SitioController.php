@@ -256,7 +256,7 @@ final class SitioController
 
     public function faq(): void
     {
-        Response::vista('sitio/faq', ['grupos' => $this->c->faq(), 'config' => $this->c->config()]);
+        Response::vista('sitio/faq', ['grupos' => $this->c->faq(), 'temas' => $this->c->faqTemas(), 'config' => $this->c->config()]);
     }
 
     // ------------------------------------------------------------ especialidades

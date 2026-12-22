@@ -135,6 +135,47 @@ return [
         'cantidades' => array_map('intval', array_column($consulta('SELECT categoria_id, COUNT(*) n FROM noticia GROUP BY categoria_id'), 'n', 'categoria_id')),
         'publicadas' => array_map('intval', array_column($consulta("SELECT categoria_id, COUNT(*) n FROM noticia WHERE estado = 'publicada' GROUP BY categoria_id"), 'n', 'categoria_id')),
     ],
+    // Trámites: destacados y los demás, cada lista en su orden (filtro por público y búsqueda)
+    'tramites' => function () use ($consulta): array {
+        $para = in_array($_GET['para'] ?? '', ['alumnos', 'familias'], true) ? $_GET['para'] : '';
+        $q = trim((string) ($_GET['q'] ?? ''));
+        $where = ['1'];
+        $params = [];
+        if ($para) {
+            $where[] = "publico IN (?, 'ambos')";
+            $params[] = $para;
+        }
+        if ($q !== '') {
+            $where[] = '(titulo LIKE ? OR bajada LIKE ?)';
+            array_push($params, '%' . $q . '%', '%' . $q . '%');
+        }
+        $filas = $consulta('SELECT id, titulo, slug, bajada, publico, plazo, enlace, destacado FROM tramite WHERE ' . implode(' AND ', $where) . ' ORDER BY orden, titulo', $params);
+        return [
+            'para' => $para,
+            'filtrado' => $para !== '' || $q !== '',
+            'destacados' => array_values(array_filter($filas, fn ($t) => $t['destacado'])),
+            'demas' => array_values(array_filter($filas, fn ($t) => !$t['destacado'])),
+        ];
+    },
+    'tramites-ficha' => fn (): array => [
+        'pdfs' => $consulta('SELECT id, titulo, ruta FROM archivo ORDER BY titulo'),
+    ],
+    // Preguntas frecuentes: temas (con cuántas preguntas) y las preguntas del tema abierto
+    'faq' => function () use ($consulta): array {
+        $temas = $consulta('SELECT t.clave, t.nombre, (SELECT COUNT(*) FROM faq f WHERE f.categoria = t.clave) AS cant FROM faq_tema t ORDER BY t.orden, t.nombre');
+        $claves = array_column($temas, 'clave');
+        $tema = in_array($_GET['tema'] ?? '', $claves, true) ? $_GET['tema'] : ($claves[0] ?? null);
+        return [
+            'temas' => $temas,
+            'tema' => $tema,
+            'preguntas' => $tema ? $consulta('SELECT * FROM faq WHERE categoria = ? ORDER BY orden, id', [$tema]) : [],
+        ];
+    },
+    // Grupos de formularios con sus PDF
+    'grupos-archivos' => fn (): array => [
+        'grupos' => $consulta('SELECT * FROM archivo_grupo ORDER BY orden, nombre'),
+        'archivos' => $consulta('SELECT id, titulo, ruta, grupo_id FROM archivo ORDER BY titulo'),
+    ],
     'alumnos' => fn (): array => ['cursos' => $cursos()],
     'alumnos-ficha' => fn (): array => ['cursos' => $cursos()],
 ];

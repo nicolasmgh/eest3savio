@@ -31,6 +31,33 @@ $consulta = function (string $sql, array $params = []): array {
     return $st->fetchAll();
 };
 
+// Orden de una fila: el que mandan, el que ya tenía o, si es nueva, al final de su lista.
+$ordenAlFinal = function (string $tabla, array $d, ?array $actual, ?string $grupo = null) use ($consulta): int {
+    if (isset($d['orden'])) {
+        return (int) $d['orden'];
+    }
+    if ($actual) {
+        return (int) $actual['orden'];
+    }
+    $sql = "SELECT COALESCE(MAX(orden), 0) + 1 AS n FROM `$tabla`" . ($grupo ? " WHERE `$grupo` <=> ?" : '');
+    return (int) $consulta($sql, $grupo ? [$d[$grupo] ?? null] : [])[0]['n'];
+};
+
+// Lista guardada como HTML (<ol>/<ul> con <li>) a partir de campos repetidos del panel.
+// Con detalle, el título va en negrita: <li><strong>Paso</strong> detalle</li>.
+$listaHtml = static function (string $etiqueta, array $titulos, array $detalles = []): ?string {
+    $items = '';
+    foreach (array_values($titulos) as $i => $t) {
+        $t = trim((string) $t);
+        $det = trim((string) (array_values($detalles)[$i] ?? ''));
+        if ($t === '') {
+            continue;
+        }
+        $items .= '<li>' . ($det !== '' ? '<strong>' . e($t) . '</strong> ' . e($det) : e($t)) . '</li>';
+    }
+    return $items !== '' ? "<$etiqueta>$items</$etiqueta>" : null;
+};
+
 return [
     // ------------------------------------------------------------ contenidos (editor)
     'noticias' => new Recurso(
@@ -164,7 +191,18 @@ return [
         busqueda: ['titulo'],
         slugDesde: 'titulo',
         // archivos[]=id: PDFs asociados al trámite (reemplaza la lista).
-        antesDeGuardar: fn (array $d): array => ['orden' => $d['orden'] ?? 0] + $d,
+        // Pantalla del panel: paso_titulo[] / paso_detalle[] y llevar[] arman pasos y requisitos.
+        antesDeGuardar: function (array $d, ?array $actual) use ($ordenAlFinal, $listaHtml): array {
+            if (isset($_POST['pasos_lista'])) {
+                $d['pasos'] = $listaHtml('ol', (array) ($_POST['paso_titulo'] ?? []), (array) ($_POST['paso_detalle'] ?? []));
+                $d['requisitos'] = $listaHtml('ul', (array) ($_POST['llevar'] ?? []));
+            }
+            $d['destacado'] ??= 0;
+            // Si pasa de destacado a "los demás" (o al revés), va al final de la otra lista.
+            $cambiaLista = $actual && (int) $actual['destacado'] !== (int) $d['destacado'];
+            $d['orden'] = $ordenAlFinal('tramite', $d, $cambiaLista ? null : $actual, 'destacado');
+            return $d;
+        },
         despuesDeGuardar: function (int $id, array $entrada): void {
             if (!isset($entrada['archivos'])) {
                 return;
@@ -213,7 +251,7 @@ return [
             'orden'       => 'int|min:0',
         ],
         orden: 'orden, nombre',
-        antesDeGuardar: fn (array $d): array => ['orden' => $d['orden'] ?? 0] + $d,
+        antesDeGuardar: fn (array $d, ?array $actual): array => ['orden' => $ordenAlFinal('archivo_grupo', $d, $actual)] + $d,
         detalle: fn (array $g): array => $g + [
             'archivos' => $consulta('SELECT id, titulo, tipo, ruta FROM archivo WHERE grupo_id = ? ORDER BY titulo', [$g['id']]),
         ],
@@ -231,7 +269,10 @@ return [
         orden: 'categoria, orden',
         filtros: ['categoria' => 'categoria'],
         busqueda: ['pregunta', 'respuesta'],
-        antesDeGuardar: fn (array $d): array => ['orden' => $d['orden'] ?? 0] + $d,
+        // Al pasarla a otro tema, va al final de ese tema.
+        antesDeGuardar: fn (array $d, ?array $actual): array => ['orden' => $ordenAlFinal(
+            'faq', $d, $actual && $actual['categoria'] === $d['categoria'] ? $actual : null, 'categoria'
+        )] + $d,
     ),
 
     'especialidades' => new Recurso(

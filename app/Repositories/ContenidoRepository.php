@@ -289,6 +289,16 @@ final class ContenidoRepository
         return $grupos;
     }
 
+    /** @return array<string, string> clave => nombre de los temas de preguntas frecuentes, en orden */
+    public function faqTemas(): array
+    {
+        try {
+            return array_column($this->filas('SELECT clave, nombre FROM faq_tema ORDER BY orden, nombre'), 'nombre', 'clave');
+        } catch (\PDOException) {
+            return []; // base sin la migración 015: la vista usa los nombres de siempre
+        }
+    }
+
     // ------------------------------------------------------------ cursos
 
     /** Cursos con turno, horarios, contraturno, taller, preceptor, especialidad y PDF de horario. */

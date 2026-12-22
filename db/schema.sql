@@ -62,6 +62,7 @@ CREATE TABLE especialidad (
   perfil_egresado    TEXT NULL,
   titulo_otorgado    VARCHAR(150) NULL,
   imagen             VARCHAR(255) NULL,
+  extra              LONGTEXT NULL,   -- JSON: textos de la página (si es NULL, config/especialidades.php)
   diseno_archivo_id  INT UNSIGNED NULL,
   orden              TINYINT UNSIGNED NOT NULL DEFAULT 0,
   creado_en          DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -302,6 +303,14 @@ CREATE TABLE faq (
   KEY idx_faq_orden (categoria, orden)
 ) ENGINE=InnoDB;
 
+-- Temas de las preguntas frecuentes (faq.categoria = clave; la clave no cambia al renombrar)
+CREATE TABLE faq_tema (
+  clave   VARCHAR(60) NOT NULL,
+  nombre  VARCHAR(80) NOT NULL,
+  orden   SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  PRIMARY KEY (clave)
+) ENGINE=InnoDB;
+
 -- Páginas con diseño fijo; el admin edita solo las zonas.
 CREATE TABLE pagina (
   id            INT UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -539,4 +548,5 @@ INSERT INTO migracion (nombre) VALUES
  ('011_mesas'),
  ('012_tramite_mesas'),
  ('013_mensajes'),
- ('014_configuracion');
+ ('014_configuracion'),
+ ('015_panel_temas_especialidades');

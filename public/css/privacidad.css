@@ -1,0 +1,30 @@
+/* Privacidad: qué hacemos con tus datos */
+.pv-grilla { grid-template-columns: minmax(0, 1fr) 340px; }
+.pv-cab { display: grid; grid-template-columns: 400px minmax(0, 1fr); gap: 64px; align-items: end; margin-bottom: 48px; }
+.pv-cab .bajada-grande { color: var(--texto-2); }
+.oscuro .pv-cab .bajada-grande { color: var(--sobre-oscuro); }
+
+.pv-tabla { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 16px; line-height: 1.55; }
+.pv-tabla thead th { padding: 0 28px 12px 0; border-bottom: 2px solid var(--navy); text-align: left; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--azul); }
+.pv-tabla tbody th { width: 20%; padding: 24px 28px 24px 0; border-bottom: 1px solid var(--sobre-oscuro); text-align: left; vertical-align: top; font-size: 24px; line-height: 1; letter-spacing: -.02em; }
+.pv-tabla td { padding: 22px 28px 24px 0; border-bottom: 1px solid var(--sobre-oscuro); vertical-align: top; color: var(--texto-2); }
+
+.pv-quien { border-top: 2px solid var(--navy); }
+.pv-quien > div { padding: 24px 0; border-bottom: 1px solid var(--sobre-oscuro); }
+.pv-quien dt { font-size: 24px; line-height: 1; letter-spacing: -.02em; }
+.pv-quien dd { margin: 10px 0 0; font-size: 16px; line-height: 1.6; color: var(--texto-2); }
+
+.pv-fotos { background: var(--borde); }
+.pv-fotos .bajada-grande { margin-bottom: 20px; }
+.pv-fotos .bajada-grande + .bajada-grande { margin-bottom: 32px; }
+
+.pv-derechos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 64px; padding: 32px 0 56px; border-top: 2px solid var(--amarillo); }
+.pv-derechos .etiqueta { color: var(--amarillo); }
+.pv-derechos h3 { margin: 12px 0; font-size: 32px; line-height: 1; letter-spacing: -.03em; }
+.pv-derechos p { font-size: 16px; line-height: 1.6; color: var(--sobre-oscuro); }
+.pv-reclamo { padding-top: 40px; border-top: 1px solid var(--linea-oscura); }
+.pv-reclamo h3 { font-size: 24px; line-height: 1; letter-spacing: -.02em; }
+.pv-reclamo p { margin-bottom: 14px; font-size: 14px; line-height: 1.6; color: var(--sobre-oscuro); }
+.pv-reclamo p:last-child { margin-bottom: 0; }
+.pv-reclamo .link-en-texto { color: #fff; }
+.pv-quien dt { font-family: var(--f-display); font-weight: 800; }

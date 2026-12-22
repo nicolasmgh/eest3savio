@@ -81,6 +81,9 @@ final class SitioController
     public function pases(): void         { $this->pagina('pases'); }
     public function inscripciones(): void { $this->pagina('inscripciones'); }
 
+    /** /privacidad: qué hace el sitio con los datos (texto fijo; lo valida la escuela). */
+    public function privacidad(): void { Response::vista('sitio/privacidad'); }
+
     // ------------------------------------------------------------ noticias
 
     public function noticias(): void

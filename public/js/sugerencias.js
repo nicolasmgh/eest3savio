@@ -8,7 +8,8 @@
   const errorGeneral = form.querySelector('[data-error-general]');
   const enviar = form.querySelector('button[type="submit"]');
 
-  const ajustarEmail = () => { email.hidden = anonima.checked; };
+  const avisoAnonima = form.querySelector('[data-su-aviso-anonima]');
+  const ajustarEmail = () => { email.hidden = anonima.checked; if (avisoAnonima) avisoAnonima.hidden = !anonima.checked; };
   anonima.addEventListener('change', () => {
     ajustarEmail();
     if (!anonima.checked) email.querySelector('input').focus();

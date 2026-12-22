@@ -73,3 +73,4 @@
   .ex-placa { left: 12px; }
 }
 .ex-revisa { width: 460px; max-width: 100%; }
+.ex-aviso-datos { flex-basis: 100%; margin-top: 6px; }

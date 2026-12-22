@@ -27,6 +27,7 @@ return [
         ['Familias', '/familias', 'Trámites, autorizaciones y cooperadora', 'familia padres madres tutor responsable cooperadora autorizacion'],
         ['Inscripciones', '/inscripciones', 'Cómo entrar a la escuela', 'inscripcion inscribirse vacantes primer 1 ingreso anotarse'],
         ['Ciclo Básico', '/ciclo-basico', '1º a 3º año', 'ciclo basico primero segundo tercero talleres'],
+        ['Privacidad', '/privacidad', 'Qué hacemos con tus datos', 'privacidad datos personales borrar corregir fotos imagen'],
         ['Pases', '/pases', 'Me cambio de secundaria', 'pase pases cambio otra escuela secundaria'],
         ['Especialidades', '/especialidades', 'Ciclo Superior · 4º a 7º', 'especialidad especialidades ciclo superior carrera tecnico'],
         ['Perfil del egresado', '/perfil-egresado', 'Qué sabés hacer y dónde trabajás', 'perfil egresado egresados titulo trabajo salida laboral'],

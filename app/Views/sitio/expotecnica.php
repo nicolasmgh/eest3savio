@@ -135,6 +135,7 @@ $toldo = '<svg class="ex-toldo" viewBox="0 0 104 104" aria-hidden="true"><path f
       <input type="email" name="email" aria-label="Correo electrónico" placeholder="Tu correo electrónico" autocomplete="email" required>
       <button type="submit" class="bt bt--navy">Avisarme</button>
       <p class="suscribir__msj" role="status" data-suscripcion-msj hidden></p>
+      <?= \App\Core\View::partial('aviso-datos', ['texto' => 'Te llegan también los demás eventos de la escuela. Te das de baja cuando quieras.', 'clase' => 'ex-aviso-datos']) ?>
     </form>
   </div>
 </section>

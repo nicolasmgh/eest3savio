@@ -53,7 +53,8 @@
 .em-error { display: flex; gap: 10px; align-items: baseline; margin-top: 28px; font-size: 14px; font-weight: 700; line-height: 1.45; color: var(--navy); }
 .em-error::before { content: ''; flex: none; width: 10px; height: 10px; background: var(--amarillo); box-shadow: 0 0 0 2px var(--navy); transform: translateY(1px); }
 .em-error[hidden] { display: none; }
-.em-enviar { margin-top: 36px; }
+.em-enviar { display: flex; align-items: center; gap: 24px; margin-top: 36px; }
+.em-enviar .bt { flex: none; }
 .em-listo .bajada { margin: 16px 0 28px; }
 .em-listo:focus { outline: none; }
 

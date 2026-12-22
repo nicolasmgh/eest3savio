@@ -35,6 +35,7 @@ $r->get('/expotecnica', [Sitio::class, 'expotecnica']);
 $r->post('/empresas', [Form::class, 'empresas']);
 $r->get('/ciclo-basico', [Sitio::class, 'cicloBasico']);
 $r->get('/pases', [Sitio::class, 'pases']);
+$r->get('/privacidad', [Sitio::class, 'privacidad']);
 $r->get('/inscripciones', [Sitio::class, 'inscripciones']);
 $r->get('/especialidades', [Sitio::class, 'especialidades']);
 $r->get('/especialidades/{slug}', [Sitio::class, 'especialidad']);

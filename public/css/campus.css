@@ -124,3 +124,4 @@
 .cc-pie p { font-size: 14px; color: var(--texto-2); }
 .cc-pie .bt { flex: none; }
 @media (max-width: 720px) { .cc { padding: 48px 20px 64px; } .cc-titulo { font-size: 44px; } .cc-paso { display: none; } .cc-pie { flex-direction: column; align-items: stretch; } }
+.ci__pie a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }

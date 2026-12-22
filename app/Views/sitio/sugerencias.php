@@ -48,11 +48,12 @@ $cierre = false;
           <input type="checkbox" id="su-anonima" name="anonima" value="1" checked>
           <span><strong>Enviar de forma anónima</strong><br><span>No guardamos tu nombre ni tu correo. Si querés que te respondamos, destildalo.</span></span>
         </label>
+        <?= \App\Core\View::partial('aviso-datos', ['texto' => 'No escribas nombres ni datos de otras personas.', 'atributos' => 'data-su-aviso-anonima']) ?>
 
         <div class="campo" data-campo="email" data-su-email hidden>
           <label class="lb" for="su-email">Tu correo</label>
           <input id="su-email" class="in" type="email" name="email" maxlength="150" autocomplete="email">
-          <p class="hint">Solo para responderte.</p>
+          <?= \App\Core\View::partial('aviso-datos', ['texto' => 'Lo usamos solo para responderte.', 'clase' => 'hint']) ?>
         </div>
 
         <div><button type="submit" class="bt bt--amarillo">Enviar</button></div>

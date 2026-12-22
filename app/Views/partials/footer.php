@@ -73,6 +73,7 @@ if (!$mapaUrl && $direccion) {
         <span class="footer__links-legales">
           <a href="/institucional">Institucional</a>
           <a href="/sugerencias">Sugerencias y errores</a>
+          <a href="/privacidad">Privacidad</a>
           <?php foreach ($redes as $red => $url): ?>
           <a href="<?= e($url) ?>" target="_blank" rel="noopener"><?= e($red) ?></a>
           <?php endforeach ?>

@@ -35,3 +35,11 @@ button { font: inherit; }
 
 /* Título de sección grande */
 .titulo-seccion { font-size: 52px; line-height: .95; font-weight: 800; letter-spacing: -.035em; }
+
+/* Aviso de datos personales en los formularios (partial aviso-datos) */
+.aviso-datos { margin: 0; font-size: 14px; line-height: 1.6; color: var(--texto-2); }
+.aviso-datos__enlace { font-weight: 700; color: var(--azul); text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; }
+.aviso-datos__enlace:hover { color: var(--navy); }
+.aviso-datos--linea { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--sobre-oscuro); }
+.aviso-datos--oscuro, .oscuro .aviso-datos { color: var(--sobre-oscuro); }
+.aviso-datos--oscuro .aviso-datos__enlace, .oscuro .aviso-datos__enlace { color: #fff; }

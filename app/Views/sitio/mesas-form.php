@@ -196,6 +196,7 @@ $opcion = static function (string $name, string $value, string $titulo, string $
       <p>Tu DNI o tu legajo, y qué materias debés.</p>
       <p>Son unos 3 minutos.</p>
     </div>
+    <?= \App\Core\View::partial('aviso-datos', ['texto' => 'Los datos son para anotarte y avisarte si cambia una mesa. Los ve la administración, y tu nombre y DNI salen en la lista de la mesa. Sin ellos no te podemos anotar.', 'clase' => 'fi-aviso-datos']) ?>
     <p class="fi-ayuda__nota">¿No sabés qué materias debés? Preguntá en <a class="link-en-texto" href="/contacto">preceptoría</a>, de <?= e($horario) ?>.</p>
   </aside>
 </div>

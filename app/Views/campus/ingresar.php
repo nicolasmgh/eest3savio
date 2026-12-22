@@ -36,7 +36,7 @@ $layout = false;
       <li class="cm-pildora">asistencia</li>
     </ul>
   </div>
-  <p class="ci__pie">© <?= date('Y') ?> EEST Nº 3 Eva Perón</p>
+  <p class="ci__pie">© <?= date('Y') ?> EEST Nº 3 Eva Perón · <a href="/privacidad">Privacidad</a></p>
 </section>
 <main class="ci__main" id="contenido">
   <form class="ci__form" method="post" action="/campus/ingresar">
@@ -59,6 +59,7 @@ $layout = false;
     </details>
     <button type="submit" class="bt bt--amarillo ci__boton">Ingresar</button>
     <p class="ci__nota">Tu contraseña inicial es tu DNI: la cambiás la primera vez que entrás. ¿La olvidaste? Pedí que te la restablezcan en secretaría.</p>
+    <?= \App\Core\View::partial('aviso-datos', ['texto' => 'Tus datos los carga la escuela. Los ven solo vos y la administración.', 'clase' => 'aviso-datos--linea']) ?>
   </form>
 </main>
 </body>

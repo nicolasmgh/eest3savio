@@ -78,6 +78,7 @@ $peso = static function (string $ruta): string {
         <input class="in" id="tm-email" type="email" name="email" autocomplete="email" required>
         <button type="submit" class="bt bt--navy">Avisarme</button>
         <p class="suscribir__msj" role="status" data-suscripcion-msj hidden></p>
+        <?= \App\Core\View::partial('aviso-datos', ['texto' => 'Te llegan también los demás eventos de la escuela. Te das de baja cuando quieras.', 'clase' => 'tr-aviso-datos']) ?>
       </form>
       <?php endif ?>
     </div>

@@ -121,7 +121,7 @@ $vias = [
         </select>. <span data-antes><?= e($motivos['visita'][2]) ?></span> <input name="detalle" aria-label="<?= e($detalle['visita']) ?>" placeholder="<?= e($detalle['visita']) ?>" maxlength="300" style="width: 300px">.</p>
         <p class="em-fr">Pueden escribirle a <input name="nombre" aria-label="Nombre y apellido" placeholder="nombre y apellido" autocomplete="name" required maxlength="120" style="width: 270px"> a <input name="email" type="email" aria-label="Correo electrónico" placeholder="correo electrónico" autocomplete="email" required maxlength="150" style="width: 460px"> o llamar al <input name="telefono" type="tel" aria-label="Teléfono (opcional)" placeholder="teléfono (opcional)" autocomplete="tel" maxlength="40" style="width: 340px">.</p>
         <p class="em-error" data-error hidden></p>
-        <div class="em-enviar"><button type="submit" class="bt bt--navy">Enviar la carta</button></div>
+        <div class="em-enviar"><button type="submit" class="bt bt--navy">Enviar la carta</button><?= \App\Core\View::partial('aviso-datos', ['texto' => 'Usamos estos datos solo para contestarles.']) ?></div>
       </form>
     </div>
   </div>

@@ -183,6 +183,7 @@ $opcion = function (string $name, string $value, string $titulo, string $detalle
         <p class="fi-sub">Si algo está mal, tocá Cambiar: volvés a esa pregunta y después seguís desde acá.</p>
         <dl class="fi-resumen" data-resumen></dl>
         <p class="fi-declaro">Al enviar, declarás que los datos son correctos. Los papeles se presentan después en secretaría.</p>
+        <?= \App\Core\View::partial('aviso-datos', ['texto' => 'La escuela los usa solo para esta inscripción.', 'clase' => 'fi-aviso-datos']) ?>
         <p class="fi-error-general" data-error-general hidden></p>
         <button type="submit" class="bt bt--amarillo" data-enviar>Enviar inscripción</button>
       </section>
@@ -210,6 +211,7 @@ $opcion = function (string $name, string $value, string $titulo, string $detalle
       <h2 class="d">Tené a mano</h2>
       <p>El DNI del estudiante y el del adulto responsable.</p>
       <p>Son unos 5 minutos. Nada de subir archivos.</p>
+      <?= \App\Core\View::partial('aviso-datos', ['texto' => 'Los datos son para tomar la inscripción y los ve solo la administración de la escuela. El correo es opcional; sin los demás no la podemos tomar.', 'clase' => 'aviso-datos--linea']) ?>
     </div>
     <p class="fi-ayuda__nota">¿Te trabaste? Escribinos a <a class="link-en-texto" href="/contacto">secretaría</a> o vení de <?= e($horario) ?>.</p>
   </aside>

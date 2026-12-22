@@ -99,7 +99,10 @@ $motivos = [
         </div>
 
         <div class="co-pie">
-          <p>¿Querés dejar una sugerencia sin dar tu nombre? <a href="/sugerencias" class="link-en-texto">Sugerencias anónimas</a></p>
+          <div class="co-pie__avisos">
+            <?= \App\Core\View::partial('aviso-datos', ['texto' => 'Usamos tu nombre y tu correo solo para responderte.']) ?>
+            <p class="aviso-datos">¿Preferís no dar tu nombre? <a href="/sugerencias" class="aviso-datos__enlace">Sugerencias anónimas</a></p>
+          </div>
           <button type="submit" class="bt bt--amarillo">Enviar</button>
         </div>
       </form>

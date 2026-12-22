@@ -306,3 +306,5 @@
 .oscuro .sus-revisa strong { color: #fff; }
 .sus-revisa--chico .sus-revisa__texto { margin-bottom: 16px; font-size: 14px; line-height: 1.5; color: var(--texto-2); }
 .sus-revisa--chico .sus-revisa__ayuda { color: var(--texto-2); }
+.suscribir__aviso { flex-basis: 100%; }
+.suscribir--apilado .suscribir__aviso { margin-top: 4px; }

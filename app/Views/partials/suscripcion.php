@@ -5,6 +5,7 @@
  * @var string $id  prefijo de ids
  * @var bool $apilado  input arriba y botón abajo (caja angosta)
  * @var string $boton  clases del botón
+ * @var string $aviso  aviso de datos (por defecto "Usamos tu correo solo para esto.")
  */
 $id ??= 'sus';
 ?>
@@ -16,4 +17,5 @@ $id ??= 'sus';
   <input id="<?= $id ?>-email" class="suscribir__input" type="email" name="email" placeholder="tu@correo" autocomplete="email" required>
   <button type="submit" class="bt <?= e($boton ?? 'bt--amarillo') ?>">Suscribirme</button>
   <p class="suscribir__msj" role="status" data-suscripcion-msj hidden></p>
+  <?= \App\Core\View::partial('aviso-datos', ['texto' => $aviso ?? 'Usamos tu correo solo para esto.', 'clase' => 'suscribir__aviso']) ?>
 </form>

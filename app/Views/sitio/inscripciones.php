@@ -19,13 +19,19 @@ $cuarto = periodo($periodos, 'cuarto');
 $pase = periodo($periodos, 'pase');
 // La píldora habla de la inscripción a 1º (la de todos los años); 4º y pases tienen sus fechas en su pestaña
 [$estado, $hayAbierta] = estado_periodo($primero);
+// Inscripción online (/inscripcion): abierta si alguno de los tres períodos lo está.
+$abiertoOnline = fn (?array $p) => $p && $p['abierto'];
+$online = array_filter([$primero, $cuarto, $pase], $abiertoOnline);
+$abreOnline = array_filter([$primero, $cuarto, $pase], fn ($p) => $p && !$p['abierto']);
+$abreOnline = $abreOnline ? min(array_column($abreOnline, 'apertura')) : null;
+$anotate = fn (?array $p) => $abiertoOnline($p) ? 'Online, desde esta página, o en secretaría, de ' . $horario . '.' : 'En secretaría, de ' . $horario . '. Online, cuando abra la inscripción.';
 
 $caminos = [
     ['id' => 'primero', 'etiqueta' => 'Termino la primaria', 'nombre' => '1º año',
      'intro' => 'Entrás al Ciclo Básico: tres años con materias y talleres antes de elegir especialidad.',
      'abre' => $dm($primero, 'apertura'), 'cierra' => $dm($primero, 'cierre'),
      'pasos' => [['Revisá los requisitos', 'Tener [edad] y terminar 6º grado en ' . ($ciclo - 1) . '.'], ['Juntá los papeles', 'Los de la lista de al lado.'],
-                 ['Anotate en la escuela', 'En secretaría, de ' . $horario . '. Pronto, online.'], ['Esperá la confirmación', 'Te avisamos si hay vacante y en qué turno.']],
+                 ['Anotate', $anotate($primero)], ['Esperá la confirmación', 'Te avisamos si hay vacante y en qué turno.']],
      'docs' => ['DNI del estudiante y del adulto responsable', 'Partida de nacimiento', 'Certificado de 6º grado [o constancia de cursada]', '[Otro documento]'],
      'link' => '/ciclo-basico', 'linkT' => 'Cómo es el Ciclo Básico'],
     ['id' => 'cuarto', 'etiqueta' => 'Termino 3º', 'nombre' => '4º año',
@@ -105,13 +111,21 @@ $faq = $faq ?: [
   </div>
 </section>
 
-<!-- INSCRIPCIÓN ONLINE -->
-<section class="seccion--celeste">
+<!-- INSCRIPCIÓN ONLINE: botón al formulario si hay un período abierto; si no, cuándo abre -->
+<section class="seccion--celeste" id="online">
   <div class="contenedor in-online">
     <div>
       <h2 class="d titulo-seccion in-online__titulo">Inscripción online</h2>
-      <p class="bajada">Próximamente vas a poder hacerla desde acá. Mientras tanto, acercate a la escuela de <?= e($horario) ?>.</p>
+      <?php if ($online): ?>
+      <p class="bajada">Completala desde acá en unos 5 minutos y guardá el código que te damos para seguir el estado. Si preferís, acercate a la escuela de <?= e($horario) ?>.</p>
+      <?php else: ?>
+      <p class="bajada">Vas a poder hacerla desde acá cuando abra la inscripción. Mientras tanto, acercate a la escuela de <?= e($horario) ?>.</p>
+      <?php endif ?>
     </div>
-    <span class="estado estado--prox in-online__estado">Próximamente</span>
+    <?php if ($online): ?>
+    <a class="bt bt--amarillo in-online__boton" href="/inscripcion">Inscribirme online</a>
+    <?php else: ?>
+    <span class="estado estado--prox in-online__estado"><?= $abreOnline ? 'Abre el ' . e(fecha($abreOnline, 'd/m')) : 'Todavía sin fecha' ?></span>
+    <?php endif ?>
   </div>
 </section>

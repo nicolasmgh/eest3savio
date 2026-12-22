@@ -3,7 +3,10 @@ declare(strict_types=1);
 
 namespace App\Support;
 
-/** Genera calendarios iCalendar (.ics, RFC 5545) a partir de eventos de la tabla evento. */
+/**
+ * Genera calendarios iCalendar (.ics, RFC 5545) a partir de eventos de la tabla evento.
+ * Otros usos (mesas) pasan 'uid' propio y 'url' en vez de 'slug'.
+ */
 final class Ics
 {
     /** @param array<int, array> $eventos */
@@ -22,7 +25,7 @@ final class Ics
         $ahora = gmdate('Ymd\THis\Z');
         foreach ($eventos as $e) {
             $lineas[] = 'BEGIN:VEVENT';
-            $lineas[] = 'UID:evento-' . $e['id'] . '@' . $host;
+            $lineas[] = 'UID:' . ($e['uid'] ?? 'evento-' . $e['id']) . '@' . $host;
             $lineas[] = 'DTSTAMP:' . $ahora;
             array_push($lineas, ...self::fechas($e));
             $lineas[] = 'SUMMARY:' . self::escapar($e['titulo']);
@@ -32,7 +35,7 @@ final class Ics
             if (!empty($e['lugar'])) {
                 $lineas[] = 'LOCATION:' . self::escapar($e['lugar']);
             }
-            $lineas[] = 'URL:' . rtrim($baseUrl, '/') . '/agenda/' . $e['slug'];
+            $lineas[] = 'URL:' . rtrim($baseUrl, '/') . ($e['url'] ?? '/agenda/' . $e['slug']);
             $lineas[] = 'END:VEVENT';
         }
         $lineas[] = 'END:VCALENDAR';

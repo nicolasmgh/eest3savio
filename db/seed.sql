@@ -511,3 +511,18 @@ UPDATE pagina_zona z JOIN pagina p ON p.id = z.pagina_id
     AND JSON_UNQUOTE(JSON_EXTRACT(z.valor_publicado, '$.url')) = '';
 INSERT IGNORE INTO pagina_zona (pagina_id, clave, tipo, valor_borrador, valor_publicado, orden)
   SELECT id, 'eva_credito', 'texto', '"Retrato de Numa Ayrinhac, 1948. Museo del Bicentenario, vía Wikimedia Commons."', '"Retrato de Numa Ayrinhac, 1948. Museo del Bicentenario, vía Wikimedia Commons."', 11 FROM pagina WHERE slug = 'institucional';
+
+-- 011 · Mesas de examen
+-- El trámite "Anotarse a mesas" pasa a anotarse online (textos del diseño).
+UPDATE tramite SET
+  quien = 'Quien debe materias',
+  como = 'Online o en preceptoría',
+  donde_ir = 'Preceptoría',
+  enlace = '/mesas/anotarse',
+  requisitos = NULL,
+  pasos = '<ol><li><strong>Fijate qué materias debés</strong> Si no te acordás, preguntá en preceptoría.</li><li><strong>Anotate</strong> Online o en preceptoría, antes de que cierre la fecha.</li><li><strong>Mirá el día y la hora</strong> Están en tu comprobante. Si algo cambia, te avisamos por correo.</li><li><strong>Vení con tu DNI</strong> [Libreta y permiso de examen: a definir con la escuela.]</li></ol>'
+WHERE slug = 'anotarse-mesas';
+
+-- Turno de prueba: inscripción abierta desde hace una semana y por dos semanas más.
+INSERT INTO mesa_turno (nombre, inscripcion_desde, inscripcion_hasta, rinde_desde, rinde_hasta) VALUES
+  ('Turno de prueba', CURDATE() - INTERVAL 7 DAY, CURDATE() + INTERVAL 14 DAY, CURDATE() + INTERVAL 21 DAY, CURDATE() + INTERVAL 25 DAY);

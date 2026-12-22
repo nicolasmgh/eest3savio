@@ -5,10 +5,26 @@
  * @var array $tramite  con 'archivos'
  * @var list<array> $relacionados
  * @var array $config
+ * @var ?array $mesas  solo en "Anotarse a mesas": vigente (turno o null) y proximos
+ * @var string $csrf
  */
 $t = $tramite;
 $titulo = $t['titulo'];
 $css = ['css/paginas.css', 'css/tramite.css'];
+if ($mesas !== null) {
+    $css[] = 'css/formulario.css';
+    $js = ['js/suscripcion.js'];
+    $vigente = $mesas['vigente'];
+    $estadoMesas = $vigente['estado'] ?? null;
+    $cuando = match ($estadoMesas) {
+        'abierta' => 'Hasta el ' . fecha($vigente['inscripcion_hasta'], 'd/m'),
+        'proxima' => 'Desde el ' . fecha($vigente['inscripcion_desde'], 'd/m'),
+        default   => $t['plazo'] ?: '[Plazo]',
+    };
+    $rango = static fn (?string $desde, ?string $hasta): string => $desde
+        ? fecha($desde, 'd/m') . ($hasta && $hasta !== $desde ? ' al ' . fecha($hasta, 'd/m') : '')
+        : 'A confirmar';
+}
 $cierre = false;
 
 $seccion = $t['publico'] === 'alumnos' ? ['Alumnos', '/alumnos'] : ['Familias', '/familias'];
@@ -40,17 +56,68 @@ $peso = static function (string $ruta): string {
 ?>
 <div class="contenedor tr">
   <p class="miga"><a href="/">Inicio</a> / <a href="<?= $seccion[1] ?>"><?= $seccion[0] ?></a> / <?= e($t['titulo']) ?></p>
+  <?php if ($mesas === null): ?>
   <h1 class="d titulo-pagina tr__titulo"><?= e($t['titulo']) ?></h1>
+  <?php else: ?>
+  <div class="tr-mesas-cabeza">
+    <h1 class="d titulo-pagina"><?= e($t['titulo']) ?></h1>
+    <div class="tr-mesas-estado">
+      <?php if ($estadoMesas === 'abierta'): ?>
+      <p class="estado">Abierta hasta el <?= e(fecha($vigente['inscripcion_hasta'], 'd/m')) ?></p>
+      <p class="bajada">Elegís las materias, te anotás y te queda el comprobante con el día de cada mesa.</p>
+      <a href="/mesas/anotarse" class="bt bt--amarillo">Anotarme online</a>
+      <?php else: ?>
+      <p class="estado estado--prox"><?= $estadoMesas === 'proxima' ? 'Abre el ' . e(fecha($vigente['inscripcion_desde'], 'd/m')) : 'Todavía sin fecha' ?></p>
+      <p class="bajada">Todavía no te podés anotar. Dejanos tu correo y te avisamos cuando abra.</p>
+      <form class="tr-avisar" method="post" action="/suscripcion" novalidate data-suscripcion>
+        <input type="hidden" name="_csrf" value="<?= e($csrf) ?>">
+        <input type="hidden" name="noticias" value="0"><input type="hidden" name="eventos" value="1">
+        <div class="fi-trampa" aria-hidden="true"><label for="tm-web">No completar</label><input id="tm-web" name="sitio_web" tabindex="-1" autocomplete="off"></div>
+        <label class="lb" for="tm-email">Correo electrónico</label>
+        <input class="in" id="tm-email" type="email" name="email" autocomplete="email" required>
+        <button type="submit" class="bt bt--navy">Avisarme</button>
+        <p class="suscribir__msj" role="status" data-suscripcion-msj hidden></p>
+      </form>
+      <?php endif ?>
+    </div>
+  </div>
+  <?php endif ?>
 
   <dl class="tr-ficha">
     <div><dt class="etiqueta">Quién</dt><dd class="d"><?= e($t['quien'] ?: '[Quién lo hace]') ?></dd></div>
-    <div><dt class="etiqueta">Cuándo</dt><dd class="d"><?= e($t['plazo'] ?: '[Plazo]') ?></dd></div>
-    <div><dt class="etiqueta">Dónde</dt><dd class="d"><?= e($t['donde_ir'] ?: '[Dónde]') ?></dd></div>
+    <div><dt class="etiqueta">Cuándo</dt><dd class="d"><?= e($mesas !== null ? $cuando : ($t['plazo'] ?: '[Plazo]')) ?></dd></div>
+    <div><dt class="etiqueta">Dónde</dt><dd class="d"><?= e($mesas !== null ? ($t['como'] ?: 'Online o en preceptoría') : ($t['donde_ir'] ?: '[Dónde]')) ?></dd></div>
   </dl>
 
   <div class="tr__cuerpo">
     <div class="tr__principal">
+      <?php if ($mesas !== null): ?>
+      <h2 class="d titulo-seccion tr__h2">¿Te tenés que anotar?</h2>
+      <div class="tr-quien">
+        <div><h3 class="d titulo-tarjeta">Ya terminaste de cursar</h3><p>Sí. Rendís ante una comisión evaluadora, desde abril del año siguiente al que terminaste. Te anotás con tu DNI.</p></div>
+        <div><h3 class="d titulo-tarjeta">Seguís cursando</h3><p>Primero recuperás en los períodos de intensificación de diciembre y febrero-marzo. Si además rendís en mesa, te anotás con tu legajo.</p></div>
+      </div>
+
+      <?php if ($mesas['proximos']): ?>
+      <h2 class="d titulo-seccion tr__h2 tr__h2--sig">Próximas mesas</h2>
+      <table class="tr-tabla">
+        <thead><tr><th>Mesas</th><th>Te anotás</th><th>Se rinde</th><th><span class="visually-hidden">Estado</span></th></tr></thead>
+        <tbody>
+          <?php foreach ($mesas['proximos'] as $p): ?>
+          <tr>
+            <td class="d"><?= e($p['nombre']) ?></td>
+            <td><?= e($rango($p['inscripcion_desde'], $p['inscripcion_hasta'])) ?></td>
+            <td><?= e($rango($p['rinde_desde'], $p['rinde_hasta'])) ?></td>
+            <td class="tr-tabla__estado"><span class="estado<?= $p['estado'] === 'abierta' ? '' : ' estado--prox' ?>"><?= ['abierta' => 'Abierta', 'proxima' => 'Próximamente', 'cerrada' => 'Cerrada'][$p['estado']] ?></span></td>
+          </tr>
+          <?php endforeach ?>
+        </tbody>
+      </table>
+      <?php endif ?>
+      <h2 class="d titulo-seccion tr__h2 tr__h2--sig">Paso a paso</h2>
+      <?php else: ?>
       <h2 class="d titulo-seccion tr__h2">Paso a paso</h2>
+      <?php endif ?>
       <ol class="tr-pasos">
         <?php foreach ($pasos as $n => [$paso, $detalle]): ?>
         <li class="tr-paso">
@@ -61,7 +128,7 @@ $peso = static function (string $ruta): string {
         <?php endforeach ?>
         <li class="tr-paso tr-paso--fin">
           <span class="tr-paso__marca" aria-hidden="true">✓</span>
-          <h3 class="d tr-paso__titulo">Listo</h3>
+          <h3 class="d tr-paso__titulo"><?= $mesas !== null ? 'Rendís' : 'Listo' ?></h3>
         </li>
       </ol>
 
@@ -86,7 +153,7 @@ $peso = static function (string $ruta): string {
     <aside class="tr__lado">
       <div class="tr-dudas">
         <h2 class="d tr-dudas__titulo">¿Dudas?</h2>
-        <p>Consultá en <?= e(en_oracion($t['donde_ir'] ?: 'secretaría')) ?>: <?= e($telefono) ?> · <?= e($horario) ?>.</p>
+        <p>Consultá en <?= e(en_oracion($mesas !== null ? 'preceptoría' : ($t['donde_ir'] ?: 'secretaría'))) ?>: <?= e($telefono) ?> · <?= e($horario) ?>.</p>
         <a href="/contacto" class="link tr-dudas__link">Ir a contacto</a>
       </div>
       <?php if ($relacionados): ?>

@@ -9,6 +9,8 @@ use App\Controllers\Admin\PaginaController as AdminPagina;
 use App\Controllers\AdminAuthController as AdminAuth;
 use App\Controllers\AlumnoAuthController as AlumnoAuth;
 use App\Controllers\FormularioController as Form;
+use App\Controllers\MesasController as Mesas;
+use App\Controllers\Admin\MesasController as AdminMesas;
 use App\Controllers\SitioController as Sitio;
 use App\Core\Router;
 
@@ -60,6 +62,13 @@ $r->get('/inscripcion', [Form::class, 'inscripcionForm']);
 $r->post('/inscripcion', [Form::class, 'inscribir']);
 $r->post('/inscripcion/consultar', [Form::class, 'consultarInscripcion']);
 
+// Mesas de examen (el trámite es /tramites/anotarse-mesas)
+$r->get('/mesas/anotarse', [Mesas::class, 'form']);
+$r->post('/mesas/anotarse', [Mesas::class, 'inscribir']);
+$r->post('/mesas/legajo', [Mesas::class, 'legajo']);
+$r->get('/mesas/comprobante/{codigo}.ics', [Mesas::class, 'calendario']);
+$r->get('/mesas/comprobante/{codigo}', [Mesas::class, 'comprobante']);
+
 // ======================================================== campus (alumnos)
 $r->get('/campus/ingresar', [AlumnoAuth::class, 'loginForm']);
 $r->post('/campus/ingresar', [AlumnoAuth::class, 'login']);
@@ -92,6 +101,13 @@ $r->post('/admin/alumnos/{id}/reset-clave', [AdminAlumno::class, 'resetPassword'
 $r->post('/admin/periodos/{id}/vacantes', [Gestion::class, 'guardarVacantes'], $admin);
 $r->get('/admin/inscripciones/exportar', [Gestion::class, 'exportarInscripciones'], $admin);
 $r->get('/admin/suscripciones/exportar', [Gestion::class, 'exportarSuscripciones'], $admin);
+$r->get('/admin/mesas', [AdminMesas::class, 'listar'], $admin);
+$r->get('/admin/mesas/exportar', [AdminMesas::class, 'exportar'], $admin);
+$r->post('/admin/mesas/turnos', [AdminMesas::class, 'guardarTurno'], $admin);
+$r->post('/admin/mesas/turnos/{id}', [AdminMesas::class, 'guardarTurno'], $admin);
+$r->post('/admin/mesas/{id}/fecha', [AdminMesas::class, 'fecha'], $admin);
+$r->post('/admin/mesas/{mesa}/baja/{inscripcion}', [AdminMesas::class, 'baja'], $admin);
+$r->get('/admin/mesas/{id}/lista', [AdminMesas::class, 'lista'], $admin);
 $r->get('/admin/config', [Gestion::class, 'config'], $admin);
 $r->post('/admin/config', [Gestion::class, 'guardarConfig'], $admin);
 

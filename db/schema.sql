@@ -14,7 +14,8 @@
 SET NAMES utf8mb4;
 SET FOREIGN_KEY_CHECKS = 0;
 
-DROP TABLE IF EXISTS config, mensaje_contacto, suscripcion, sugerencia,
+DROP TABLE IF EXISTS mesa_inscripcion_materia, mesa_inscripcion, mesa, mesa_turno,
+  config, mensaje_contacto, suscripcion, sugerencia,
   responsable, inscripcion, vacante, periodo_inscripcion,
   pagina_zona, pagina, faq, tramite_archivo, tramite,
   evento, noticia, media, album, categoria,
@@ -452,6 +453,64 @@ CREATE TABLE config (
 ) ENGINE=InnoDB;
 
 -- ---------------------------------------------------------------------
+-- 6b. Mesas de examen: turno, mesa por materia, inscripciones online.
+-- ---------------------------------------------------------------------
+CREATE TABLE mesa_turno (
+  id                 INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  nombre             VARCHAR(80) NOT NULL,
+  inscripcion_desde  DATE NOT NULL,
+  inscripcion_hasta  DATE NOT NULL,
+  rinde_desde        DATE NULL,
+  rinde_hasta        DATE NULL,
+  creado_en          DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  KEY idx_mesa_turno_fechas (inscripcion_hasta, inscripcion_desde)
+) ENGINE=InnoDB;
+
+CREATE TABLE mesa (
+  id          INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  turno_id    INT UNSIGNED NOT NULL,
+  materia_id  INT UNSIGNED NOT NULL,
+  fecha       DATETIME NULL,
+  aula        VARCHAR(40) NULL,
+  PRIMARY KEY (id),
+  UNIQUE KEY uk_mesa_turno_materia (turno_id, materia_id),
+  CONSTRAINT fk_mesa_turno FOREIGN KEY (turno_id) REFERENCES mesa_turno (id) ON DELETE CASCADE,
+  CONSTRAINT fk_mesa_materia FOREIGN KEY (materia_id) REFERENCES materia (id) ON DELETE RESTRICT
+) ENGINE=InnoDB;
+
+CREATE TABLE mesa_inscripcion (
+  id               INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  codigo           VARCHAR(16) NULL,
+  turno_id         INT UNSIGNED NOT NULL,
+  alumno_id        INT UNSIGNED NULL,
+  nombre           VARCHAR(80) NOT NULL,
+  apellido         VARCHAR(80) NOT NULL,
+  dni              VARCHAR(10) NOT NULL,
+  especialidad_id  INT UNSIGNED NULL,
+  ultimo_anio      SMALLINT UNSIGNED NULL,
+  telefono         VARCHAR(30) NOT NULL,
+  email            VARCHAR(150) NOT NULL,
+  otra_materia     VARCHAR(200) NULL,
+  creada_en        DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY uk_mesa_inscripcion_codigo (codigo),
+  UNIQUE KEY uk_mesa_inscripcion_dni (turno_id, dni),
+  CONSTRAINT fk_mesa_insc_turno FOREIGN KEY (turno_id) REFERENCES mesa_turno (id) ON DELETE CASCADE,
+  CONSTRAINT fk_mesa_insc_alumno FOREIGN KEY (alumno_id) REFERENCES alumno (id) ON DELETE SET NULL,
+  CONSTRAINT fk_mesa_insc_especialidad FOREIGN KEY (especialidad_id) REFERENCES especialidad (id) ON DELETE SET NULL
+) ENGINE=InnoDB;
+
+CREATE TABLE mesa_inscripcion_materia (
+  inscripcion_id  INT UNSIGNED NOT NULL,
+  mesa_id         INT UNSIGNED NOT NULL,
+  PRIMARY KEY (inscripcion_id, mesa_id),
+  KEY idx_mesa_insc_mesa (mesa_id),
+  CONSTRAINT fk_mim_inscripcion FOREIGN KEY (inscripcion_id) REFERENCES mesa_inscripcion (id) ON DELETE CASCADE,
+  CONSTRAINT fk_mim_mesa FOREIGN KEY (mesa_id) REFERENCES mesa (id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+-- ---------------------------------------------------------------------
 -- 7. Migraciones aplicadas (bin/migrar.php). Este esquema ya incluye
 --    todas las de db/migraciones/, así que se marcan como aplicadas.
 -- ---------------------------------------------------------------------
@@ -471,4 +530,5 @@ INSERT INTO migracion (nombre) VALUES
  ('007_infraestructura_eva_peron'),
  ('008_empresas'),
  ('009_expotecnica'),
- ('010_retrato_eva_peron');
+ ('010_retrato_eva_peron'),
+ ('011_mesas');

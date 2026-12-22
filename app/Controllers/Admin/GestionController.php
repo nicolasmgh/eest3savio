@@ -200,7 +200,8 @@ final class GestionController
     }
 
     /** CSV que Excel abre bien: BOM UTF-8 y separador ";". Evita inyección de fórmulas. */
-    private static function csv(array $filas): string
+    /** Planilla para Excel: UTF-8 con BOM, separada por ";" y sin fórmulas. */
+    public static function csv(array $filas): string
     {
         $out = fopen('php://temp', 'r+');
         fwrite($out, "\xEF\xBB\xBF");

@@ -24,6 +24,11 @@ $ingresa = static function (array $i) use ($periodos, $especialidades): string {
 };
 $exportar = '/admin/inscripciones/exportar' . ($estado ? '?estado=' . rawurlencode($estado) : '');
 ?>
+<nav class="pn-pildoras" aria-label="Inscripciones" style="margin-bottom: 24px">
+  <a href="/admin/inscripciones" class="bt bt--borde" aria-current="true">A la escuela</a>
+  <a href="/admin/mesas" class="bt bt--borde">A mesas</a>
+</nav>
+
 <div class="pn-cabecera">
   <h1 class="d pn-titulo">Inscripciones<?= $ciclo ? ' ' . (int) $ciclo : '' ?></h1>
   <a href="<?= e($exportar) ?>" class="bt bt--borde">Exportar planilla ↓</a>

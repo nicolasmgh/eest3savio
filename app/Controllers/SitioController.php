@@ -231,10 +231,18 @@ final class SitioController
         // Relacionados: otros del mismo público (los de "ambos" valen para los dos).
         $publico = $t['publico'] === 'ambos' ? null : $t['publico'];
         $relacionados = array_values(array_filter($this->c->tramites($publico), fn ($r) => $r['slug'] !== $t['slug']));
+        // Mesas de examen: estado de la inscripción online y próximos turnos.
+        $mesas = null;
+        if ($t['slug'] === 'anotarse-mesas') {
+            $m = new \App\Repositories\MesaRepository();
+            $mesas = ['vigente' => $m->turnoVigente(), 'proximos' => $m->proximos(3)];
+        }
         Response::vista('sitio/tramite', [
             'tramite'      => $t,
             'relacionados' => array_slice($relacionados, 0, 2),
             'config'       => $this->c->config(),
+            'mesas'        => $mesas,
+            'csrf'         => Csrf::token(),
         ]);
     }
 

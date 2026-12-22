@@ -1,0 +1,31 @@
+/* Panel · A mesas */
+.pm-tabs { margin-bottom: 24px; }
+.pm-cabecera-der { display: flex; align-items: center; gap: 10px; }
+.pm-elegir .in { width: 220px; padding-top: 10px; padding-bottom: 10px; }
+.pm-estado { margin-bottom: 10px; background: #fff; }
+.pm-estado summary { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 18px 24px; cursor: pointer; list-style: none; }
+.pm-estado summary::-webkit-details-marker { display: none; }
+.pm-estado summary p { font-size: 16px; }
+.pm-estado[open] summary .pn-accion { color: var(--texto-2); }
+.pm-estado--nuevo { margin-bottom: 24px; background: transparent; border: 2px dashed var(--sobre-oscuro); }
+.pm-estado--nuevo summary p { font-size: 14px; color: var(--texto-2); }
+.pm-turno-form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; padding: 0 24px 20px; }
+.pn-caja .pm-turno-form { padding: 8px 0 0; }
+.pm-turno-form .campo { width: 160px; }
+.pm-turno-form .pm-turno-form__nombre { width: 220px; }
+.pm-turno-form .in, .pm-fecha .in { padding-top: 8px; padding-bottom: 8px; }
+.pm-vistas { margin-bottom: 16px; }
+.pm-tabla .pm-cambiar { margin-left: 10px; }
+.pm-tabla tbody tr.pm-sub:hover td { background: transparent; }
+.pm-sub > td { padding: 0 0 20px; }
+.pm-fecha { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; padding: 14px 16px; background: var(--gris-fondo); }
+.pm-fecha .campo { width: 170px; }
+.pm-anotados { width: 100%; border-collapse: collapse; }
+.pm-anotados td { padding: 10px 12px; background: var(--gris-fondo); border-bottom: 1px solid var(--sobre-oscuro); font-size: 14px; }
+.pm-anotados tr:last-child td { border-bottom: 0; }
+.pm-anotados .pn-acciones { text-align: right; }
+.pm-anotados form { display: inline; }
+.pm-imprimir { margin-top: 14px; }
+.pm-materias span { display: block; }
+.pm-materias .pn-tenue { display: inline; }
+.pm-otra { font-size: 13px; color: var(--azul); }

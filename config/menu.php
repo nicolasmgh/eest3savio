@@ -14,6 +14,9 @@ declare(strict_types=1);
  * si es 'noticias', con Todas, Importantes y las categorías de noticias con notas.
  * Tarjeta: ['eyebrow', 'titulo', 'url', 'img' (opcional), 'texto' (opcional)].
  * Si 'tarjeta' === 'inscripciones', Menu la arma con las fechas de los períodos de inscripción.
+ * Contacto, Preguntas frecuentes y Sugerencias van en dos lugares cada uno, no más (decidido
+ * 22/12): Contacto en la barra y Familias, Preguntas en Alumnos y Familias, Sugerencias en
+ * Institucional y el pie.
  * El ítem con 'boton' => true es el botón amarillo de la derecha (Inscripciones), no un link de la barra.
  */
 return [
@@ -44,12 +47,10 @@ return [
             ['titulo' => 'Trámites', 'estilo' => 'simple', 'links' => [
                 ['Trámites para alumnos', '/alumnos#tramites'],
                 ['Formularios para descargar', '/formularios'],
-                ['Preguntas frecuentes', '/faq'],
             ]],
             ['titulo' => 'Ayuda', 'estilo' => 'simple', 'links' => [
                 ['Me olvidé la contraseña', '/tramites?etiqueta=Campus'],
-                ['Sugerencias y errores', '/sugerencias'],
-                ['Contacto', '/contacto'],
+                ['Preguntas frecuentes', '/faq'],
             ]],
         ],
         'tarjeta' => ['eyebrow' => 'Campus', 'titulo' => 'Entrá con tu legajo', 'url' => '/campus/ingresar'],
@@ -61,15 +62,12 @@ return [
                 ['Todo para familias', '/familias'],
                 ['Autorizaciones', '/tramites?etiqueta=Salidas&publico=familias'],
                 ['Formularios para descargar', '/formularios'],
+                ['Cooperadora', '/familias#cooperadora'],
             ]],
             ['titulo' => 'Ayuda', 'estilo' => 'simple', 'links' => [
                 ['¿Con quién hablo?', '/familias#con-quien-hablo'],
                 ['Preguntas frecuentes', '/faq'],
                 ['Contacto', '/contacto'],
-            ]],
-            ['titulo' => 'Participá', 'estilo' => 'simple', 'links' => [
-                ['Cooperadora', '/familias#cooperadora'],
-                ['Sugerencias y errores', '/sugerencias'],
             ]],
         ],
         // "¿Querés sumarte?" + Inscripciones {año}
@@ -94,7 +92,6 @@ return [
             ['titulo' => 'Participá', 'estilo' => 'simple', 'links' => [
                 ['Empresas e instituciones', '/empresas'],
                 ['Sugerencias y errores', '/sugerencias'],
-                ['Contacto', '/contacto'],
             ]],
         ],
         'tarjeta' => ['eyebrow' => 'Más que aulas', 'titulo' => 'Fotos de talleres, salidas y proyectos', 'url' => '/galeria'],
@@ -123,7 +120,6 @@ return [
             ['titulo' => 'Termino la primaria', 'estilo' => 'grande', 'links' => [
                 ['Entro a 1º año', '/inscripciones#camino-primero'],
                 ['Cómo es el Ciclo Básico', '/ciclo-basico'],
-                ['Preguntas frecuentes', '/faq#faq-inscripciones'],
             ]],
             ['titulo' => 'Estoy en otra escuela', 'estilo' => 'grande', 'links' => [
                 ['Me cambio de secundaria', '/pases'],

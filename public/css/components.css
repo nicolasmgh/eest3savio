@@ -91,7 +91,8 @@
   border-bottom: 1px solid var(--borde); font-weight: 800; letter-spacing: -.03em;
 }
 .mega__lista span { color: var(--celeste); }
-.mega__tarjeta { background: var(--navy); color: #fff; display: flex; flex-direction: column; }
+.mega__tarjeta { grid-column: -2; background: var(--navy); color: #fff; display: flex; flex-direction: column; }
+/* (la tarjeta siempre en la última columna, aunque el menú tenga dos columnas de links) */
 .mega__tarjeta img { width: 100%; height: 130px; object-fit: cover; }
 .mega__tarjeta-cuerpo { padding: 18px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
 .mega__tarjeta--sin-img .mega__tarjeta-cuerpo { padding: 24px; }

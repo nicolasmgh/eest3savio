@@ -286,9 +286,10 @@ final class SitioController
     /** Suma el contenido que todavía no está en la base (config/especialidades.php). */
     private function conExtras(array $e): array
     {
-        static $extras = null;
-        $extras ??= require BASE_PATH . '/config/especialidades.php';
-        return $e + ['extra' => $extras[$e['slug']] ?? []];
+        // Lo que se cargó en el panel (especialidad.extra) pisa al contenido de config/especialidades.php.
+        $x = \App\Controllers\Admin\EscuelaController::extra($e);
+        unset($e['extra']);
+        return $e + ['extra' => $x];
     }
 
     // ------------------------------------------------------------ búsqueda y contacto

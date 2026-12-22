@@ -322,7 +322,7 @@ final class ContenidoRepository
 
     public function especialidades(): array
     {
-        return $this->filas('SELECT id, nombre, slug, descripcion, titulo_otorgado, imagen FROM especialidad ORDER BY orden, nombre');
+        return $this->filas('SELECT id, nombre, slug, descripcion, titulo_otorgado, imagen, extra FROM especialidad ORDER BY orden, nombre');
     }
 
     public function especialidad(string $slug): ?array

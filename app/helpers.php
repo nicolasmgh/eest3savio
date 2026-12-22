@@ -113,3 +113,9 @@ function url_sitio(string $ruta = ''): string
     }
     return $base . ($ruta === '' ? '' : '/' . ltrim($ruta, '/'));
 }
+
+/** Recorta un texto a $max caracteres (no bytes), sin depender de mbstring. */
+function recortar(string $texto, int $max): string
+{
+    return preg_match('/^.{0,' . $max . '}/su', $texto, $m) ? $m[0] : substr($texto, 0, $max);
+}

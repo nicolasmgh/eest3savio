@@ -9,11 +9,25 @@ $css = ['css/paginas.css', 'css/especialidad.css'];
 $js = ['js/paginas.js'];
 $cierre = false;
 
-// Proyectos de alumnos: todavía no hay tabla. Se muestran las placas del diseño.
-$proyectos = [
-    ['img' => $e['imagen'], 'curso' => '[6º · AAAA]'],
-    ['img' => null, 'curso' => '[7º · AAAA]'],
-    ['img' => null, 'curso' => '[5º · AAAA]'],
+// Proyectos de alumnos (Panel · Especialidades): los tres primeros van arriba, el resto en "Más proyectos".
+// Sin cargar, se muestran las placas del diseño.
+$cargados = array_map(static fn (array $p): array => [
+    'img' => imagen($p['foto'] ?? null),
+    'curso' => trim(($p['curso'] ?? '') . ' · ' . ($p['anio'] ?? ''), ' ·'),
+    'nombre' => $p['nombre'] ?? '',
+    'desc' => $p['desc'] ?? '',
+    'autores' => $p['autores'] ?? '',
+], $x['proyectos'] ?? []);
+$molde = ['nombre' => '[Nombre del proyecto]', 'desc' => '[Una línea que cuente qué hace y para quién.]', 'autores' => '[Nombres de los alumnos] · [Lenguajes usados]'];
+$proyectos = array_slice($cargados, 0, 3) ?: [
+    ['img' => $e['imagen'], 'curso' => '[6º · AAAA]'] + $molde,
+    ['img' => null, 'curso' => '[7º · AAAA]'] + $molde,
+    ['img' => null, 'curso' => '[5º · AAAA]'] + $molde,
+];
+$mas = $cargados ? array_slice($cargados, 3) : [
+    ['img' => $e['imagen'], 'curso' => '[5º · AAAA]'] + $molde,
+    ['img' => null, 'curso' => '[6º · AAAA]'] + $molde,
+    ['img' => null, 'curso' => '[7º · AAAA]'] + $molde,
 ];
 $anios = [4, 5, 6, 7];
 $materias = $e['materias_por_anio'] ?? [];
@@ -35,13 +49,13 @@ $largo = largo($e['nombre']) > 16;
       <?php foreach ($proyectos as $i => $p): ?>
       <figure class="esp-vitrina__item" data-carrusel-item<?= $i ? ' hidden' : '' ?>>
         <div class="esp-vitrina__foto">
-          <?php if ($p['img']): ?><img src="<?= e($p['img']) ?>" alt="[Descripción de la foto del proyecto]"><?php else: ?><span>[Foto]</span><?php endif ?>
+          <?php if ($p['img']): ?><img src="<?= e($p['img']) ?>" alt="<?= e($cargados ? 'Foto del proyecto ' . $p['nombre'] : '[Descripción de la foto del proyecto]') ?>"><?php else: ?><span>[Foto]</span><?php endif ?>
         </div>
         <figcaption class="placa esp-vitrina__placa">
-          <span class="etiqueta">Hecho por alumnos · <?= e($p['curso']) ?></span>
-          <strong>[Nombre del proyecto]</strong>
-          <span class="esp-vitrina__desc">[Una línea que cuente qué hace y para quién.]</span>
-          <span class="esp-vitrina__autores">[Nombres de los alumnos] · [Lenguajes usados]</span>
+          <span class="etiqueta">Hecho por alumnos<?= $p['curso'] !== '' ? ' · ' . e($p['curso']) : '' ?></span>
+          <strong><?= e($p['nombre']) ?></strong>
+          <?php if ($p['desc'] !== ''): ?><span class="esp-vitrina__desc"><?= e($p['desc']) ?></span><?php endif ?>
+          <?php if ($p['autores'] !== ''): ?><span class="esp-vitrina__autores"><?= e($p['autores']) ?></span><?php endif ?>
         </figcaption>
       </figure>
       <?php endforeach ?>
@@ -114,6 +128,7 @@ $largo = largo($e['nombre']) > 16;
 </section>
 
 <!-- MÁS PROYECTOS DE ALUMNOS -->
+<?php if ($mas): ?>
 <section class="seccion seccion--profundo oscuro">
   <div class="contenedor">
     <div class="cabecera esp-mas__cabecera">
@@ -121,15 +136,16 @@ $largo = largo($e['nombre']) > 16;
       <a class="bt bt--borde-claro" href="/galeria">Ver todos</a>
     </div>
     <div class="proyectos">
-      <?php foreach (['[5º · AAAA]', '[6º · AAAA]', '[7º · AAAA]'] as $k => $curso): $img = $k === 0 ? $e['imagen'] : null; ?>
+      <?php foreach ($mas as $p): $img = $p['img']; ?>
       <a class="proyecto" href="/galeria">
         <span class="proyecto__foto"><span class="proyecto__img"<?= $img ? ' style="background-image: url(' . e($img) . ')"' : '' ?>><?= $img ? '' : '[Foto]' ?></span></span>
-        <span class="placa"><span class="etiqueta"><?= e($curso) ?></span><strong>[Nombre del proyecto]</strong></span>
+        <span class="placa"><?php if ($p['curso'] !== ''): ?><span class="etiqueta"><?= e($p['curso']) ?></span><?php endif ?><strong><?= e($p['nombre']) ?></strong></span>
       </a>
       <?php endforeach ?>
     </div>
   </div>
 </section>
+<?php endif ?>
 
 <!-- CIERRE PROPIO -->
 <section class="cierre">

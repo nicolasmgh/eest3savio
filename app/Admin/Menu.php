@@ -17,6 +17,8 @@ final class Menu
         ['Galería', '/admin/albumes', Rol::Editor, null],
         ['Trámites', '/admin/tramites', Rol::Editor, null],
         ['Páginas', '/admin/paginas', Rol::Editor, 'paginas_sin_publicar'],
+        // Escuela = Especialidades + Materias + Cursos y horarios (solapas)
+        ['Escuela', '/admin/especialidades', Rol::Editor, null],
         ['Inscripciones', '/admin/inscripciones', Rol::Admin, 'inscripciones_nuevas'],
         // Mensajes = Contacto y empresas + Sugerencias y errores + Suscripciones (solapas)
         ['Mensajes', '/admin/mensajes', Rol::Admin, 'mensajes_pendientes'],
@@ -31,6 +33,7 @@ final class Menu
     private const array SOLAPAS = [
         'Noticias' => [['Noticias', '/admin/noticias', Rol::Editor, null], ['Categorías', '/admin/categorias', Rol::Editor, null]],
         'Trámites' => [['Trámites', '/admin/tramites', Rol::Editor, null], ['Formularios', '/admin/archivos', Rol::Editor, null], ['Preguntas frecuentes', '/admin/faq', Rol::Editor, null]],
+        'Escuela' => [['Especialidades', '/admin/especialidades', Rol::Editor, null], ['Materias', '/admin/materias', Rol::Editor, null], ['Cursos y horarios', '/admin/cursos', Rol::Admin, null]],
         'Inscripciones' => [['A la escuela', '/admin/inscripciones', Rol::Admin, null], ['A mesas', '/admin/mesas', Rol::Admin, null], ['Fechas y vacantes', '/admin/fechas', Rol::Admin, null]],
         'Mensajes' => [['Contacto y empresas', '/admin/mensajes', Rol::Admin, 'mensajes_sin_responder'], ['Sugerencias y errores', '/admin/sugerencias', Rol::Admin, 'sugerencias_pendientes'], ['Suscripciones', '/admin/suscripciones', Rol::Admin, null]],
     ];

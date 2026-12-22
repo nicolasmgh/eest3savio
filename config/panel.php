@@ -178,4 +178,74 @@ return [
     ],
     'alumnos' => fn (): array => ['cursos' => $cursos()],
     'alumnos-ficha' => fn (): array => ['cursos' => $cursos()],
+
+    // ------------------------------------------------------------ Escuela
+    'especialidades' => fn (): array => ['lista' => array_map(static function (array $e): array {
+        $x = \App\Controllers\Admin\EscuelaController::extra($e);
+        return $e + ['faltan' => \App\Controllers\Admin\EscuelaController::faltan($e, $x)];
+    }, $consulta('SELECT * FROM especialidad ORDER BY orden, nombre'))],
+    'especialidades-ficha' => function (array $d) use ($consulta): array {
+        $e = $d['fila'] ?? null;
+        $x = \App\Controllers\Admin\EscuelaController::extra($e ?? []);
+        $materias = [];
+        if ($e) {
+            foreach ($consulta('SELECT anio, nombre FROM materia WHERE especialidad_id = ? ORDER BY anio, nombre', [$e['id']]) as $m) {
+                $materias[(int) $m['anio']][] = $m['nombre'];
+            }
+        }
+        return [
+            'x' => $x,
+            'faltan' => \App\Controllers\Admin\EscuelaController::faltan($e ?? [], $x),
+            'materias' => $materias,
+            'pdfs' => $consulta("SELECT id, titulo FROM archivo WHERE tipo = 'curricular' OR id = ? ORDER BY titulo", [$e['diseno_archivo_id'] ?? 0]),
+        ];
+    },
+    'materias' => function () use ($consulta): array {
+        $planes = [['id' => null, 'nombre' => 'Ciclo Básico']];
+        foreach ($consulta('SELECT id, nombre FROM especialidad ORDER BY orden, nombre') as $e) {
+            $planes[] = ['id' => (int) $e['id'], 'nombre' => $e['nombre']];
+        }
+        $plan = filter_var($_GET['plan'] ?? '', FILTER_VALIDATE_INT) ?: null;
+        if ($plan !== null && !in_array($plan, array_column($planes, 'id'), true)) {
+            $plan = null;
+        }
+        $porAnio = array_fill_keys($plan ? [4, 5, 6, 7] : [1, 2, 3], []);
+        foreach ($consulta('SELECT m.*, (SELECT COUNT(*) FROM mesa x WHERE x.materia_id = m.id) AS mesas FROM materia m WHERE m.especialidad_id <=> ? ORDER BY m.anio, m.nombre', [$plan]) as $m) {
+            if (isset($porAnio[(int) $m['anio']])) {
+                $porAnio[(int) $m['anio']][] = $m;
+            }
+        }
+        return ['planes' => $planes, 'plan' => $plan, 'porAnio' => $porAnio];
+    },
+    'cursos' => function () use ($consulta): array {
+        $filtro = in_array($_GET['ver'] ?? '', ['manana', 'tarde', 'sin'], true) ? $_GET['ver'] : 'todos';
+        $porAnio = [];
+        foreach ($consulta(
+            "SELECT c.*, e.nombre AS especialidad,
+                    CASE WHEN EXISTS (SELECT 1 FROM horario_bloque h WHERE h.curso_id = c.id) THEN 'grilla'
+                         WHEN c.horario_archivo_id IS NOT NULL THEN 'pdf' END AS horario
+             FROM curso c LEFT JOIN especialidad e ON e.id = c.especialidad_id ORDER BY c.anio, c.division"
+        ) as $c) {
+            $porAnio[(int) $c['anio']][] = $c;
+        }
+        return ['porAnio' => $porAnio, 'filtro' => $filtro];
+    },
+    'cursos-ficha' => function (array $d) use ($consulta): array {
+        $c = $d['fila'] ?? null;
+        $todos = $consulta('SELECT id, anio, division FROM curso ORDER BY anio, division');
+        $i = $c ? array_search((int) $c['id'], array_map('intval', array_column($todos, 'id')), true) : false;
+        $materias = $c ? $consulta(
+            'SELECT DISTINCT nombre FROM materia WHERE anio = ? AND especialidad_id <=> ? ORDER BY nombre',
+            [$c['anio'], $c['anio'] <= 3 ? null : $c['especialidad_id']]
+        ) : [];
+        return [
+            'especialidades' => $consulta('SELECT id, nombre FROM especialidad ORDER BY orden, nombre'),
+            'pdfs' => $consulta("SELECT id, titulo FROM archivo WHERE tipo = 'horario' OR id = ? ORDER BY titulo", [$c['horario_archivo_id'] ?? 0]),
+            'bloques' => $c ? $consulta('SELECT * FROM horario_bloque WHERE curso_id = ? ORDER BY inicio, dia', [$c['id']]) : [],
+            'anterior' => $i !== false && $i > 0 ? $todos[$i - 1] : null,
+            'siguiente' => $i !== false && $i < count($todos) - 1 ? $todos[$i + 1] : null,
+            'otros' => $c ? array_values(array_filter($todos, fn ($o) => (int) $o['id'] !== (int) $c['id'])) : [],
+            'materias' => array_column($materias, 'nombre'),
+        ];
+    },
 ];

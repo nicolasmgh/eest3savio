@@ -23,6 +23,7 @@ final class ListasController
         'faq'      => ['faq', 'id', 'categoria', 'orden, id'],
         'temas'    => ['faq_tema', 'clave', null, 'orden, nombre'],
         'grupos'   => ['archivo_grupo', 'id', null, 'orden, nombre'],
+        'especialidades' => ['especialidad', 'id', null, 'orden, nombre'],
     ];
 
     /** POST /admin/orden/{lista}/{id}/{subir|bajar}: lo cambia de lugar con el de al lado. */

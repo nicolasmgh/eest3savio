@@ -83,7 +83,13 @@ final class MesasController
         if (Request::str('sitio_web') !== '') {
             Response::json(['ok' => true], 201);
         }
-        $spam = Throttle::formulario('mesas', 5, 15);
+        // 5 por persona cada 15 min: el alumno por su cuenta, el egresado por DNI (y 20 por
+        // navegador). No depende del wifi. Por conexión, solo el tope alto de config, y solo
+        // para los que se anotan sin cuenta (el alumno entró con su legajo: no cuenta).
+        $alumno = Request::str('quien') === 'alumno' ? Auth::alumno() : null;
+        $spam = $alumno
+            ? Throttle::formulario('mesas', 5, 15, ['alumno:' . $alumno['id']], red: false)
+            : Throttle::formulario('mesas', 5, 15, [Throttle::dni(Request::str('dni'))]);
         if ($spam->bloqueado()) {
             Response::json(['error' => 'Mandaste muchos envíos seguidos. Probá en unos minutos.'], 429);
         }
@@ -126,9 +132,16 @@ final class MesasController
                 'Ya hay una inscripción con ese DNI para estas mesas. Para sumar o sacar materias, avisá en preceptoría.');
         }
 
-        $datos += ['telefono' => $base['telefono'], 'email' => $base['email'], 'otra_materia' => $base['otra_materia']];
+        // Sin cuenta, muchas desde la misma red en una hora: entra, pero "Para revisar"
+        $sinCuenta = $datos['alumno_id'] === null
+            ? new Throttle('mesas-sin-cuenta', '', $this->repo->revisarPorHora(), 3600)
+            : null;
+        $datos += ['telefono' => $base['telefono'], 'email' => $base['email'], 'otra_materia' => $base['otra_materia'],
+                   'otra_materia_estado' => $base['otra_materia'] ? 'pendiente' : null, // preceptoría la asocia desde el panel
+                   'revisar' => $sinCuenta?->bloqueado() ? 1 : 0];
         $codigo = $this->repo->inscribir($turno, $datos, $materias);
         $spam->registrar();
+        $sinCuenta?->registrar();
         Session::set('mesas_codigos', [...(array) Session::get('mesas_codigos', []), $codigo]);
 
         $i = $this->repo->porCodigo($codigo);

@@ -38,7 +38,7 @@ final class FormularioController
 
     public function contacto(): void
     {
-        $spam = $this->antiSpam('contacto');
+        $spam = $this->antiSpam('contacto', 5, 15, [Throttle::email(Request::str('email'))]);
         $d = Validator::validar($_POST, [
             'nombre'  => 'required|string:120',
             'email'   => 'required|email:150',
@@ -71,7 +71,7 @@ final class FormularioController
      */
     public function empresas(): void
     {
-        $spam = $this->antiSpam('empresas');
+        $spam = $this->antiSpam('empresas', 5, 15, [Throttle::email(Request::str('email'))]);
         $d = Validator::validar($_POST, [
             'empresa'      => 'required|string:120',
             'localidad'    => 'required|string:80',
@@ -153,7 +153,7 @@ final class FormularioController
 
     public function suscribir(): void
     {
-        $spam = $this->antiSpam('suscripcion');
+        $spam = $this->antiSpam('suscripcion', 5, 15, [Throttle::email(Request::str('email'))]);
         $d = Validator::validar($_POST, ['email' => 'required|email:150', 'noticias' => 'bool:1', 'eventos' => 'bool:1']);
         if (!$d['noticias'] && !$d['eventos']) {
             throw ValidationException::campo('noticias', 'Elegí noticias, eventos o ambos.');
@@ -247,7 +247,8 @@ final class FormularioController
 
     public function inscribir(): void
     {
-        $spam = $this->antiSpam('inscripcion', 20, 60); // 20 por hora: puede haber varias familias en la misma red
+        // 5 por hora por DNI del chico (20 por navegador); por conexión, el tope alto de config
+        $spam = $this->antiSpam('inscripcion', 5, 60, [Throttle::dni(Request::str('dni'))]);
         $r = (new InscripcionService())->crear($_POST);
         $spam->registrar();
         Response::json(['ok' => true, 'codigo' => $r['codigo']], 201);
@@ -255,7 +256,9 @@ final class FormularioController
 
     public function consultarInscripcion(): void
     {
-        $throttle = Throttle::formulario('consulta-inscripcion', 10);
+        // cuenta toda consulta (también las que no encuentran nada): 10 por número de trámite,
+        // 40 por navegador, y el tope alto por conexión contra el que prueba números
+        $throttle = Throttle::formulario('consulta-inscripcion', 10, 15, ['codigo:' . strtoupper(Request::str('codigo'))]);
         if ($throttle->bloqueado()) {
             Response::json(['error' => 'Demasiadas consultas. Probá en unos minutos.'], 429);
         }
@@ -268,12 +271,13 @@ final class FormularioController
     // ------------------------------------------------------------ auxiliares
 
     /** Corta bots y exceso de envíos. Cuenta solo los envíos que se guardaron (los errores de tipeo no suman). */
-    private function antiSpam(string $form, int $max = 5, int $minutos = 15): Throttle
+    /** @param list<string> $personas claves de persona (ver Throttle::formulario) */
+    private function antiSpam(string $form, int $max = 5, int $minutos = 15, array $personas = []): Throttle
     {
         if (Request::str('sitio_web') !== '') {
             Response::json(['ok' => true], 201); // bot: se hace como que salió bien
         }
-        $t = Throttle::formulario($form, $max, $minutos);
+        $t = Throttle::formulario($form, $max, $minutos, $personas);
         if ($t->bloqueado()) {
             Response::json(['error' => 'Mandaste muchos envíos seguidos. Probá en unos minutos.'], 429);
         }

@@ -448,6 +448,12 @@ return [
             }
             return $d;
         },
+        // Cambiar una contraseña cierra las sesiones abiertas con la anterior; la propia sigue.
+        despuesDeGuardar: function (int $id, array $entrada) use ($adminId): void {
+            if ($id === $adminId() && trim((string) ($entrada['password'] ?? '')) !== '') {
+                Auth::loginAdmin(['id' => $id]);
+            }
+        },
         antesDeBorrar: function (array $u) use ($adminId): void {
             if ((int) $u['id'] === $adminId()) {
                 throw ValidationException::campo('id', 'No podés borrar tu propio usuario.');

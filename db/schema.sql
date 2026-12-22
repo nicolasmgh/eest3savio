@@ -593,13 +593,17 @@ CREATE TABLE mesa_inscripcion (
   telefono         VARCHAR(30) NOT NULL,
   email            VARCHAR(150) NOT NULL,
   otra_materia     VARCHAR(200) NULL,
+  otra_materia_estado  ENUM('pendiente','asociada','descartada') NULL,
+  otra_materia_mesa_id INT UNSIGNED NULL,
+  revisar TINYINT(1) NOT NULL DEFAULT 0,
   creada_en        DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (id),
   UNIQUE KEY uk_mesa_inscripcion_codigo (codigo),
   UNIQUE KEY uk_mesa_inscripcion_dni (turno_id, dni),
   CONSTRAINT fk_mesa_insc_turno FOREIGN KEY (turno_id) REFERENCES mesa_turno (id) ON DELETE CASCADE,
   CONSTRAINT fk_mesa_insc_alumno FOREIGN KEY (alumno_id) REFERENCES alumno (id) ON DELETE SET NULL,
-  CONSTRAINT fk_mesa_insc_especialidad FOREIGN KEY (especialidad_id) REFERENCES especialidad (id) ON DELETE SET NULL
+  CONSTRAINT fk_mesa_insc_especialidad FOREIGN KEY (especialidad_id) REFERENCES especialidad (id) ON DELETE SET NULL,
+  CONSTRAINT fk_mesa_insc_otra_mesa FOREIGN KEY (otra_materia_mesa_id) REFERENCES mesa (id) ON DELETE SET NULL
 ) ENGINE=InnoDB;
 
 CREATE TABLE mesa_inscripcion_materia (
@@ -637,4 +641,5 @@ INSERT INTO migracion (nombre) VALUES
  ('013_mensajes'),
  ('014_configuracion'),
  ('015_panel_temas_especialidades'),
- ('016_reinscripcion');
+ ('016_reinscripcion'),
+ ('017_mesas_otra_materia');

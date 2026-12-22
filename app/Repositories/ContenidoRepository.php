@@ -23,14 +23,23 @@ final class ContenidoRepository
 
     // ------------------------------------------------------------ noticias
 
+    /** Días que una noticia "Importante" se destaca arriba de las demás. Después sigue publicada como cualquiera. */
+    public const int IMPORTANTE_DIAS = 30;
+
+    /** destacada = importante y publicada hace menos de IMPORTANTE_DIAS. */
     private const string NOTICIA_COLS = 'n.id, n.titulo, n.slug, n.bajada, n.portada, n.importante, n.publicada_en,
+                                          (n.importante = 1 AND n.publicada_en >= NOW() - INTERVAL ' . self::IMPORTANTE_DIAS . ' DAY) AS destacada,
                                           c.nombre AS categoria, c.slug AS categoria_slug';
 
+    /**
+     * Para la Home y la portada de Novedades: primero las importantes vigentes (la más nueva
+     * arriba); si no hay ninguna, va primero la última noticia.
+     */
     public function ultimasNoticias(int $n = 3): array
     {
         return $this->filas(
             'SELECT ' . self::NOTICIA_COLS . ' FROM noticia n JOIN categoria c ON c.id = n.categoria_id
-              WHERE n.estado = \'publicada\' ORDER BY n.importante DESC, n.publicada_en DESC LIMIT ' . $n
+              WHERE n.estado = \'publicada\' ORDER BY destacada DESC, n.publicada_en DESC LIMIT ' . $n
         );
     }
 

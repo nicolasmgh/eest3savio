@@ -103,7 +103,7 @@ final class AlumnoAuthController
         }
 
         (new AlumnoRepository())->cambiarPassword((int) $a['id'], $nueva);
-        Auth::loginAlumno($a); // nuevo id de sesión tras cambiar la contraseña
+        Auth::loginAlumno($a); // nuevo id de sesión y nueva huella: las sesiones abiertas en otras compus se cierran
         Session::flash('ok', 'Contraseña actualizada.');
         Response::redirect(Auth::volver());
     }

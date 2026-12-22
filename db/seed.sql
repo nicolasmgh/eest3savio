@@ -428,6 +428,7 @@ INSERT INTO mensaje_contacto (nombre, empresa, email, asunto, mensaje, destino, 
 
 -- ---------- Configuración ----------
 INSERT INTO config (clave, valor) VALUES
+ ('mesas_revisar_por_hora', '50'),
  ('sitio_nombre',     'EEST Nº 3 "Eva Perón"'),
  ('contacto_email',   'contacto@eest3.test'),
  ('contacto_telefono','(0348) 000-0000'),

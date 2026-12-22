@@ -63,7 +63,9 @@ php -S localhost:8000 -t public public/index.php
 
 Avisos: al publicar una noticia por primera vez o cargar un evento futuro, se manda un mail a los suscriptores confirmados de ese tipo (con link de baja).
 
-Formularios públicos: límite de envíos por IP y campo trampa `sitio_web` contra bots.
+Formularios públicos: campo trampa `sitio_web` contra bots y límite de envíos **por persona**, no por IP (en la escuela todos salen por el mismo wifi): por alumno (si entró con legajo), por DNI o email, y por navegador. Por conexión queda solo un tope alto (`config/app.php`, `limites`: 1500 envíos guardados por hora y por formulario) que frena un ataque; los alumnos con sesión no cuentan para ese tope. En mesas, los que se anotan sin cuenta desde una misma red, pasadas 50 por hora (se cambia en el panel), entran marcados "Para revisar".
+
+Sesión: se cierra a los 30 minutos sin actividad en el sitio y el Campus, y a las 2 horas en el panel (`config/app.php`, `session`). Si un formulario se manda con la sesión vencida, con `Accept: application/json` responde 419 `{error, codigo: "sesion_vencida", csrf}` con un token nuevo: el JS lo reemplaza y el usuario vuelve a tocar el botón sin perder lo escrito. Sin sesión de admin/alumno, los pedidos JSON reciben 401 `{codigo: "sin_sesion"}`. Al cambiar la contraseña (o si el panel la resetea) se cierran las otras sesiones de esa cuenta.
 
 Inscripción: `primero` → 1º, `cuarto` → 4º con especialidad, `pase` → 1º a `pase_hasta_anio` (especialidad desde 4º). Solo con el período abierto; si la escuela cargó 0 vacantes para ese año, se rechaza. Uno o dos responsables. Guarda el turno preferido. No crea alumno. Al pasar a `falta_papel`, `aceptada` o `rechazada` desde el panel se avisa por correo a los responsables (una vez por estado).
 
@@ -107,4 +109,4 @@ Además:
 
 ### Seguridad
 
-CSRF en todo POST, consultas preparadas, contraseñas con Argon2id (los hashes bcrypt del seed se migran solos al iniciar sesión), cookie de sesión `HttpOnly`/`SameSite=Lax` (y `Secure` en producción), id de sesión nuevo al entrar/salir, límite de 5 intentos de login cada 15 minutos por IP + usuario, la cuenta se relee en cada request (si se desactiva, se corta la sesión), HTML del editor limpiado y CSV protegido contra fórmulas.
+CSRF en todo POST, consultas preparadas, contraseñas con Argon2id (los hashes bcrypt del seed se migran solos al iniciar sesión), cookie de sesión `HttpOnly`/`SameSite=Lax` (y `Secure` en producción), id de sesión nuevo al entrar/salir, límite de 5 intentos de login cada 15 minutos por usuario + IP (y 600 fallidos por IP sumando todos los usuarios), la cuenta se relee en cada request (si se desactiva, se corta la sesión), HTML del editor limpiado y CSV protegido contra fórmulas.

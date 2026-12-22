@@ -19,8 +19,10 @@ final class Auth
 
     public static function loginAlumno(array $alumno): void
     {
+        $alumno = (new AlumnoRepository())->find((int) $alumno['id']) ?? $alumno; // con el hash recién guardado
         Session::regenerate();
         Session::set('alumno_id', (int) $alumno['id']);
+        Session::set('alumno_huella', self::huella($alumno['password_hash']));
         self::$alumno = $alumno;
     }
 
@@ -28,19 +30,30 @@ final class Auth
     {
         if (self::$alumno === null && ($id = Session::get('alumno_id'))) {
             $a = (new AlumnoRepository())->find((int) $id);
-            if ($a && $a['activo']) {
+            // Si cambió la contraseña (acá, en otra compu o la reseteó el panel), las otras sesiones se cierran.
+            if ($a && $a['activo'] && hash_equals(self::huella($a['password_hash']), (string) Session::get('alumno_huella'))) {
                 self::$alumno = $a;
             } else {
                 Session::forget('alumno_id');
+                Session::forget('alumno_huella');
             }
         }
         return self::$alumno;
+    }
+
+    /** Marca de la contraseña actual: si cambia, las sesiones abiertas con la anterior dejan de valer. */
+    private static function huella(string $hash): string
+    {
+        return substr(hash('sha256', 'sesion|' . $hash), 0, 32);
     }
 
     public static function requireAlumno(): void
     {
         $a = self::alumno();
         if (!$a) {
+            if (Request::pideJson()) {
+                Response::json(['error' => 'Tu sesión se cerró (pasó mucho tiempo sin actividad o cambiaste la contraseña). Volvé a entrar con tu legajo.', 'codigo' => 'sin_sesion'], 401);
+            }
             if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET') {
                 self::recordarVolver($_SERVER['REQUEST_URI'] ?? '');
             }
@@ -81,8 +94,10 @@ final class Auth
 
     public static function loginAdmin(array $admin): void
     {
+        $admin = (new AdminRepository())->find((int) $admin['id']) ?? $admin;
         Session::regenerate();
         Session::set('admin_id', (int) $admin['id']);
+        Session::set('admin_huella', self::huella($admin['password_hash']));
         self::$admin = $admin;
     }
 
@@ -90,10 +105,11 @@ final class Auth
     {
         if (self::$admin === null && ($id = Session::get('admin_id'))) {
             $a = (new AdminRepository())->find((int) $id);
-            if ($a && $a['activo']) {
+            if ($a && $a['activo'] && hash_equals(self::huella($a['password_hash']), (string) Session::get('admin_huella'))) {
                 self::$admin = $a;
             } else {
                 Session::forget('admin_id');
+                Session::forget('admin_huella');
             }
         }
         return self::$admin;
@@ -102,6 +118,9 @@ final class Auth
     public static function requireAdmin(): void
     {
         if (!self::admin()) {
+            if (Request::pideJson()) {
+                Response::json(['error' => 'Tu sesión del panel se cerró (2 horas sin actividad o cambió la contraseña). Volvé a entrar en otra pestaña y guardá de nuevo.', 'codigo' => 'sin_sesion'], 401);
+            }
             Response::redirect('/admin/ingresar');
         }
     }

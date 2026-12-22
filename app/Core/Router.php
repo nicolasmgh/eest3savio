@@ -90,7 +90,20 @@ final class Router
                     Response::json(['error' => 'El envío supera el máximo del servidor (' . round($max / 1048576) . ' MB).'], 413);
                 }
                 if (!Csrf::valid($_POST['_csrf'] ?? null)) {
-                    Response::text('Token CSRF inválido. Recargá la página.', 419);
+                    // Casi siempre es una página que quedó abierta mucho tiempo (la sesión venció).
+                    // Va un token nuevo para que el formulario se pueda volver a mandar sin recargar
+                    // y sin perder lo escrito.
+                    $msg = 'La página estuvo abierta mucho tiempo sin actividad. Volvé a tocar el botón para mandarlo: lo que escribiste sigue acá.';
+                    if (Request::pideJson()) {
+                        Response::json(['error' => $msg, 'codigo' => 'sesion_vencida', 'csrf' => Csrf::token()], 419);
+                    }
+                    // Formularios sin JavaScript (ingresos): vuelve a la misma pantalla con el aviso.
+                    $volver = (string) parse_url((string) ($_SERVER['HTTP_REFERER'] ?? ''), PHP_URL_PATH);
+                    if (preg_match('#^/[a-z0-9/_-]*$#', $volver)) {
+                        Session::flash('error', 'La página venció por inactividad. Probá de nuevo.');
+                        Response::redirect($volver);
+                    }
+                    Response::text('La página venció por inactividad. Volvé atrás, recargá la página y mandalo de nuevo.', 419);
                 }
                 break;
             case $mw === 'alumno':

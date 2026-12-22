@@ -8,6 +8,7 @@ use App\Core\Csrf;
 use App\Core\Request;
 use App\Core\Response;
 use App\Core\Session;
+use App\Core\Throttle;
 use App\Core\View;
 use App\Services\ReinscripcionService;
 
@@ -42,7 +43,15 @@ final class ReinscripcionController
     /** POST: sigue, domicilio, localidad, telefono, email, responsable[...], especialidad_id, especialidad2_id, conformidad. */
     public function enviar(): void
     {
-        $r = (new ReinscripcionService())->enviar(Auth::alumno(), $_POST);
+        $a = Auth::alumno();
+        // 10 envíos guardados cada 15 min por alumno, desde cualquier red. Sin tope por
+        // conexión: entró con legajo y contraseña, y la escuela entera usa el mismo wifi.
+        $spam = Throttle::formulario('reinscripcion', 10, 15, ['alumno:' . $a['id']], red: false);
+        if ($spam->bloqueado()) {
+            Response::json(['error' => 'Mandaste muchos envíos seguidos. Probá en unos minutos.'], 429);
+        }
+        $r = (new ReinscripcionService())->enviar($a, $_POST);
+        $spam->registrar();
         Response::json(['ok' => true, 'codigo' => $r['codigo']], 201);
     }
 
